@@ -165,6 +165,7 @@ sh-ayu/HotbarKeyLabels
 sh-ayu/ItemPhysicLite
 sh-ayu/JavaChat
 sh-ayu/LootBeams
+sh-ayu/MotionBlur
 sh-ayu/Neat
 sh-ayu/RadialCommandMod
 sh-ayu/SubtleEffects
