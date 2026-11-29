@@ -69,7 +69,7 @@ jobs:
         id: cache-doxygen
         uses: actions/cache@v6
         with:
-          path: $RUNNER_TEMP/doxygen.tar.gz
+          path: ${{ runner.temp }}/doxygen.tar.gz
           key: doxygen-cache-${{ env.DOXYGEN_VER }}
 
       - name: Download Doxygen
