@@ -27,6 +27,7 @@ copper-lamp/LitematicaBE
 CoralFans-Dev/CFSP
 CoralFans-Dev/CoralFans
 CoralFans-Dev/CoralMap
+Deredaya03/JocsPrint-Distribution
 dmbkstudio/HitokotoWelcome
 dmblock/levibox
 Dofes/ContentLogBlocker
