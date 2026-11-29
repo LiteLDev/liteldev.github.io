@@ -164,6 +164,7 @@ sh-ayu/DynamicFPS
 sh-ayu/Footfall
 sh-ayu/GuiScaleUnlocker
 sh-ayu/HotbarKeyLabels
+sh-ayu/ImmersiveHotbar
 sh-ayu/ItemPhysicLite
 sh-ayu/JavaChat
 sh-ayu/LootBeams
