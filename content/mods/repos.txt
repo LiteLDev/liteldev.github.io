@@ -165,6 +165,7 @@ sh-ayu/DynamicCrosshair
 sh-ayu/DynamicFPS
 sh-ayu/Footfall
 sh-ayu/GuiScaleUnlocker
+sh-ayu/HitDisplay
 sh-ayu/HotbarKeyLabels
 sh-ayu/ImmersiveHotbar
 sh-ayu/ItemPhysicLite
