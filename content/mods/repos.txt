@@ -171,6 +171,7 @@ sh-ayu/JavaChat
 sh-ayu/LootBeams
 sh-ayu/Neat
 sh-ayu/RadialCommandMod
+sh-ayu/Sounds
 sh-ayu/SoundRadar
 sh-ayu/SubtleEffects
 ShangguanXi/Advancements-ll-release
