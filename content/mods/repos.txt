@@ -153,6 +153,7 @@ PuceLi/NoteBot
 PuceLi/PlayerIPregion
 qing85566/ChiyanMap
 quizhizhe/Tooth-LLCheckBag
+RadiantByte/FPSUnlocker
 seetch/FastReconnect
 sh-ayu/3DSkinLayers
 sh-ayu/AutoFishing
