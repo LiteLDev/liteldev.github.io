@@ -159,6 +159,7 @@ sh-ayu/3DSkinLayers
 sh-ayu/AutoFishing
 sh-ayu/CameraOverhaul
 sh-ayu/ChatHeads
+sh-ayu/DynamicCrosshair
 sh-ayu/DynamicFPS
 sh-ayu/Footfall
 sh-ayu/GuiScaleUnlocker
