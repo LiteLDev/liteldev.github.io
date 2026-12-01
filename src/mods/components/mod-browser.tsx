@@ -121,7 +121,6 @@ export function ModBrowser({ catalog }: { catalog: Catalog }) {
       state={state}
       counts={counts}
       options={options}
-      names={names}
       features={catalog.features}
       apply={apply}
       flat={flat}

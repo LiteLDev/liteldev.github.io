@@ -71,7 +71,7 @@ The listing's state is its query string, written in this order:
 | `platform` | Platform: .NET RIDs such as `win-x64`, `linux-arm64`, `android-arm64` | any of them (OR); only RIDs some mod has |
 | `tags` | Tags | every one (AND); `-tag` excludes. A featured tag stands for its whole group (see [Tags](#tags)) |
 | `license` | License: a family (`permissive`, `weak-copyleft`, `copyleft`, `other`, `none`) or an SPDX id | any of them (OR), e.g. `license=permissive,GPL-3.0` |
-| `dep` | Dependencies | every one (AND), on the ids the latest version depends on, in any case |
+| `dep` | Dependencies (no sidebar group: only links and the active filter's chip) | every one (AND), on the ids the latest version depends on, in any case |
 | `author` | author (set by "More by …" on a mod page) | any owner (OR), in any case |
 | `sort` | `relevance` (default), `popularity`, `updated`, `newest` | |
 | `page` | page | |

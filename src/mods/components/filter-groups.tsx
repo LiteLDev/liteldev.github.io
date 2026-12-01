@@ -14,7 +14,7 @@ import { MaskIcon, Sprite } from "./sprite";
 /** Options of the long groups shown before "Show more". */
 const OPTION_LIMIT = 8;
 
-type GroupId = "gameVersion" | "side" | "platform" | "tags" | "license" | "dependencies";
+type GroupId = "gameVersion" | "side" | "platform" | "tags" | "license";
 
 const readCollapsed = () => readStorage(STORAGE_KEYS.groups) ?? "[]";
 
@@ -256,8 +256,6 @@ interface FilterGroupsProps {
   counts: FacetCounts;
   /** The values of every group. */
   options: FacetOptions;
-  /** Mod names by id, for Dependencies. */
-  names: ReadonlyMap<string, string>;
   features: CatalogFeatures;
   /** Applies a new state (a new history entry; the page goes back to 1). */
   apply: (next: QueryState) => void;
@@ -268,9 +266,10 @@ interface FilterGroupsProps {
 /**
  * The filter groups of the sidebar and the phone drawer: Game version, Side,
  * Platform, Tags (the featured ones first, see `data/featured-tags.ts`),
- * License (families, then their SPDX ids) and Dependencies.
+ * License (families, then their SPDX ids). Dependencies have no group: `dep=`
+ * still filters, and its chip (see `active-filters.tsx`) takes it off.
  */
-export function FilterGroups({ state, counts, options, names, features, apply, flat = false }: FilterGroupsProps) {
+export function FilterGroups({ state, counts, options, features, apply, flat = false }: FilterGroupsProps) {
   const { t, locale } = useI18n();
   const [collapsed, toggle] = useCollapsed();
   const set = (patch: Partial<QueryState>) => apply({ ...state, ...patch, page: 1 });
@@ -280,9 +279,6 @@ export function FilterGroups({ state, counts, options, names, features, apply, f
   // a featured tag is offered while it matches something (or is picked)
   const featured = tagOptions.filter((tag) => FEATURED_BY_ID.has(tag) && ((counts.tags[tag] ?? 0) > 0 || chosen(tag)));
   const plain = tagOptions.filter((tag) => !FEATURED_BY_ID.has(tag));
-
-  const lower = (list: string[]) => list.map((x) => x.toLowerCase());
-  const deps = lower(state.dep);
 
   return (
     <div className="mods-groups mods-groups-flat">
@@ -367,16 +363,6 @@ export function FilterGroups({ state, counts, options, names, features, apply, f
       {features.license && options.license.length ? (
         <Group id="license" title={t.groupLicense} collapsed={collapsed.has("license")} onToggle={() => toggle("license")} flat={flat} list={false}>
           <LicenseOptions state={state} counts={counts} options={options} set={set} />
-        </Group>
-      ) : null}
-      {options.dep.length ? (
-        <Group id="dependencies" title={t.groupDependencies} collapsed={collapsed.has("dependencies")} onToggle={() => toggle("dependencies")} flat={flat} list={false}>
-          <LongOptions
-            options={options.dep.map((d) => ({ id: d, label: names.get(d) ?? d.split("/").at(-1)!, selected: deps.includes(d.toLowerCase()) }))}
-            counts={counts.dep}
-            placeholder={t.searchMods}
-            onToggle={(d) => set({ dep: deps.includes(d.toLowerCase()) ? state.dep.filter((x) => x.toLowerCase() !== d.toLowerCase()) : [...state.dep, d] })}
-          />
         </Group>
       ) : null}
     </div>
