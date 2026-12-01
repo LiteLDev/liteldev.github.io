@@ -79,7 +79,7 @@ src/kit/
 │   ├── sprites.mjs          16×16 pixel sprites as text grids (the source of truth)
 │   ├── build-assets.mjs     → icons/*.svg, components/pixel-icons.ts, theme/generated.css (incl. the backdrop
 │   │                        tiles: a pure-JS rasteriser + PNG encoder, and the wordmark), theme/hero.css + hero-*.svg
-│   └── icons/*.svg          36 crisp-edge sprites (grass, chest, pickaxe, map, book-quill, emerald, …)
+│   └── icons/*.svg          45 crisp-edge sprites (grass, chest, pickaxe, map, book-quill, emerald, …)
 ├── components/            React + TS, SSR-safe (no window access during render)
 │   ├── index.ts             barrel export
 │   ├── GlobalBar.tsx (GlobalBar, GlobalNavList)  SiteFooter.tsx  LocaleSwitcher.tsx

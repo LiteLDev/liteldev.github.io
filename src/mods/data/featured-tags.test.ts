@@ -30,15 +30,15 @@ test("hidden tags: loader, kind and side tags; lse, quickjs and nodejs stay", ()
 });
 
 test("featured groups: the id and its aliases, any case, after normalization", () => {
-  assert.equal(featuredOf("tp")?.id, "teleport");
-  assert.equal(featuredOf("Category:TELEPORT")?.id, "teleport");
+  assert.equal(featuredOf("tp")?.id, "transportation");
+  assert.equal(featuredOf("Category:TELEPORT")?.id, "transportation");
   assert.equal(featuredOf("pland:library")?.id, "library");
   assert.equal(featuredOf("lse"), undefined);
   assert.equal(tagKey("money"), "economy");
   assert.equal(tagKey("Economy"), "economy");
   assert.equal(tagKey("nodejs"), "nodejs");
   assert.equal(tagKey("type:library"), null);
-  assert.deepEqual(tagKeys(["money", "economy", "tp", "type:mod", "quickjs"]), ["economy", "teleport", "quickjs"]);
+  assert.deepEqual(tagKeys(["money", "economy", "tp", "type:mod", "quickjs"]), ["economy", "transportation", "quickjs"]);
 });
 
 test("a mod's featured tags in table order, with the raw tags behind each; the rest stay plain", () => {
@@ -47,7 +47,7 @@ test("a mod's featured tags in table order, with the raw tags behind each; the r
     featuredTagsOf(tags).map(({ tag, raw }) => [tag.id, raw]),
     [
       ["economy", ["money", "economy"]],
-      ["teleport", ["tp", "waystones"]],
+      ["transportation", ["tp", "waystones"]],
     ],
   );
   assert.deepEqual(plainTagsOf(tags), ["lse", "custom"]);
@@ -60,7 +60,27 @@ test("the table: unique ids and aliases, none hidden, every label in every local
   assert.equal(new Set(all).size, all.length);
   assert.deepEqual(
     FEATURED_TAGS.map((f) => f.id),
-    ["library", "utility", "management", "game-mechanics", "adventure", "visual", "economy", "teleport", "anticheat", "optimization", "bugfix", "technology", "protocol"],
+    [
+      "adventure",
+      "cursed",
+      "decoration",
+      "economy",
+      "equipment",
+      "food",
+      "game-mechanics",
+      "library",
+      "magic",
+      "management",
+      "minigame",
+      "mobs",
+      "optimization",
+      "social",
+      "storage",
+      "technology",
+      "transportation",
+      "utility",
+      "worldgen",
+    ],
   );
   for (const tag of all) {
     assert.equal(normalizeTag(tag), tag);

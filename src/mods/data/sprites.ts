@@ -28,7 +28,16 @@ export type SpriteName =
   | "clock"
   | "heart"
   | "history"
-  | "moon";
+  | "moon"
+  | "sword"
+  | "apple"
+  | "flower"
+  | "cog"
+  | "target"
+  | "spawnEgg"
+  | "minecart"
+  | "chat"
+  | "server";
 
 /** Labels in the site's languages. */
 export type Labels = Record<Locale, string>;

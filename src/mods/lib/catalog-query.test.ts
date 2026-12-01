@@ -90,8 +90,8 @@ test("parse: platforms are RIDs some mod has, in the catalogue's spelling", () =
 });
 
 test("parse: tags are normalised, aliases become their featured tag, hidden tags are dropped", () => {
-  assert.deepEqual(parse("tags=money,Category:Teleport,lse").tags, { inc: ["economy", "teleport", "lse"], exc: [] });
-  assert.deepEqual(parse("tags=TP,-teleport").tags, { inc: [], exc: ["teleport"] });
+  assert.deepEqual(parse("tags=money,Category:Teleport,lse").tags, { inc: ["economy", "transportation", "lse"], exc: [] });
+  assert.deepEqual(parse("tags=TP,-transportation").tags, { inc: [], exc: ["transportation"] });
   assert.deepEqual(parse("tags=platform:levilamina,type:mod,-client,plugin").tags, { inc: [], exc: [] });
   assert.equal(serializeQuery(parse("tags=Money&tags=-pland:library")), "/mods/?tags=economy,-library");
 });
@@ -213,7 +213,7 @@ test("counts: an OR option as the group's only value, an AND option added, every
 });
 
 test("options: featured tags with mods first in table order, then the rest by frequency", () => {
-  assert.deepEqual(OPTIONS.tags, ["library", "utility", "management", "visual", "economy", "protocol", "lse", "chat", "lualoader"]);
+  assert.deepEqual(OPTIONS.tags, ["economy", "library", "management", "social", "utility", "lse", "lualoader"]);
   assert.deepEqual(OPTIONS.side, ["server", "client"]);
   assert.deepEqual(OPTIONS.platform, ["win-x64", "linux-x64", "android-arm64", "osx-arm64"]);
   assert.deepEqual(OPTIONS.license, [

@@ -61,6 +61,15 @@
   .mods-sprite-clock { background-image: var(--kit-icon-clock); }
   .mods-sprite-heart { background-image: var(--kit-icon-heart); }
   .mods-sprite-moon { background-image: var(--kit-icon-moon); }
+  .mods-sprite-sword { background-image: var(--kit-icon-sword); }
+  .mods-sprite-apple { background-image: var(--kit-icon-apple); }
+  .mods-sprite-flower { background-image: var(--kit-icon-flower); }
+  .mods-sprite-cog { background-image: var(--kit-icon-cog); }
+  .mods-sprite-target { background-image: var(--kit-icon-target); }
+  .mods-sprite-spawnEgg { background-image: var(--kit-icon-spawn-egg); }
+  .mods-sprite-minecart { background-image: var(--kit-icon-minecart); }
+  .mods-sprite-chat { background-image: var(--kit-icon-chat); }
+  .mods-sprite-server { background-image: var(--kit-icon-server); }
 
   .mods-mask {
     display: inline-block;
