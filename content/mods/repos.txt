@@ -157,6 +157,7 @@ qing85566/ChiyanMap
 quizhizhe/Tooth-LLCheckBag
 RadiantByte/FPSUnlocker
 seetch/FastReconnect
+SeraKyrie/Better-First-Person
 sh-ayu/3DSkinLayers
 sh-ayu/AutoFishing
 sh-ayu/CameraOverhaul
