@@ -278,24 +278,31 @@ them untouched. Only the pages (and LeviLauncher) read them, through `src/mods/d
   common tags that mean the same are shown and filtered as it, with the mod's own tag in grey beside the name.
 
 To be found under a featured tag, give the mod that tag — lip's [recommended tags](https://levimc.org/lip/concepts/lip_toml.html#recommended-tags)
-are the same list. The other names are only how the site groups what mods already use; they are no reason to use
-them instead.
+are the same list. They are [Modrinth's mod categories](https://api.modrinth.com/v2/tag/category), with its ids and in its
+order. The other names are only how the site groups what mods already use (the featured tags before them among them:
+`visual`, `teleport`, `anticheat`, `bugfix`, `protocol`); they are no reason to use them instead.
 
 | Tag | Name | Also groups |
 | --- | ---- | ----------- |
-| `library` | Library / API | `api`, `modapi`, `nativeapi`, `event`, `export`, `form`, `pland:library` |
-| `utility` | Utility | `tools`, `essential`, `inventory`, `waila`, `info-display`, `tooltip`, `recipe-viewer`, `item-list` |
-| `management` | Server management | `backup`, `ban`, `whitelist`, `login`, `command`, `land`, `checkbag` |
-| `game-mechanics` | Game mechanics | `gameplay`, `vanilla-plus`, `achievement` |
-| `adventure` | Content & adventure | `worldgen`, `terrain`, `biome` |
-| `visual` | Visual & HUD | `hud`, `sidebar`, `shader`, `replay`, `recording` |
+| `adventure` | Adventure |  |
+| `cursed` | Cursed |  |
+| `decoration` | Decoration |  |
 | `economy` | Economy | `money` |
-| `teleport` | Teleport | `tp`, `waystones` |
-| `anticheat` | Anti-cheat | `antixray` |
+| `equipment` | Equipment |  |
+| `food` | Food |  |
+| `game-mechanics` | Game mechanics | `gameplay`, `vanilla-plus`, `achievement` |
+| `library` | Library | `api`, `modapi`, `nativeapi`, `event`, `export`, `form`, `pland:library` |
+| `magic` | Magic |  |
+| `management` | Management | `backup`, `ban`, `whitelist`, `login`, `command`, `land`, `checkbag`, `anticheat`, `antixray` |
+| `minigame` | Minigame |  |
+| `mobs` | Mobs |  |
 | `optimization` | Optimization | `performance`, `cleaner` |
-| `bugfix` | Bug fixes | `fix` |
-| `technology` | Technical & redstone | `redstone`, `piston`, `automation` |
-| `protocol` | Protocol & multi-version | `multiversion` |
+| `social` | Social | `chat` |
+| `storage` | Storage |  |
+| `technology` | Technology | `redstone`, `piston`, `automation` |
+| `transportation` | Transportation | `teleport`, `tp`, `waystones` |
+| `utility` | Utility | `tools`, `essential`, `inventory`, `waila`, `info-display`, `tooltip`, `recipe-viewer`, `item-list`, `visual`, `hud`, `sidebar`, `shader`, `replay`, `recording`, `bugfix`, `fix`, `protocol`, `multiversion` |
+| `worldgen` | World generation | `terrain`, `biome` |
 
 Every other tag follows, most used first. `lse`, `quickjs` and `nodejs` are ordinary tags: LegacyScriptEngine plugins
 rarely declare their dependency on it, so these are how they are found.

@@ -97,19 +97,25 @@ tags = ["management", "economy"]
 
 | Tag | Name | Use it for |
 | --- | --- | --- |
-| `library` | Library / API | A library or API that other mods depend on, e.g. events, forms, or exported functions. |
-| `utility` | Utility | Everyday tools for players, e.g. inventory helpers, info displays, tooltips, and recipe viewers. |
-| `management` | Server management | Running a server, e.g. backups, bans, whitelists, logins, commands, and land claims. |
-| `game-mechanics` | Game mechanics | Changes to gameplay, e.g. vanilla-plus features and achievements. |
-| `adventure` | Content & adventure | New content to explore, e.g. world generation, terrain, and biomes. |
-| `visual` | Visual & HUD | What players see, e.g. HUDs, sidebars, shaders, replays, and recording. |
+| `adventure` | Adventure | Adventures and new content to explore, e.g. dungeons and quests. |
+| `cursed` | Cursed | Strange, silly or chaotic changes. |
+| `decoration` | Decoration | New blocks and items to build and decorate with. |
 | `economy` | Economy | Money, shops, and trading. |
-| `teleport` | Teleport | Teleport commands, homes, warps, and waystones. |
-| `anticheat` | Anti-cheat | Detecting and stopping cheats, e.g. anti-xray. |
+| `equipment` | Equipment | Weapons, armor, and tools. |
+| `food` | Food | Food, cooking, and farming crops. |
+| `game-mechanics` | Game mechanics | Changes to gameplay, e.g. vanilla-plus features and achievements. |
+| `library` | Library | A library or API that other mods depend on, e.g. events, forms, or exported functions. |
+| `magic` | Magic | Spells, enchantments, and magic systems. |
+| `management` | Management | Running a server, e.g. backups, bans, whitelists, logins, commands, land claims, and anti-cheat. |
+| `minigame` | Minigame | Minigames, e.g. parkour, PvP arenas, and party games. |
+| `mobs` | Mobs | New or changed mobs and their behavior. |
 | `optimization` | Optimization | Better performance, e.g. entity and item cleaners. |
-| `bugfix` | Bug fixes | Fixes for game bugs. |
-| `technology` | Technical & redstone | Redstone, pistons, and automation. |
-| `protocol` | Protocol & multi-version | The network protocol, e.g. letting clients on different game versions join. |
+| `social` | Social | Chat, friends, parties, and other ways for players to interact. |
+| `storage` | Storage | Chests, backpacks, and other ways to store items. |
+| `technology` | Technology | Redstone, pistons, machines, and automation. |
+| `transportation` | Transportation | Getting around, e.g. teleport commands, homes, warps, and waystones. |
+| `utility` | Utility | Everyday tools, e.g. inventory helpers, HUDs and info displays, tooltips, recipe viewers, bug fixes, and multi-version support. |
+| `worldgen` | World generation | World generation, e.g. terrain, biomes, and structures. |
 
 You do not need to tag the side or platform, or indicate that the package is a LeviLamina mod; the entries and `deps` already provide that information.
 
