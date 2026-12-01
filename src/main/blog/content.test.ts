@@ -29,14 +29,14 @@ test('the blog builds: Hexo permalinks, terms, archives, pages, rendered markdow
   const root = fileURLToPath(new URL('../../..', import.meta.url));
   const b = await buildBlog(root);
   assert.deepEqual(b.warnings, []);
-  assert.deepEqual(
-    b.data.posts.map((p) => p.url),
-    ['/blog/2023/07/31/machine-learning-killaura-detect/'],
-  );
-  assert.deepEqual(
-    b.data.tags.map((t) => [t.url, t.count]),
-    [['/blog/tags/Bedrock-Dedicated-Server/', 1], ['/blog/tags/LiteLoaderBDS/', 1]],
-  );
+  // Not the whole list, which every new post would break: a post that stays, the order (newest first) and its tags.
+  const urls = b.data.posts.map((p) => p.url);
+  assert.ok(urls.includes('/blog/2023/07/31/machine-learning-killaura-detect/'), urls.join(' '));
+  const days = urls.map((u) => u.slice(0, '/blog/yyyy/mm/dd/'.length));
+  assert.deepEqual(days, [...days].sort().reverse());
+  const tags = new Map(b.data.tags.map((t) => [t.url, t.count]));
+  assert.ok(tags.get('/blog/tags/Bedrock-Dedicated-Server/')! >= 1);
+  assert.ok(tags.get('/blog/tags/LiteLoaderBDS/')! >= 1);
   assert.equal(b.data.categories[0]?.url, '/blog/categories/Bedrock-Dedicated-Server/');
   for (const r of ['/blog/', '/blog/tags/', '/blog/categories/', '/blog/archives/', '/blog/archives/2023/', '/blog/archives/2023/07/', '/blog/about/', '/blog/friends/'])
     assert.ok(b.routes.includes(r), r);
