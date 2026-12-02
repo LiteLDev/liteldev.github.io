@@ -109,6 +109,7 @@ LordBombardir/LLPlaceholderApi
 LordBombardir/LLPowerRanks
 LordBombardir/LLRconServer
 LordBombardir/LLStructureLoader
+LordBombardir/MyCompanion
 lwenk/PlandProjectileFix
 MagicStarMC/MagicStar
 MarmieQi/LHolo
