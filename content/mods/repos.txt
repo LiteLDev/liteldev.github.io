@@ -179,6 +179,7 @@ sh-ayu/Neat
 sh-ayu/RadialCommandMod
 sh-ayu/SoundRadar
 sh-ayu/Sounds
+sh-ayu/Strontium
 sh-ayu/SubtleEffects
 ShangguanXi/Advancements-ll-release
 ShangguanXi/FarmersDelight-ll-release
