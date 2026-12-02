@@ -157,6 +157,7 @@ PuceLi/NoteBot
 PuceLi/PlayerIPregion
 qing85566/ChiyanMap
 quizhizhe/Tooth-LLCheckBag
+RadiantByte/ColoredLights
 RadiantByte/FPSUnlocker
 seetch/FastReconnect
 SeraKyrie/Better-First-Person
