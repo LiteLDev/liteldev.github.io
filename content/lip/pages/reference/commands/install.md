@@ -21,7 +21,7 @@ lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [-n | --dry
 | `<repo>@tag:<name>` | `github.com/user/repo@tag:nightly` | The commit that the tag currently points to. Any tag name works. |
 | `<repo>@rev:<commit>` | `github.com/user/repo@rev:0123456789abcdef0123456789abcdef01234567` | That commit. All 40 hexadecimal digits are required. |
 | An `https://` URL | `https://example.com/package.zip` | The ZIP archive at that URL. `#<variant>` may follow. |
-| A local path | `./package.zip`, `../MyTool`, `C:\Downloads\package.zip` | A ZIP file or directory on your disk. `#<variant>` may follow. |
+| A local path | `./package.zip`, `../MyTool`, `./package.toml`, `C:\Downloads\package.zip` | A ZIP file or directory on your disk, or a `.toml` file holding just the `lip.toml` of a package without a `self` asset. `#<variant>` may follow. |
 
 A `<repo>` without a `/` refers to a LiteLDev repository: `LeviLamina` expands to `github.com/LiteLDev/LeviLamina`.
 

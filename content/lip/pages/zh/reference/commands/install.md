@@ -21,7 +21,7 @@ lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [-n | --dry
 | `<repo>@tag:<name>` | `github.com/user/repo@tag:nightly` | 该标签当前指向的提交，标签名不限。 |
 | `<repo>@rev:<commit>` | `github.com/user/repo@rev:0123456789abcdef0123456789abcdef01234567` | 该提交，必须写全 40 位十六进制数字。 |
 | `https://` URL | `https://example.com/package.zip` | 该 URL 指向的 ZIP 归档，后面可带 `#<variant>`。 |
-| 本地路径 | `./package.zip`、`../MyTool`、`C:\Downloads\package.zip` | 磁盘上的 ZIP 文件或目录，后面可带 `#<variant>`。 |
+| 本地路径 | `./package.zip`、`../MyTool`、`./package.toml`、`C:\Downloads\package.zip` | 磁盘上的 ZIP 文件或目录，或者只含一个包的 `lip.toml` 内容的 `.toml` 文件（该包不能有 `self` 资产），后面可带 `#<variant>`。 |
 
 不含 `/` 的 `<repo>` 指 LiteLDev 的仓库，例如 `LeviLamina` 即 `github.com/LiteLDev/LeviLamina`。
 

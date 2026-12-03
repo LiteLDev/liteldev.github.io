@@ -23,6 +23,7 @@ lip 将已安装的包分为两类：
 | 网上的 ZIP 文件 | `https://example.com/downloads/my-mod.zip` |
 | 磁盘上的 ZIP 文件 | `./my-mod.zip` |
 | 磁盘上的文件夹 | `../MyMod` |
+| 磁盘上的 `lip.toml` | `./my-mod.toml` |
 
 ### git 仓库
 
@@ -79,6 +80,8 @@ lip install ../MyMod
 ```
 
 :::
+
+如果一个包的文件全部从 `urls` 下载、没有 `self` 资产，那么它只需要自己的 `lip.toml`。这样的包可以直接从这个文件安装：给出一个名称以 `.toml` 结尾的文件路径，例如 `./my-mod.toml`。文件名不限，lip 会把它当作这个包的 `lip.toml` 读取。有 `self` 资产的包不能这样安装，因为它的文件不在其中，请改用 ZIP 文件或文件夹。
 
 要让 lip 把名字当作路径而非仓库，请以 `./` 或 `../`（Windows 上是 `.\` 或 `..\`）开头，或者使用绝对路径。URL 和路径后面同样可以跟变体，例如 `./my-mod.zip#lua`。
 

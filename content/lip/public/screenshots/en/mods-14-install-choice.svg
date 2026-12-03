@@ -48,10 +48,10 @@
 <text x="148" y="262.5" textLength="117" lengthAdjust="spacingAndGlyphs">Type a source</text>
 <text x="269.5" y="262.5" text-anchor="middle">…</text>
 <text x="832" y="262.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">0.13.0</text>
-<text x="148" y="302.5" textLength="315" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Choose a local .zip file or folder.</text>
+<text x="148" y="302.5" textLength="423" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Choose a local .zip file, .toml file or folder.</text>
 <text x="220" y="442.5" textLength="171" lengthAdjust="spacingAndGlyphs" font-weight="700">Install from source</text>
-<text x="220" y="462.5" textLength="621" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">A repository, an https:// URL of a .zip file, or a local .zip file or</text>
-<text x="220" y="482.5" textLength="63" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">folder.</text>
+<text x="220" y="462.5" textLength="657" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">A repository, an https:// URL of a .zip file, or a local .zip file, .toml</text>
+<text x="220" y="482.5" textLength="135" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">file or folder.</text>
 <text x="35.5" y="522.5" text-anchor="middle" font-weight="700">↑</text>
 <text x="44.5" y="522.5" text-anchor="middle" font-weight="700">↓</text>
 <text x="58" y="522.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Move</text>
@@ -68,7 +68,7 @@
 <rect x="10.5" y="550.5" width="923" height="91" rx="9.5" fill="#272b35" stroke="#3d4454"/>
 <circle cx="32" cy="569" r="10" fill="#ffa94d" stroke="#1a1d24" stroke-width="1.5"/>
 <text x="32" y="573.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1d24">1</text>
-<text x="52" y="573.5" textLength="319.8" lengthAdjust="spacingAndGlyphs" font-size="13" fill="#d8dee9">A .zip file or a folder on this computer.</text>
+<text x="52" y="573.5" textLength="397.8" lengthAdjust="spacingAndGlyphs" font-size="13" fill="#d8dee9">A .zip file, .toml file or folder on this computer.</text>
 <circle cx="32" cy="591" r="10" fill="#ffa94d" stroke="#1a1d24" stroke-width="1.5"/>
 <text x="32" y="595.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1d24">2</text>
 <text x="52" y="595.5" textLength="304.2" lengthAdjust="spacingAndGlyphs" font-size="13" fill="#d8dee9">A repository or a URL, typed or pasted.</text>

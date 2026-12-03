@@ -42,7 +42,7 @@ If a mod was not installed from a numbered version in its repository, a third ro
 | None | A version in its repository. This is what the Marketplace installs. |
 | `branch:main`, `tag:…` or `rev:…` | A branch, tag, or commit in its repository. |
 | An address starting with `https://` | A `.zip` file on the web. |
-| A path, such as `D:\downloads\SpawnTweaks` | A `.zip` file or folder on your disk. |
+| A path, such as `D:\downloads\SpawnTweaks` | A `.zip` file, `.toml` file or folder on your disk. |
 
 ![A mod that was installed from a .zip file on the web. The Source row shows its address, shortened in the middle.](/screenshots/en/mods-10-source-url.svg)
 
@@ -104,11 +104,11 @@ If the catalogue cannot be read, lip says "Cannot read the catalogue." Try again
 
 ### Browse…
 
-Choose **Browse…** for a `.zip` file or folder on your disk. lip opens the [file browser](./tour.md#the-folder-and-file-browser), which lists folders and `.zip` files.
+Choose **Browse…** for a `.zip` file, `.toml` file or folder on your disk. lip opens the [file browser](./tour.md#the-folder-and-file-browser), which lists folders, `.zip` files and `.toml` files.
 
 ![The file browser in D:\downloads. A .zip file is highlighted.](/screenshots/en/mods-15-browse.svg)
 
-1. For a `.zip` file, highlight it and press `Enter`.
+1. For a `.zip` file, or a `.toml` file that holds just the `lip.toml` of a package, highlight it and press `Enter`. A package installed from a `.toml` file cannot have a `self` asset ([lip.toml](../concepts/lip_toml.md)).
 2. For a package in a folder, open that folder and choose **Select this folder**.
 
 lip then shows the plan:
@@ -132,7 +132,7 @@ Type or paste one of the following:
 | `github.com/LiteLDev/LegacyScriptEngine#lua` | The `lua` variant of the mod. |
 | `github.com/owner/repo@branch:main` | The `main` branch. `tag:` and `rev:` specify a tag and a commit in the same way. |
 | `https://example.com/mod.zip` | The `.zip` file at that address. |
-| `D:\downloads\mod.zip` | A file or folder on your disk. Enclose paths containing spaces in double quotes. |
+| `D:\downloads\mod.zip` | A `.zip` file, `.toml` file or folder on your disk. Enclose paths containing spaces in double quotes. |
 
 To install several mods at once, separate them with spaces.
 

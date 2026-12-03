@@ -23,6 +23,7 @@ You name a package by where it comes from—its **source**. There are four kinds
 | A ZIP file on the web | `https://example.com/downloads/my-mod.zip` |
 | A ZIP file on your disk | `./my-mod.zip` |
 | A folder on your disk | `../MyMod` |
+| A `lip.toml` on your disk | `./my-mod.toml` |
 
 ### A git repository
 
@@ -79,6 +80,8 @@ lip install ../MyMod
 ```
 
 :::
+
+A package whose files are all downloaded from `urls`, with no `self` asset, needs nothing but its `lip.toml`. You can install it from that file alone: give the path to a file whose name ends with `.toml`, such as `./my-mod.toml`. The file can have any name; lip reads it as the `lip.toml` of the package. A package with a `self` asset cannot be installed this way, because its files are not there; install it from a ZIP file or folder instead.
 
 To make sure lip reads a name as a path rather than a repository, start it with `./` or `../` (`.\` or `..\` on Windows), or use an absolute path. A variant can also follow a URL or path, as in `./my-mod.zip#lua`.
 
