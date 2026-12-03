@@ -271,7 +271,8 @@ unknown downloads, not none: its stars stand for both. Rows show both counts
 Nothing is curated by hand beyond `repos.txt`: a mod's tags are its package file's `info.tags`, and the JSON carries
 them untouched. Only the pages (and LeviLauncher) read them, through `src/mods/data/featured-tags.ts`:
 
-- a tag is compared in lower case, without a `category:` prefix (`category:Utility` is `utility`);
+- a tag is compared in lower case (`Utility` is `utility`); a `namespace:` prefix stays part of it (`category:utility` is a
+  tag of its own);
 - tags that say what the side and platform already say, or that nearly every mod has, are never shown: `platform:*`,
   `type:*`, `levilamina`, `ll`, `mod`, `plugin`, `native`, `client`, `server`, `minecraft-bedrock`;
 - the featured tags below come first, with an icon and a translated name, and each stands for its group: a few

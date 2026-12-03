@@ -38,7 +38,7 @@ const CATALOG: CatalogEntry[] = [
   entry("github.com/GlacieTeam/Glacie", { stars: 115, tags: ["protocol", "platform:endstone"], side: ["server", "client"], platform: ["linux-x64", "win-x64"], license: "MIT" }),
   entry("github.com/Nico6719/YEssential", { stars: 30, tags: ["plugin", "essential", "lse", "money"], deps: { "github.com/LiteLDev/LegacyScriptEngine": "0.*" } }),
   entry("github.com/a/Money", { stars: 3, tags: ["economy", "platform:levilamina", "type:mod"], license: "MIT", deps: { [LL]: "1.*" }, created: "2025-01-01T00:00:00Z" }),
-  entry("github.com/b/Bank", { stars: 3, tags: ["Category:Economy", "management"], updated: "2026-05-01T00:00:00Z", license: "NOASSERTION", deps: { [LL]: "1.*", "github.com/a/Money": "1.*" }, created: "2026-02-01T00:00:00Z" }),
+  entry("github.com/b/Bank", { stars: 3, tags: ["Economy", "management"], updated: "2026-05-01T00:00:00Z", license: "NOASSERTION", deps: { [LL]: "1.*", "github.com/a/Money": "1.*" }, created: "2026-02-01T00:00:00Z" }),
   entry("github.com/c/PLand", { stars: 40, description: "领地插件", tags: ["land", "pland:library"], license: "GPL-3.0" }),
   entry("github.com/d/Minimap", { stars: 0, side: ["client"], platform: ["osx-arm64", "win-x64"], tags: ["hud", "client"] }),
   entry("github.com/copper-lamp/BSChat", { stars: 0, tags: ["chat"], license: "NOASSERTION" }),
@@ -90,7 +90,7 @@ test("parse: platforms are RIDs some mod has, in the catalogue's spelling", () =
 });
 
 test("parse: tags are normalised, aliases become their featured tag, hidden tags are dropped", () => {
-  assert.deepEqual(parse("tags=money,Category:Teleport,lse").tags, { inc: ["economy", "transportation", "lse"], exc: [] });
+  assert.deepEqual(parse("tags=money,Teleport,lse").tags, { inc: ["economy", "transportation", "lse"], exc: [] });
   assert.deepEqual(parse("tags=TP,-transportation").tags, { inc: [], exc: ["transportation"] });
   assert.deepEqual(parse("tags=platform:levilamina,type:mod,-client,plugin").tags, { inc: [], exc: [] });
   assert.equal(serializeQuery(parse("tags=Money&tags=-pland:library")), "/mods/?tags=economy,-library");

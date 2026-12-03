@@ -407,8 +407,8 @@ await check("listing URLs, and old ones: kept keys work, removed keys and values
     ["?q=land", (n) => n.some((x) => /land/i.test(x))],
     ["?q=%E9%A2%86%E5%9C%B0", (n) => n.some((x) => /PLand/i.test(x))],
     ["?tags=economy", (n, t) => n.length === count((e) => tagged(e, "economy")) && t.length === 1],
-    // a category: prefix and upper case are normalised away
-    ["?tags=Category:Economy", (n, t) => n.length === count((e) => tagged(e, "economy")) && t.length === 1],
+    // upper case is normalised away
+    ["?tags=Economy", (n, t) => n.length === count((e) => tagged(e, "economy")) && t.length === 1],
     // hidden tags (loader, kind) filter nothing
     ["?tags=platform:levilamina,type:mod", all],
     ["?tags=platform%3Alevilamina%2Ctype%3Amod", all],

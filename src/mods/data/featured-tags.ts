@@ -153,11 +153,8 @@ for (const f of FEATURED_TAGS) for (const tag of [f.id, ...f.aliases]) GROUP.set
 const HIDDEN = new Set(["levilamina", "ll", "mod", "plugin", "native", "client", "server", "minecraft-bedrock"]);
 const HIDDEN_PREFIXES = ["platform:", "type:"];
 
-/** A tag as the listing knows it: lower case, without a `category:` prefix (`category:Utility` → `utility`). */
-export function normalizeTag(tag: string): string {
-  const lower = tag.trim().toLowerCase();
-  return lower.startsWith("category:") ? lower.slice("category:".length) : lower;
-}
+/** A tag as the listing knows it: trimmed, in lower case (`Utility` → `utility`). */
+export const normalizeTag = (tag: string): string => tag.trim().toLowerCase();
 
 /** A normalised tag the listing never shows (see {@link HIDDEN}); an empty one too. */
 export const isHiddenTag = (tag: string): boolean =>

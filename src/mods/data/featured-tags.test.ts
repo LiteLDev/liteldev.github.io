@@ -13,11 +13,12 @@ import {
   visibleTags,
 } from "./featured-tags.ts";
 
-test("normalization: lower case, without a category: prefix", () => {
-  assert.equal(normalizeTag("Category:Utility"), "utility");
+test("normalization: trimmed, lower case; a namespace stays", () => {
+  assert.equal(normalizeTag("Utility"), "utility");
   assert.equal(normalizeTag(" LSE "), "lse");
-  // other namespaces stay: they become plain tags
+  // namespaces stay: they become plain tags
   assert.equal(normalizeTag("PLand:Library"), "pland:library");
+  assert.equal(normalizeTag("Category:Utility"), "category:utility");
   assert.equal(normalizeTag("platform:levilamina"), "platform:levilamina");
 });
 
@@ -26,12 +27,13 @@ test("hidden tags: loader, kind and side tags; lse, quickjs and nodejs stay", ()
     assert.ok(isHiddenTag(tag), tag);
   }
   for (const tag of ["lse", "quickjs", "nodejs", "pland:library", "economy"]) assert.ok(!isHiddenTag(tag), tag);
-  assert.deepEqual(visibleTags(["Platform:LeviLamina", "type:mod", "LSE", "lse", "Mod", "Category:Economy", "Client"]), ["lse", "economy"]);
+  assert.deepEqual(visibleTags(["Platform:LeviLamina", "type:mod", "LSE", "lse", "Mod", "Economy", "Category:Economy", "Client"]), ["lse", "economy", "category:economy"]);
 });
 
 test("featured groups: the id and its aliases, any case, after normalization", () => {
   assert.equal(featuredOf("tp")?.id, "transportation");
-  assert.equal(featuredOf("Category:TELEPORT")?.id, "transportation");
+  assert.equal(featuredOf("TELEPORT")?.id, "transportation");
+  assert.equal(featuredOf("category:teleport"), undefined);
   assert.equal(featuredOf("pland:library")?.id, "library");
   assert.equal(featuredOf("lse"), undefined);
   assert.equal(tagKey("money"), "economy");
