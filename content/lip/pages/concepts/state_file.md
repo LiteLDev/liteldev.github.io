@@ -58,7 +58,7 @@ Each package is recorded with these exact members:
     *   `true`: The user installed the package directly (for example, `lip install <package>`).
     *   `false`: The package was installed as a dependency of another package.
 *   **`ref`**: What the package was installed from: the argument passed to `lip install` or `lip update` (for example, `github.com/user/repo`, `github.com/user/repo#lua@branch:main`, or an `https://` URL; a local path is recorded as the `file:` URI of its absolute path), the source from which [`lip setup`](../reference/commands/setup.md) installed the game or loader (for example, `github.com/LiteLDev/bds@1.21.0`), or, for a dependency, the dependency key. [`lip update`](../reference/commands/update.md) requests this source again.
-*   **`commit`**: Present only for packages from a git repository: the commit of its archive, in lowercase hexadecimal. Packages from a URL or local path have no `commit`, and neither does the game, `github.com/LiteLDev/bds`, which does not come from a repository.
+*   **`commit`**: Present only for packages from a git repository: the commit of its archive, in lowercase hexadecimal. Packages from a URL or local path have no `commit`, and neither do the game, `github.com/LiteLDev/bds`, and the packages of CurseForge, `curseforge.com/<project ID>`, which do not come from a repository.
 *   **`files`**: The files owned by the package, relative to the workspace root and separated by `/`.
 
 The installed entry is the entry in `manifest.variants[variant]` whose `side` and `platform` match the workspace.

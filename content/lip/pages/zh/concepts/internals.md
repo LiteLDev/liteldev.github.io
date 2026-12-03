@@ -45,7 +45,7 @@ lip 没有中央仓库，也没有模块代理。像 `github.com/user/repo` 这�
 - **惰性候选。** 仓库的候选按从新到旧的顺序、只在需要时才产生。lip 只会打开求解过程真正用到的版本。
 - **怎样才算候选。** 一个版本要成为候选，它的 `lip.toml` 必须有效，其中的 `id` 必须是仓库的路径，`version` 必须等于标签的版本，并且所请求的变体在该环境下有条目。否则 lip 会继续看下一个版本，并记下原因，以便在没有任何版本合适时告知你。
 - **没有标签版本时。** 在分支、提交，或者不是版本号的标签上，包的版本取自其 `lip.toml` 里的 `version`。
-- **游戏**是例外。`github.com/LiteLDev/bds` 不是仓库。lip 根据 `https://levimc.org/api/v4/mc/versions/` 上的服务器构建列表自己生成它的包，并从 minecraft.net 下载服务器。
+- **游戏**是例外。`github.com/LiteLDev/bds` 不是仓库。lip 根据 `https://levimc.org/api/v4/mc/versions/` 上的服务器构建列表自己生成它的包，并从 minecraft.net 下载服务器。同样，`curseforge.com/<项目 ID>` 也不是仓库：lip 根据 CurseForge API 列出的项目文件自己生成它的包，并从 CurseForge 下载它们。
 - **其他来源。** URL 指向通过 HTTPS 下载的 ZIP 压缩包，本地路径指向 ZIP 文件或文件夹。它们各有一个候选。
 
 一个版本只有在它的标签仍存在于仓库里时才能安装。只支持能通过 HTTPS 访问的公开仓库。比较包 ID 时不区分 ASCII 字母的大小写。

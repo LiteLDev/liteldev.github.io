@@ -58,7 +58,7 @@ lip 总是整体替换状态文件：先写入 `.lip/state.json.tmp`，再将其
     *   `true`：该包由用户显式安装（例如 `lip install <package>`）。
     *   `false`：该包作为另一个包的依赖安装。
 *   **`ref`**：包的安装来源：传给 `lip install` 或 `lip update` 的参数（例如 `github.com/user/repo`、`github.com/user/repo#lua@branch:main` 或 `https://` URL；本地路径记录为其绝对路径的 `file:` URI），[`lip setup`](../reference/commands/setup.md) 安装游戏或加载器所用的来源（例如 `github.com/LiteLDev/bds@1.21.0`），对于依赖则是该依赖的键。[`lip update`](../reference/commands/update.md) 会再次请求该来源。
-*   **`commit`**：仅用于来自 git 仓库的包：其归档所在的提交，以小写十六进制表示。来自 URL 或本地路径的包没有 `commit`；游戏 `github.com/LiteLDev/bds` 不来自任何仓库，也没有该字段。
+*   **`commit`**：仅用于来自 git 仓库的包：其归档所在的提交，以小写十六进制表示。来自 URL 或本地路径的包没有 `commit`；游戏 `github.com/LiteLDev/bds` 和 CurseForge 的包 `curseforge.com/<项目 ID>` 不来自任何仓库，也没有该字段。
 *   **`files`**：包拥有的文件，相对于工作区根目录，以 `/` 分隔。
 
 已安装的条目是 `manifest.variants[variant]` 中 `side` 和 `platform` 与工作区一致的那个条目。

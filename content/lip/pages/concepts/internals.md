@@ -45,7 +45,7 @@ lip has no central registry or module proxy. A package ID such as `github.com/us
 - **Lazy candidates.** Repository candidates are generated on demand, from newest to oldest. lip inspects only the versions that the solver actually evaluates.
 - **What makes a candidate.** A version is a valid candidate only if its `lip.toml` is valid, its `id` matches the repository path, its `version` matches the tag version, and the requested variant has an entry for the target environment. Otherwise, lip moves on to the next version and records the reason in case no candidate matches.
 - **Without a tag version.** For a branch, a commit, or a non-version tag, the package version is taken from the `version` field in its `lip.toml`.
-- **The game** is the one exception. `github.com/LiteLDev/bds` is not a repository; lip generates its packages from the list of server builds at `https://levimc.org/api/v4/mc/versions/` and downloads the server from minecraft.net.
+- **The game** is the one exception. `github.com/LiteLDev/bds` is not a repository; lip generates its packages from the list of server builds at `https://levimc.org/api/v4/mc/versions/` and downloads the server from minecraft.net. Likewise, `curseforge.com/<project ID>` is not a repository; lip generates its packages from the files of the project that the CurseForge API lists, and downloads them from CurseForge.
 - **Other sources.** A URL points to a single ZIP archive downloaded over HTTPS. A local path points to a single ZIP file or folder. Each produces one candidate.
 
 A version can be installed only while its tag exists in the repository. Only public repositories reachable over HTTPS are supported. Package IDs are compared case-insensitively for ASCII letters.
