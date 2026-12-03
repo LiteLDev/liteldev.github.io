@@ -170,12 +170,12 @@ export function ModDetail({ data, selection, tab: requestedTab, info: manifestIn
                 {t.requiredBy(entry.requiredBy ?? 0)}
               </li>
             ) : null}
-            {featuredTagsOf(entry.tags).map(({ tag, raw }) => (
+            {featuredTagsOf(entry.tags).map((tag) => (
               <li key={tag.id} className="mods-project-cat">
                 <RouterLink href={serializeQuery({ ...DEFAULT_STATE, tags: { inc: [tag.id], exc: [] } })} className="mods-chip mods-chip-link">
                   <Sprite name={tag.icon} />
                   {tag.label[locale]}
-                  <span className="mods-raw-tag">{raw.join(" ")}</span>
+                  <span className="mods-raw-tag">{tag.id}</span>
                 </RouterLink>
               </li>
             ))}

@@ -90,7 +90,7 @@ const unique = <T>(values: T[]): T[] => [...new Set(values)];
 const uniqueAnyCase = (values: string[]) =>
   values.filter((v, i, all) => all.findIndex((x) => x.toLowerCase() === v.toLowerCase()) === i);
 
-/** `-tag` excludes; a tag both included and excluded is excluded. Hidden tags are dropped, aliases become their featured tag. */
+/** `-tag` excludes; a tag both included and excluded is excluded. Hidden tags are dropped. */
 function tagFacet(values: string[]): Facet {
   const inc: string[] = [];
   const exc: string[] = [];

@@ -19,7 +19,7 @@ interface SearchDoc {
  * "levilamina" find the whole catalogue) ×2; description ×1.
  */
 export function searchFields(entry: CatalogEntry): [string, number][] {
-  const labels = featuredTagsOf(entry.tags).flatMap(({ tag }) => Object.values(tag.label));
+  const labels = featuredTagsOf(entry.tags).flatMap((tag) => Object.values(tag.label));
   const repo = entry.id.split("/").slice(1).join(" ");
   const fields: [string, number][] = [
     [entry.name, 3],

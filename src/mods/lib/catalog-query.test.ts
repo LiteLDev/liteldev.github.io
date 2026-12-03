@@ -35,13 +35,13 @@ const LL = "github.com/LiteLDev/LeviLamina";
 const CATALOG: CatalogEntry[] = [
   entry(LL, { stars: 1694, tags: ["library", "platform:levilamina"], side: ["server", "client"], platform: ["android-arm64", "win-x64"], license: "LGPL-3.0", updated: "2026-10-17T00:00:00Z", description: "A mod loader for Minecraft Bedrock" }),
   entry("github.com/LiteLDev/LegacyScriptEngine", { stars: 114, tags: ["library", "lse"], license: "GPL-3.0", deps: { [LL]: "1.*" }, updated: "2026-10-10T00:00:00Z" }),
-  entry("github.com/GlacieTeam/Glacie", { stars: 115, tags: ["protocol", "platform:endstone"], side: ["server", "client"], platform: ["linux-x64", "win-x64"], license: "MIT" }),
-  entry("github.com/Nico6719/YEssential", { stars: 30, tags: ["plugin", "essential", "lse", "money"], deps: { "github.com/LiteLDev/LegacyScriptEngine": "0.*" } }),
+  entry("github.com/GlacieTeam/Glacie", { stars: 115, tags: ["utility", "platform:endstone"], side: ["server", "client"], platform: ["linux-x64", "win-x64"], license: "MIT" }),
+  entry("github.com/Nico6719/YEssential", { stars: 30, tags: ["plugin", "utility", "lse", "economy"], deps: { "github.com/LiteLDev/LegacyScriptEngine": "0.*" } }),
   entry("github.com/a/Money", { stars: 3, tags: ["economy", "platform:levilamina", "type:mod"], license: "MIT", deps: { [LL]: "1.*" }, created: "2025-01-01T00:00:00Z" }),
   entry("github.com/b/Bank", { stars: 3, tags: ["Economy", "management"], updated: "2026-05-01T00:00:00Z", license: "NOASSERTION", deps: { [LL]: "1.*", "github.com/a/Money": "1.*" }, created: "2026-02-01T00:00:00Z" }),
-  entry("github.com/c/PLand", { stars: 40, description: "领地插件", tags: ["land", "pland:library"], license: "GPL-3.0" }),
-  entry("github.com/d/Minimap", { stars: 0, side: ["client"], platform: ["osx-arm64", "win-x64"], tags: ["hud", "client"] }),
-  entry("github.com/copper-lamp/BSChat", { stars: 0, tags: ["chat"], license: "NOASSERTION" }),
+  entry("github.com/c/PLand", { stars: 40, description: "领地插件", tags: ["management", "library"], license: "GPL-3.0" }),
+  entry("github.com/d/Minimap", { stars: 0, side: ["client"], platform: ["osx-arm64", "win-x64"], tags: ["utility", "client"] }),
+  entry("github.com/copper-lamp/BSChat", { stars: 0, tags: ["social"], license: "NOASSERTION" }),
   entry("github.com/e/lualoader", { stars: 1, side: [], platform: [], tags: ["lualoader"] }),
 ];
 
@@ -89,11 +89,11 @@ test("parse: platforms are RIDs some mod has, in the catalogue's spelling", () =
   assert.deepEqual(parseQuery(new URLSearchParams("platform=linux-arm64")).platform, ["linux-arm64"]);
 });
 
-test("parse: tags are normalised, aliases become their featured tag, hidden tags are dropped", () => {
-  assert.deepEqual(parse("tags=money,Teleport,lse").tags, { inc: ["economy", "transportation", "lse"], exc: [] });
-  assert.deepEqual(parse("tags=TP,-transportation").tags, { inc: [], exc: ["transportation"] });
+test("parse: tags are normalised, hidden tags are dropped", () => {
+  assert.deepEqual(parse("tags=Economy,money,lse").tags, { inc: ["economy", "money", "lse"], exc: [] });
+  assert.deepEqual(parse("tags=Transportation,-transportation").tags, { inc: [], exc: ["transportation"] });
   assert.deepEqual(parse("tags=platform:levilamina,type:mod,-client,plugin").tags, { inc: [], exc: [] });
-  assert.equal(serializeQuery(parse("tags=Money&tags=-pland:library")), "/mods/?tags=economy,-library");
+  assert.equal(serializeQuery(parse("tags=Economy&tags=-pland:library")), "/mods/?tags=economy,-pland:library");
 });
 
 test("parse: licenses are families or SPDX ids some mod has, any case", () => {
@@ -139,9 +139,9 @@ test("sorting by popularity, update and creation", () => {
   assert.deepEqual(names(run("sort=newest").matched).slice(0, 2), ["Bank", "Money"]);
 });
 
-test("tags: every one (AND), whole featured groups, -tag excludes", () => {
+test("tags: every one (AND), -tag excludes; a former alias selects only itself", () => {
   assert.deepEqual(matched("tags=economy"), ["Bank", "Money", "YEssential"]);
-  assert.deepEqual(matched("tags=money"), ["Bank", "Money", "YEssential"]);
+  assert.deepEqual(matched("tags=money"), []);
   assert.deepEqual(matched("tags=economy,management"), ["Bank"]);
   assert.deepEqual(matched("tags=library"), ["LeviLamina", "LegacyScriptEngine", "PLand"].sort());
   assert.deepEqual(matched("tags=lse"), ["LegacyScriptEngine", "YEssential"]);
@@ -239,8 +239,8 @@ test("search: featured labels in every language and normalised tags; hidden tags
   assert.deepEqual(matched("q=前置庫"), ["LeviLamina", "LegacyScriptEngine", "PLand"].sort());
   assert.deepEqual(matched("q=economy"), ["Bank", "Money", "YEssential"]);
   assert.deepEqual(matched("q=lse"), ["LegacyScriptEngine", "YEssential"]);
-  // a raw alias tag is found as itself
-  assert.deepEqual(matched("q=money"), ["Money", "YEssential"]);
+  // a word is no featured tag's alias
+  assert.deepEqual(matched("q=money"), ["Money"]);
   // loader tags are hidden: LeviLamina is not found on every mod, nor Endstone on Glacie
   assert.deepEqual(matched("q=levilamina"), ["LeviLamina"]);
   assert.deepEqual(matched("q=endstone"), []);
