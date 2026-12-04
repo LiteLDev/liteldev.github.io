@@ -42,7 +42,7 @@
 | 没有这一行 | 仓库的正式版本。“市场”安装的就是这种。 |
 | `branch:main`、`tag:…` 或 `rev:…` | 仓库的某个分支、标签或提交。 |
 | 以 `https://` 开头的网址 | 网上的 `.zip` 文件。 |
-| 路径，例如 `D:\downloads\SpawnTweaks` | 磁盘上的 `.zip` 文件或文件夹。 |
+| 路径，例如 `D:\downloads\SpawnTweaks` | 磁盘上的 `.zip` 文件、`.toml` 文件或文件夹。 |
 
 ![一个从网上的 .zip 文件安装的模组。“来源”一行显示它的网址，中间被省略。](/screenshots/zh-Hans/mods-10-source-url.svg)
 
@@ -104,11 +104,11 @@
 
 ### 浏览…
 
-要安装磁盘上的 `.zip` 文件或文件夹，请选择**浏览…**。lip 会打开[文件浏览器](./tour.md#文件夹和文件浏览器)，列出其中的文件夹和 `.zip` 文件。
+要安装磁盘上的 `.zip` 文件、`.toml` 文件或文件夹，请选择**浏览…**。lip 会打开[文件浏览器](./tour.md#文件夹和文件浏览器)，列出其中的文件夹、`.zip` 文件和 `.toml` 文件。
 
 ![文件浏览器位于 D:\downloads。一个 .zip 文件处于高亮。](/screenshots/zh-Hans/mods-15-browse.svg)
 
-1. 如果是 `.zip` 文件，将其高亮并按 `Enter`。
+1. 如果是 `.zip` 文件，或只含一个包的 `lip.toml` 内容的 `.toml` 文件，将其高亮并按 `Enter`。从 `.toml` 文件安装的包不能有 `self` 资产（参见 [lip.toml](../concepts/lip_toml.md)）。
 2. 如果包是一个文件夹，打开该文件夹，然后选择**选择此文件夹**。
 
 接着 lip 会显示计划：
@@ -132,7 +132,7 @@
 | `github.com/LiteLDev/LegacyScriptEngine#lua` | 模组的 `lua` 变体。 |
 | `github.com/owner/repo@branch:main` | `main` 分支。`tag:` 和 `rev:` 可按同样方式指定标签和提交。 |
 | `https://example.com/mod.zip` | 该网址上的 `.zip` 文件。 |
-| `D:\downloads\mod.zip` | 磁盘上的文件或文件夹。路径含有空格时，请用英文双引号括起来。 |
+| `D:\downloads\mod.zip` | 磁盘上的 `.zip` 文件、`.toml` 文件或文件夹。路径含有空格时，请用英文双引号括起来。 |
 
 要一次安装多个模组，请用空格将它们隔开。
 

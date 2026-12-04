@@ -157,7 +157,7 @@ tags = ["management", "economy"]
 
 | 类型 | 字段 | 说明 |
 | --- | --- | --- |
-| `self` | `place`（可选） | `lip.toml` 自身所在的归档，例如标签处的仓库。写了 `urls` 也会被忽略。 |
+| `self` | `place`（可选） | `lip.toml` 自身所在的归档，例如标签处的仓库。写了 `urls` 也会被忽略。只从一个 `.toml` 文件安装的包没有这样的归档，安装会失败。 |
 | `zip` | `urls`、`place`（可选） | 通过 HTTPS 下载的 ZIP 归档。 |
 | `mcmod` | `urls` | 通过 HTTPS 下载、包含一个 LeviLamina 模组的 ZIP 归档；它没有 `place`。参见 [模组](#模组)。 |
 

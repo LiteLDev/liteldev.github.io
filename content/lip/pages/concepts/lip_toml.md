@@ -157,7 +157,7 @@ Version ranges follow the syntax and semantics of `SemVersionRange.Parse` from [
 
 | Type | Fields | Description |
 | --- | --- | --- |
-| `self` | `place` (optional) | The archive containing the `lip.toml` itself, e.g. the repository at the tag. Any `urls` field is ignored. |
+| `self` | `place` (optional) | The archive containing the `lip.toml` itself, e.g. the repository at the tag. Any `urls` field is ignored. A package installed from a `.toml` file alone has no such archive, so installing it fails. |
 | `zip` | `urls`, `place` (optional) | A ZIP archive downloaded over HTTPS. |
 | `mcmod` | `urls` | A ZIP archive downloaded over HTTPS that contains a LeviLamina mod; it takes no `place` field. See [Mods](#mods). |
 
