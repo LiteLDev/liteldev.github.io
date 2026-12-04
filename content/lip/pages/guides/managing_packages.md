@@ -210,7 +210,7 @@ Dry run: nothing was changed.
 
 What a dry run promises:
 
-- **It changes nothing.** It does not create, change, or delete any file in the workspace, cache, or configuration. The one exception is a failure report when the dry run itself fails.
+- **It changes nothing.** It does not create, change, or delete any file in the workspace or configuration. The exceptions are the cache, where it stores what it downloads so that the real command does not download it again, and a failure report when the dry run itself fails.
 - **It runs nothing.** It runs no program from a package and installs nothing on your system.
 - **It asks nothing.** Where the real command would prompt you, such as for the Minecraft EULA or before a setup uninstalls mods, the dry run notes that it would ask.
 - **It does not wait for other commands.** It takes no lock, so it works while another lip command is changing the workspace.

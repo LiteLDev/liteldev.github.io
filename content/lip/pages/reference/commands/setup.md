@@ -83,7 +83,7 @@ When `lip setup` installs a game, it prints both links and asks whether you acce
 
 - With `--accept-eula`, lip does not ask.
 - Without it, if standard input or standard error is not a terminal (as in a script), the command fails before anything changes.
-- Your answer is not saved. Every setup that installs a game asks again, whereas a setup that leaves the game as it is does not ask.
+- Your answer is not saved. Every setup that installs a game asks again, except the setup that `lip update` runs to [update a pack](update.md#updating-a-pack). A setup that leaves the game as it is does not ask.
 
 ### Left-out packages
 
