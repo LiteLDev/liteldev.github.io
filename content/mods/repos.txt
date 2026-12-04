@@ -191,6 +191,7 @@ Shulker-Studio/InventoryBackup
 Shulker-Studio/Shop
 Shulker-Studio/STweaks
 SkyEye-FAST/offer-flowers-faster-bedrock
+SnakyWarrior/Bedrock-Splitscreen
 SnakyWarrior/SplitScreenMod
 sunxiaochuan2231/EnchantForge
 superx101/CALL
