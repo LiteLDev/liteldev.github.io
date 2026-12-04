@@ -145,6 +145,7 @@ MRUIAW/Animated-Mojang
 MRUIAW/BedrockBoatHUD
 MRUIAW/TACZ-Bedrock
 MRUIAW/UtilityRenderDistanceExpansion
+neverforward/BedrockUILib
 neverforward/Insight
 Nico6719/YEssential
 odorajbotoj/lualoader
