@@ -14,7 +14,7 @@ A package lives in an **archive**, a tree of files and directories with `lip.tom
 - a **ZIP archive**: a ZIP file, either downloaded over HTTPS or on your disk. Whether a file is a ZIP archive depends only on its content, not its name. Its entries must be regular files or directories with `/`-separated paths that do not start with `/` or contain a `..` segment or `\`;
 - a **directory archive**: a directory on your disk whose contents form the archive. The names of its files and directories must not contain `\`.
 
-One package has no archive and no `lip.toml`: the game, `github.com/LiteLDev/bds`. lip defines its package file itself from the list of server builds; see [`lip setup`](../reference/commands/setup.md#game-versions-and-builds) and [The server files](../reference/files.md#the-server-files).
+One package has no archive and no `lip.toml`: the game, `github.com/LiteLDev/bds`. lip defines its package file itself from the list of server builds; see [`lip setup`](../reference/commands/setup.md#game-versions-and-builds) and [The server files](../reference/files.md#the-server-files). The packages of CurseForge have none either; see [Packages of CurseForge](#packages-of-curseforge).
 
 ## Example
 
@@ -150,6 +150,17 @@ Each entry applies to a single **side** and **platform**. When lip resolves a pa
 For each dependency, lip looks at the repository's version tags and installs a version (and variant) that falls within the range and has an entry for the current environment. A package installed from a Git ref, such as `@branch:main`, also satisfies a dependency on the same package ID and variant if its version is within the range and the repository has an installable version for that dependency.
 
 Version ranges follow the syntax and semantics of `SemVersionRange.Parse` from [Semver for .NET 3.0.0](https://github.com/WalkerCodeRanger/semver/tree/v3.0.0) with its default options, such as `^1.2.0`, `~1.2.0`, `>=1.0.0 <2.0.0`, `1.2.*`, or `>=1.0.0 || 0.9.0`. A bare version such as `1.2.3` matches only that exact version.
+
+#### Packages of CurseForge
+
+A dependency can also name a Bedrock add-on, pack or world of [CurseForge](https://www.curseforge.com/minecraft-bedrock) by its project ID, the number in "Project ID" on the project's page:
+
+```toml
+[variants."".deps]
+"curseforge.com/1564118" = "*"
+```
+
+`curseforge.com/<project ID>` is not a repository: lip makes one package of each `.mcaddon`, `.mcpack` and `.mcworld` file of the project that CurseForge lets other programs download. The version of the file with the ID 9757437 is `9757437.0.0`, so a newer file has a higher version; a beta file is `9757437.0.0-beta` and an alpha file `9757437.0.0-alpha`, which a range selects only when it names prereleases. `"*"` installs the newest release file, and `"=9757437.0.0"` that one file. The package installs the file as an asset of the type of its extension, and the required dependencies the file lists on CurseForge as its dependencies. It also depends on the game for the game versions the file lists on CurseForge, each with its hotfixes: `26.60` and `26.62` both allow `1.26.60` to `1.26.69`, and `1.21.130` allows `1.21.130` to `1.21.139`. So `"*"` installs the newest file for the game of the workspace, like a mod; a project with no file for that game cannot be installed until you set up a game it supports. Installing a package of CurseForge never changes the game, even with `lip install`. `lip install curseforge.com/1564118` and `lip install curseforge.com/1564118@9757437.0.0` work the same way. A project whose files CurseForge does not let other programs download has no package: download the file from its page and install it as a local file instead.
 
 ### Assets
 

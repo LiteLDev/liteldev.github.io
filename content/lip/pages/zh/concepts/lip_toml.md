@@ -14,7 +14,7 @@ lip 包是根目录带有**包文件** `lip.toml` 的归档。`lip.toml` 给出�
 - **ZIP 归档**：一个 ZIP 文件，可通过 HTTPS 下载，也可位于本地磁盘上。一个文件是否为 ZIP 归档只看内容，与文件名无关。其条目必须是普通文件或目录，路径以 `/` 分隔，不得以 `/` 开头，也不得包含 `..` 段或 `\`；
 - **目录归档**：本地磁盘上的一个目录，以其内容作为归档。其中文件和目录的名字不得包含 `\`。
 
-有一个包既没有归档也没有 `lip.toml`：游戏 `github.com/LiteLDev/bds`。lip 会根据服务器构建列表自行生成它的包文件；参见 [`lip setup`](../reference/commands/setup.md#游戏版本与构建)和[服务器文件](../reference/files.md#服务器文件)。
+有一个包既没有归档也没有 `lip.toml`：游戏 `github.com/LiteLDev/bds`。lip 会根据服务器构建列表自行生成它的包文件；参见 [`lip setup`](../reference/commands/setup.md#游戏版本与构建)和[服务器文件](../reference/files.md#服务器文件)。CurseForge 的包同样没有；参见[CurseForge 的包](#curseforge-的包)。
 
 ## 示例
 
@@ -150,6 +150,17 @@ tags = ["management", "economy"]
 对于每个依赖，lip 会从对应仓库的版本标签中，选择一个版本在指定范围内且包含当前环境条目的版本（及变体）进行安装。对于从 git 引用（例如 `@branch:main`）安装的包，只要其版本在指定范围内，且该仓库有可供 lip 为该依赖安装的版本，它也能满足对同一包 ID 和变体的依赖。
 
 版本范围采用 [Semver for .NET 3.0.0](https://github.com/WalkerCodeRanger/semver/tree/v3.0.0) 中 `SemVersionRange.Parse` 在默认选项下的语法和语义，例如 `^1.2.0`、`~1.2.0`、`>=1.0.0 <2.0.0`、`1.2.*` 或 `>=1.0.0 || 0.9.0`。不带运算符的完整版本（如 `1.2.3`）只匹配该版本。
+
+#### CurseForge 的包
+
+依赖也可以用项目 ID（项目页面上 “Project ID” 的数字）指向 [CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的 Bedrock 附加包、资源包或世界：
+
+```toml
+[variants."".deps]
+"curseforge.com/1564118" = "*"
+```
+
+`curseforge.com/<项目 ID>` 不是仓库：对于项目中每个 CurseForge 允许其他程序下载的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，lip 各生成一个包。ID 为 9757437 的文件版本是 `9757437.0.0`，因此越新的文件版本越高；beta 文件是 `9757437.0.0-beta`，alpha 文件是 `9757437.0.0-alpha`，只有指明预发布版本的范围才会选中它们。`"*"` 安装最新的 release 文件，`"=9757437.0.0"` 只安装那一个文件。该包把文件作为与其扩展名同类型的资源安装，并把该文件在 CurseForge 上列出的必需依赖作为它的依赖。它还会按该文件在 CurseForge 上列出的游戏版本依赖游戏，每个版本都包括其热修复：`26.60` 和 `26.62` 都允许 `1.26.60` 到 `1.26.69`，`1.21.130` 允许 `1.21.130` 到 `1.21.139`。因此 `"*"` 会像 mod 一样，安装适用于工作区游戏的最新文件；如果项目没有适用于该游戏的文件，就要先设置一个它支持的游戏才能安装。安装 CurseForge 的包从不改变游戏，即使用的是 `lip install`。`lip install curseforge.com/1564118` 和 `lip install curseforge.com/1564118@9757437.0.0` 同理。若 CurseForge 不允许其他程序下载某个项目的文件，该项目就没有包：请从其页面下载文件，再作为本地文件安装。
 
 ### 资源
 
