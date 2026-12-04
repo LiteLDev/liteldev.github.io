@@ -68,7 +68,7 @@ lip 从仓库 `https://github.com/LiteLDev/lip.git` 的标签读取 [lip 的发�
 
 ### 网络
 
-配置了 [`github_proxy`](../configuration.md#github-proxy) 时，标签和更新文件都会通过该代理获取，代理失败时再直接连接 GitHub。lip 不读取 `SHA256SUMS`，也不访问 GitHub API。代理可能会篡改 lip 安装的内容，请仅使用你信任的代理。
+配置了 [`github_proxy`](../configuration.md#github-proxy) 时，标签和更新文件都会通过该代理获取，代理失败时再直接连接 GitHub。lip 不访问 GitHub API。代理可能会篡改 lip 安装的内容，请仅使用你信任的代理。
 
 ## 选项
 

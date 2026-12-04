@@ -34,7 +34,7 @@ curl -fsSL https://levimc.org/lip/install.sh | sh
 The script:
 
 1. selects the `lip` build for your system: `osx-arm64` on a Mac with Apple silicon, `osx-x64` on an Intel Mac, or `linux-x64` on x64 Linux, and stops on any other system;
-2. downloads that build from the latest GitHub release and verifies it against the release's `SHA256SUMS`, refusing to install a file that does not match;
+2. downloads that build from the latest GitHub release;
 3. places `lip` in `~/.local/bin`, replacing any existing `lip` there;
 4. offers to add that folder to your shell profile if it is not already on your `PATH`.
 
