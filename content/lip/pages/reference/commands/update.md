@@ -41,16 +41,25 @@ The command refuses the following before making any changes:
 
 - An operand for a package that is not installed. Use [`lip install`](install.md) instead.
 - An operand that names `github.com/LiteLDev/bds` or `github.com/LiteLDev/LeviLamina`. The error message directs you to `lip setup`.
-- An update that is incompatible with the currently installed game and loader.
+- An update that is incompatible with the currently installed game and loader, except for a pack (see [Updating a pack](#updating-a-pack)).
 
-`lip update` leaves the game and the loader untouched: when run without operands, it does not re-request them. To change the game version or the LeviLamina version, run [`lip setup`](setup.md).
+Except to update a pack, `lip update` leaves the game and the loader untouched: when run without operands, it does not re-request them. To change the game version or the LeviLamina version, run [`lip setup`](setup.md).
+
+### Updating a pack
+
+When a package being updated is a [pack](install.md#packs) and its new version no longer fits the game or the loader (it needs another game version or build, another LeviLamina version, or LeviLamina where the workspace has none), `lip update` runs as the [setup](setup.md) that `lip install` runs for that pack. The game and the loader are chosen again for the new version of the pack, and the other packages being updated are requested along with it.
+
+- lip does not ask you to accept [the license](setup.md#the-license) again, because you accepted it when the game was installed. `--accept-eula` is not needed.
+- lip still asks before it uninstalls [left-out packages](setup.md#left-out-packages). When it cannot ask, the command fails and lists them.
+- When more than one pack needs another game or loader, the command fails before anything changes. Update them one at a time.
+- A pack that still fits the current game and loader is updated like any other package.
 
 ## Options
 
 | Option | Description |
 | --- | --- |
 | `--accept-rosetta-license` | Accept the Rosetta 2 license so that lip installs it without prompting on a Mac with Apple silicon where it is missing. See [macOS on Apple silicon](../../guides/linux_macos.md#macos-on-apple-silicon). |
-| `-n`, `--dry-run` | Perform a [dry run](../cli.md#dry-run). Prints the packages that would be installed, uninstalled, or marked as explicitly installed, without changing anything. |
+| `-n`, `--dry-run` | Perform a [dry run](../cli.md#dry-run). Prints the packages that would be installed, uninstalled, or marked as explicitly installed, and, when [updating a pack](#updating-a-pack) sets up the game, the left-out packages, without changing anything. |
 | `-h`, `--help` | Print help and exit. |
 
 ## Output

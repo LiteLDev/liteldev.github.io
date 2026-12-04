@@ -70,7 +70,16 @@ If an argument names the server or the loader, `lip install` runs as [`lip setup
 | `lip install github.com/LiteLDev/bds@1.21.0` | Windows server 1.21.0, without a loader. |
 | `lip install github.com/LiteLDev/bds#linux` | The latest Linux server, without a loader. |
 
-Passing two arguments that name the server, or two that name the loader, causes the command to fail. Everything documented for [`lip setup`](setup.md) applies: the license prompt, `--accept-eula`, left-out packages, and system dependencies.
+#### Packs
+
+A package that depends on `github.com/LiteLDev/bds` is a **pack**: a modpack that states which game it needs, and optionally which LeviLamina. An argument that names neither the server nor the loader is a pack when the package it names first is one. Installing a pack also runs `lip install` as `lip setup`, with the game and the loader chosen for the pack:
+
+| Setting | Value |
+| --- | --- |
+| Build | `linux` when the pack depends on `github.com/LiteLDev/bds#linux`; `windows` when it depends on it without a variant or with `#windows`. Any other variant fails the command. |
+| Loader and game version | When neither the pack nor an argument names LeviLamina: no loader, and the latest game version within the pack's range. Otherwise: the latest LeviLamina within the pack's range (or the one the argument names) that supports a game version within the pack's range, with the latest such game version. When there is none, the command fails. |
+
+Passing two arguments that name the server or are packs, or two that name the loader or are packs that depend on LeviLamina, causes the command to fail. Everything documented for [`lip setup`](setup.md) applies: the license prompt, `--accept-eula`, left-out packages, and system dependencies.
 
 ## Options
 

@@ -192,9 +192,9 @@ When run without `--dry-run`, `setup`, `install`, `uninstall`, and `update` each
 - does not recover an interrupted operation: if `.lip/journal` exists, it reports this and plans against the workspace as it is;
 - runs no hook commands;
 - asks no questions; and
-- creates, replaces, or deletes no files or directories, with one exception: if it fails, it may write a failure report.
+- creates, replaces, or deletes no files or directories, with two exceptions: it stores what it downloads in the [cache](files.md#cache-directory), and if it fails, it may write a failure report.
 
-A dry run still uses the network to resolve packages, and writes nothing to the cache.
+A dry run still uses the network to resolve and download packages. Because the downloads are cached, the real command that follows does not download them again.
 
 ## Ctrl+C
 

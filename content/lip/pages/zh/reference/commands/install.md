@@ -70,7 +70,16 @@ lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [-n | --dry
 | `lip install github.com/LiteLDev/bds@1.21.0` | Windows 版服务器 1.21.0，不带加载器。 |
 | `lip install github.com/LiteLDev/bds#linux` | 最新版 Linux 服务器，不带加载器。 |
 
-如果有两个参数同时指名服务器，或同时指名加载器，命令会失败。[`lip setup`](setup.md) 的所有规则在此同样适用，包括许可协议询问、`--accept-eula`、被排除的包以及系统依赖。
+#### 整合包
+
+依赖 `github.com/LiteLDev/bds` 的包就是**整合包**：它写明自己需要的游戏，也可以写明需要的 LeviLamina。一个既没有指名服务器、也没有指名加载器的参数，如果它首先选中的包是整合包，那么这个参数就是整合包。安装整合包时，`lip install` 同样会作为 `lip setup` 执行，并按整合包的要求选择游戏和加载器：
+
+| 设置项 | 取值 |
+| --- | --- |
+| 构建 | 整合包依赖 `github.com/LiteLDev/bds#linux` 时为 `linux`；依赖不带变体或带 `#windows` 的 `github.com/LiteLDev/bds` 时为 `windows`。其他变体会使命令失败。 |
+| 加载器与游戏版本 | 整合包和参数都没有指名 LeviLamina 时：不安装加载器，游戏取整合包范围内的最新版本。否则：在整合包要求的范围内（或参数指定的 LeviLamina 中）选出支持整合包范围内某个游戏版本的最新版 LeviLamina，游戏取其中最新的版本。找不到时命令失败。 |
+
+如果有两个参数同时指名服务器或是整合包，或同时指名加载器或是依赖 LeviLamina 的整合包，命令会失败。[`lip setup`](setup.md) 的所有规则在此同样适用，包括许可协议询问、`--accept-eula`、被排除的包以及系统依赖。
 
 ## 选项
 

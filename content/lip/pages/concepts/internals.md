@@ -72,7 +72,7 @@ The cache directory stores files downloaded over HTTPS: ZIP archives from URL so
 - **Not cached.** Nothing from git repositories is cached on disk. Tag lists and trees are held in memory for the duration of a single command and fetched fresh on the next run, so moved tags take effect immediately.
 - **No checksums of content.** lip verifies that downloaded ZIP archives and assets are valid ZIP files, but it does not record or compare checksums of their contents.
 
-`lip cache clean` deletes the entire directory. A dry run downloads whatever it needs to verify, but writes nothing to the cache. lip never writes to the system's temporary directory.
+`lip cache clean` deletes the entire directory. A dry run downloads whatever it needs to verify and stores it in the cache like any other command, so the real command after it does not download it again. lip never writes to the system's temporary directory.
 
 ## Solving
 
