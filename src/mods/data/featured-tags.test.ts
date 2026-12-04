@@ -13,11 +13,12 @@ import {
   visibleTags,
 } from "./featured-tags.ts";
 
-test("normalization: lower case, without a category: prefix", () => {
-  assert.equal(normalizeTag("Category:Utility"), "utility");
+test("normalization: trimmed, lower case; a namespace stays", () => {
+  assert.equal(normalizeTag("Utility"), "utility");
   assert.equal(normalizeTag(" LSE "), "lse");
-  // other namespaces stay: they become plain tags
+  // namespaces stay: they become plain tags
   assert.equal(normalizeTag("PLand:Library"), "pland:library");
+  assert.equal(normalizeTag("Category:Utility"), "category:utility");
   assert.equal(normalizeTag("platform:levilamina"), "platform:levilamina");
 });
 
@@ -26,37 +27,32 @@ test("hidden tags: loader, kind and side tags; lse, quickjs and nodejs stay", ()
     assert.ok(isHiddenTag(tag), tag);
   }
   for (const tag of ["lse", "quickjs", "nodejs", "pland:library", "economy"]) assert.ok(!isHiddenTag(tag), tag);
-  assert.deepEqual(visibleTags(["Platform:LeviLamina", "type:mod", "LSE", "lse", "Mod", "Category:Economy", "Client"]), ["lse", "economy"]);
+  assert.deepEqual(visibleTags(["Platform:LeviLamina", "type:mod", "LSE", "lse", "Mod", "Economy", "Category:Economy", "Client"]), ["lse", "economy", "category:economy"]);
 });
 
-test("featured groups: the id and its aliases, any case, after normalization", () => {
-  assert.equal(featuredOf("tp")?.id, "transportation");
-  assert.equal(featuredOf("Category:TELEPORT")?.id, "transportation");
-  assert.equal(featuredOf("pland:library")?.id, "library");
-  assert.equal(featuredOf("lse"), undefined);
-  assert.equal(tagKey("money"), "economy");
+test("featured tags: the id alone, any case, after normalization; no aliases", () => {
+  assert.equal(featuredOf("TRANSPORTATION")?.id, "transportation");
+  for (const tag of ["tp", "teleport", "money", "pland:library", "category:transportation", "lse"]) assert.equal(featuredOf(tag), undefined, tag);
   assert.equal(tagKey("Economy"), "economy");
+  assert.equal(tagKey("money"), "money");
   assert.equal(tagKey("nodejs"), "nodejs");
   assert.equal(tagKey("type:library"), null);
-  assert.deepEqual(tagKeys(["money", "economy", "tp", "type:mod", "quickjs"]), ["economy", "transportation", "quickjs"]);
+  assert.deepEqual(tagKeys(["money", "economy", "Economy", "tp", "type:mod", "quickjs"]), ["money", "economy", "tp", "quickjs"]);
 });
 
-test("a mod's featured tags in table order, with the raw tags behind each; the rest stay plain", () => {
-  const tags = ["tp", "money", "Economy", "waystones", "lse", "platform:levilamina", "custom"];
+test("a mod's featured tags in table order; the rest stay plain", () => {
+  const tags = ["tp", "transportation", "money", "Economy", "lse", "platform:levilamina", "custom"];
   assert.deepEqual(
-    featuredTagsOf(tags).map(({ tag, raw }) => [tag.id, raw]),
-    [
-      ["economy", ["money", "economy"]],
-      ["transportation", ["tp", "waystones"]],
-    ],
+    featuredTagsOf(tags).map((tag) => tag.id),
+    ["economy", "transportation"],
   );
-  assert.deepEqual(plainTagsOf(tags), ["lse", "custom"]);
-  assert.ok(hasFeaturedTag(["Fix"]));
-  assert.ok(!hasFeaturedTag(["lse", "type:library"]));
+  assert.deepEqual(plainTagsOf(tags), ["tp", "money", "lse", "custom"]);
+  assert.ok(hasFeaturedTag(["Utility"]));
+  assert.ok(!hasFeaturedTag(["fix", "lse", "type:library"]));
 });
 
-test("the table: unique ids and aliases, none hidden, every label in every locale", () => {
-  const all = FEATURED_TAGS.flatMap((f) => [f.id, ...f.aliases]);
+test("the table: unique ids, none hidden, every label in every locale", () => {
+  const all = FEATURED_TAGS.map((f) => f.id);
   assert.equal(new Set(all).size, all.length);
   assert.deepEqual(
     FEATURED_TAGS.map((f) => f.id),

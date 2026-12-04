@@ -20,14 +20,14 @@ export interface Chip {
   key: string;
   label: string;
   icon?: SpriteName;
-  /** The manifest's own tags behind a featured tag, in small grey text after its name. */
+  /** The tag behind a featured tag, in small grey text after its name. */
   raw?: string;
 }
 
 /** A chip's text, as the "+N" tooltip and its label read it. */
 const chipText = (c: Chip) => (c.raw ? `${c.label} (${c.raw})` : c.label);
 
-/** The side, the featured tags (`data/featured-tags.ts`, with the raw tags behind each), then the other tags. */
+/** The side, the featured tags (`data/featured-tags.ts`, each with its tag beside it), then the other tags. */
 export function entryChips(entry: CatalogEntry, locale: Locale, t: Strings): Chip[] {
   const chips: Chip[] = [];
   if (entry.side.length === 2) chips.push({ key: "side", label: t.sideBoth, icon: "menu" });
@@ -35,8 +35,8 @@ export function entryChips(entry: CatalogEntry, locale: Locale, t: Strings): Chi
     const side = SIDE_BY_ID.get(entry.side[0]!);
     if (side) chips.push({ key: "side", label: side.label[locale], icon: side.icon });
   }
-  for (const { tag, raw } of featuredTagsOf(entry.tags)) {
-    chips.push({ key: `tag-${tag.id}`, label: tag.label[locale], icon: tag.icon, raw: raw.join(" ") });
+  for (const tag of featuredTagsOf(entry.tags)) {
+    chips.push({ key: `tag-${tag.id}`, label: tag.label[locale], icon: tag.icon, raw: tag.id });
   }
   for (const tag of plainTagsOf(entry.tags)) chips.push({ key: `tag-${tag}`, label: `#${tag}` });
   return chips;

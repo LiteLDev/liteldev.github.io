@@ -489,7 +489,7 @@
     font-family: var(--font-mono);
     font-weight: 500;
   }
-  /* the manifest's own tag behind a featured tag ("Teleport tp"): small, grey, as written */
+  /* the tag behind a featured tag ("Transportation transportation"): small, grey */
   .mods-raw-tag {
     margin-left: 0.25rem;
     white-space: nowrap;

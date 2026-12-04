@@ -154,7 +154,7 @@ const rowIds = (page) => page.locator(".mods-results-list .mods-row").evaluateAl
 /** The filter option whose name starts with `name` (case-sensitive: plain tags are written "#tag"). */
 const optionNamed = (page, scope, name) =>
   page.locator(`${scope} .mods-opt-btn`).filter({ has: page.locator(".mods-opt-label", { hasText: new RegExp(`^${name}`) }) });
-/** Does a mod have a tag key (`tags=` value: a featured tag takes its aliases along, see src/mods/data/featured-tags.ts)? */
+/** Does a mod have a tag key (`tags=` value, see src/mods/data/featured-tags.ts)? */
 const tagged = (e, key) => tagKeys(e.tags).includes(key);
 
 console.log(`smoke: ${root}`);
@@ -258,7 +258,7 @@ await check("press / to focus the search field", async () => {
   return "ok";
 });
 
-await check("featured tag Economy: ?tags=economy, a chip, its aliases match too", async () => {
+await check("featured tag Economy: ?tags=economy, a chip; a former alias is a plain tag", async () => {
   await home.goto(root, { waitUntil: "networkidle" });
   const option = () => optionNamed(home, ".mods-sidebar", "Economy");
   assert(await option().isVisible(), "Economy is not among the featured tags");
@@ -271,10 +271,12 @@ await check("featured tag Economy: ?tags=economy, a chip, its aliases match too"
   assert(ids.length === Math.min(20, expected.length) && ids.every((id) => expected.includes(id)), `${ids} for ${expected}`);
   assert((await home.locator(".mods-active .mods-chip-active", { hasText: "Economy" }).count()) === 1, "no chip");
   assert((await option().getAttribute("aria-checked")) === "true", "option not checked");
-  // an alias selects the whole group
+  // money is no alias of economy: it selects the mods that have it, and no more
   await home.goto(`${root}?tags=money`, { waitUntil: "networkidle" });
   await settled(home);
-  assert(JSON.stringify((await rowIds(home)).sort()) === JSON.stringify([...ids].sort()), "?tags=money differs from ?tags=economy");
+  const money = catalog.filter((e) => tagged(e, "money")).map((e) => e.id);
+  const shown = await rowIds(home);
+  assert(shown.length === Math.min(20, money.length) && shown.every((id) => money.includes(id)), "?tags=money is not the mods tagged money");
   return `${ids.length}: ${(await rowNames(home)).join(", ")}`;
 });
 
@@ -407,8 +409,8 @@ await check("listing URLs, and old ones: kept keys work, removed keys and values
     ["?q=land", (n) => n.some((x) => /land/i.test(x))],
     ["?q=%E9%A2%86%E5%9C%B0", (n) => n.some((x) => /PLand/i.test(x))],
     ["?tags=economy", (n, t) => n.length === count((e) => tagged(e, "economy")) && t.length === 1],
-    // a category: prefix and upper case are normalised away
-    ["?tags=Category:Economy", (n, t) => n.length === count((e) => tagged(e, "economy")) && t.length === 1],
+    // upper case is normalised away
+    ["?tags=Economy", (n, t) => n.length === count((e) => tagged(e, "economy")) && t.length === 1],
     // hidden tags (loader, kind) filter nothing
     ["?tags=platform:levilamina,type:mod", all],
     ["?tags=platform%3Alevilamina%2Ctype%3Amod", all],

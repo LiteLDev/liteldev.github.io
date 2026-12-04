@@ -177,12 +177,12 @@ export function ProjectSidebar({ modId, entry, repository, selection, targets, l
       {featured.length || plain.length ? (
         <Panel id="mods-side-tags" title={t.tags}>
           <ul className="mods-chips">
-            {featured.map(({ tag, raw }) => (
+            {featured.map((tag) => (
               <li key={tag.id}>
                 <RouterLink href={listing({ tags: { inc: [tag.id], exc: [] } })} className="mods-chip mods-chip-link">
                   <Sprite name={tag.icon} />
                   {tag.label[locale]}
-                  <span className="mods-raw-tag">{raw.join(" ")}</span>
+                  <span className="mods-raw-tag">{tag.id}</span>
                 </RouterLink>
               </li>
             ))}

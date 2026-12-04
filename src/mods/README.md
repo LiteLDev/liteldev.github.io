@@ -271,38 +271,38 @@ unknown downloads, not none: its stars stand for both. Rows show both counts
 Nothing is curated by hand beyond `repos.txt`: a mod's tags are its package file's `info.tags`, and the JSON carries
 them untouched. Only the pages (and LeviLauncher) read them, through `src/mods/data/featured-tags.ts`:
 
-- a tag is compared in lower case, without a `category:` prefix (`category:Utility` is `utility`);
+- a tag is compared in lower case (`Utility` is `utility`); a `namespace:` prefix stays part of it (`category:utility` is a
+  tag of its own);
 - tags that say what the side and platform already say, or that nearly every mod has, are never shown: `platform:*`,
   `type:*`, `levilamina`, `ll`, `mod`, `plugin`, `native`, `client`, `server`, `minecraft-bedrock`;
-- the featured tags below come first, with an icon and a translated name, and each stands for its group: a few
-  common tags that mean the same are shown and filtered as it, with the mod's own tag in grey beside the name.
+- the featured tags below come first, with an icon, a translated name and the tag itself in grey beside it. A mod is
+  under one only when it has that very tag: there are no aliases, so `tp` or `money` is a plain tag of its own.
 
 To be found under a featured tag, give the mod that tag — lip's [recommended tags](https://levimc.org/lip/concepts/lip_toml.html#recommended-tags)
 are the same list. They are [Modrinth's mod categories](https://api.modrinth.com/v2/tag/category), with its ids and in its
-order. The other names are only how the site groups what mods already use (the featured tags before them among them:
-`visual`, `teleport`, `anticheat`, `bugfix`, `protocol`); they are no reason to use them instead.
+order.
 
-| Tag | Name | Also groups |
-| --- | ---- | ----------- |
-| `adventure` | Adventure |  |
-| `cursed` | Cursed |  |
-| `decoration` | Decoration |  |
-| `economy` | Economy | `money` |
-| `equipment` | Equipment |  |
-| `food` | Food |  |
-| `game-mechanics` | Game mechanics | `gameplay`, `vanilla-plus`, `achievement` |
-| `library` | Library | `api`, `modapi`, `nativeapi`, `event`, `export`, `form`, `pland:library` |
-| `magic` | Magic |  |
-| `management` | Management | `backup`, `ban`, `whitelist`, `login`, `command`, `land`, `checkbag`, `anticheat`, `antixray` |
-| `minigame` | Minigame |  |
-| `mobs` | Mobs |  |
-| `optimization` | Optimization | `performance`, `cleaner` |
-| `social` | Social | `chat` |
-| `storage` | Storage |  |
-| `technology` | Technology | `redstone`, `piston`, `automation` |
-| `transportation` | Transportation | `teleport`, `tp`, `waystones` |
-| `utility` | Utility | `tools`, `essential`, `inventory`, `waila`, `info-display`, `tooltip`, `recipe-viewer`, `item-list`, `visual`, `hud`, `sidebar`, `shader`, `replay`, `recording`, `bugfix`, `fix`, `protocol`, `multiversion` |
-| `worldgen` | World generation | `terrain`, `biome` |
+| Tag | Name |
+| --- | ---- |
+| `adventure` | Adventure |
+| `cursed` | Cursed |
+| `decoration` | Decoration |
+| `economy` | Economy |
+| `equipment` | Equipment |
+| `food` | Food |
+| `game-mechanics` | Game mechanics |
+| `library` | Library |
+| `magic` | Magic |
+| `management` | Management |
+| `minigame` | Minigame |
+| `mobs` | Mobs |
+| `optimization` | Optimization |
+| `social` | Social |
+| `storage` | Storage |
+| `technology` | Technology |
+| `transportation` | Transportation |
+| `utility` | Utility |
+| `worldgen` | World generation |
 
 Every other tag follows, most used first. `lse`, `quickjs` and `nodejs` are ordinary tags: LegacyScriptEngine plugins
 rarely declare their dependency on it, so these are how they are found.
