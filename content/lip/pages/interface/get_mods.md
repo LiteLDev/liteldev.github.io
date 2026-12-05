@@ -1,6 +1,6 @@
 # Marketplace
 
-The Marketplace page shows the [levimc.org](https://levimc.org/mods/) mod list inside lip. After reading this page, you will know how to find a mod by searching, sorting, and filtering, read about it, and install the version that fits your server.
+The Marketplace page shows the [levimc.org](https://levimc.org/mods/) mod list inside lip, mixed with add-ons, worlds and packs from [CurseForge](https://www.curseforge.com/minecraft-bedrock). After reading this page, you will know how to find a mod by searching, sorting, and filtering, read about it, and install the version that fits your server.
 
 If the keys or the parts of the screen are new to you, read [A tour of the interface](./tour.md) first.
 
@@ -16,6 +16,14 @@ Pressing `↑` on the first mod moves up to Filters, Sort, and Search. Pressing 
 
 Because lip manages servers, the list contains only mods that can run on a server. lip fetches the list from levimc.org each time you open it and saves none of it to disk.
 
+### CurseForge
+
+The list also holds projects from CurseForge that a server can use: add-ons, worlds, texture packs and scripts with a `.mcaddon`, `.mcpack` or `.mcworld` file. They install as `curseforge.com/<project id>`, like any [package of CurseForge](../concepts/lip_toml.md#packages-of-curseforge).
+
+CurseForge has many thousands of projects, so lip reads them 50 at a time, as you scroll toward the end of the list. While it reads, the line above the list says "Reading CurseForge…". A mod appears only once lip knows its place, so the list can grow as you scroll.
+
+The releases of lip can read CurseForge. A build of lip without a CurseForge key lists only the mods of levimc.org.
+
 ## The list
 
 ![The list of mods in a server that has mods. Numbers mark the check marks, the name and author, the downloads, the stars, the date and the count.](/screenshots/en/get-mods-06-columns.svg)
@@ -27,6 +35,8 @@ Because lip manages servers, the list contains only mods that can run on a serve
 5. The date of the last update.
 6. The line above the list shows how many mods are currently listed.
 
+A project from CurseForge has no stars: `CF` stands in their column instead.
+
 If a mod has no downloads or stars, that column is left blank. In a narrow terminal, the date is hidden first, then the downloads.
 
 ### The details
@@ -36,6 +46,7 @@ The details update as you move through the list. They show the mod's description
 | Row | Shows |
 | --- | --- |
 | Author | Who publishes the mod. |
+| Source | CurseForge, for a project from CurseForge. |
 | Downloads, Stars | The exact numbers. |
 | ID | The address of the mod's repository. This is the name of the mod on the [Mods](./mods.md) page. |
 | Latest | The newest version, and its variant after `#` when the mod has variants. |
@@ -82,16 +93,18 @@ When nothing matches, the list says so:
 
 Press `↑` until **Sort** is highlighted. Use `←` and `→` to change the sort order.
 
-![The sort order is "Popularity". A mod with few stars and many downloads is listed above one with more stars.](/screenshots/en/get-mods-11-sort.svg)
+![The sort order is "Popularity". A mod with many downloads but few stars is listed below one with more stars.](/screenshots/en/get-mods-11-sort.svg)
 
 | Order | The mods come |
 | --- | --- |
-| Relevance | In the order used on levimc.org. When you search, the best match comes first. |
+| Relevance | When you search, the best match first; then, and without a search, the most popular first. |
 | Popularity | Most popular first. |
 | Updated | Most recently updated first. |
 | Newest | Most recently published first. |
 
-lip calculates **Popularity** from a mod's stars and downloads combined, just as levimc.org does. Both count equally, and each is measured against the other mods in the list. Because of this, the order matches neither stars nor downloads alone: in the screenshot, a mod with 61 stars and 171,000 downloads ranks above a mod with 152 stars and 64,000 downloads.
+lip ranks the mods of levimc.org by stars and by downloads, and each mod takes the lower of its two ranks. A mod is only as popular as its weaker count: in the screenshot, a mod with 171,000 downloads but 61 stars ranks below a mod with 152 stars and 64,000 downloads.
+
+A project from CurseForge takes its rank in CurseForge's own order of popularity. lip compares the ranks of both sources as shares of their lists (the top tenth of levimc.org beside the top tenth of CurseForge), then moves each project from CurseForge 10 places down, so that the mods of levimc.org come first among equals.
 
 ## Filtering
 
@@ -125,6 +138,7 @@ Filters narrow the list to mods that have—or do not have—certain attributes.
 
 | Section | Filters by | Include | Exclude |
 | --- | --- | --- | --- |
+| Source | Where a mod is listed: LeviMC or CurseForge. Shown when lip can read CurseForge. | Yes | No |
 | Game version | The game versions that a mod supports. | Yes | No |
 | Tags | The kind of mod. Common tags come first, in your language. | Yes | Yes |
 | License | The kind of license: permissive, weak copyleft, copyleft, other, or none. | Yes | No |
@@ -267,5 +281,7 @@ If lip cannot read the list from levimc.org, the page shows an error instead of 
 3. **Retry** tries reading the list again.
 
 Check your connection, then press `Enter`. The GitHub proxy on the [Settings](./settings.md) page is not used for levimc.org, so it will not help here.
+
+If only CurseForge cannot be read, the list shows the mods of levimc.org, and the line above it says "CurseForge unavailable". lip tries again when you change the search or the order, or open the page again.
 
 If you already know the mod's name, you can still install it with **Install from source…** on the [Mods](./mods.md#installing-from-a-source) page.

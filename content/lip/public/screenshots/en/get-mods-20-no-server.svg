@@ -81,8 +81,8 @@
 <text x="805" y="282.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-09-30</text>
 <text x="706" y="302.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#56c8d8">k</text>
 <text x="755.5" y="302.5" text-anchor="middle" fill="#e5c07b">★</text>
-<text x="769" y="302.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">97</text>
-<text x="805" y="302.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-10-11</text>
+<text x="769" y="302.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">61</text>
+<text x="805" y="302.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-10-02</text>
 <text x="899.5" y="302.5" text-anchor="middle" fill="#8b95a7">▼</text>
 <text x="238" y="322.5" textLength="162" lengthAdjust="spacingAndGlyphs" font-weight="700">LegacyScriptEngine</text>
 <text x="220" y="342.5" textLength="486" lengthAdjust="spacingAndGlyphs">A plugin engine for running LLSE plugins on LeviLamina</text>
