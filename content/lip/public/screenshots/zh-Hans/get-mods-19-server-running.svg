@@ -103,14 +103,14 @@
 <text x="746.5" y="332.5" text-anchor="middle" fill="#e5c07b">★</text>
 <text x="760" y="332.5" textLength="27" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">118</text>
 <text x="805" y="332.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-09-30</text>
-<text x="193" y="352.5" textLength="126" lengthAdjust="spacingAndGlyphs">MoreDimensions</text>
-<text x="332.5" y="352.5" text-anchor="middle" fill="#8b95a7">·</text>
+<text x="179.5" y="352.5" text-anchor="middle" fill="#9ad17b">✓</text>
+<text x="193" y="352.5" textLength="144" lengthAdjust="spacingAndGlyphs">LegacyRemoteCall</text>
 <text x="373 391 409 427 445 463 481 499" y="352.5" text-anchor="middle" fill="#e5c07b">请先停止服务器。</text>
-<text x="656.5" y="352.5" text-anchor="middle" fill="#56c8d8">↓</text>
-<text x="670" y="352.5" textLength="45" lengthAdjust="spacingAndGlyphs" fill="#56c8d8">29.7k</text>
+<text x="665.5" y="352.5" text-anchor="middle" fill="#56c8d8">↓</text>
+<text x="679" y="352.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#56c8d8">171k</text>
 <text x="755.5" y="352.5" text-anchor="middle" fill="#e5c07b">★</text>
-<text x="769" y="352.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">97</text>
-<text x="805" y="352.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-10-11</text>
+<text x="769" y="352.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">61</text>
+<text x="805" y="352.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-10-02</text>
 <text x="899.5" y="352.5" text-anchor="middle" fill="#8b95a7">▼</text>
 <text x="193" y="372.5" textLength="45" lengthAdjust="spacingAndGlyphs" font-weight="700">PLand</text>
 <text x="184 202 220 238 256 274 292 310 328" y="392.5" text-anchor="middle">功能强大的领地系统</text>

@@ -90,23 +90,23 @@
 <text x="746.5" y="282.5" text-anchor="middle" fill="#e5c07b">★</text>
 <text x="760" y="282.5" textLength="27" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">118</text>
 <text x="805" y="282.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-09-30</text>
-<text x="193" y="302.5" textLength="126" lengthAdjust="spacingAndGlyphs">MoreDimensions</text>
-<text x="332.5" y="302.5" text-anchor="middle" fill="#8b95a7">·</text>
-<text x="346" y="302.5" textLength="72" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">LiteLDev</text>
-<text x="656.5" y="302.5" text-anchor="middle" fill="#56c8d8">↓</text>
-<text x="670" y="302.5" textLength="45" lengthAdjust="spacingAndGlyphs" fill="#56c8d8">29.7k</text>
+<text x="179.5" y="302.5" text-anchor="middle" fill="#9ad17b">✓</text>
+<text x="193" y="302.5" textLength="144" lengthAdjust="spacingAndGlyphs">LegacyRemoteCall</text>
+<text x="350.5" y="302.5" text-anchor="middle" fill="#8b95a7">·</text>
+<text x="364" y="302.5" textLength="72" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">LiteLDev</text>
+<text x="665.5" y="302.5" text-anchor="middle" fill="#56c8d8">↓</text>
+<text x="679" y="302.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#56c8d8">171k</text>
 <text x="755.5" y="302.5" text-anchor="middle" fill="#e5c07b">★</text>
-<text x="769" y="302.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">97</text>
-<text x="805" y="302.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-10-11</text>
-<text x="179.5" y="322.5" text-anchor="middle" fill="#9ad17b">✓</text>
-<text x="193" y="322.5" textLength="144" lengthAdjust="spacingAndGlyphs">LegacyRemoteCall</text>
-<text x="350.5" y="322.5" text-anchor="middle" fill="#8b95a7">·</text>
-<text x="364" y="322.5" textLength="72" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">LiteLDev</text>
-<text x="665.5" y="322.5" text-anchor="middle" fill="#56c8d8">↓</text>
-<text x="679" y="322.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#56c8d8">171k</text>
+<text x="769" y="302.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">61</text>
+<text x="805" y="302.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-10-02</text>
+<text x="193" y="322.5" textLength="126" lengthAdjust="spacingAndGlyphs">MoreDimensions</text>
+<text x="332.5" y="322.5" text-anchor="middle" fill="#8b95a7">·</text>
+<text x="346" y="322.5" textLength="72" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">LiteLDev</text>
+<text x="656.5" y="322.5" text-anchor="middle" fill="#56c8d8">↓</text>
+<text x="670" y="322.5" textLength="45" lengthAdjust="spacingAndGlyphs" fill="#56c8d8">29.7k</text>
 <text x="755.5" y="322.5" text-anchor="middle" fill="#e5c07b">★</text>
-<text x="769" y="322.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">61</text>
-<text x="805" y="322.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-10-02</text>
+<text x="769" y="322.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">97</text>
+<text x="805" y="322.5" textLength="90" lengthAdjust="spacingAndGlyphs">2026-10-11</text>
 <text x="193" y="342.5" textLength="99" lengthAdjust="spacingAndGlyphs" font-weight="700">LegacyMoney</text>
 <text x="175" y="362.5" textLength="297" lengthAdjust="spacingAndGlyphs">An economy core with a simple API</text>
 <text x="184 202" y="382.5" text-anchor="middle" fill="#8b95a7">作者</text>
@@ -133,5 +133,5 @@
 <text x="373 391" y="522.5" text-anchor="middle" fill="#8b95a7">返回</text>
 </g>
 <rect x="162" y="226" width="755" height="24" rx="6" fill="#ffa94d" fill-opacity="0.1" stroke="#ffa94d" stroke-width="2"/>
-<rect x="162" y="306" width="755" height="24" rx="6" fill="#ffa94d" fill-opacity="0.1" stroke="#ffa94d" stroke-width="2"/>
+<rect x="162" y="286" width="755" height="24" rx="6" fill="#ffa94d" fill-opacity="0.1" stroke="#ffa94d" stroke-width="2"/>
 </svg>
