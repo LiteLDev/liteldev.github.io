@@ -68,7 +68,7 @@ A running interface continues to run the old version. If you installed the updat
 
 ### Network
 
-Both the repository tags and the update file are fetched through [`github_proxy`](../configuration.md#github-proxy) when set, falling back to GitHub directly if the proxy fails. lip does not read `SHA256SUMS` or use the GitHub API. Because a proxy could alter what lip installs, only use one you trust.
+Both the repository tags and the update file are fetched through [`github_proxy`](../configuration.md#github-proxy) when set, falling back to GitHub directly if the proxy fails. lip does not use the GitHub API. Because a proxy could alter what lip installs, only use one you trust.
 
 ## Options
 

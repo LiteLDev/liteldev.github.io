@@ -34,7 +34,7 @@ curl -fsSL https://levimc.org/lip/install.sh | sh
 该脚本会执行以下操作：
 
 1. 选择适合你系统的 `lip` 版本：Apple 芯片的 Mac 使用 `osx-arm64`，Intel 的 Mac 使用 `osx-x64`，x64 的 Linux 使用 `linux-x64`。在其他系统上脚本会停止运行；
-2. 从 GitHub 下载最新发行版中对应的文件，并使用该发行版的 `SHA256SUMS` 进行校验。校验不一致的文件不会被安装；
+2. 从 GitHub 下载最新发行版中对应的文件；
 3. 将 `lip` 放入 `~/.local/bin`，替换其中已有的 `lip`；
 4. 如果该文件夹不在 `PATH` 中，询问是否将其添加到你的 shell 配置文件中。
 
