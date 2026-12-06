@@ -121,7 +121,7 @@ Filters choose the source of the list and narrow it to resources that have—or 
 
 2. The filter panel opens with its sections collapsed.
 
-   ![The filter panel: Clear filters, then the sections Game version, Tags, License and Depends on, each with a number.](/screenshots/en/get-mods-13-filter-sections.svg)
+   ![The filter panel: Clear filters, then the sections Category, Game version, Tags, License and Depends on, each with a number.](/screenshots/en/get-mods-13-filter-sections.svg)
 
    1. **Clear filters** removes every filter and goes back to the LeviMC source.
    2. The sections. The number shows how many values each section contains.
@@ -144,6 +144,7 @@ Filters choose the source of the list and narrow it to resources that have—or 
 | Section | Filters by | Include | Exclude |
 | --- | --- | --- | --- |
 | Source | Where the resources come from: LeviMC or CurseForge. Shown when lip can read CurseForge. | One of the two | No |
+| Category | Mods or modpacks. A resource is a modpack when its latest version depends on `@modpack` (see [Modpacks](../concepts/lip_toml.md#modpacks)). With none chosen, both are listed. LeviMC only. | Yes | No |
 | Game version | The game versions that a resource supports. | Yes | No |
 | Tags | The kind of resource. Common tags come first, in your language. | Yes | Yes |
 | License | The kind of license: permissive, weak copyleft, copyleft, other, or none. LeviMC only. | Yes | No |

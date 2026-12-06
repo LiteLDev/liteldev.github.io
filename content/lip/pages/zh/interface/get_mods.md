@@ -121,7 +121,7 @@ lip 的正式版本可以读取 CurseForge。没有 CurseForge 密钥的 lip 构
 
 2. 打开筛选面板。各个分类默认处于收起状态。
 
-   ![筛选面板：“清除筛选”，然后是游戏版本、标签、许可证和依赖于四个分类，每个后面有一个数字。](/screenshots/zh-Hans/get-mods-13-filter-sections.svg)
+   ![筛选面板：“清除筛选”，然后是类别、游戏版本、标签、许可证和依赖于五个分类，每个后面有一个数字。](/screenshots/zh-Hans/get-mods-13-filter-sections.svg)
 
    1. **清除筛选**会移除所有筛选条件，并回到 LeviMC 来源。
    2. 各个分类。后面的数字表示该分类下有多少个选项。
@@ -144,6 +144,7 @@ lip 的正式版本可以读取 CurseForge。没有 CurseForge 密钥的 lip 构
 | 分类 | 筛选依据 | 包含 | 排除 |
 | --- | --- | --- | --- |
 | 来源 | 资源从哪里来：LeviMC 或 CurseForge。lip 能读取 CurseForge 时才显示。 | 二选一 | 不可以 |
+| 类别 | 模组或整合包。资源的最新版本依赖 `@modpack` 时即为整合包（参见[整合包](../concepts/lip_toml.md#整合包)）。都不选时两者都会列出。仅限 LeviMC。 | 可以 | 不可以 |
 | 游戏版本 | 资源支持的游戏版本。 | 可以 | 不可以 |
 | 标签 | 资源的类型。常用标签排在前面，按你的语言显示。 | 可以 | 可以 |
 | 许可证 | 许可证的类别：宽松许可、弱 Copyleft、Copyleft、其他、无许可证。仅限 LeviMC。 | 可以 | 不可以 |
