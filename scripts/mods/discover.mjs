@@ -175,7 +175,7 @@ function body(repository, tag, count, manifest) {
 async function propose(repository, tag, count, manifest) {
   const repo = repository.full_name;
   const branch = `mods/add/${repo.toLowerCase()}`;
-  const title = `LeviMC Mods: add ${repo}`;
+  const title = `Marketplace: add ${repo}`;
   if (dryRun) {
     console.log(`[dry run] ${title} (${tag}, ${manifest.file}, ${manifest.id})`);
     return;

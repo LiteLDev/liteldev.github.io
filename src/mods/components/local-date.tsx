@@ -3,18 +3,21 @@ import { useHydrated } from "../page-store";
 
 const intlLocale = (locale: Locale) => (locale === "en" ? "en-US" : locale);
 
+/** "Mar 5, 2026" / "2026年3月5日": the absolute dates of every Marketplace client. */
+const DATE_FORMAT: Intl.DateTimeFormatOptions = { year: "numeric", month: "short", day: "numeric" };
+
 /** A date as the build prints it: UTC, so every visitor's browser hydrates the same text. */
-export function formatUtcDate(iso: string, locale: Locale = "en"): string {
+export function formatUtcDate(iso: string, locale: Locale): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleDateString(intlLocale(locale), { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" });
+  return date.toLocaleDateString(intlLocale(locale), { ...DATE_FORMAT, timeZone: "UTC" });
 }
 
-/** A date in the visitor's own format and time zone. */
+/** A date in the visitor's time zone. */
 export function formatLocalDate(iso: string, locale: Locale): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleDateString(intlLocale(locale), { year: "numeric", month: "long", day: "numeric" });
+  return date.toLocaleDateString(intlLocale(locale), DATE_FORMAT);
 }
 
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -39,19 +42,21 @@ export function formatRelative(iso: string, locale: Locale, now = Date.now()): s
 }
 
 /**
- * A date in the visitor's own format and time zone. The prerendered HTML
- * cannot know either, so it carries the UTC date, and the browser swaps in
- * the local one right after hydrating.
+ * A date in the page's language and the visitor's time zone (detail pages and
+ * the sidebar). The prerendered HTML cannot know the time zone, so it carries
+ * the UTC date, and the browser swaps in the local one right after hydrating.
+ * `format` wraps the date in a sentence ("Updated {date}").
  */
-export function LocalDate({ value }: { value: string }) {
+export function LocalDate({ value, format }: { value: string; format?: (date: string) => string }) {
   const hydrated = useHydrated();
   const { locale } = useI18n();
-  return <time dateTime={value}>{hydrated ? formatLocalDate(value, locale) : formatUtcDate(value)}</time>;
+  const date = hydrated ? formatLocalDate(value, locale) : formatUtcDate(value, locale);
+  return <time dateTime={value}>{format ? format(date) : date}</time>;
 }
 
-/** "3 days ago" after hydration; the UTC date before. */
+/** "3 days ago" after hydration (list rows); the UTC date in the page's language before. */
 export function RelativeDate({ value }: { value: string }) {
   const hydrated = useHydrated();
   const { locale } = useI18n();
-  return <time dateTime={value}>{hydrated ? formatRelative(value, locale) : formatUtcDate(value)}</time>;
+  return <time dateTime={value}>{hydrated ? formatRelative(value, locale) : formatUtcDate(value, locale)}</time>;
 }

@@ -37,6 +37,8 @@ export interface RepoMeta {
   releases: Record<string, ReleaseInfo>;
   /** The most recent release's date. */
   latestRelease?: string;
+  /** The earliest release's date (drafts have none, so they never count). */
+  firstRelease?: string;
   /** The repository takes issues. */
   hasIssues: boolean;
   /** A template repository (not listed, see `lib/listing.ts`). */
@@ -48,7 +50,6 @@ export interface RepoMeta {
 interface ReleaseNode {
   tagName: string;
   publishedAt: string | null;
-  isPrerelease: boolean;
 }
 
 interface ReleaseConnection {
@@ -69,7 +70,7 @@ interface RepositoryNode {
   releases: ReleaseConnection;
 }
 
-const RELEASE_FIELDS = `totalCount pageInfo { hasNextPage endCursor } nodes { tagName publishedAt isPrerelease }`;
+const RELEASE_FIELDS = `totalCount pageInfo { hasNextPage endCursor } nodes { tagName publishedAt }`;
 
 async function graphql<T>(token: string, query: string): Promise<T> {
   const res = await fetch("https://api.github.com/graphql", {
@@ -98,8 +99,9 @@ function addReleases(meta: RepoMeta, nodes: ReleaseNode[]) {
   for (const node of nodes) {
     if (!node.publishedAt) continue;
     const version = node.tagName.replace(/^v(?=\d)/, "");
-    meta.releases[version] ??= { tag: node.tagName, date: node.publishedAt, prerelease: node.isPrerelease };
+    meta.releases[version] ??= { tag: node.tagName, date: node.publishedAt };
     if (!meta.latestRelease || node.publishedAt > meta.latestRelease) meta.latestRelease = node.publishedAt;
+    if (!meta.firstRelease || node.publishedAt < meta.firstRelease) meta.firstRelease = node.publishedAt;
   }
 }
 

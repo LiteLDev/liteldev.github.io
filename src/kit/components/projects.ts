@@ -15,7 +15,7 @@ export const LINKS = {
   tutorials: 'https://levimc.org/tutorials/',
   /** Questions and answers for every project (kit 2.25): a docs build of levimc.org's repository. */
   faq: 'https://levimc.org/faq/',
-  /** LeviMC Mods (it was pkg.levimc.org). */
+  /** The Marketplace (it was pkg.levimc.org). */
   mods: 'https://levimc.org/mods/',
   /** The blog moved into levimc.org (blog.levimc.org no longer resolves). */
   blog: 'https://levimc.org/blog/',
@@ -52,7 +52,7 @@ export interface Project {
   repo: string;
   /** Documentation site, when the project has one. */
   docs?: string;
-  /** Page on LeviMC Mods (levimc.org/mods/<tooth>/), for the official mods and the core projects installed as mods. */
+  /** Page on the Marketplace (levimc.org/mods/<tooth>/), for the official mods and the core projects installed as mods. */
   mod?: string;
   /** The project's logo (square, 128×128): its own where it has one, else one in the kit's style. */
   logo: string;
@@ -113,7 +113,7 @@ export const PROJECTS: readonly Project[] = [
   { id: 'MoreDimensions', name: 'MoreDimensions', group: 'mods', repo: 'https://github.com/LiteLDev/MoreDimensions', mod: modPage('MoreDimensions'), logo: logo('MoreDimensions'), icon: 'compass' },
 ];
 
-/** Where a project leads (its home page): its LeviMC Mods page, else the docs, else the repository. */
+/** Where a project leads (its home page): its Marketplace page, else the docs, else the repository. */
 export function projectHome(p: Project): string {
   return p.mod ?? p.docs ?? p.repo;
 }
@@ -161,7 +161,7 @@ export const SOCIAL: readonly SocialLink[] = [
 
 export const COPYRIGHT_HOLDER = 'LeviMC';
 
-/** levimc.org/mods/ ("LeviMC Mods"): display name and one-line description come from i18n (`modsName`, `modsBlurb`). */
+/** levimc.org/mods/ ("Marketplace"): display name and one-line description come from i18n (`modsName`, `modsBlurb`). */
 export const MODS_SITE: { id: 'mods'; url: string; icon: PixelIconName } = { id: 'mods', url: LINKS.mods, icon: 'chest' };
 
 export interface GlobalNavEntry {
@@ -257,7 +257,7 @@ export function originOf(url: string): string {
 /**
  * For links rendered by a router: the root-relative path of `url` when it belongs to `siteOrigin`
  * (e.g. 'https://levimc.org/about/' on levimc.org → '/about/'), else undefined (an ordinary cross-site link).
- * Two apps share levimc.org (the site, and LeviMC Mods at /mods/): each passes `isAppPath` for its own part.
+ * Two apps share levimc.org (the site, and the Marketplace at /mods/): each passes `isAppPath` for its own part.
  */
 export function sameSitePath(url: string, siteOrigin: string | undefined): string | undefined {
   if (!siteOrigin) return undefined;

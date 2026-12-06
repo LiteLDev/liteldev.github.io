@@ -13,6 +13,7 @@ import {
   installAppsFor,
   installCommand,
   isPrerelease,
+  latestVersionOf,
   ownerAvatar,
   ownerOf,
   ownerUrl,
@@ -50,6 +51,19 @@ test("owners and their avatars", () => {
 
 test("the default selection is the default variant's latest version", () => {
   assert.deepEqual(getDefaultSelection(entry), { variant: "", version: "1.1.0" });
+});
+
+test("the latest version is the newest release, else the newest pre-release", () => {
+  const mod = {
+    ...entry,
+    variants: { "": { versions: ["1.0.0", "1.1.0", "1.2.0-rc.1"] }, beta: { versions: ["0.1.0-alpha", "0.2.0-beta"] } },
+  };
+  assert.equal(latestVersionOf(mod, ""), "1.1.0");
+  assert.equal(latestVersionOf(mod, "beta"), "0.2.0-beta");
+  assert.equal(latestVersionOf(mod, "nope"), undefined);
+  assert.deepEqual(getDefaultSelection(mod), { variant: "", version: "1.1.0" });
+  assert.deepEqual(resolveSelection(mod, "beta", null), { variant: "beta", version: "0.2.0-beta" });
+  assert.deepEqual(resolveSelection(mod, null, "1.2.0-rc.1"), { variant: "", version: "1.2.0-rc.1" });
 });
 
 test("selections fall back to what the mod has", () => {
@@ -125,6 +139,8 @@ test("install commands and pre-releases", () => {
   assert.ok(isPrerelease("1.0.0-rc.1"));
   assert.ok(isPrerelease("0.3.0-mc26.51"));
   assert.ok(!isPrerelease("26.51.7"));
+  // any "-", as every Marketplace client reads it
+  assert.ok(isPrerelease("2.0-beta"));
 });
 
 test("install commands break between the tooth's parts, never inside a version", () => {

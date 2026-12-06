@@ -2,22 +2,12 @@ import { useRef, useState } from "react";
 import { BrandIcon, PixelIcon, useDismissableDetails } from "../kit-ui";
 import { SIDE_BY_ID } from "../data/sides";
 import { useI18n } from "../i18n";
-import { deepLink, getVersionsForVariant, installAppsFor, isPrerelease, type InstallApp, type ModSelection } from "../lib/mods";
-import type { RawModEntry } from "../types";
+import { deepLink, installAppsFor, type InstallApp, type ModSelection } from "../lib/mods";
 import { InstallCommand } from "./install-commands";
 import { Sprite } from "./sprite";
 
 /** The apps' names, as their projects write them. */
 export const APP_NAMES: Record<InstallApp, string> = { lip: "lip", levilauncher: "LeviLauncher" };
-
-/**
- * The version a variant is installed at by default, for the "Latest" mark: its
- * newest release, else (only pre-releases) its newest version.
- */
-export function latestVersionOf(mod: RawModEntry, variant: string): string | undefined {
-  const versions = getVersionsForVariant(mod, variant);
-  return versions.filter((v) => !isPrerelease(v)).at(-1) ?? versions.at(-1);
-}
 
 /**
  * After a deep link was followed, where to get the app: a page cannot tell

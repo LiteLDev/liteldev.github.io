@@ -7,7 +7,7 @@ import { hasFeaturedTag } from "../data/featured-tags";
 import { resolveGameVersions, type LauncherIndex } from "../lib/game-versions";
 import { classifyListings, type Listing } from "../lib/listing";
 import { LEVILAMINA_PATH, sidesIn, splitDependency, targetOf } from "../lib/manifest";
-import { popularityScores } from "../lib/popularity";
+import { popularity } from "../lib/popularity";
 import { rankScores, type RankRow } from "../lib/ranking";
 import { updateUrl, type RepositoryRenames } from "../lib/markdown";
 import { getAllVersions, getDefaultSelection, ownerOf } from "../lib/mods";
@@ -55,14 +55,18 @@ const truncate = (text: string) => {
 
 const DAY = 86_400_000;
 
+/** A catalogue entry before the listing-wide scores are worked out. */
+type UnrankedEntry = Omit<CatalogEntry, "rank" | "popularityRank" | "heat">;
+
 /**
  * A mod as the default order's model sees it (`lib/ranking.ts`): one key per
  * repository (renamed repositories are listed under several ids), and only
- * covariates fixed before anyone could star it. Without GitHub data the age
- * runs from the index's update and the owner is not known.
+ * covariates fixed before anyone could star it. Its age runs from the
+ * repository's creation (not `created`, the first release), without GitHub
+ * data from the index's update; the owner is then not known.
  */
-function rankRow(e: Omit<CatalogEntry, "rank" | "popularity">, repo: RepoMeta | undefined, withOwner: boolean): RankRow {
-  const since = Date.parse(e.created ?? e.updated);
+function rankRow(e: UnrankedEntry, repo: RepoMeta | undefined, withOwner: boolean): RankRow {
+  const since = Date.parse(repo?.createdAt ?? e.updated);
   const covariates: Record<string, number> = {
     icon: e.logo ? 1 : 0,
     license: e.license ? 1 : 0,
@@ -181,7 +185,7 @@ async function build(): Promise<BuildData> {
   );
   const gameVersions = resolveGameVersions(launcher);
 
-  const unranked: Omit<CatalogEntry, "rank" | "popularity">[] = paged.map((id) => {
+  const unranked: UnrankedEntry[] = paged.map((id) => {
     const mod = index.packages[id]!;
     const tags = Array.isArray(mod.info.tags) ? mod.info.tags : [];
     const entries = entriesOf(latest.get(id));
@@ -208,16 +212,17 @@ async function build(): Promise<BuildData> {
       ...(repo?.downloads !== undefined ? { downloads: repo.downloads } : {}),
       ...(repo?.license ? { license: repo.license } : {}),
       updated: repo?.latestRelease ?? mod.updated_at,
-      ...(repo?.createdAt ? { created: repo.createdAt } : {}),
+      // the first release (what "Newest" and the page's "Published" mean), else the repository's creation
+      ...(repo?.firstRelease || repo?.createdAt ? { created: repo.firstRelease ?? repo.createdAt } : {}),
     };
   });
 
-  // The default order and popularity are fitted to the listed mods; the unlisted ones are never sorted.
+  // The default order and popularity are worked out over the listed mods (index.json); the unlisted ones are never sorted.
   const ranked = unranked.filter((e) => status(e.id) === "listed");
   const { scores, model } = rankScores(ranked.map((e) => rankRow(e, meta.get(e.id), metaComplete)));
-  const popularity = popularityScores(ranked.map((e) => ({ key: (meta.get(e.id)?.url ?? e.id).toLowerCase(), stars: e.stars, downloads: e.downloads })));
-  const entries: CatalogEntry[] = ranked.map((e, i) => ({ ...e, popularity: popularity[i]!, rank: scores[i]! }));
-  const unlisted: CatalogEntry[] = unranked.filter((e) => status(e.id) !== "listed").map((e) => ({ ...e, popularity: 0, rank: 0 }));
+  const popular = popularity(ranked);
+  const entries: CatalogEntry[] = ranked.map((e, i) => ({ ...e, popularityRank: popular[i]!.k, heat: popular[i]!.heat, rank: scores[i]! }));
+  const unlisted: CatalogEntry[] = unranked.filter((e) => status(e.id) !== "listed").map((e) => ({ ...e, popularityRank: 0, heat: 0, rank: 0 }));
   const coef = (names: string[], beta: number[]) => ["const", ...names].map((k, j) => `${k} ${beta[j]!.toFixed(2)}`).join(", ");
   console.log(
     `rank: ${model.rows} repositories; stars ~ ${coef(model.starsCovariates, model.stars.beta)} (r ${model.stars.r.toFixed(2)}); ` +

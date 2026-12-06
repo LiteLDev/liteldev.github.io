@@ -133,7 +133,8 @@ interface ProjectRowProps {
 }
 
 /**
- * One result: icon, "Name by owner", description, chips and stats. The name
+ * One result: icon, name and "By owner", description, chips and stats
+ * (downloads · heat · updated, as in every Marketplace client). The name
  * is the link and covers the whole row; the owner link (to the owner on
  * GitHub) and the "+N" chip sit above it. List rows and grid cards are the same markup (see styles.css).
  */
@@ -153,7 +154,7 @@ export function ProjectRow({ entry, eager }: ProjectRowProps) {
           </RouterLink>
         </h3>
         <span className="mods-row-by">
-          {t.by}{" "}
+          {t.by}
           <a href={ownerUrl(entry.owner)} className="mods-row-owner" target="_blank" rel="noopener noreferrer">
             {entry.owner}
           </a>
@@ -174,29 +175,22 @@ export function ProjectRow({ entry, eager }: ProjectRowProps) {
             <span className="kit-sr-only">{t.downloadsExact(formatNumber(entry.downloads!, locale))}</span>
           </span>
         ) : null}
-        {entry.stars > 0 ? (
-          <span className="mods-stat mods-stat-stars">
-            <Sprite name="diamond" />
-            <span aria-hidden="true">{formatCompact(entry.stars, locale)}</span>
-            <span className="kit-sr-only">{t.starsExact(formatNumber(entry.stars, locale))}</span>
+        {entry.heat > 0 ? (
+          <span className="mods-stat mods-stat-heat">
+            <Sprite name="torch" />
+            <span aria-hidden="true">{formatCompact(entry.heat, locale)}</span>
+            <span className="kit-sr-only">{t.heatValue(formatNumber(entry.heat, locale))}</span>
           </span>
         ) : null}
         <span className="mods-stat mods-stat-updated">
           <Sprite name="clock" />
           <RelativeDate value={entry.updated} />
         </span>
-        {(entry.requiredBy ?? 0) >= 2 ? (
-          <span className="mods-stat mods-stat-required">
-            <Sprite name="bookQuill" />
-            {t.requiredBy(entry.requiredBy ?? 0)}
-          </span>
-        ) : null}
         <span className="mc-tooltip kit-tooltip mods-row-stats-tip" aria-hidden="true">
           <span className="mc-tooltip-title">{entry.name}</span>
           {(entry.downloads ?? 0) > 0 ? <span className="mc-tooltip-lore">{t.downloadsExact(formatNumber(entry.downloads!, locale))}</span> : null}
-          {entry.stars > 0 ? <span className="mc-tooltip-lore">{t.starsExact(formatNumber(entry.stars, locale))}</span> : null}
+          {entry.heat > 0 ? <span className="mc-tooltip-lore">{t.heatValue(formatNumber(entry.heat, locale))}</span> : null}
           <span className="mc-tooltip-lore">{t.updatedExact(formatUtcDate(entry.updated, locale))}</span>
-          {(entry.requiredBy ?? 0) > 0 ? <span className="mc-tooltip-lore">{t.requiredBy(entry.requiredBy ?? 0)}</span> : null}
         </span>
       </div>
     </article>

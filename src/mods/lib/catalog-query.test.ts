@@ -11,6 +11,7 @@ import {
   serializeQuery,
   type QueryState,
 } from "./catalog-query.ts";
+import { popularity } from "./popularity.ts";
 import { searchCatalog } from "./search.ts";
 
 const entry = (id: string, over: Partial<CatalogEntry> = {}): CatalogEntry => ({
@@ -24,15 +25,22 @@ const entry = (id: string, over: Partial<CatalogEntry> = {}): CatalogEntry => ({
   gameVersions: [],
   deps: {},
   stars: 0,
-  popularity: 0,
+  popularityRank: 0,
+  heat: 0,
   rank: 0,
   updated: "2026-01-01T00:00:00Z",
   ...over,
 });
 
+/** Entries with their popularity worked out over them, as the build does over the listing. */
+const scored = (entries: CatalogEntry[]): CatalogEntry[] => {
+  const p = popularity(entries);
+  return entries.map((e, i) => ({ ...e, popularityRank: p[i]!.k, heat: p[i]!.heat }));
+};
+
 const LL = "github.com/LiteLDev/LeviLamina";
 
-const CATALOG: CatalogEntry[] = [
+const CATALOG: CatalogEntry[] = scored([
   entry(LL, { stars: 1694, tags: ["library", "platform:levilamina"], side: ["server", "client"], platform: ["android-arm64", "win-x64"], license: "LGPL-3.0", updated: "2026-10-17T00:00:00Z", description: "A mod loader for Minecraft Bedrock" }),
   entry("github.com/LiteLDev/LegacyScriptEngine", { stars: 114, tags: ["library", "lse"], license: "GPL-3.0", deps: { [LL]: "1.*" }, updated: "2026-10-10T00:00:00Z" }),
   entry("github.com/GlacieTeam/Glacie", { stars: 115, tags: ["utility", "platform:endstone"], side: ["server", "client"], platform: ["linux-x64", "win-x64"], license: "MIT" }),
@@ -43,7 +51,7 @@ const CATALOG: CatalogEntry[] = [
   entry("github.com/d/Minimap", { stars: 0, side: ["client"], platform: ["osx-arm64", "win-x64"], tags: ["utility", "client"] }),
   entry("github.com/copper-lamp/BSChat", { stars: 0, tags: ["social"], license: "NOASSERTION" }),
   entry("github.com/e/lualoader", { stars: 1, side: [], platform: [], tags: ["lualoader"] }),
-];
+]);
 
 const OPTIONS = facetOptions(CATALOG);
 const names = (items: CatalogEntry[]) => items.map((e) => e.name);
@@ -120,22 +128,28 @@ test("parse: sorts and pages fall back; the page size is fixed", () => {
   assert.equal(parse("page=x").page, 1);
 });
 
-test("without a search and without ranks, relevance falls back to stars, then the latest update", () => {
+test("without a search and without ranks, relevance falls back to popularity, then the latest update", () => {
   const { items } = run("");
   assert.deepEqual(names(items).slice(0, 3), ["LeviLamina", "Glacie", "LegacyScriptEngine"]);
-  // equal stars: the more recently updated first
+  // equally popular: the more recently updated first
   assert.ok(names(items).indexOf("Bank") < names(items).indexOf("Money"));
   assert.deepEqual(run("sort=relevance").items, items);
 });
 
 test("sorting by popularity, update and creation", () => {
-  // without popularity scores, by stars
-  const stars = run("sort=popularity").matched.map((e) => e.stars);
-  assert.deepEqual(stars, [...stars].sort((x, y) => y - x));
-  // a library downloaded far more than starred comes first
-  const withPopularity = CATALOG.map((e) => (e.name === "PLand" ? { ...e, popularity: 2 } : e.name === "LeviLamina" ? { ...e, popularity: 1 } : e));
-  assert.deepEqual(names(runQuery(withPopularity, parse("sort=popularity"), null).matched).slice(0, 2), ["PLand", "LeviLamina"]);
+  // the popularity rank, lowest first: the heat shown never rises down the list
+  const byPopularity = run("sort=popularity").matched;
+  const heat = byPopularity.map((e) => e.heat);
+  assert.deepEqual(heat, [...heat].sort((x, y) => y - x));
+  assert.deepEqual(names(byPopularity).slice(0, 3), ["LeviLamina", "Glacie", "LegacyScriptEngine"]);
+  // equal ranks: the more recently updated first, then the id
+  const tied = CATALOG.map((e) => (e.name === "PLand" || e.name === "LeviLamina" ? { ...e, popularityRank: 0 } : { ...e, popularityRank: 5 }));
+  assert.deepEqual(names(runQuery(tied, parse("sort=popularity"), null).matched).slice(0, 2), ["LeviLamina", "PLand"]);
+  const sameDay = tied.map((e) => ({ ...e, updated: "2026-01-01T00:00:00Z" }));
+  assert.deepEqual(names(runQuery(sameDay, parse("sort=popularity"), null).matched).slice(0, 2), ["PLand", "LeviLamina"]);
   assert.equal(run("sort=updated").matched[0]?.name, "LeviLamina");
+  // equally recent: the more popular first
+  assert.deepEqual(names(run("sort=updated").matched).slice(1, 5), ["LegacyScriptEngine", "Bank", "Glacie", "PLand"]);
   assert.deepEqual(names(run("sort=newest").matched).slice(0, 2), ["Bank", "Money"]);
 });
 
@@ -249,7 +263,7 @@ test("search: featured labels in every language and normalised tags; hidden tags
 });
 
 test("pages are clamped to the last one", () => {
-  const many = Array.from({ length: 45 }, (_, i) => entry(`github.com/x/p${i}`, { stars: 100 - i }));
+  const many = scored(Array.from({ length: 45 }, (_, i) => entry(`github.com/x/p${i}`, { stars: 100 - i })));
   const state = (q: string): QueryState => parseQuery(new URLSearchParams(q));
   assert.equal(runQuery(many, state(""), null).items.length, 20);
   assert.equal(runQuery(many, state(""), null).pageCount, 3);

@@ -9,7 +9,7 @@
 //   chrome  the LeviMC bar, footer, theme and language on levimc.org's pages            src/kit/scripts/smoke.mjs --app
 //   docs    the same, and the docs' navigation, search, tabs and copy buttons, on every docs site
 //                                                                                       src/kit/scripts/smoke.mjs
-//   mods    LeviMC Mods, served by its own preview (.build/mods/)                       scripts/mods/smoke.mjs
+//   mods    the Marketplace, served by its own preview (.build/mods/)                       scripts/mods/smoke.mjs
 //   prefs   theme and language shared between levimc.org and a docs site, under the browser's cookie rules
 //                                                                                       src/kit/tests/cross-site.e2e.mjs
 //

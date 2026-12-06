@@ -1,9 +1,11 @@
-# LeviMC Mods
+# Marketplace
 
-LeviMC Mods (LeviMC 模组) is the catalogue of LeviLamina mods and plugins for
-Minecraft Bedrock, served at <https://levimc.org/mods/> (it was pkg.levimc.org). Every
-mod in it can be installed with [lip](https://github.com/LiteLDev/lip), and LeviLauncher
-browses the same catalogue.
+The Marketplace (资源市场 / 資源市場; it was LeviMC Mods, and pkg.levimc.org before that) is the catalogue of
+resources for Minecraft Bedrock — LeviLamina mods and plugins, script engines and their plugins — served at
+<https://levimc.org/mods/>. Every resource in it can be installed with [lip](https://github.com/LiteLDev/lip), and
+lip, LeviLauncher and LeviLauncher-Android browse the same catalogue. All four follow one set of rules — the words
+(a "resource", 资源 / 資源, never a "project"; "By {name}" / "作者：{name}"), the sorts, the popularity value, the
+pre-release rule, and how rows show numbers and dates — see [Popularity](#popularity-and-what-rows-show).
 
 It is a static site built from the mods' own repositories — the ones
 [`content/mods/repos.txt`](../../content/mods/repos.txt) names, see [Registry](#registry) — with the LeviMC web
@@ -25,10 +27,12 @@ It is one part of levimc.org's one package and one build (the [root README](../.
   one wins), one per site language (`src/mods/lib/readme-language.ts`). Tabs: Description, Gallery (`?tab=gallery`, when the mod has one, see
   [Galleries](#galleries)), Versions (`?tab=versions`), Dependencies
   (`?tab=dependencies`). The sidebar shows the sides, platforms and LeviLamina range of the selection, the
-  license's family and SPDX id, the links (the selection's release among them), the author (the repository owner,
-  with "More by …" setting `?author=`) and the tags.
+  license's family and SPDX id, when it was first published (`created`, see [JSON](#json)) and last updated, the
+  links (the selection's release among them), the author (the repository owner, with "More by …" setting
+  `?author=`) and the tags.
 - **Installing**: a mod page has one selection, the variant and version in its URL (`?variant=&version=`; the bare
-  page is the default variant's latest version), and each thing is in one place. The variant (a mod with several) is
+  page is the default variant's latest version: its newest release, else — only pre-releases — its newest version, the
+  same one marked "Latest"), and each thing is in one place. The variant (a mod with several) is
   picked with the one menu button beside the mod's name
   (it names the selected variant; the list opens from it, however many there are); the version in the Versions tab and nowhere else, by a click
   anywhere on its row, which stays in the tab (the version itself is a link, its permalink; the selected row is highlighted and checked,
@@ -104,7 +108,10 @@ default order (a query string does not reach the host, so filtering is left to t
 - `license`: the SPDX id GitHub reports (`NOASSERTION` when it cannot tell); absent without one.
 - `requiredBy`: how many listed mods' latest versions depend on it.
 - `downloads`: how many times the files of its GitHub releases were downloaded, over every release; absent when
-  no release has a file or the build had no GitHub data.
+  no release has a file or the build had no GitHub data. With `stars`, what a reader works the popularity out from
+  (see [Popularity](#popularity-and-what-rows-show); over every mod of this file).
+- `created`: the first GitHub release's date (drafts never count), else the repository's creation: what "Newest"
+  sorts by, and the mod page's "Published".
 
 `/api/v4/mods/<id>/index.json` is the mod page, every version included:
 
@@ -123,7 +130,8 @@ default order (a query string does not reach the host, so filtering is left to t
 - `latest`: what the page shows by default: the default variant (see [Data](#data)), its latest version, the `lip install` command for it
   and its `deeplinks` (`lip://install/…` and `levilauncher://install/…`, see Deep links above). Each version's
   `deeplinks` has the two for each of its `variants`, under the same names.
-- `versions`: newest first. `manifestUrl` is the version's `lip.toml`, or its `tooth.json` when it has none;
+- `versions`: newest first. `prerelease`: the version has a `-` (a semver pre-release; GitHub's pre-release flag is
+  not asked). `manifestUrl` is the version's `lip.toml`, or its `tooth.json` when it has none;
   `format` is `4` when it is a `lip.toml` (lip v0.40's format 4), left out otherwise (the same as `manifestUrl`
   ending in `/lip.toml`, which launchers read); a variant's entries are lip v0.40's: one per side and platform it installs on, with the entry's `deps`
   (`<id>[#variant]` → range).
@@ -175,7 +183,7 @@ At build time (`src/mods/server/catalog.ts`) the registry is enriched with:
 | the latest version's package file | tags (shown as published; see [Tags](#tags)), sides and platforms (any entry's), dependencies, the default variant (among those with a `server` entry, else a `client` one: for a `lip.toml` version the default `""`, then `client`, then the others by name; for a `tooth.json` version `client`, then `""`, then the others — rule A2, which LeviLauncher and LeviLauncher-Android use for the client) | — |
 | every version's package file | "Required by", Game Version (every version's dependency ranges, followed to LeviLamina and its `bds` version), each version's sides, platforms and LeviLamina range | — |
 | GitHub GraphQL (`GITHUB_TOKEN`) | where renamed repositories live, stars, release dates, creation date, license (SPDX id; `src/mods/data/licenses.ts` overrides the few GitHub cannot tell), organization owner | links keep the id's path, no stars, dates are when the build first saw a version, no "Newest" sort and no License filter |
-| GitHub REST releases (`GITHUB_TOKEN`; one request per repository, as GraphQL refuses release files for a batch) | downloads: release files' download counts, over every release | no downloads (popularity is stars alone) |
+| GitHub REST releases (`GITHUB_TOKEN`; one request per repository, as GraphQL refuses release files for a batch) | downloads: release files' download counts, over every release | no downloads (they count as 0 in the popularity) |
 | `docs/showcase/showcase.json` at the tag of the version a mod's page shows (its default variant's latest version) | the Gallery tab (`src/mods/server/showcase.ts`) | no Gallery tab |
 | each mod's logo (`info.logo`, a `tooth.json`'s `avatar_url`; `https://` only) | the icon in rows and on pages, downloaded once and scaled with [sharp](https://sharp.pixelplumbing.com) (a devDependency) to 96/144/288 px WebP under `/mods/icons/` (`src/mods/server/icons.ts`), served with `srcset` | no logo, or one that does not load: a drawn one (see [Drawn logos](#drawn-logos)); one sharp cannot read: the original file |
 
@@ -238,19 +246,37 @@ variant's latest version), never the default branch, so it changes with the next
 **Default order** (relevance without a search, `src/mods/lib/ranking.ts`), fitted
 over the whole catalogue at every build, one row per repository:
 negative-binomial GLMs give the stars and dependents a mod like it would get
-(stars: covariates fixed before anyone could star it, chosen by BIC — age,
+(stars: covariates fixed before anyone could star it, chosen by BIC — age (from the repository's creation),
 owner, logo, license, a featured tag, sides; dependents: age
 only); a Poisson–Gamma model gives the posterior E[ln θ] of its quality from
 its actual stars and dependents against those; and each game version it is
 behind the newest costs ln q, q being how often the catalogue's mods keep
 supporting the next version. The build log prints the fitted model.
 
-**Popularity** (the Popularity sort, `src/mods/lib/popularity.ts`): how widely a mod
-is used, from its release downloads (installs: lip and the launchers download
-release files) and its stars, each as ln(1 + n) standardised over the catalogue
-(one row per repository), averaged. A mod whose releases have no files has
-unknown downloads, not none: its stars stand for both. Rows show both counts
-(each only when above zero), as does the tooltip.
+### Popularity, and what rows show
+
+**Popularity** (the Popularity sort and the heat value, `src/mods/lib/popularity.ts`) is lip's rule, the same in
+every Marketplace client, worked out over the whole listing (`index.json`, never a search's or filter's result),
+N mods: `aboveS` and `aboveD` are how many mods have more stars and more release downloads (unknown downloads
+count as 0), `k = max(aboveS, aboveD)`, and the percentile `p = k / N` (lower is more popular). The **heat** rows
+show is `round(sqrt((S[k] + 1) × (D[k] + 1))) − 1`, S and D being every mod's stars and downloads from most to
+least. [`src/mods/lib/testdata/heat.json`](lib/testdata/heat.json) is the fixture the other clients check
+themselves against.
+
+The sorts (no ascending toggle; the last tie-break is the lower-case id):
+
+| Sort | Order |
+| ---- | ----- |
+| Relevance | the search score, else the default order below; then as Popularity |
+| Popularity | `p` ascending, then the latest update |
+| Updated | the latest update, then `p` |
+| Newest | `created` (the first release, else the repository's creation), then `p` |
+
+A row's stats, as on the mod page's header: downloads · heat (a torch) · updated, a zero or unknown count left out;
+stars and "Required by" are not shown (the dependents are in the Dependencies tab). Rows give numbers in the
+language's compact form (`Intl.NumberFormat` `notation: "compact"`, one decimal at most: 1.7K, 1.7万, 1.7萬) and
+the update relative ("3 days ago"), the tooltip both exactly; the mod page gives full numbers and dates
+("Mar 5, 2026", "2026年3月5日").
 
 ### Tags
 

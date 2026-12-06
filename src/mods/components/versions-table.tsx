@@ -2,10 +2,9 @@ import { useState } from "react";
 import { PixelIcon, Pagination } from "../kit-ui";
 import { SIDE_BY_ID } from "../data/sides";
 import { useI18n } from "../i18n";
-import { buildModUrl, getVersionsForVariant, isPrerelease, type ModSelection } from "../lib/mods";
+import { buildModUrl, getVersionsForVariant, isPrerelease, latestVersionOf, type ModSelection } from "../lib/mods";
 import type { RawModEntry, ReleaseInfo, VersionTarget } from "../types";
-import { latestVersionOf } from "./install-actions";
-import { RelativeDate } from "./local-date";
+import { LocalDate } from "./local-date";
 import { RouterLink } from "./router-link";
 import { MaskIcon, Sprite } from "./sprite";
 
@@ -102,7 +101,7 @@ export function VersionsTable({ modId, mod, selection, releases, targets, onSele
           </thead>
           <tbody>
             {shown.map((version) => {
-              const pre = releases[version]?.prerelease ?? isPrerelease(version);
+              const pre = isPrerelease(version);
               const isCurrent = version === selection.version;
               const target = targetsOf[version];
               const range = target?.leviLamina;
@@ -147,7 +146,7 @@ export function VersionsTable({ modId, mod, selection, releases, targets, onSele
                   </td>
                   {hasRanges ? <td className="mods-vt-range">{range ? <code>{range}</code> : null}</td> : null}
                   {hasDates ? (
-                    <td className="mods-vt-date">{releases[version] ? <RelativeDate value={releases[version]!.date} /> : null}</td>
+                    <td className="mods-vt-date">{releases[version] ? <LocalDate value={releases[version]!.date} /> : null}</td>
                   ) : null}
                   <td className="mods-vt-check">{isCurrent ? <PixelIcon name="check" title={t.selected} /> : null}</td>
                 </tr>

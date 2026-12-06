@@ -6,7 +6,7 @@ import { LOCALES } from "../locales";
 import { BASE } from "../base-path";
 
 /**
- * The 404 of LeviMC Mods: the card every LeviMC 404 shares (levimc.org, the docs) — the spinning compass, the
+ * The 404 of the Marketplace: the card every LeviMC 404 shares (levimc.org, the docs) — the spinning compass, the
  * red "Error 404" label, the title, a line of text and two actions: back to the listing, and levimc.org.
  */
 export function NotFoundPage() {

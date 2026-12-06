@@ -13,7 +13,7 @@ export interface SideDef {
 /** Server first, as the JSON lists sides. */
 export const SIDES: readonly SideDef[] = [
   { id: "server", label: { en: "Server", "zh-CN": "服务端", "zh-Hant": "伺服器端" }, icon: "menu" },
-  { id: "client", label: { en: "Client", "zh-CN": "客户端", "zh-Hant": "用戶端" }, icon: "monitor" },
+  { id: "client", label: { en: "Client", "zh-CN": "客户端", "zh-Hant": "使用者端" }, icon: "monitor" },
 ];
 
 export const SIDE_BY_ID = new Map(SIDES.map((s) => [s.id, s]));
