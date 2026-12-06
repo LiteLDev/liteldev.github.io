@@ -1,7 +1,7 @@
 import { BASE } from "../base-path.ts";
 import { stripLocale } from "../locales.ts";
 import type { EntryJson, ModJson, RawModEntry, VersionJson } from "../types";
-import { labelReadmes, type Readme } from "./readme-language.ts";
+import { labelReadmes, README_FILES, type Readme } from "./readme-language.ts";
 
 // ---------------------------------------------------------------------------
 // Data fetching
@@ -186,13 +186,10 @@ async function fetchReadme(repository: string, version: string, file: string): P
   }
 }
 
-/**
- * A version's README in each of its languages (`files`: the README files the
- * repository has, see `readmeFiles`); empty when it has none.
- */
-export async function fetchReadmes(repository: string, version: string, files: readonly string[]): Promise<Readme[]> {
-  const texts = await Promise.all(files.map((file) => fetchReadme(repository, version, file)));
-  return labelReadmes(files.flatMap((file, i) => (texts[i] === null ? [] : [{ file, text: texts[i]! }])));
+/** A version's README in each of its languages (the `README_FILES` its tag has); empty when it has none. */
+export async function fetchReadmes(repository: string, version: string): Promise<Readme[]> {
+  const texts = await Promise.all(README_FILES.map((file) => fetchReadme(repository, version, file)));
+  return labelReadmes(README_FILES.flatMap((file, i) => (texts[i] === null ? [] : [{ file, text: texts[i]! }])));
 }
 
 /** Variants in display order, the default (`""`) variant first. */

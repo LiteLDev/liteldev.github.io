@@ -42,7 +42,7 @@ function foldPageData(data: ModPageData) {
  */
 export function ModPage({ data: raw }: { data: ModPageData }) {
   const { view: data, fold } = useMemo(() => foldPageData(raw), [raw]);
-  const { id: modId, mod, repository, prerendered, readmeFiles } = data;
+  const { id: modId, mod, repository, prerendered } = data;
   const [searchParams] = useSearchParams();
   const hydrated = useHydrated();
   const requestedVersion = searchParams.get("version");
@@ -60,7 +60,7 @@ export function ModPage({ data: raw }: { data: ModPageData }) {
 
     let cancelled = false;
     const [variant, version] = [selection.variant, selection.version];
-    Promise.all([fetchManifest(modId, version), fetchReadmes(repository, version, readmeFiles)]).then(([manifest, readmes]) => {
+    Promise.all([fetchManifest(modId, version), fetchReadmes(repository, version)]).then(([manifest, readmes]) => {
       if (cancelled) return;
       setFetched({
         key: selectionKey({ variant, version }),
@@ -72,7 +72,7 @@ export function ModPage({ data: raw }: { data: ModPageData }) {
     return () => {
       cancelled = true;
     };
-  }, [modId, repository, readmeFiles, isPrerendered, selection.variant, selection.version, fold]);
+  }, [modId, repository, isPrerendered, selection.variant, selection.version, fold]);
 
   let details: Partial<ModDetails> = {};
   if (isPrerendered) details = prerendered;

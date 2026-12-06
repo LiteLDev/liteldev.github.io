@@ -1,10 +1,9 @@
-// A mod's README in several languages: `README.md` plus `README.<lang>.md`
-// files next to it (`README.en.md`, `README.zh.md`, `README.zh-Hans.md`,
-// `README.zh-Hant.md`, and the other spellings repositories use:
-// `README_zh-CN.md`, `README.CN.md` …). Each file's language comes from its
-// name; `README.md` and `README.zh.md` say less, so their text decides (Chinese
-// or not, Simplified or Traditional). The page shows the one in the visitor's
-// language.
+// A mod's README in the site's languages: `README.md` (usually English) plus
+// `README.zh-Hans.md` and `README.zh-Hant.md` next to it, and `README.zh.md`
+// (what LeviLamina and many mods have) when neither Chinese one says more. Only
+// these names are read, at the version's tag. `README.md` and `README.zh.md` say
+// less than their names, so their text decides (Chinese or not, Simplified or
+// Traditional). The page shows the one in the visitor's language.
 import type { Locale } from "../locales";
 
 /** A README file of a version. `lang`: `en`, `zh-Hans`, `zh-Hant`, another BCP-47 tag, or `null` (unknown). */
@@ -14,20 +13,10 @@ export interface Readme {
   text: string;
 }
 
-/** The files tried when the build could not list the repository's files. */
-export const DEFAULT_README_FILES = ["README.md", "README.en.md", "README.zh.md", "README.zh-Hans.md", "README.zh-Hant.md"];
+/** The README files read, in order: a file whose language an earlier one already has is left out (see `labelReadmes`). */
+export const README_FILES = ["README.md", "README.zh-Hans.md", "README.zh-Hant.md", "README.zh.md"];
 
 const README_FILE = /^readme(?:[._-]([a-z]{2,3}(?:[-_][a-z0-9]{2,8})*))?\.md$/i;
-
-/**
- * The README files among a repository's top-level file names, `README.md`
- * first (`["README.md"]` when there is none: what the site always tried).
- */
-export function readmeFiles(names: readonly string[]): string[] {
-  const files = names.filter((n) => README_FILE.test(n));
-  files.sort((a, b) => Number(!!README_FILE.exec(a)?.[1]) - Number(!!README_FILE.exec(b)?.[1]));
-  return files.length ? files : ["README.md"];
-}
 
 /** Suffixes that are not language tags but name one (`README.CN.md`). */
 const SUFFIX_ALIASES: Record<string, string> = { cn: "zh-Hans", chs: "zh-Hans", cht: "zh-Hant" };

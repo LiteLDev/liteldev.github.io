@@ -1,19 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chineseScript, isChinese, labelReadmes, languageOfFileName, pickReadme, readmeFiles, readmeLabel } from "./readme-language.ts";
+import { chineseScript, isChinese, labelReadmes, languageOfFileName, pickReadme, readmeLabel } from "./readme-language.ts";
 
 const EN = "# Land\n\nA land plugin for LeviLamina servers. Claim an area, share it with friends, protect it from griefers.";
 const HANS = "# 领地\n\n这是一个适用于 LeviLamina 服务器的领地插件。圈出一块区域，与朋友共享，防止它被破坏。";
 const HANT = "# 領地\n\n這是一個適用於 LeviLamina 伺服器的領地外掛。圈出一塊區域，與朋友共享，防止它被破壞。";
-
-test("README files among a repository's files, README.md first", () => {
-  assert.deepEqual(readmeFiles(["src", "README.zh.md", "LICENSE", "README.md", "readme_en.md", "README.md.bak"]), [
-    "README.md",
-    "README.zh.md",
-    "readme_en.md",
-  ]);
-  assert.deepEqual(readmeFiles(["src", "LICENSE"]), ["README.md"]);
-});
 
 test("a file name's language", () => {
   assert.equal(languageOfFileName("README.md"), null);

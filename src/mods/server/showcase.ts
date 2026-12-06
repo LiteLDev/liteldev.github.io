@@ -1,8 +1,7 @@
-// A mod's gallery: `docs/showcase/showcase.json` on its repository's default
-// branch, and the files it lists. The build copies the files into the site
+// A mod's gallery: `docs/showcase/showcase.json` at the tag of the version its
+// page shows (like its README), and the files it lists. The build copies the files into the site
 // (`/mods/showcase/<owner>/<repo>/<file>`), so videos and SVGs are served with
 // the right types and the gallery never depends on another host at view time.
-// The gallery is not tied to a version: it shows the mod as it is today.
 //
 // The manifest is third-party input: anything that does not match the shape
 // below, is too large, is not the file type it claims, or is an SVG that could
@@ -97,20 +96,20 @@ export function showcaseFiles(): ReadonlyMap<string, { body: Uint8Array; type: s
   return files;
 }
 
-/** A mod's gallery (empty when it has none, or none of it is usable). Loaded once per repository. */
-export function loadShowcase(repository: string): Promise<ShowcaseItem[]> {
+/** A mod's gallery at a version's tag (empty when it has none, or none of it is usable). Loaded once per repository. */
+export function loadShowcase(repository: string, version: string): Promise<ShowcaseItem[]> {
   let gallery = galleries.get(repository);
   if (!gallery) {
-    gallery = load(repository);
+    gallery = load(repository, version);
     galleries.set(repository, gallery);
   }
   return gallery;
 }
 
-async function load(repository: string): Promise<ShowcaseItem[]> {
+async function load(repository: string, version: string): Promise<ShowcaseItem[]> {
   const repo = GITHUB_REPO.exec(repository)?.[1];
   if (!repo) return [];
-  const raw = `https://raw.githubusercontent.com/${repo}/HEAD/docs/showcase/`;
+  const raw = `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(`v${version}`)}/docs/showcase/`;
   const manifest = await fetchBytes(`${raw}showcase.json`, 256 * 1024);
   if (!manifest) return [];
 
