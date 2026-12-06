@@ -107,6 +107,7 @@ LiteLDev/MoreDimensions
 LL-LSE-Lab/MelonRind
 loitietu/LOICollectionA
 Long-Zixuan/Enchanted-Golden-Apple-Crafting-LeviLamina
+Long-Zixuan/Twilightforest-LeviLamina
 LordBombardir/LLPlaceholderApi
 LordBombardir/LLPowerRanks
 LordBombardir/LLRconServer
