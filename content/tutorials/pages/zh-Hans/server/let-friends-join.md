@@ -19,7 +19,7 @@
 
 所以在默认配置下，规则很简单：**开放 19132 端口，TCP 和 UDP 都要开。** 配置项 `transport` 表示服务器使用的传输方式。第 5、6 步里的 `server-udp-ports` 和 LeviLamina 的 NetherNet 补丁只在它为 `nethernet` 时才有意义；使用 RakNet 时，服务器只用 `server-port`。
 
-修改 `server.properties` 前请先停止服务器，然后用文本编辑器修改，或在 `lip` 的「游戏配置」页面上修改。
+修改 `server.properties` 前请先停止服务器，然后用文本编辑器修改，或在 `lip` 的「配置」页面上修改。
 
 ## 1. 找到服务器的地址
 
@@ -65,7 +65,7 @@ New-NetFirewallRule -DisplayName "Minecraft server (TCP)" -Direction Inbound -Pr
 在同一个网络里，服务器也可能出现在**好友**页的局域网游戏中。
 
 ::: tip 白名单
-如果 `server.properties` 里的 `allow-list` 为 `true`，只有白名单上的玩家能加入。用服务器命令 `allowlist add <玩家名>` 添加朋友，或者在 `lip` 的「游戏配置」页面的**白名单**标签页里添加。
+如果 `server.properties` 里的 `allow-list` 为 `true`，只有白名单上的玩家能加入。用服务器命令 `allowlist add <玩家名>` 添加朋友，或者在 `lip` 的「配置」页面的**白名单**一节里添加。
 :::
 
 ## 4. 通过互联网加入：有公网 IP 的路由器
@@ -134,6 +134,6 @@ server-udp-ports=203.0.113.4:11451:11451
 ## 下一步
 
 - 给玩家们添点乐子：[给服务器安装模组](install-mods.md)。
-- 修改服务器名称、游戏模式、白名单和权限：[游戏配置](https://levimc.org/zh-Hans/lip/interface/game_config.html)。
+- 修改服务器名称、游戏模式、白名单和权限：[配置](https://levimc.org/zh-Hans/lip/interface/config.html)。
 - 不开终端也让服务器运行：[用命令行开服](command-line.md#_4-不开终端也让它运行)。
 - LeviLamina 的错误码：[问题排除](https://levimc.org/zh-Hans/faq/server/levilamina/errors/)。

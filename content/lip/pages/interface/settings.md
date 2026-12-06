@@ -65,7 +65,7 @@ This row has one of three values:
 
 | Value | Means |
 | --- | --- |
-| **Not set** | lip connects to GitHub directly. Each time the interface starts, lip checks in the background whether GitHub responds, and asks you what to do if it does not; see [When GitHub cannot be reached](home.md#when-github-cannot-be-reached). |
+| **Not set** | lip connects to GitHub directly. Each time the interface starts, lip checks in the background whether GitHub responds, and asks you what to do if it does not; see [When GitHub cannot be reached](workspace.md#when-github-cannot-be-reached). |
 | **Direct** | lip connects to GitHub directly without checking or asking. |
 | A URL | lip sends its GitHub requests through this proxy. If a request fails through the proxy, lip retries it directly with GitHub. |
 

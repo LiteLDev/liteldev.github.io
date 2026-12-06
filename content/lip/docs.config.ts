@@ -16,13 +16,11 @@ interface Labels {
   usingInterface: string;
   tour: string;
   // The pages of the interface, named as the interface names them (src/Lip.Cli/Tui/Pages/*/*Text.cs, Title).
-  home: string;
+  workspace: string;
   server: string;
   mods: string;
   getMods: string;
-  gameConfig: string;
-  modConfig: string;
-  workspaces: string;
+  config: string;
   tools: string;
   settings: string;
   usingCommands: string;
@@ -54,13 +52,11 @@ const LABELS: Record<Locale, Labels> = {
     guide: 'Guides',
     usingInterface: 'Using the interface',
     tour: 'A tour of the interface',
-    home: 'Home',
+    workspace: 'Workspace',
     server: 'Server',
     mods: 'Mods',
     getMods: 'Marketplace',
-    gameConfig: 'Game Config',
-    modConfig: 'Mod Config',
-    workspaces: 'Workspaces',
+    config: 'Config',
     tools: 'Develop Tools',
     settings: 'Settings',
     usingCommands: 'Using the commands',
@@ -88,13 +84,11 @@ const LABELS: Record<Locale, Labels> = {
     guide: '指南',
     usingInterface: '使用界面',
     tour: '界面导览',
-    home: '主页',
+    workspace: '工作区',
     server: '服务器',
     mods: '模组',
     getMods: '市场',
-    gameConfig: '游戏配置',
-    modConfig: '模组配置',
-    workspaces: '工作区',
+    config: '配置',
     tools: '开发工具',
     settings: '设置',
     usingCommands: '使用命令',
@@ -124,13 +118,11 @@ const LABELS: Record<Locale, Labels> = {
     guide: '指南',
     usingInterface: '使用介面',
     tour: '介面導覽',
-    home: '首頁',
+    workspace: '工作區',
     server: '伺服器',
     mods: '模組',
     getMods: '市集',
-    gameConfig: '遊戲設定',
-    modConfig: '模組設定',
-    workspaces: '工作區',
+    config: '組態',
     tools: '開發工具',
     settings: '設定',
     usingCommands: '使用命令',
@@ -173,13 +165,11 @@ const nav = (p: string, t: Labels): NavEntry[] => [
         text: t.usingInterface,
         items: [
           { text: t.tour, link: `${p}interface/tour` },
-          { text: t.home, link: `${p}interface/home` },
+          { text: t.workspace, link: `${p}interface/workspace` },
           { text: t.server, link: `${p}interface/server` },
           { text: t.mods, link: `${p}interface/mods` },
           { text: t.getMods, link: `${p}interface/get_mods` },
-          { text: t.gameConfig, link: `${p}interface/game_config` },
-          { text: t.modConfig, link: `${p}interface/mod_config` },
-          { text: t.workspaces, link: `${p}interface/workspaces` },
+          { text: t.config, link: `${p}interface/config` },
           { text: t.tools, link: `${p}interface/tools` },
           { text: t.settings, link: `${p}interface/settings` },
         ],

@@ -12,9 +12,9 @@ Open a terminal in your server folder (or in an empty folder where you want to c
 lip
 ```
 
-lip takes over the terminal window and opens the Home page. The folder you started it in becomes the **workspace**—the folder that every page operates on. You can switch to another folder later using the [workspace picker](./workspaces.md).
+lip takes over the terminal window and opens the Workspace page. The folder you started it in becomes the **workspace**—the folder that every page operates on. You can add other folders and switch between them later on the [Workspace](./workspace.md) page.
 
-![The Home page of lip in an empty folder. The step "Set up the server" is highlighted, and the bottom line lists the keys that work.](/screenshots/en/home-01-empty.svg)
+![The Workspace page of lip in an empty folder. The folder is the selected workspace, its details say that no server is installed, and the bottom line lists the keys that work.](/screenshots/en/workspace-01-empty.svg)
 
 You navigate entirely with the keyboard. The mouse does nothing.
 
@@ -24,17 +24,17 @@ Running `lip` followed by a word, such as `lip install`, runs a single command a
 
 ## What is on the screen
 
-![The Home page of a server that runs, with numbers on its five parts: the top line, the server state, the sidebar, the page and the bottom line.](/screenshots/en/tour-01-layout.svg)
+![The Workspace page of a server that runs, with numbers on its five parts: the top line, the server state, the sidebar, the page and the bottom line.](/screenshots/en/tour-01-layout.svg)
 
-1. **The top line** shows the lip version and the current workspace. You can move the focus to the workspace and press `Enter` to open the [workspace picker](./workspaces.md), where you can choose another one.
+1. **The top line** shows the lip version and the current workspace. To choose another workspace, go to the [Workspace](./workspace.md) page.
 2. The right end of the top line shows whether the workspace's server is running. When the server is stopped, nothing appears here.
-3. **The sidebar** lists the eight pages: [Home](./home.md), [Server](./server.md), [Mods](./mods.md), [Marketplace](./get_mods.md), [Game Config](./game_config.md), [Mod Config](./mod_config.md), [Develop Tools](./tools.md), and [Settings](./settings.md). A green `●` next to Server means the server is running.
+3. **The sidebar** lists the seven pages: [Workspace](./workspace.md), [Server](./server.md), [Mods](./mods.md), [Marketplace](./get_mods.md), [Config](./config.md), [Develop Tools](./tools.md), and [Settings](./settings.md). A green `●` next to Server means the server is running.
 4. **The page** is the large main box, with its name shown in the frame.
 5. **The bottom line** lists the keys that work right now and what each one does. It updates whenever you move around the interface. When in doubt, check this line.
 
 ## Where the focus is
 
-At any moment, either the sidebar, the page, or the workspace in the top line receives your keystrokes. That part has the **focus**. When lip starts, the focus is in the Home page.
+At any moment, either the sidebar or the page receives your keystrokes. That part has the **focus**. When lip starts, the focus is in the Workspace page.
 
 Press `Esc` to move the focus from the page to the sidebar. From there, press `↑` and `↓` to move through the pages; each page appears immediately as you highlight it.
 
@@ -43,7 +43,7 @@ Press `Esc` to move the focus from the page to the sidebar. From there, press `�
 1. While the sidebar has the focus, the entry for the current page is bright.
 2. In the sidebar, pressing `Esc` asks whether you want to quit lip.
 
-Above the first page (Home) is the workspace in the top line. Pressing `↑` on Home—or `↓` on the last page, Settings—highlights the workspace. Pressing `Enter` there opens the [workspace picker](./workspaces.md), and `Esc` returns to the sidebar.
+The list goes round: `↑` on the first page, Workspace, goes to the last one, Settings, and `↓` on Settings goes back to Workspace.
 
 Press `Enter` on a page in the sidebar to move the focus into that page.
 
@@ -62,7 +62,6 @@ Press `Enter` on a page in the sidebar to move the focus into that page.
 | A dialog or a menu | Whatever was underneath it. |
 | An inner part of a page, such as the server input line | The part of the page you entered it from. |
 | A page | The sidebar. |
-| The workspace in the top line | The sidebar. |
 | The sidebar | The prompt asking whether to quit lip. |
 
 Pressing `Esc` several times always brings you back to the sidebar, and pressing it once more asks whether you want to quit. You won't lose any work along the way: if a page has unsaved changes, lip asks before leaving it.
@@ -73,7 +72,7 @@ The same keys do the same thing on every page.
 
 | Key | Does |
 | --- | --- |
-| `↑` `↓` | Move through a list or menu. In the sidebar, switch to the page above or below; moving past the first or last page selects the workspace in the top line. |
+| `↑` `↓` | Move through a list or menu. In the sidebar, switch to the page above or below; past the last page comes the first again, and the other way round. |
 | `←` `→` | Move between the sidebar and the page, or between side-by-side parts and buttons. Change the value of an option shown `‹ like this ›`. |
 | `Enter` | Opens or carries out the highlighted item. On a list row, opens the menu of actions for that row. |
 | `Space` | Checks or unchecks a row in a multi-select list. Toggles an option on or off. |
@@ -239,7 +238,7 @@ Linux and macOS have no drives; the top-level folder is `/`.
 
 The browser looks slightly different depending on what lip asks for.
 
-**A folder**, when you add a folder in the [workspace picker](./workspaces.md#add-a-folder). This is the picture at the top of this section. **Select this folder** chooses the current folder. **New folder…** asks for a name, creates that folder inside the current one, and opens it.
+**A folder**, when you add a folder on the [Workspace](./workspace.md#add-a-folder) page. This is the picture at the top of this section. **Select this folder** chooses the current folder. **New folder…** asks for a name, creates that folder inside the current one, and opens it.
 
 **A file or a folder**, when you install a mod from your disk on the [Mods](./mods.md) page. The list also shows the files you can choose, and a line above the buttons names their file type. `Enter` on a file chooses it; **Select this folder** chooses the current folder.
 
@@ -253,9 +252,9 @@ While the workspace's server is running, lip does not change its mods or game fi
 | --- | --- |
 | Installing, updating and uninstalling mods | Off. |
 | Setting up the server, changing the game or the loader | Off. |
-| `server.properties`, `allowlist.json`, `permissions.json` on the [Game config](./game_config.md) page | Can be read, not saved. |
-| Mod configuration files on the [Mod config](./mod_config.md) page | Can be changed and saved. |
-| Everything else: the Marketplace, Develop Tools, Settings, the workspace picker | Works as usual. |
+| `server.properties`, `allowlist.json`, `permissions.json` on the [Config](./config.md) page | Can be read, not saved. |
+| Mod configuration files on the [Config](./config.md) page | Can be changed and saved. |
+| Everything else: the Workspace page, the Marketplace, Develop Tools, Settings | Works as usual. |
 
 Disabled actions stay on screen in gray, with the message "Stop the server first.":
 
@@ -275,7 +274,7 @@ This applies no matter how the server was started: from this interface, from ano
 
 A short message sometimes appears at the right end of the bottom line. It tells you that an action finished, or why nothing happened. It disappears on its own after six seconds, and you do not need to dismiss it.
 
-![The Home page. At the right of the bottom line is the message "Set up the server first."](/screenshots/en/home-06-need-server.svg)
+![The Workspace page after a workspace was removed from the list. At the right of the bottom line is the message "Removed from the list."](/screenshots/en/workspaces-08-removed.svg)
 
 Messages are green for success, yellow for warnings, red for failures, and blue for plain information.
 
@@ -289,11 +288,11 @@ Enlarge the window and lip returns to where it was.
 
 In a terminal narrower than 80 columns, the sidebar shrinks to one symbol per page while focus is in the page, leaving the page more room:
 
-![A terminal of 60 columns. The sidebar shows one symbol for each page.](/screenshots/en/narrow-01-home.svg)
+![A terminal of 60 columns with the Workspace page. The sidebar shows one symbol for each page.](/screenshots/en/narrow-01-workspace.svg)
 
 Press `Esc`, and the sidebar shows the page names again:
 
-![The same terminal with the focus in the sidebar, which shows the names of the pages.](/screenshots/en/narrow-02-sidebar.svg)
+![The same terminal with the focus in the sidebar, which shows the names of the pages.](/screenshots/en/narrow-03-sidebar.svg)
 
 In a narrow terminal, the bottom line may not have room for every key. `Esc` and action keys such as `Enter` are always shown; navigation keys are hidden first.
 
@@ -318,5 +317,5 @@ The interface is available in English, Simplified Chinese, or Traditional Chines
 ## Where to go next
 
 - [Your first server](https://levimc.org/tutorials/server/first-server/) walks you step by step from an empty folder to a running server with mods.
-- [Home](./home.md), [Server](./server.md), [Mods](./mods.md), and [Marketplace](./get_mods.md) cover the pages you use most, while [Workspaces](./workspaces.md) covers the workspace picker.
+- [Workspace](./workspace.md), [Server](./server.md), [Mods](./mods.md), and [Marketplace](./get_mods.md) cover the pages you use most, and [Config](./config.md) the files of the game and the mods.
 - [The interface in brief](../reference/interface.md) is a quick reference for every page and key.

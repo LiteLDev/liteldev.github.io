@@ -28,7 +28,7 @@
 
 ### 在界面里安装
 
-1. 在服务器的文件夹里启动 `lip`（`cd D:\servers\survival`，然后运行 `lip`）。在「主页」上选中**安装模组**，按 `Enter`，打开「资源市场」页面。
+1. 在服务器的文件夹里启动 `lip`（`cd D:\servers\survival`，然后运行 `lip`）。按 `Esc` 移到侧边栏，按 `↓` 直到选中**资源市场**，按 `Enter`。
 2. 按 `↑` 直到进入**搜索**，输入 `optim`，按 `Enter`。此时 LeviOptimize 已被选中。
 3. 按 `Enter`，再在**安装…**上按一次 `Enter`。
 4. `lip` 只列出与你的游戏和 LeviLamina 相配的版本。保持选中最新版本，按 `Enter`。
@@ -93,7 +93,7 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
 
 ## 4. 确认模组已加载
 
-1. 启动服务器：在「主页」上选**启动服务器**，或者运行 `lip run`。
+1. 启动服务器：在「服务器」页面的**启动**上按 `Enter`，或者运行 `lip run`。
 2. 在输出里找带 `[LeviLamina]` 的几行。每个模组应该各有一行 `Loading` 和一行 `loaded`（例如 `Loading LeviOptimize v0.18.0` 和 `LeviOptimize loaded`），外加一行总数（例如 `5 mod(s) loaded`，依赖也算作模组）。
 3. 按 `Ctrl+C` 停止服务器。
 
@@ -121,7 +121,7 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
 
 - 为刚装好的引擎写一个插件：[你的第一个脚本插件](../develop/first-script-plugin.md)。
 - 让其他玩家连进来：[让朋友连上你的服务器](let-friends-join.md)。
-- 修改模组的设置：[模组配置](https://levimc.org/zh-Hans/lip/interface/mod_config.html)。
+- 修改模组的设置：[配置](https://levimc.org/zh-Hans/lip/interface/config.html)。
 - 在 `lip` 里搜索、排序和筛选资源：[资源市场](https://levimc.org/zh-Hans/lip/interface/get_mods.html)。管理已安装的模组：[模组](https://levimc.org/zh-Hans/lip/interface/mods.html)。
 - 指定包的各种写法（版本、分支、ZIP 文件、文件夹）：[管理包](https://levimc.org/zh-Hans/lip/guides/managing_packages.html)。
 - 脚本引擎及其支持的语言：[LegacyScriptEngine](https://levimc.org/zh-Hans/LegacyScriptEngine/)。

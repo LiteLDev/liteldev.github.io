@@ -6,7 +6,7 @@ If you only run a server, you can skip this page. To learn what a package is and
 
 ## The page
 
-The tools operate on the selected workspace. To work on one of your mods, start `lip` in the mod's folder, or choose that folder in the [workspace picker](workspaces.md), which opens from the top line.
+The tools operate on the selected workspace. To work on one of your mods, start `lip` in the mod's folder, or add and select that folder on the [Workspace](workspace.md) page.
 
 To open the page, select **Develop Tools** in the sidebar and press `Enter`.
 

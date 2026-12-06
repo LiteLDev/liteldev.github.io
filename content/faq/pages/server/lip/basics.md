@@ -62,7 +62,7 @@ In the interface, no: it asks you to stop the server first. With the commands, y
 
 ### Can I run several servers?
 
-Yes, each in its own folder, with its own ports in `server.properties`. One folder runs one server at a time. The interface keeps a list of your server folders in the [workspace picker](https://levimc.org/lip/interface/workspaces.html), which you open from the workspace at the top of the screen.
+Yes, each in its own folder, with its own ports in `server.properties`. One folder runs one server at a time. The interface keeps a list of your server folders on its [Workspace](https://levimc.org/lip/interface/workspace.html) page, the first in the sidebar.
 
 ### How do I update lip?
 
@@ -84,7 +84,7 @@ In the server folder, where the game puts them. lip does not move them.
 | Game settings | `server.properties`, `allowlist.json`, `permissions.json` |
 | A mod, and usually its settings | `mods/<name>/` |
 
-The interface edits these settings on the [Game config](https://levimc.org/lip/interface/game_config.html) and [Mod config](https://levimc.org/lip/interface/mod_config.html) pages.
+The interface edits these settings on the [Config](https://levimc.org/lip/interface/config.html) page.
 
 ### What is the `.lip` folder?
 

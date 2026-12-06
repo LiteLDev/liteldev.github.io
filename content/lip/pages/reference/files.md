@@ -141,7 +141,7 @@ Deleting it while no lip process is running loses only the workspace list. The w
 
 ### workspaces.json
 
-The list of workspaces shown in the interface's [workspace picker](../interface/workspaces.md) (opened from the top line): a JSON array of absolute paths, in the order they were added.
+The list of workspaces shown on the interface's [Workspace](../interface/workspace.md) page: a JSON array of absolute paths, in the order they were added.
 
 ```json
 ["D:\\servers\\survival", "D:\\servers\\creative"]
@@ -192,4 +192,4 @@ A failed [dry run](cli.md#dry-run) may also write a report; it is the only file 
 - [How lip works](../concepts/how_lip_works.md): operations, the journal, and locks explained.
 - [State file](../concepts/state_file.md)
 - [Troubleshooting](../guides/troubleshooting.md)
-- [Workspaces](../interface/workspaces.md): the interface's workspace picker.
+- [Workspace](../interface/workspace.md): the interface's list of workspaces.

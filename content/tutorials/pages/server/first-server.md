@@ -71,9 +71,9 @@ To install manually from the archive, install a different version, or troublesho
 
    :::
 
-2. You should now see the **Home** page of `lip`. The top bar shows `lip`'s working folder, `D:\servers`. On the left is the sidebar listing the pages in `lip`; on the right is an overview showing that no game is installed in the folder yet, along with four **Next steps**. Step 1, **Choose a workspace**, is already checked because `lip` uses the folder you started it in.
+2. You should now see the **Workspace** page of `lip`. The top bar shows `lip`'s working folder, `D:\servers`. On the left is the sidebar listing the pages in `lip`. In the middle is the list of folders that `lip` knows, with **Add folder…** above it; `D:\servers` is marked with a **●** because `lip` works in the folder you started it in. On the right are the details of that folder: no game is installed in it yet.
 
-   ![The Home page of lip in the empty folder D:\servers. The sidebar lists eight pages; the overview says that no game is installed; step 1, "Choose a workspace", has a tick.](https://levimc.org/lip/screenshots/en/first-server-01-home.svg)
+   ![The Workspace page of lip in the empty folder D:\servers. The sidebar lists the pages, the list holds "Add folder…" and D:\servers with a dot, and the details say that no game is installed.](https://levimc.org/lip/screenshots/en/first-server-01-workspace.svg)
 
    You only need a few keys to navigate: `↑` and `↓` to move, `Enter` to open or confirm, and `Esc` to go back. The bottom bar always shows the keys available for the current screen.
 
@@ -83,44 +83,43 @@ LeviLamina is hosted on GitHub. If `lip` cannot reach GitHub, it asks how to pro
 
 ## 3. Create the server
 
-1. Each server needs its own folder, so create one first. Press `↑` to select **Choose a workspace**, then press `Enter`. The **Workspaces** list opens, showing `D:\servers` marked with a **●** as the folder `lip` is currently working in.
-2. Press `Tab` to move to **Add folder…**, then press `Enter`.
+1. Each server needs its own folder, so create one first. Press `↑` to select **Add folder…**, above `D:\servers`, then press `Enter`.
 
-   ![The Workspaces list over the Home page: the row "Add folder…", then D:\servers with a dot.](https://levimc.org/lip/screenshots/en/first-server-02-where.svg)
+   ![The workspace list of the Workspace page: the row "Add folder…" is selected, above D:\servers with a dot.](https://levimc.org/lip/screenshots/en/first-server-02-where.svg)
 
-3. The folder browser opens at `D:\servers`. Press `Tab` to reach the buttons, `→` to reach **New folder…**, and `Enter`. Type `survival` and press `Enter`. `lip` creates `D:\servers\survival` and opens it.
+2. The folder browser opens at `D:\servers`. Press `Tab` to reach the buttons, `→` to reach **New folder…**, and `Enter`. Type `survival` and press `Enter`. `lip` creates `D:\servers\survival` and opens it.
 
    ![The folder browser "Add folder" at D:\servers, which holds only "..". Below are the buttons "Select this folder", "New folder…" and "Cancel".](https://levimc.org/lip/screenshots/en/first-server-03-folder.svg)
 
-4. Press `←` to reach **Select this folder**, then press `Enter`. `lip` adds the folder to the list and uses it from now on: you return to **Home**, the top bar shows `D:\servers\survival`, and **Set up the server** is selected.
+3. Press `←` to reach **Select this folder**, then press `Enter`. `lip` adds the folder to the list and uses it from now on: the **●** moves to `D:\servers\survival`, the top bar shows that folder, and its details say that no game is installed yet.
 
-   ![The Home page in D:\servers\survival: the top bar names the folder, the overview says that no game is installed, and step 2, "Set up the server", is selected.](https://levimc.org/lip/screenshots/en/first-server-04-home-folder.svg)
+   ![The Workspace page in D:\servers\survival: the top bar names the folder, and the details say that no game is installed.](https://levimc.org/lip/screenshots/en/first-server-04-workspace-folder.svg)
 
-5. Press `Enter`. The **Server** page opens and prompts for the **Game version**, with the newest version at the top. Select the newest version marked **LeviLamina ✓** (versions marked **No LeviLamina** cannot run mods) and press `Enter`.
+4. The **Server** page, the next one in the sidebar, sets up the server. Press `Esc` to move to the sidebar, `↓` to select **Server**, and `Enter`. Press `Enter` on **Set up server…**. `lip` prompts for the **Game version**, with the newest version at the top. Select the newest version marked **LeviLamina ✓** (versions marked **No LeviLamina** cannot run mods) and press `Enter`.
 
    ![The dialog "Game version" over the Server page lists eight versions; most are marked "LeviLamina ✓". The first, 1.26.60, is selected.](https://levimc.org/lip/screenshots/en/first-server-05-game-version.svg)
 
    On Linux, if the selected version also has a Linux server build, `lip` prompts for the **Build**: choose **windows**, which is required to run LeviLamina.
 
-6. Choose the **Loader**: keep the newest LeviLamina selected and press `Enter`.
-7. Before making any changes, `lip` shows its plan: lines starting with `Dry run:` indicate that it will install the game (`bds`) and LeviLamina. Press `Enter` on **Apply**.
+5. Choose the **Loader**: keep the newest LeviLamina selected and press `Enter`.
+6. Before making any changes, `lip` shows its plan: lines starting with `Dry run:` indicate that it will install the game (`bds`) and LeviLamina. Press `Enter` on **Apply**.
 
    ![The dialog "Set up server" with three "Dry run:" lines and the buttons "Apply" and "Cancel".](https://levimc.org/lip/screenshots/en/first-server-07-plan.svg)
 
-8. Read the Minecraft End User License Agreement and the Microsoft Privacy Policy at the addresses shown. Press `Enter` on **Accept** to agree to them. If you decline, nothing is installed.
-9. Wait while `lip` downloads and installs the files. On the first run, it may also install the Microsoft Visual C++ Redistributable (Windows will ask for permission), or Wine on Linux and macOS.
-10. When you see **✓ Done.** press `Enter` on **OK**. The **Server** page now shows **○ Stopped**: the server is set up, and you can start it with the **Start** button.
+7. Read the Minecraft End User License Agreement and the Microsoft Privacy Policy at the addresses shown. Press `Enter` on **Accept** to agree to them. If you decline, nothing is installed.
+8. Wait while `lip` downloads and installs the files. On the first run, it may also install the Microsoft Visual C++ Redistributable (Windows will ask for permission), or Wine on Linux and macOS.
+9. When you see **✓ Done.** press `Enter` on **OK**. The **Server** page now shows **○ Stopped**: the server is set up, and you can start it with the **Start** button.
 
-    ![The Server page after the setup: "○ Stopped", the button "Start", the box "Auto restart", the button "Change versions…", and no output yet. The top bar names D:\servers\survival.](https://levimc.org/lip/screenshots/en/first-server-11-workspace.svg)
+   ![The Server page after the setup: "○ Stopped", the button "Start", the box "Auto restart", the button "Change versions…", and no output yet. The top bar names D:\servers\survival.](https://levimc.org/lip/screenshots/en/first-server-11-workspace.svg)
 
 ## 4. Start the server
 
-1. Return to **Home**: press `Esc` to move to the sidebar, `↑` to select **Home**, and `Enter`. The overview now lists the game and LeviLamina, and **Set up the server** is marked with a tick.
+1. To see what the folder holds now, go back to the **Workspace** page: press `Esc` to move to the sidebar, `↑` to select **Workspace**, and `Enter`. The details now list the game and LeviLamina.
 
-   ![The Home page in D:\servers\survival: the game 1.26.60 and LeviLamina 26.60.3 are installed; steps 1 and 2 have a tick, and step 3, "Install mods", is selected.](https://levimc.org/lip/screenshots/en/first-server-12-home-server.svg)
+   ![The Workspace page in D:\servers\survival: the details list the game 1.26.60 and LeviLamina 26.60.3.](https://levimc.org/lip/screenshots/en/first-server-12-workspace-server.svg)
 
-2. **Install mods** is selected. Skip it for now: press `↓` to select **Start the server**, then press `Enter`.
-3. `lip` starts the server and opens the **Server** page. Wait for `Server started.` to appear in the output. Lines marked `[LeviLamina]` confirm that the loader is running.
+2. Mods come later, from the **Marketplace** page. For now, start the server: press `Esc`, `↓` to select **Server**, and `Enter`, then press `Enter` on **Start**.
+3. `lip` starts the server. Wait for `Server started.` to appear in the output. Lines marked `[LeviLamina]` confirm that the loader is running.
 
    ![The Server page while the server runs. The output shows LeviLamina loading, the ports 19132 and 19133, and "Server started.". Below it is the input line.](https://levimc.org/lip/screenshots/en/first-server-21-running.svg)
 
@@ -136,7 +135,7 @@ To connect from Minecraft on the same PC, add a server with the address `127.0.0
 2. You should see **Exited with code 0** on the first line, meaning the server ended normally. The **Start** button starts it again.
 3. To leave `lip`, press `Esc` until you reach the sidebar, press `Esc` once more, and confirm **Quit**.
 
-Next time, start `lip` in `D:\servers\survival`. If you start it in another folder, `lip` still remembers your server: on **Home**, press `Enter` on **Choose a workspace**, press `Enter` on `D:\servers\survival` in the list, and choose **Switch**.
+Next time, start `lip` in `D:\servers\survival`. If you start it in another folder, `lip` still remembers your server: on the **Workspace** page, press `Enter` on `D:\servers\survival` in the list and choose **Switch**.
 
 ## What you have now
 
@@ -152,9 +151,9 @@ While the server is running, `lip` will not install, update, or remove anything 
 - Add mods to the server: [Install mods on your server](install-mods.md).
 - Let other players connect: [Let friends join your server](let-friends-join.md).
 - Do the same from the command line, for scripts and remote machines: [A server from the command line](command-line.md).
-- Change the server name, game mode, or number of players: [Game Config](https://levimc.org/lip/interface/game_config.html).
+- Change the server name, game mode, or number of players: [Config](https://levimc.org/lip/interface/config.html).
 - Automatically restart the server after a crash: [Server](https://levimc.org/lip/interface/server.html).
-- Add a second server: [Workspaces](https://levimc.org/lip/interface/workspaces.html). Change the game or LeviLamina version: **Change versions…** on the [Server](https://levimc.org/lip/interface/server.html) page.
+- Add a second server: [Workspace](https://levimc.org/lip/interface/workspace.html). Change the game or LeviLamina version: **Change versions…** on the [Server](https://levimc.org/lip/interface/server.html) page.
 - Explore every page of the interface: [A tour of the interface](https://levimc.org/lip/interface/tour.html).
 - See how `lip` runs the Windows server on Linux and macOS: [Linux and macOS](https://levimc.org/lip/guides/linux_macos.html).
 - Fix problems: [lip troubleshooting](https://levimc.org/lip/guides/troubleshooting.html) and [LeviLamina troubleshooting](https://levimc.org/faq/server/levilamina/errors/).

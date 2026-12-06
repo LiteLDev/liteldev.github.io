@@ -65,7 +65,7 @@ lip 从 GitHub 下载 LeviLamina 和大多数模组。如果 GitHub 访问缓慢
 
 | 值 | 含义 |
 | --- | --- |
-| **未设置** | lip 直接连接 GitHub。每次启动界面时，lip 都会在后台检查 GitHub 是否有响应；若无响应则询问如何处理，详见[连不上 GitHub 时](home.md#连不上-github-时)。 |
+| **未设置** | lip 直接连接 GitHub。每次启动界面时，lip 都会在后台检查 GitHub 是否有响应；若无响应则询问如何处理，详见[连不上 GitHub 时](workspace.md#连不上-github-时)。 |
 | **直连** | lip 直接连接 GitHub，不检查也不询问。 |
 | 一个网址 | lip 通过该代理请求 GitHub。若经由代理的请求失败，则改为直接请求 GitHub。 |
 

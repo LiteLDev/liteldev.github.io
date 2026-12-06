@@ -141,7 +141,7 @@ lip 可能在此保存其他条目，请勿依赖它们。
 
 ### workspaces.json
 
-界面的[工作区选择器](../interface/workspaces.md)（从顶栏打开）所显示的工作区列表，是一个按添加顺序排列的绝对路径 JSON 数组。
+界面的[工作区](../interface/workspace.md)页面所显示的工作区列表，是一个按添加顺序排列的绝对路径 JSON 数组。
 
 ```json
 ["D:\\servers\\survival", "D:\\servers\\creative"]
@@ -192,4 +192,4 @@ Full report: .lip\logs\20260115T093012Z-4812.log
 - [lip 的工作方式](../concepts/how_lip_works.md)：介绍操作、日志和锁。
 - [状态文件](../concepts/state_file.md)
 - [故障排除](../guides/troubleshooting.md)
-- [工作区](../interface/workspaces.md)：界面中的工作区选择器。
+- [工作区](../interface/workspace.md)：界面中的工作区列表。
