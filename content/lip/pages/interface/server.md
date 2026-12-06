@@ -64,7 +64,7 @@ After you ask the server to stop, the state is `● Stopping` until the server h
 1. lip has asked the server to stop and is waiting for it.
 2. lip sent the `stop` command to the server.
 
-Meanwhile, the Stop button is gray: asking twice does nothing more.
+If the server does not exit—for example, because a mod keeps it from reading commands—press `Ctrl+C` or **Stop** again once 10 seconds have passed: lip then ends the server at once, and anything it had not saved is lost. Sooner, lip only writes that it is waiting for the server.
 
 ### Exited with a code
 
@@ -283,7 +283,7 @@ To stop the server, either:
 - press `Ctrl+C` anywhere on the Server page, or
 - press `Tab` until **Stop** is highlighted, then press `Enter`.
 
-Both methods send the `stop` command to the server so that it saves the world and shuts down cleanly. lip never forcefully terminates the server.
+Both methods send the `stop` command to the server so that it saves the world and shuts down cleanly. lip terminates the server only if you ask again after it has had 10 seconds to exit (see [Stopping](#stopping)).
 
 ::: warning
 On every other page, `Ctrl+C` asks whether you want to quit lip. It stops the server only on the Server page, and only while the server is running.

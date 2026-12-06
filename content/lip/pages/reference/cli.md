@@ -204,8 +204,8 @@ What Ctrl+C does depends on what lip is doing:
 | --- | --- | --- |
 | planning an operation, before the workspace changes | Stops lip immediately. Nothing has changed. | |
 | changing the workspace | Cancels the operation and undoes its changes. | Stops lip immediately. The next operation on the workspace recovers it. |
-| running the server with `lip run` | Sends `stop` to the server. lip exits once the server has exited. | Nothing more: lip never exits before the server. |
-| attached to a managed server (`lip run --managed`) | Sends `stop` to the server. You stay attached until it exits. | The same. |
+| running the server with `lip run` | Sends `stop` to the server. lip exits once the server has exited. | Ends the server at once if it has not exited 10 seconds after `stop`; sooner, only says that lip is waiting. |
+| attached to a managed server (`lip run --managed`) | Sends `stop` to the server. You stay attached until it exits. | The same as for `lip run`. |
 
 See [`lip run`](commands/run.md#stopping) for the other signals.
 
