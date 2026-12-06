@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { CATEGORY_BY_ID } from "../data/categories";
 import { featuredTagsOf, plainTagsOf } from "../data/featured-tags";
 import { SIDE_BY_ID } from "../data/sides";
 import type { SpriteName } from "../data/sprites";
@@ -27,9 +28,13 @@ export interface Chip {
 /** A chip's text, as the "+N" tooltip and its label read it. */
 const chipText = (c: Chip) => (c.raw ? `${c.label} (${c.raw})` : c.label);
 
-/** The side, the featured tags (`data/featured-tags.ts`, each with its tag beside it), then the other tags. */
+/** A modpack's category, the side, the featured tags (`data/featured-tags.ts`, each with its tag beside it), then the other tags. */
 export function entryChips(entry: CatalogEntry, locale: Locale, t: Strings): Chip[] {
   const chips: Chip[] = [];
+  if (entry.modpack) {
+    const c = CATEGORY_BY_ID.get("modpack")!;
+    chips.push({ key: "category", label: c.label[locale], icon: c.icon });
+  }
   if (entry.side.length === 2) chips.push({ key: "side", label: t.sideBoth, icon: "menu" });
   else if (entry.side.length === 1) {
     const side = SIDE_BY_ID.get(entry.side[0]!);

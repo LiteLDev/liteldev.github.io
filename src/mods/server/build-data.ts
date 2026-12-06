@@ -10,6 +10,7 @@ import {
   modPath,
   toothFromPath,
 } from "../lib/mods";
+import { MODPACK_KEY, MODPACK_RANGE } from "../lib/virtual-deps.ts";
 import { LOCALES, splitLocale, withLocale } from "../locales.ts";
 import type { PageData } from "../page-data";
 import type { EntryJson, LipDoc, RelatedMod } from "../types";
@@ -45,7 +46,11 @@ export async function listSitemapRoutes(): Promise<string[]> {
 /** A package file's variants as the JSON and the pages have them (name → entries). */
 export function variantsJson(doc: LipDoc): Record<string, EntryJson[]> {
   return Object.fromEntries(
-    Object.entries(doc.variants).map(([name, entries]) => [name, entries.map(({ side, platform, deps }) => ({ side, platform, deps }))]),
+    // the entry's deps as published: a modpack's keep "@modpack" first, which launchers read
+    Object.entries(doc.variants).map(([name, entries]) => [
+      name,
+      entries.map(({ side, platform, deps, modpack }) => ({ side, platform, deps: modpack ? { [MODPACK_KEY]: MODPACK_RANGE, ...deps } : deps })),
+    ]),
   );
 }
 

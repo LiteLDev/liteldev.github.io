@@ -48,6 +48,7 @@ const entryJson = (e: CatalogEntry): CatalogEntryJson => ({
   platform: e.platform,
   gameVersions: e.gameVersions,
   deps: e.deps,
+  ...(e.modpack ? { modpack: true as const } : {}),
   stars: e.stars,
   ...(e.downloads !== undefined ? { downloads: e.downloads } : {}),
   ...(e.license ? { license: e.license } : {}),

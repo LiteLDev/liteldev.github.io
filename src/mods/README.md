@@ -67,6 +67,7 @@ The listing's state is its query string, written in this order:
 | Key | Filter | Matches |
 | --- | ------ | ------- |
 | `q` | search | every word, anywhere: the name (weighs most), the id and owner, the featured tags' names in every language and the tags, the description |
+| `category` | Category: `mod`, `modpack` (the first group of the sidebar) | any of them (OR); a mod is a `modpack` when its latest version is one (an entry's `deps` has `"@modpack" = "*"`, lip's virtual dependency), else a `mod` |
 | `gv` | Game version | any of them (OR), on the versions a mod runs on |
 | `side` | Side: `server`, `client` | any of them (OR) |
 | `platform` | Platform: .NET RIDs such as `win-x64`, `linux-arm64`, `android-arm64` | any of them (OR); only RIDs some mod has |
@@ -96,14 +97,17 @@ default order (a query string does not reach the host, so filtering is left to t
 
 ```
 { url, stats: { projects, authors, versions }, sort: "relevance",
-  mods: [ { id, name, description, owner, logo, tags, side, platform, gameVersions, deps, stars, downloads?,
+  mods: [ { id, name, description, owner, logo, tags, side, platform, gameVersions, deps, modpack?, stars, downloads?,
             license?, updated, created?, url, json, requiredBy } ] }
 ```
 
 - `tags`: the latest version's `info.tags`, as published (normalising and grouping them is left to the reader).
 - `side` (`"server"`, `"client"`, server first) and `platform` (RIDs): what any entry of the latest version runs on.
 - `deps`: what the latest version depends on, by bare id (without `#variant`) → range; ranges of one id that
-  differ are joined with ` || `.
+  differ are joined with ` || `. A virtual dependency (a key starting with `@`, see lip.toml(5)) names no package
+  and is left out.
+- `modpack`: `true` when the latest version is a modpack (an entry's `deps` has `"@modpack" = "*"`); absent for a
+  mod. The Category filter (`category=`) reads it.
 - `logo`: the mod's logo, else the one drawn for it (see [Drawn logos](#drawn-logos)). `owner` is the author.
 - `license`: the SPDX id GitHub reports (`NOASSERTION` when it cannot tell); absent without one.
 - `requiredBy`: how many listed mods' latest versions depend on it.
@@ -134,8 +138,8 @@ default order (a query string does not reach the host, so filtering is left to t
   not asked). `manifestUrl` is the version's `lip.toml`, or its `tooth.json` when it has none;
   `format` is `4` when it is a `lip.toml` (lip v0.40's format 4), left out otherwise (the same as `manifestUrl`
   ending in `/lip.toml`, which launchers read); a variant's entries are lip v0.40's: one per side and platform it installs on, with the entry's `deps`
-  (`<id>[#variant]` → range).
-- `dependencies` names the ids the versions' `deps` use; `requiredBy` lists the listed mods whose latest version
+  (`<id>[#variant]` → range), as published: a modpack's keep `"@modpack": "*"` first.
+- `dependencies` names the ids the versions' `deps` use (virtual dependencies left out); `requiredBy` lists the listed mods whose latest version
   depends on this one.
 
 ## Registry

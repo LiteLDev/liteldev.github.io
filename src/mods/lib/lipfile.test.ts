@@ -167,6 +167,18 @@ test("lip.toml: what lip v0.40 does not read", () => {
   assert.match(swap("{{ info.tags[0] }}", "{{ info.missing.deep }}"), /cannot be rendered/);
 });
 
+test("lip.toml: the virtual dependency @modpack marks a modpack and names no package", () => {
+  const entry = (deps: string) =>
+    parseLipToml(`format = 4\nid = "github.com/o/Pack"\nversion = "1.0.0"\n[[variants.""]]\nside = "server"\nplatform = "win-x64"\ndeps = { ${deps} }\n`);
+  const pack = entry('"@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*"').doc!.variants[""]![0]!;
+  assert.equal(pack.modpack, true);
+  assert.deepEqual(pack.deps, { "github.com/LiteLDev/bds": "1.21.*" });
+  assert.equal(entry('"github.com/LiteLDev/bds" = "1.21.*"').doc!.variants[""]![0]!.modpack, undefined);
+  assert.match(entry('"@modpack" = "^1.0.0"').error ?? "", /the value of '@modpack' must be "\*"/);
+  assert.match(entry('"@foo" = "*"').error ?? "", /'@foo' is not a virtual dependency/);
+  assert.match(entry('"@Modpack" = "*"').error ?? "", /is not a virtual dependency/);
+});
+
 test("dependency keys: a package id, maybe a variant", () => {
   assert.ok(isDependencyKey("github.com/LiteLDev/LeviLamina"));
   assert.ok(isDependencyKey("github.com/LiteLDev/LegacyScriptEngine#client_nodejs"));

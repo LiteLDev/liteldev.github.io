@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CATEGORY_BY_ID } from "../data/categories";
 import { featuredTagsOf, plainTagsOf } from "../data/featured-tags";
 import { LICENSE_FAMILY_BY_ID, licenseFamily, licenseOf } from "../data/licenses";
 import { SIDE_BY_ID } from "../data/sides";
@@ -54,7 +55,12 @@ interface ProjectSidebarProps {
 export function ProjectSidebar({ modId, entry, repository, selection, targets, lipToml, releases, hasIssues }: ProjectSidebarProps) {
   const { t, locale } = useI18n();
   // the selection's sides and platforms (the mod's latest, when the build did not read that version)
-  const target: VersionTarget = targets[selection.variant]?.[selection.version] ?? { side: entry.side, platform: entry.platform };
+  const target: VersionTarget = targets[selection.variant]?.[selection.version] ?? {
+    side: entry.side,
+    platform: entry.platform,
+    ...(entry.modpack ? { modpack: true as const } : {}),
+  };
+  const category = CATEGORY_BY_ID.get(target.modpack ? "modpack" : "mod")!;
   const release = releases[selection.version];
   const license = licenseOf(entry);
   const family = LICENSE_FAMILY_BY_ID.get(licenseFamily(license))!;
@@ -64,6 +70,15 @@ export function ProjectSidebar({ modId, entry, repository, selection, targets, l
     <>
       <Panel id="mods-side-compat" title={t.compatibility}>
         <dl className="mods-facts">
+          <div>
+            <dt>{t.groupCategory}</dt>
+            <dd className="mods-fact-chips">
+              <RouterLink href={listing({ category: [category.id] })} className="mods-chip mods-chip-link">
+                <Sprite name={category.icon} />
+                {category.label[locale]}
+              </RouterLink>
+            </dd>
+          </div>
           {target.side.length ? (
             <div>
               <dt>{t.side}</dt>

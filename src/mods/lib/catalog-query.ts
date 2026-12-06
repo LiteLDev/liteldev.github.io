@@ -1,10 +1,11 @@
-// The listing's state: what the URL says (`?q=&gv=&side=&platform=&tags=
+// The listing's state: what the URL says (`?q=&category=&gv=&side=&platform=&tags=
 // &license=&dep=&author=&sort=&page=`), how to write it back, and the results it
 // selects. Pure functions, shared by the page and the unit tests, and the
 // reference the launchers port (the shared contract's A3):
 //
 // | Facet        | URL          | Matches                                                        |
 // |--------------|--------------|----------------------------------------------------------------|
+// | Category     | `category`   | any of them (OR): `mod`, `modpack` (`modpack` in the index)    |
 // | Game version | `gv`         | any of them (OR), on `gameVersions`                            |
 // | Side         | `side`/`env` | any of them (OR)                                               |
 // | Platform     | `platform`   | any of them (OR); only RIDs some mod has                       |
@@ -35,8 +36,17 @@ export interface Facet {
   exc: string[];
 }
 
+/** What a listed resource is: a modpack (its latest version has `@modpack`) or a mod. */
+export const CATEGORIES = ["mod", "modpack"] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+/** A mod's category. */
+export const categoryOf = (e: Pick<CatalogEntry, "modpack">): Category => (e.modpack ? "modpack" : "mod");
+
 export interface QueryState {
   q: string;
+  /** Categories: any of them (OR); none: every resource. */
+  category: Category[];
   /** Game versions: any of them (OR). */
   gv: string[];
   /** Sides: any of them (OR). */
@@ -59,6 +69,7 @@ export const EMPTY_FACET: Facet = { inc: [], exc: [] };
 
 export const DEFAULT_STATE: QueryState = {
   q: "",
+  category: [],
   gv: [],
   side: [],
   platform: [],
@@ -71,7 +82,7 @@ export const DEFAULT_STATE: QueryState = {
 };
 
 /** Query keys of the listing (a URL with one of them is not the prerendered default). */
-export const LISTING_KEYS = ["q", "gv", "side", "env", "platform", "tags", "license", "dep", "author", "sort", "page"] as const;
+export const LISTING_KEYS = ["q", "category", "gv", "side", "env", "platform", "tags", "license", "dep", "author", "sort", "page"] as const;
 
 const ALL_FEATURES: CatalogFeatures = { created: true, license: true };
 
@@ -132,6 +143,7 @@ export function parseQuery(
   if (sort === "newest" && !features.created) sort = "relevance";
   const page = parseInt(params.get("page") ?? "1", 10);
   const sides = list(params, "side", "env").map((v) => v.toLowerCase());
+  const categories = list(params, "category").map((v) => v.toLowerCase());
   const platforms = uniqueAnyCase(
     list(params, "platform").flatMap((v) => (vocabulary ? (spelledAs(vocabulary.platform, v) ?? []) : [v])),
   );
@@ -146,6 +158,7 @@ export function parseQuery(
     : [];
   return {
     q: params.get("q") ?? "",
+    category: CATEGORIES.filter((c) => categories.includes(c)),
     gv: unique(list(params, "gv")),
     side: SIDES.map((s) => s.id).filter((id) => sides.includes(id)),
     platform: platforms,
@@ -171,6 +184,7 @@ export function serializeQuery(state: QueryState): string {
     if (values.length) parts.push([key, values.map(encode).join(",")]);
   };
   if (state.q.trim()) parts.push(["q", encode(state.q)]);
+  add("category", state.category);
   add("gv", state.gv);
   add("side", state.side);
   add("platform", state.platform);
@@ -186,6 +200,7 @@ export function serializeQuery(state: QueryState): string {
 /** How many filters are on (the Filters button's badge): search and sort do not count. */
 export function filterCount(state: QueryState): number {
   return (
+    state.category.length +
     state.gv.length +
     state.side.length +
     state.platform.length +
@@ -235,12 +250,13 @@ function factsOf(e: CatalogEntry): Facts {
 }
 
 /** The filters of a state (everything but the search, the sort and the page). */
-type Filters = Pick<QueryState, "gv" | "side" | "platform" | "tags" | "license" | "dep" | "author">;
+type Filters = Pick<QueryState, "category" | "gv" | "side" | "platform" | "tags" | "license" | "dep" | "author">;
 
 /** Whether a mod passes the filters (the search is applied apart, see `searchCatalog`). */
 export function matchesFilters(e: CatalogEntry, f: Filters): boolean {
   const facts = factsOf(e);
   return (
+    (!f.category.length || f.category.includes(categoryOf(e))) &&
     (!f.gv.length || f.gv.some((v) => e.gameVersions.includes(v))) &&
     (!f.side.length || f.side.some((s) => e.side.includes(s))) &&
     (!f.platform.length || f.platform.some((p) => facts.platform.has(p.toLowerCase()))) &&
@@ -295,6 +311,8 @@ export interface LicenseOption {
 }
 
 export interface FacetOptions {
+  /** The categories some mod is in, in {@link CATEGORIES}' order. */
+  category: Category[];
   /** Newest first. */
   gv: string[];
   /** Sides some mod runs on, server first. */
@@ -336,6 +354,7 @@ export function facetOptions(entries: readonly CatalogEntry[]): FacetOptions {
       ids: byFrequency(licenses.filter((l): l is string => !!l && licenseFamily(l) === family)),
     }));
   const options: FacetOptions = {
+    category: CATEGORIES.filter((c) => entries.some((e) => categoryOf(e) === c)),
     gv,
     side: SIDES.map((s) => s.id).filter((id) => entries.some((e) => e.side.includes(id))),
     platform,
@@ -351,6 +370,7 @@ export function facetOptions(entries: readonly CatalogEntry[]): FacetOptions {
 // ------------------------------------------------------------------ running a query
 
 export interface FacetCounts {
+  category: Record<string, number>;
   gv: Record<string, number>;
   side: Record<string, number>;
   platform: Record<string, number>;
@@ -376,7 +396,7 @@ export interface QueryResult {
   pageCount: number;
   /**
    * How many results each filter option would give: an OR group's option
-   * (game version, side, platform, license, author) is counted as if it were
+   * (category, game version, side, platform, license, author) is counted as if it were
    * the group's only value; an AND group's (tags, dependencies) as if added to
    * the group (a tag excluded as if included instead). Every other group stays
    * as it is. Options of {@link facetOptions} and the state's own values are counted.
@@ -393,6 +413,7 @@ const withExtra = (options: readonly string[], selected: readonly string[]) => [
 export function runQuery(entries: readonly CatalogEntry[], state: QueryState, scores: Map<string, number> | null): QueryResult {
   const base = scores ? entries.filter((e) => scores.has(e.id)) : entries;
   const filters: Filters = {
+    category: state.category,
     gv: state.gv,
     side: state.side,
     platform: state.platform,
@@ -411,7 +432,8 @@ export function runQuery(entries: readonly CatalogEntry[], state: QueryState, sc
   };
   const has = (values: readonly string[], v: string) => values.some((x) => x.toLowerCase() === v.toLowerCase());
   const options = facetOptions(entries);
-  const counts: FacetCounts = { gv: {}, side: {}, platform: {}, tags: {}, license: {}, dep: {}, author: {} };
+  const counts: FacetCounts = { category: {}, gv: {}, side: {}, platform: {}, tags: {}, license: {}, dep: {}, author: {} };
+  for (const c of CATEGORIES) counts.category[c] = count({ category: [c] });
   for (const v of withExtra(options.gv, state.gv)) counts.gv[v] = count({ gv: [v] });
   for (const s of SIDES) counts.side[s.id] = count({ side: [s.id] });
   for (const p of withExtra(options.platform, state.platform)) counts.platform[p] = count({ platform: [p] });
