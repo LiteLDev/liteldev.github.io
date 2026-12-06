@@ -1,6 +1,6 @@
 # 社区与反馈
 
-关于 LeviLauncher 的常见问题与简短解答，请参阅 [LeviMC 问答](https://levimc.org/zh-Hans/faq/play/levilauncher/)。
+关于 LeviLauncher 的常见问题与简短解答，请参阅 [问答](https://levimc.org/zh-Hans/faq/play/levilauncher/)。
 
 ## 社区入口
 

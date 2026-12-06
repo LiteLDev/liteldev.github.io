@@ -29,7 +29,7 @@ LegacyScriptEngine 使用的 ScriptX 派生自上游的 Tencent/ScriptX 项目�
 
 在 QuickJS 后端中，ScriptX 默认使用 **quickjs-libc.h** 提供的 `module loader`。该加载器在解析入口模块时，其行为与标准 ESModule 不完全一致。
 
-具体而言，该加载器在加载 **入口模块** 时，会将模块的基准路径（base path）设为 **当前工作目录 (CWD),即服务器程序所在目录**，而非脚本文件所在的目录。因此，入口文件中相对 `import` 路径的解析行为与标准 ESModule 不同。
+具体而言，该加载器在加载 **入口模块** 时，会将模块的基准路径（base path）设为 **当前工作目录（CWD），即服务器程序所在目录**，而非脚本文件所在的目录。因此，入口文件中相对 `import` 路径的解析行为与标准 ESModule 不同。
 
 假设脚本插件的目录结构如下：
 

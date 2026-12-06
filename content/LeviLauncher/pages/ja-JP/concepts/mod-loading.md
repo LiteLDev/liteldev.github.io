@@ -28,7 +28,7 @@ Mod は 1 つのインスタンスに属します。[隔離](./isolation)はゲ�
 
 ### LeviLamina
 
-[LeviLamina](https://levimc.org/LeviLamina/) は LeviMC の Mod ローダーです。[LeviMC Mods](https://levimc.org/mods/) で公開されている Mod の多くは LeviLamina 用であり、インスタンスのゲームバージョンに対応したバージョンの LeviLamina が必要です。LeviLauncher は、対応バージョンの GDK インスタンスに対し、内蔵パッケージマネージャーを使って LeviLamina をパッケージとしてインストールします（バージョンのインストール時の **LeviLamina をインストール** スイッチ、または **インスタンス設定** の **ローダー** タブ）。
+[LeviLamina](https://levimc.org/LeviLamina/) は LeviMC の Mod ローダーです。[マーケット](https://levimc.org/mods/) で公開されている Mod の多くは LeviLamina 用であり、インスタンスのゲームバージョンに対応したバージョンの LeviLamina が必要です。LeviLauncher は、対応バージョンの GDK インスタンスに対し、内蔵パッケージマネージャーを使って LeviLamina をパッケージとしてインストールします（バージョンのインストール時の **LeviLamina をインストール** スイッチ、または **インスタンス設定** の **ローダー** タブ）。
 
 ## Mod を追加する 3 つの方法 <Badge platform="windows" />
 

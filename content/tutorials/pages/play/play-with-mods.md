@@ -74,7 +74,7 @@ Launching without mods first confirms that the instance itself works. If somethi
 
 ## 5. Install a mod
 
-1. On the **Launch** page, open **LeviMC Mods** from the **Content Download** card. This page lists the mods from [LeviMC Mods](https://levimc.org/mods/) that have a Windows client build for your instance's LeviLamina version.
+1. On the **Launch** page, open **LeviMC Mods** from the **Content Download** card. This page lists the mods from the [Marketplace](https://levimc.org/mods/) that have a Windows client build for your instance's LeviLamina version.
 2. Type `LeviOptimize` in **Search mods…** and open LeviOptimize.
 
    ![The page "LeviMC Mods" in LeviLauncher, searched for LeviOptimize: one result, by LiteLDev.](./images/en/play-with-mods-08-levimc-mods.svg)

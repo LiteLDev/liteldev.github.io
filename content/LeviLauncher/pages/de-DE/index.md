@@ -24,7 +24,7 @@ Neu bei LeviLauncher? Das Tutorial [Play with mods on Windows](https://levimc.or
 
 ## Ein kurzes Beispiel
 
-Unter Windows lässt sich alles, was das Launcher-Fenster kann, auch im Terminal erledigen. Diese drei Befehle installieren den neuesten Minecraft-Release-Build als neue Instanz mit LeviLamina, legen sie als Standardinstanz fest, fügen ihr einen Mod von [LeviMC Mods](https://levimc.org/mods/) hinzu und starten das Spiel:
+Unter Windows lässt sich alles, was das Launcher-Fenster kann, auch im Terminal erledigen. Diese drei Befehle installieren den neuesten Minecraft-Release-Build als neue Instanz mit LeviLamina, legen sie als Standardinstanz fest, fügen ihr einen Mod vom [Marktplatz](https://levimc.org/mods/) hinzu und starten das Spiel:
 
 ```text
 LeviLauncher.exe install latest --loader --use

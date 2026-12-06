@@ -1,6 +1,6 @@
 # Community & Feedback
 
-Short answers to questions about LeviLauncher are in the [LeviMC FAQ](https://levimc.org/faq/play/levilauncher/).
+Short answers to questions about LeviLauncher are in the [FAQ](https://levimc.org/faq/play/levilauncher/).
 
 ## Community links
 

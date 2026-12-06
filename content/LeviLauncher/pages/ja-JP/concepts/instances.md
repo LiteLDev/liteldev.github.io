@@ -42,7 +42,7 @@ Windows 版 Minecraft はこれまで 2 つのパッケージ形式で公開さ�
 | インストーラー | `.msixvc`。LeviLauncher が計測して選んだミラーからダウンロード | `.appx` / `.msix`（またはバンドル）。Windows Update からダウンロード |
 | インストールに必要 | Minecraft を所有している、サインイン済みの Microsoft アカウント | — |
 | 実行に必要 | Microsoft Gaming Services と Microsoft GameInput | パッケージを Windows に登録するための Windows の開発者モード |
-| 共有ゲームデータ | `%APPDATA%\Minecraft Bedrock`（プレビュー版: `Minecraft Bedrock Preview`）。`Users\` の下にプレイヤープロファイルごとに 1 フォルダー | `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState`（プレビュー版: `Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`） |
+| 共有ゲームデータ | `%APPDATA%\Minecraft Bedrock`（プレビュー版：`Minecraft Bedrock Preview`）。`Users\` の下にプレイヤープロファイルごとに 1 フォルダー | `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState`（プレビュー版：`Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`） |
 | 隔離 | すべてのバージョン | 1.19.70.2 以降の x64 バージョン |
 | LeviLamina | 対応バージョンでは LeviLauncher がインストール | LeviLauncher はインストールしない |
 | 起動引数と環境変数 | 対応 | 非対応 |

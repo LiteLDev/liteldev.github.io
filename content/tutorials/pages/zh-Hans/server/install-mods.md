@@ -1,6 +1,6 @@
 # 给服务器安装模组
 
-学完这篇教程，你的服务器会运行两个模组：让服务器跑得更快的 LeviOptimize，以及运行脚本插件的 LegacyScriptEngine。你会在 LeviMC 模组目录里找模组，用 `lip`（界面或命令）安装它们，确认 LeviLamina 已将它们加载，并学会更新和移除模组。
+学完这篇教程，你的服务器会运行两个模组：让服务器跑得更快的 LeviOptimize，以及运行脚本插件的 LegacyScriptEngine。你会在资源市场里找模组，用 `lip`（界面或命令）安装它们，确认 LeviLamina 已将它们加载，并学会更新和移除模组。
 
 ## 你需要准备
 
@@ -12,7 +12,7 @@
 
 ## 1. 在目录里找模组
 
-1. 打开 [LeviMC 模组](https://levimc.org/zh-Hans/mods/)，搜索 `LeviOptimize`。
+1. 打开[资源市场](https://levimc.org/zh-Hans/mods/)，搜索 `LeviOptimize`。
 2. 打开它的页面。看**运行端**：给服务器用的模组必须包含服务端。再看游戏版本：其中必须有你的服务器版本。
 3. 点**安装**。对话框里可以选择**变体**和**版本**，并在“在服务端目录中用 lip 运行：”下面给出命令，例如：
 

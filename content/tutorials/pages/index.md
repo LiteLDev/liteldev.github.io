@@ -1,4 +1,4 @@
-# LeviMC Tutorials
+# Tutorials
 
 Each tutorial starts from a clean PC and ends with something that works — a modded server, a modded game, or your first mod. When you want to go further, check the project docs for guides and reference material.
 
@@ -7,7 +7,7 @@ Each tutorial starts from a clean PC and ends with something that works — a mo
 - [Your first server](server/first-server.md) — install lip, set up Bedrock Dedicated Server with LeviLamina, and start it using the lip interface.
 - [A server from the command line](server/command-line.md) — set up the same server using lip commands, for scripts and remote machines.
 - [A server in Docker](server/docker.md) — run LeviLamina in a container with its world in a volume, without installing lip or Wine on the host.
-- [Install mods on your server](server/install-mods.md) — find mods in the LeviMC Mods catalog, and install, update, and remove them with lip.
+- [Install mods on your server](server/install-mods.md) — find mods on the Marketplace on levimc.org, and install, update, and remove them with lip.
 - [Let friends join your server](server/let-friends-join.md) — connect on your home network, then over the internet, with or without a public IP.
 
 ## Play

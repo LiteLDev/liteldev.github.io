@@ -73,7 +73,7 @@ void sendSimpleFormToPlayer(Player& player) {
 
 ## CustomForm
 
-CustomForm 是一种复杂表单，包含标题、标签 (Label)、输入框 (Input)、开关 (Toggle)、下拉框 (Dropdown)、滑块 (Slider) 和步进滑块 (StepSlider)。
+CustomForm 是一种复杂表单，包含标题、标签（Label）、输入框（Input）、开关（Toggle）、下拉框（Dropdown）、滑块（Slider）和步进滑块（StepSlider）。
 
 ### 用法
 
@@ -83,7 +83,7 @@ CustomForm 是一种复杂表单，包含标题、标签 (Label)、输入框 (In
 4. 调用 `sendTo` 方法将表单发送给玩家。该方法需要传入 `Player` 对象的引用和一个回调函数；回调函数的参数依次为 `Player` 对象的引用、表单结果和取消原因枚举。具体参数定义可参考头文件 `ll/api/form/CustomForm.h` 中 `Callback` 的声明。
 
 !!! tip
-    表单结果 `CustomFormResult` 实际上是 `std::optional<std::unordered_map<std::string, CustomFormElementResult>>`，即一个存储元素名称与对应结果的无序关联容器。你可以通过元素名称获取对应的结果，结果类型为 `CustomFormElementResult`，它是一个联合体 (`std::variant<std::monostate, uint64, double, std::string>`)，因此需要先使用 `std::holds_alternative` 判断其类型，再通过 `std::get` 获取值。
+    表单结果 `CustomFormResult` 实际上是 `std::optional<std::unordered_map<std::string, CustomFormElementResult>>`，即一个存储元素名称与对应结果的无序关联容器。你可以通过元素名称获取对应的结果，结果类型为 `CustomFormElementResult`，它是一个联合体（`std::variant<std::monostate, uint64, double, std::string>`），因此需要先使用 `std::holds_alternative` 判断其类型，再通过 `std::get` 获取值。
 
 ### 示例
 

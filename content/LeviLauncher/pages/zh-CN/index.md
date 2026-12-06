@@ -24,7 +24,7 @@ LeviLauncher 提供面向 Minecraft 基岩版（GDK / UWP）的 **Windows 版**�
 
 ## 一个简短的例子
 
-在 Windows 上，启动器窗口能做的事都可以在终端里完成。下面三条命令会将最新的 Minecraft 正式版连同 LeviLamina 安装为新实例并设为默认实例，再从 [LeviMC 模组](https://levimc.org/zh-Hans/mods/)为它安装一个模组，最后启动游戏：
+在 Windows 上，启动器窗口能做的事都可以在终端里完成。下面三条命令会将最新的 Minecraft 正式版连同 LeviLamina 安装为新实例并设为默认实例，再从[资源市场](https://levimc.org/zh-Hans/mods/)为它安装一个模组，最后启动游戏：
 
 ```text
 LeviLauncher.exe install latest --loader --use

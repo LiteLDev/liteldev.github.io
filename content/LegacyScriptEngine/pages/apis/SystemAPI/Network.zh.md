@@ -83,7 +83,7 @@
 
 ## 🔌 WebSocket 客户端对象 API
 
-在脚本引擎中，使用「WebSocket 对象」来管理单个 WebSocket 客户端的连接与通信。
+在脚本引擎中，使用“WebSocket 对象”来管理单个 WebSocket 客户端的连接与通信。
 
 ### 创建一个新的WebSocket 客户端对象
 
@@ -452,7 +452,7 @@ svr.onGet('/test/123', (req, res) => {
 | `req.method`     | 请求方法             | `String` | `'GET'`                     |
 | `req.path`       | 请求路径             | `String` | `'/233'`                    |
 | `req.query`      | 请求查询参数         | `Object` | `{a: 'b', c: ['d', 'e']}`   |
-| `req.params`     | 请求查询参数(同上)   | `Object` | `{a: 'b', c: ['d', 'e']}`   |
+| `req.params`     | 请求查询参数（同上）   | `Object` | `{a: 'b', c: ['d', 'e']}`   |
 | `req.headers`    | 请求头               | `Object` | `{a: ['b'], c: ['d', 'e']}` |
 | `req.body`       | 请求内容             | `String` | `'awa'`                     |
 | `req.remoteAddr` | 请求源地址           | `String` | `'114.51.41.91'`            |

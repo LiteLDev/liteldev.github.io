@@ -24,7 +24,7 @@ New to LeviLauncher? The [Play with mods on Windows](https://levimc.org/tutorial
 
 ## A short example
 
-On Windows, you can run every launcher action from a terminal. These three commands install the latest Minecraft Release build as a new default instance with LeviLamina, add a mod from [LeviMC Mods](https://levimc.org/mods/), and start the game:
+On Windows, you can run every launcher action from a terminal. These three commands install the latest Minecraft Release build as a new default instance with LeviLamina, add a mod from the [Marketplace](https://levimc.org/mods/), and start the game:
 
 ```text
 LeviLauncher.exe install latest --loader --use

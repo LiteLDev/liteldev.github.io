@@ -1,6 +1,6 @@
 # 🧰 物品对象 API
 
-脚本引擎使用「物品对象」来操作某一个物品栏物品并获取其信息。
+脚本引擎使用“物品对象”来操作某一个物品栏物品并获取其信息。
 
 ### 获取一个物品对象
 
@@ -67,7 +67,7 @@
 | it.type             | 物品标准类型名                                 | `String`                   |
 | it.id               | 物品的游戏内 id                                | `Integer`                  |
 | it.count            | 这个物品对象堆叠的个数                         | `Integer`                  |
-| it.maxCount         | 这个物品对象堆叠的最大个数(在 0.16.1 时被加入) | `Integer`                  |
+| it.maxCount         | 这个物品对象堆叠的最大个数（在 0.16.1 时被加入） | `Integer`                  |
 | it.aux              | 物品附加值（如羊毛颜色）                       | `Integer`                  |
 | it.damage           | 物品已消耗耐久                                 | `Integer`                  |
 | it.attackDamage     | 物品攻击伤害                                   | `Integer`                  |
@@ -137,11 +137,11 @@
 
 `it.setDamage(damage)`
 
-- 参数: 
+- 参数： 
   - damage : `Integer`  
     耐久度
-- 返回值: 是否设置成功
-- 返回值类型:  `Boolean`
+- 返回值：是否设置成功
+- 返回值类型：  `Boolean`
 
 
 
@@ -217,11 +217,11 @@
 
 `it.setDisplayName(name)`
 
-- 参数: 
+- 参数： 
   - name : `String`  
     新的物品名称
-- 返回值: 是否设置成功
-- 返回值类型: `Boolean`
+- 返回值：是否设置成功
+- 返回值类型： `Boolean`
 
 #### 获取自定义物品名称
 
@@ -230,8 +230,8 @@
 
 `it.getDisplayName()`
 
-- 返回值: 自定义物品名称
-- 返回值类型: `String`
+- 返回值：自定义物品名称
+- 返回值类型： `String`
 
 
 
@@ -239,11 +239,11 @@
 
 `it.match(item)`
 
-- 参数: 
+- 参数： 
   - item : `Item`  
     待比较的物品
-- 返回值: 是否为同类物品
-- 返回值类型: `Boolean`
+- 返回值：是否为同类物品
+- 返回值类型： `Boolean`
 
 #### 增加物品数量
 
@@ -252,11 +252,11 @@
 
 `it.addCount(count)`
 
-- 参数:
+- 参数：
   - count : `Integer`
     要增加的数量
-- 返回值: 是否设置成功
-- 返回值类型: `Boolean`
+- 返回值：是否设置成功
+- 返回值类型： `Boolean`
 
 #### 减少物品数量
 
@@ -265,11 +265,11 @@
 
 `it.removeCount(count)`
 
-- 参数:
+- 参数：
   - count : `Integer`
     要减少的数量
-- 返回值: 是否设置成功
-- 返回值类型: `Boolean`
+- 返回值：是否设置成功
+- 返回值类型： `Boolean`
 
 #### 设置物品数量
 
@@ -278,10 +278,10 @@
 
 `it.setCount(count)`
 
-- 参数:
+- 参数：
   - count : `Integer`
     要设置的数量
-- 返回值: 是否设置成功
-- 返回值类型: `Boolean`
+- 返回值：是否设置成功
+- 返回值类型： `Boolean`
 
 

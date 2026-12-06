@@ -28,7 +28,7 @@ Au démarrage du jeu, le chargeur natif parcourt les dossiers de `mods\` par ord
 
 ### LeviLamina
 
-[LeviLamina](https://levimc.org/LeviLamina/) est le chargeur de mods de LeviMC. La plupart des mods de [LeviMC Mods](https://levimc.org/mods/) sont conçus pour LeviLamina : ils requièrent une version de LeviLamina compatible avec la version du jeu de l'instance. Sur les instances GDK des versions prises en charge, LeviLauncher installe LeviLamina comme un paquet via son gestionnaire de paquets intégré (en activant **Installer LeviLamina** lors de l'installation d'une version, ou depuis l'onglet **Chargeur** des **Paramètres de l'instance**).
+[LeviLamina](https://levimc.org/LeviLamina/) est le chargeur de mods de LeviMC. La plupart des mods du [Marché](https://levimc.org/mods/) sont conçus pour LeviLamina : ils requièrent une version de LeviLamina compatible avec la version du jeu de l'instance. Sur les instances GDK des versions prises en charge, LeviLauncher installe LeviLamina comme un paquet via son gestionnaire de paquets intégré (en activant **Installer LeviLamina** lors de l'installation d'une version, ou depuis l'onglet **Chargeur** des **Paramètres de l'instance**).
 
 ## Trois façons d'ajouter un mod <Badge platform="windows" />
 

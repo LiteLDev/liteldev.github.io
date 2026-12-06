@@ -1,6 +1,6 @@
 # Install Be.D.D.
 
-Be.D.D. is a single Windows program, `BeDD.exe`, bundled with the mods it installs into its own copies of the game. You only need it on the PC that runs the tests. It is not a lip package and is not on LeviMC Mods.
+Be.D.D. is a single Windows program, `BeDD.exe`, bundled with the mods it installs into its own copies of the game. You only need it on the PC that runs the tests. It is not a lip package and is not on the Marketplace.
 
 ## What you need
 

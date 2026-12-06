@@ -1,6 +1,6 @@
 # Publish your mod with lip
 
-By the end of this tutorial, your mod will have its first release on GitHub, and anyone will be able to install it on their server with a single command: `lip install github.com/<you>/my-mod`. You will describe the mod in `lip.toml`, let GitHub Actions build the release, verify that `lip` sees it, install it on your own server, and get it listed on [LeviMC Mods](https://levimc.org/mods/).
+By the end of this tutorial, your mod will have its first release on GitHub, and anyone will be able to install it on their server with a single command: `lip install github.com/<you>/my-mod`. You will describe the mod in `lip.toml`, let GitHub Actions build the release, verify that `lip` sees it, install it on your own server, and get it listed on the [Marketplace](https://levimc.org/mods/).
 
 It takes about half an hour, most of which is spent waiting for the release build.
 
@@ -25,7 +25,7 @@ format = 4
 id = "github.com/<you>/my-mod"          # the package id: your repository
 version = "0.1.0"                       # the version you are about to release, without "v"
 
-[info]                                  # shown on LeviMC Mods and in LeviLauncher; lip ignores it
+[info]                                  # shown on the Marketplace and in LeviLauncher; lip ignores it
 name = "My Mod"
 description = "Says hello."
 tags = ["utility"]
@@ -85,7 +85,7 @@ git push
 5. Open the release again. Under **Assets**, you should see two files—`my-mod-server-windows-x64.zip` and `my-mod-client-windows-x64.zip`—and your changelog as the release notes.
 
 ::: warning The tag must match `version`
-The tag must be `v` followed by a full [semantic version](https://semver.org/): `v0.1.0`, not `0.1.0` or `v0.1`. At the tag `v0.1.0`, `lip.toml` must contain `version = "0.1.0"`, or `lip`, LeviMC Mods, and LeviLauncher will skip the tag.
+The tag must be `v` followed by a full [semantic version](https://semver.org/): `v0.1.0`, not `0.1.0` or `v0.1`. At the tag `v0.1.0`, `lip.toml` must contain `version = "0.1.0"`, or `lip`, the Marketplace, and LeviLauncher will skip the tag.
 :::
 
 ## 5. Check that lip sees the version
@@ -115,9 +115,9 @@ The tag must be `v` followed by a full [semantic version](https://semver.org/): 
 
 Once the mod is listed (step 7), players can install the client build of the same package with LeviLauncher: see [Play with mods on Windows](../play/play-with-mods.md).
 
-## 7. Get listed on LeviMC Mods
+## 7. Get listed on the Marketplace
 
-[LeviMC Mods](https://levimc.org/mods/) is the catalog shown in `lip`'s **Marketplace** page and LeviLauncher. It is built from a list of repositories in [`content/mods/repos.txt`](https://github.com/LiteLDev/liteldev.github.io/blob/main/content/mods/repos.txt) in the levimc.org repository.
+The [Marketplace](https://levimc.org/mods/) on levimc.org is the catalog that `lip`'s **Marketplace** page and LeviLauncher show. It is built from a list of repositories in [`content/mods/repos.txt`](https://github.com/LiteLDev/liteldev.github.io/blob/main/content/mods/repos.txt) in the levimc.org repository.
 
 You usually do not need to do anything: every hour, a bot searches GitHub for repositories with a `lip.toml` and a version tag that `lip` can read, and opens a pull request to add them to the list. Once a maintainer merges the pull request, the mod appears a few minutes later when the site is rebuilt.
 
@@ -141,7 +141,7 @@ You will then find your mod at `https://levimc.org/mods/github.com/<you>/my-mod/
 
 - A GitHub release of your mod, built by GitHub Actions.
 - A package that installs via `lip install github.com/<you>/my-mod`, along with its dependency on LeviLamina.
-- Your mod on LeviMC Mods, once it is added to the list.
+- Your mod on the Marketplace, once it is added to the list.
 
 ## Next steps
 

@@ -68,8 +68,8 @@ export type PageData = (
   renames: RepositoryRenames;
 };
 
-export const SITE_NAME = "LeviMC Mods";
-export const SITE_TAGLINE = "Mods & plugins for Minecraft Bedrock";
+export const SITE_NAME = "Marketplace";
+export const SITE_TAGLINE = "Resources for Minecraft Bedrock";
 /**
  * Tab titles follow the LeviMC convention (kit 2.19): "<Page> - LeviMC" on levimc.org, with the section in between
  * inside it — the listing is "Mods - LeviMC", a mod "<name> - Mods - LeviMC" — and every 404 "Page not found - LeviMC".

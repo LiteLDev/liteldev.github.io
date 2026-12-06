@@ -1,4 +1,4 @@
-# LeviMC 教程
+# 教程
 
 每篇教程都从一台干净的电脑开始，最终做出一个可用的成果——带模组的服务器、带模组的游戏，或是你的第一个模组。想深入了解时，再去各项目文档查看指南和参考。
 
@@ -7,7 +7,7 @@
 - [开你的第一个服务器](server/first-server.md)——安装 lip，用 lip 的图形界面装好带 LeviLamina 的 Bedrock Dedicated Server 并启动。
 - [用命令行开服](server/command-line.md)——用 lip 命令完成同样的操作，适合编写脚本和在远程机器上使用。
 - [在 Docker 中运行服务器](server/docker.md)——在容器中运行 LeviLamina，将世界保存在数据卷里；宿主机无需安装 lip 和 Wine。
-- [给服务器安装模组](server/install-mods.md)——在 LeviMC 模组目录中查找模组，并用 lip 安装、更新和移除。
+- [给服务器安装模组](server/install-mods.md)——在资源市场中查找模组，并用 lip 安装、更新和移除。
 - [让朋友连上你的服务器](server/let-friends-join.md)——先在家里的网络中连接，再通过互联网连接，有无公网 IP 均可。
 
 ## 游玩

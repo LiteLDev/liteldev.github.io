@@ -28,7 +28,7 @@ When the game starts, the native loader scans the folders in `mods\` in alphabet
 
 ### LeviLamina
 
-[LeviLamina](https://levimc.org/LeviLamina/) is LeviMC's mod loader. Most mods on [LeviMC Mods](https://levimc.org/mods/) are built for LeviLamina and require a LeviLamina version that supports the instance's game version. On GDK instances of supported game versions, LeviLauncher installs LeviLamina through its built-in package manager (use the **Install LeviLamina** switch when installing a version, or the **Loader** tab in **Instance Settings**).
+[LeviLamina](https://levimc.org/LeviLamina/) is LeviMC's mod loader. Most mods on the [Marketplace](https://levimc.org/mods/) are built for LeviLamina and require a LeviLamina version that supports the instance's game version. On GDK instances of supported game versions, LeviLauncher installs LeviLamina through its built-in package manager (use the **Install LeviLamina** switch when installing a version, or the **Loader** tab in **Instance Settings**).
 
 ## Three ways to add a mod <Badge platform="windows" />
 

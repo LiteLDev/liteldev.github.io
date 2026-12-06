@@ -129,11 +129,11 @@ template <> struct pl::config::Schema<ModConfig> {
 
 | C++ 类型 | JSON 表示 |
 | --- | --- |
-| aggregate struct | object |
+| 聚合结构体 | object |
 | `std::string` | string |
 | `bool` | boolean |
-| integral types | integer |
-| floating point types | number |
+| 整数类型 | integer |
+| 浮点类型 | number |
 | enum | `magic_enum` 可获取名称时为 string enum |
 | `std::vector<T>` | array |
 | `std::optional<T>` | value 或 `null` |

@@ -126,7 +126,7 @@
   `creative_output` 50 `place` 产物。新名称放在请求的 `custom_names` 中（cause 为 `anvil_text`）。BDS 不会在槽位 2 中显示任何内容，
   也从不回传结果。
   - Bedrock 的规则与 Java 不同：附魔的花费是倍率 × **它增加的等级**（锋利 IV + IV → V 花费 1，而不是 5），不兼容的附魔会被免费丢弃，
-    穿刺的倍率为 2/1，仅重命名会保留之前的累积惩罚（新重命名的物品 `RepairCost` 为 0），并且重命名本身也可能"过于昂贵"（Java 将其
+    穿刺的倍率为 2/1，仅重命名会保留之前的累积惩罚（新重命名的物品 `RepairCost` 为 0），并且重命名本身也可能“过于昂贵”（Java 将其
     上限设为 39）。
   - 名称最多 30 个字符，自定义名称是普通字符串，而不是 JSON 文本组件。
   - prismarine-item 没有实现 Bedrock 铁砧（`Item.anvil` 为 undefined）。

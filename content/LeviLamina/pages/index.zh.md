@@ -57,7 +57,7 @@ LL_REGISTER_MOD(MyMod, MyMod::getInstance());
 
 LeviLamina 是 LeviMC 各项目的核心：
 
-- [lip](https://levimc.org/zh-Hans/lip/) 用于运行 LeviLamina 服务器并管理软件包：它可以搭建服务器、安装 LeviLamina、从[模组目录](https://levimc.org/zh-Hans/mods/)安装模组，以及启动服务器。
+- [lip](https://levimc.org/zh-Hans/lip/) 用于运行 LeviLamina 服务器并管理软件包：它可以搭建服务器、安装 LeviLamina、从[资源市场](https://levimc.org/zh-Hans/mods/)安装模组，以及启动服务器。
 - [LegacyScriptEngine](https://levimc.org/zh-Hans/LegacyScriptEngine/) 是一个 LeviLamina 模组，用于运行 JavaScript、Lua 或 Python 编写的插件，适合无需使用 C++ 的场景。
 - [LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/) 是 Minecraft 客户端启动器，可为你安装游戏版本、LeviLamina 和客户端模组。
 
@@ -77,7 +77,7 @@ LeviLamina 是 LeviMC 各项目的核心：
 - **概念**：介绍 LeviLamina 的工作原理，包括[模组生命周期](concepts/mod_lifecycle.md)、[事件与钩子](concepts/events_and_hooks.md)以及项目的[架构](developer_guides/architecture.md)。
 - **参考**：包含[C++ 参考](https://levimc.org/LeviLamina/api/)（由头文件生成的全部类与函数）、附带示例的[按主题划分的 API](api_reference/index.md)、[Android 原生模组 API](developer_guides/android/api/mod.md)、[支持的版本](versions.md)和[使用准则](common_guides/usage_guidelines.md)。
 
-遇到问题？[LeviMC 问答](https://levimc.org/zh-Hans/faq/)解答了服主常见问题（安装、[错误码](https://levimc.org/zh-Hans/faq/server/levilamina/errors/)、崩溃）和[模组开发者](https://levimc.org/zh-Hans/faq/develop/levilamina/basics/)常见问题。
+遇到问题？[问答](https://levimc.org/zh-Hans/faq/)解答了服主常见问题（安装、[错误码](https://levimc.org/zh-Hans/faq/server/levilamina/errors/)、崩溃）和[模组开发者](https://levimc.org/zh-Hans/faq/develop/levilamina/basics/)常见问题。
 
 LeviLamina 是开源项目，欢迎访问[仓库](https://github.com/LiteLDev/LeviLamina)并了解[如何参与贡献](https://github.com/LiteLDev/LeviLamina/blob/main/CONTRIBUTING.md)。
 

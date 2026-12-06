@@ -166,7 +166,7 @@ function body(repository, tag, count, manifest) {
     `| Latest version | [\`${tag}\`](https://github.com/${repo}/blob/${encodeURIComponent(tag)}/${manifest.file}) (${count} version tag${count === 1 ? "" : "s"}) |`,
     `| Repository | ${cell(repository.description)} |`,
     "",
-    "Merge it to list the repository's versions on LeviMC Mods at the next deploy. Close it to keep the repository out: the discovery never proposes a repository twice.",
+    "Merge it to list the repository's versions on the Marketplace at the next deploy. Close it to keep the repository out: the discovery never proposes a repository twice.",
     "",
     "_Opened by `scripts/mods/discover.mjs` (`.github/workflows/discover.yml`)._",
   ].join("\n");

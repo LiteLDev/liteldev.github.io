@@ -9,7 +9,7 @@
 
 游戏中使用称为 **NBT标签 **的节点来标识一项 NBT 数据。NBT 标签可以储存普通数据、List、Compound 等多种数据类型。  
 
-在 LegacyScriptEngine 中，每种 NBT 数据类型都有对应的数据类型，统称为「NBT 对象」。  
+在 LegacyScriptEngine 中，每种 NBT 数据类型都有对应的数据类型，统称为“NBT 对象”。  
 脚本引擎类型与 NBT 数据类型的对照如下：
 
 | NBT数据类型 | 对应的NBT对象类型 | 类型说明（来自MC Wiki）       |

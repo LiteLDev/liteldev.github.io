@@ -65,7 +65,7 @@ A `screenshot` of an off-screen window.
 
 ## Who it is for
 
-Authors of LeviLamina client mods and anyone testing against the real Minecraft Bedrock client: CI jobs, regression suites, and bots that need the actual client rather than protocol emulation. Only the test PC needs it. It is not a lip package and is not on LeviMC Mods; see [Install](/install).
+Authors of LeviLamina client mods and anyone testing against the real Minecraft Bedrock client: CI jobs, regression suites, and bots that need the actual client rather than protocol emulation. Only the test PC needs it. It is not a lip package and is not on the Marketplace; see [Install](/install).
 
 New to Be.D.D.? The tutorial [Drive the game client with Be.D.D.](https://levimc.org/tutorials/automate/bedd/) walks you through installing it, setting up a PC, and running your first script.
 

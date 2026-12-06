@@ -101,8 +101,8 @@ const nav = (p: string, t: Labels): NavEntry[] =>
 
 export default defineDocsConfig({
   base: '/tutorials/',
-  title: 'LeviMC Tutorials',
-  titleTemplate: ':title - LeviMC Tutorials',
+  title: 'Tutorials',
+  titleTemplate: ':title - Tutorials - LeviMC',
   description: 'Step-by-step tutorials for LeviMC: run a modded Minecraft Bedrock server, play with mods, write your first mod, automate the game.',
   project: 'tutorials',
   logo: { src: 'https://levimc.org/logos/LeviLamina.webp', alt: 'LeviMC' },

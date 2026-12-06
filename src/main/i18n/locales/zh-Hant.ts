@@ -50,7 +50,7 @@ const zhHant: typeof en = {
     androidMods: "Android 模組",
     launcherFeatures: [
       { title: "版本隔離", desc: "多個遊戲版本，資料各自獨立。" },
-      { title: "模組", desc: "載入 LeviMC Mods 上的或你自己的模組。" },
+      { title: "模組", desc: "載入資源市場上的或你自己的模組。" },
       { title: "存檔與資源包", desc: "匯入、匯出和備份存檔與資源包。" },
       { title: "帳戶", desc: "遊戲前切換 Xbox 帳戶。" },
     ],
@@ -67,7 +67,7 @@ const zhHant: typeof en = {
     pageTitle: "關於 LeviMC",
     pageSubtitle: "一個小團隊的故事。",
     intro:
-      "LeviMC(原LiteLDev)起始於2021年1月27日，最初的目的是開發一款替代BedrockX的基岩版專用伺服器（Bedrock Dedicated Server）外掛載入器，也就是LiteLoaderBDS，起初只有三人。\n\n後來LiteXLoader開發團隊的成員也加入了LeviMC，隨著時間的推移，團隊逐漸壯大。\n\n在2021年12月9日，LiteLoaderBDS迭代到了v2.0版本，將LiteXLoader併入了LiteLoaderBDS，開始從BedrockX的技術路線上開始發展創新，首次引入了延遲載入機制實現了無需在標頭檔中呼叫符號查詢函式實現函式的呼叫，以及完成了自研的標頭檔生成系統。\n\n後來由於LiteLoaderBDS的程式碼庫中的歷史遺留問題，LeviMC決定從頭開始開發一款全新的模組載入器，2023年12月1日，LeviLamina發佈了，吸取了LiteLoaderBDS過於耦合的經驗教訓，採用了模組化的設計理念，極大的提升了載入器的可維護性和擴展性，並且進一步優化了標頭檔生成，進一步優化了鉤子（Hook），引入了諸多新特性。",
+      "LeviMC（原LiteLDev）起始於2021年1月27日，最初的目的是開發一款替代BedrockX的基岩版專用伺服器（Bedrock Dedicated Server）外掛載入器，也就是LiteLoaderBDS，起初只有三人。\n\n後來LiteXLoader開發團隊的成員也加入了LeviMC，隨著時間的推移，團隊逐漸壯大。\n\n在2021年12月9日，LiteLoaderBDS迭代到了v2.0版本，將LiteXLoader併入了LiteLoaderBDS，開始從BedrockX的技術路線上開始發展創新，首次引入了延遲載入機制實現了無需在標頭檔中呼叫符號查詢函式實現函式的呼叫，以及完成了自研的標頭檔生成系統。\n\n後來由於LiteLoaderBDS的程式碼庫中的歷史遺留問題，LeviMC決定從頭開始開發一款全新的模組載入器，2023年12月1日，LeviLamina發佈了，吸取了LiteLoaderBDS過於耦合的經驗教訓，採用了模組化的設計理念，極大的提升了載入器的可維護性和擴展性，並且進一步優化了標頭檔生成，進一步優化了鉤子（Hook），引入了諸多新特性。",
     question1Title: "LeviLamina來自哪裡？",
     question1Body:
       "LeviLamina 誕生於基岩版專用伺服器的深處，從 LiteLoaderBDS 專案的種子中萌芽。\n\nMinecraft 基岩版問世之初，缺乏如 Minecraft Java 版那般豐富的模組與伺服器外掛生態，限制了遊戲的可能性。一群精通基岩版專用伺服器的 C++ 愛好者開創了首批伺服器模組的開發先河。\n\n然而，這種開發模式面臨不少挑戰。首先，由於缺乏底層框架支援，開發模組時必須依賴各種低階工具來完成符號分析、注入實作、鉤子註冊等工作，導致不同模組間程式碼冗餘重複，甚至引發衝突。其次，缺乏完善的開發介面，墊高了開發門檻，也降低了效率。\n\n為了解決這些困境，前身專案 LiteLoaderBDS 的維護者打造了一套基於注入的模組載入引擎與模組開發框架，並提供型別資訊，讓開發者不必深究底層原理也能建立模組。這大幅降低了入門門檻，帶動了模組生態系的繁榮。\n\n但隨著 LiteLoaderBDS 發展，問題也逐漸浮現。早期設計未考慮未來演進，許多部分已顯過時，難以搭配現代化工具，也無法滿足最新的效能需求；而緊耦合的架構更讓每次適配新版基岩版專用伺服器都得耗費龐大心力。因此，LeviMC 決定運用累積的專業經驗推倒重來，全面重新設計框架，打造出一個對維護者、開發者與使用者都友善的模組引擎。",
@@ -124,7 +124,7 @@ const zhHant: typeof en = {
       "LeviLauncher 支援電腦與手機遊玩；LeviLamina 則在 Windows 伺服器與用戶端上載入模組。",
     oneCommand: "一條指令安裝",
     oneCommandDesc:
-      "lip 會連同相依套件一併安裝模組，LeviMC Mods 則收錄了所有模組與安裝指令。",
+      "lip 會連同相依套件一併安裝模組，資源市場則收錄了所有模組與安裝指令。",
     multiLang: "你熟悉的語言",
     multiLangDesc:
       "使用現代 C++ 編寫原生模組，或透過 LegacyScriptEngine 以 JavaScript、Node.js、Lua、Python 編寫外掛。",
@@ -174,7 +174,7 @@ const zhHant: typeof en = {
     channelOpenCollective: "OpenCollective",
     donorsSectionTitle: "支持者",
     donorsSectionDesc: "衷心感謝以下支持者對 LeviMC 的慷慨贊助。",
-    donorsLoading: "正在從 CSV 載入捐贈者...",
+    donorsLoading: "正在從 CSV 載入捐贈者…",
     donorsErrorTitle: "無法載入捐贈資料",
     donorsError: "無法從 donors.csv 讀取捐贈者列表。",
     donorsEmptyTitle: "還沒有捐贈記錄",

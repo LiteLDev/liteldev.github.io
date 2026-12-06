@@ -28,7 +28,7 @@ LeviLauncher 安装或准备实例时，会把自带的加载器 `LeviLauncher.d
 
 ### LeviLamina
 
-[LeviLamina](https://levimc.org/zh-Hans/LeviLamina/) 是 LeviMC 的模组加载器。[LeviMC 模组](https://levimc.org/zh-Hans/mods/)中的大多数模组都是 LeviLamina 模组，需要支持对应实例游戏版本的 LeviLamina。对于受支持版本的 GDK 实例，LeviLauncher 会将 LeviLamina 作为内置包管理器的软件包进行安装（可通过安装版本时的 **安装 LeviLamina** 开关，或 **实例设置** 中的 **加载器** 选项卡开启）。
+[LeviLamina](https://levimc.org/zh-Hans/LeviLamina/) 是 LeviMC 的模组加载器。[资源市场](https://levimc.org/zh-Hans/mods/)中的大多数模组都是 LeviLamina 模组，需要支持对应实例游戏版本的 LeviLamina。对于受支持版本的 GDK 实例，LeviLauncher 会将 LeviLamina 作为内置包管理器的软件包进行安装（可通过安装版本时的 **安装 LeviLamina** 开关，或 **实例设置** 中的 **加载器** 选项卡开启）。
 
 ## 添加模组的三种方式 <Badge platform="windows" />
 

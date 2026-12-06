@@ -18,7 +18,7 @@ BeDD.exe mod config 1.26.60.05-2 --set clientWidth=1600 --unset timeScale # --un
 | `wsMaxClients` | `8` | 最大并发连接数 |
 | `allowOrigins` | `[]` | 允许连接的网页来源；带有其他 `Origin` 请求头的连接会收到 403 |
 | `manager` | `true` | 显示在[管理窗口](/zh/guide/several-games#管理窗口)中，找不到管理窗口达 30 秒则自动关闭；`false`：隐藏，且永不自行关闭（适用于无头 CI） |
-| `loopbackOnly` | `true` | 所有套接字仅绑定回环地址：不弹防火墙提示，也不显示来自其他主机的"局域网世界"。服务端模组：其 IPv4/IPv6 端口、局域网发现和 NetherNet 同样受此限制；由 `state` 报告该状态 |
+| `loopbackOnly` | `true` | 所有套接字仅绑定回环地址：不弹防火墙提示，也不显示来自其他主机的“局域网世界”。服务端模组：其 IPv4/IPv6 端口、局域网发现和 NetherNet 同样受此限制；由 `state` 报告该状态 |
 | `mode` | `ClientOnly` | 可选 `ClientOnly`、`ClientServer`、`Remote`（见[世界模式](/zh/guide/modes)）；由 `state` 和 `join` 报告 |
 | `allowHosts` | `[]` | 允许访问的非本机主机（Remote 服务器）；一旦列出主机，发往其他非本机主机的数据报一律拒绝（计入 `state` 的 `stats.sendsRefused`）。`"*"`：执行 `join` 时将目标主机加入白名单，无需重启即可连接任意服务器（其他主机照样拒绝） |
 | `mute` | 忽略 | 保持静音，除非在管理窗口中打开声音；设为 `false` 只会记录一条警告 |

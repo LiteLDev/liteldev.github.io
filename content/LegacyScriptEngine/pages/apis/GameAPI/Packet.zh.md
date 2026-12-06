@@ -13,7 +13,7 @@
 
 ## 🔉 数据包对象 API
 
-在脚本引擎中，可通过「数据包对象」获取数据包的相关信息。
+在脚本引擎中，可通过“数据包对象”获取数据包的相关信息。
 
 ### 获取一个数据包对象
 
@@ -228,7 +228,7 @@
 | ---------------------------- | -------------------- |
 | writeBool                    | `Boolean` / `String` |
 | writeByte                    | `Integer` / `String` |
-| writeBytes (0.19.1 时加入)   | `ByteBuffer`         |
+| writeBytes（0.19.1 时加入）    | `ByteBuffer`         |
 | writeDouble                  | `Number` / `String`  |
 | writeFloat                   | `Float` / `String`   |
 | writeSignedBigEndianInt      | `Number` / `String`  |
@@ -245,10 +245,10 @@
 | writeVarInt                  | `Number` / `String`  |
 | writeVarInt64                | `Number` / `String`  |
 | writeVec3                    | `FloatPos`           |
-| writeBlockPos (0.9.5 时加入) | `IntPos`             |
+| writeBlockPos（0.9.5 时加入）  | `IntPos`             |
 | writeCompoundTag             | `NbtCompound`        |
-| writeItem (0.9.5 时加入)     | `Item`               |
-| writeUuid (0.19.1 时加入)    | `String`             |
+| writeItem（0.9.5 时加入）      | `Item`               |
+| writeUuid（0.19.1 时加入）     | `String`             |
 
 #### 从二进制流读取
 

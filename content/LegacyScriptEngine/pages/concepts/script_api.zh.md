@@ -35,7 +35,7 @@ API 的大部分功能通过对象完成。获取对象有两种方式：
 - **来自游戏**，由 API 返回或传给你的函数：如来自 `mc.getPlayer` 或 `onJoin` 监听器的 `Player`，以及 `Entity`、`Block`、`Item`、`Container` 和命令回调中的 `CommandOrigin`。
 - **自己创建**，调用构造函数：`new JsonConfigFile(path)`、`new KVDatabase(dir)`、`new DBSession(type, params)`、`new WSClient()`、`new IntPos(x, y, z, dimid)`、`new NbtCompound(...)`。在 Lua 中直接调用类，不写 `new`：`JsonConfigFile(path)`。
 
-参考文档将这些类型简称为 `Player`、`Entity`、`Block` 等；它们在引擎中注册的实际类名为 `LLSE_Player`、`LLSE_Entity`、`LLSE_Block`……详见[参考概述](../apis/README.md)的「数据类型」一节。
+参考文档将这些类型简称为 `Player`、`Entity`、`Block` 等；它们在引擎中注册的实际类名为 `LLSE_Player`、`LLSE_Entity`、`LLSE_Block`……详见[参考概述](../apis/README.md)的“数据类型”一节。
 
 ### 玩家和实体是引用，不是副本
 

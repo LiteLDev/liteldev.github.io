@@ -2,14 +2,14 @@
 
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 
-Source of the LeviMC website at [levimc.org](https://levimc.org/), including LeviMC Mods and the project docs.
+Source of the LeviMC website at [levimc.org](https://levimc.org/), including the Marketplace and the project docs.
 
 It is one static site, built by one package into `dist/`:
 
 | Folder | What |
 | --- | --- |
 | `src/main/` | levimc.org itself: home, about, community, support and the blog |
-| `src/mods/` | LeviMC Mods (`/mods/`) |
+| `src/mods/` | the Marketplace (`/mods/`) |
 | `src/kit/` | the shared design system and the docs engine ([README](src/kit/README.md)) |
 | `src/versions/` | Minecraft's release versions (`/api/v4/mc/versions/`) |
 | `content/` | what the site says: the blog, the list of mods, the tutorials, the FAQ and every project's docs ([README](content/README.md)) |
@@ -30,7 +30,7 @@ npm ci
 ```sh
 # Start a development server
 npm run dev                  # levimc.org itself
-npm run dev:mods             # LeviMC Mods
+npm run dev:mods             # the Marketplace
 npm run dev:docs -- lip      # one docs site (node scripts/docs-sites.mjs list)
 
 # Build the whole static site into dist/
@@ -43,7 +43,7 @@ npm test                     # unit tests
 
 # Check the built site
 npm run linkcheck            # every link
-npm run budget               # size budgets of LeviMC Mods
+npm run budget               # size budgets of the Marketplace
 npm run smoke                # the browser checks (npx playwright install chromium, once)
 
 # Serve dist/ at http://127.0.0.1:4173/
