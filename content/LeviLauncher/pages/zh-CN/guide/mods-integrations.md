@@ -59,9 +59,11 @@ LeviLauncher 内置了兼容 [lip](https://github.com/LiteLDev/lip) 的包管理
 
 要为客户端版本添加 LeviLamina，请参阅 LeviLamina 文档中的[在Windows上安装客户端](https://levimc.org/zh-Hans/LeviLamina/user_guides/install_on_client/)。
 
-### LeviMC 模组页面
+### 资源市场页面
 
-**LeviMC 模组** 页面列出了[资源市场](https://levimc.org/zh-Hans/mods/)中提供 Windows x64 客户端构建的模组（即含 `side = "client"` 且 `platform = "win-x64"` 条目的模组）。你可以按名称、ID、作者、标签或简介搜索；按相关性、星标、最近更新或最新发布排序；还可以按游戏版本、LeviLamina 版本、标签（与 Modrinth 分类一致的前置库、经济等推荐标签排在最前，也支持排除特定标签）、许可证（宽松等类别或 SPDX ID）、依赖和作者（模组页面上的 **…的更多项目**）筛选。安装模组时会优先选择 `client` 变体，若无则选择默认变体，若仍无则选择第一个含客户端构建的其他变体；你也可以在模组页面中手动改选其他含客户端构建的变体。levimc.org 模组页面上的 **用 LeviLauncher 安装** 按钮是一个 `levilauncher://install/<mod id>?version=<version>` 链接，点击后会调用 LeviLauncher 安装该模组的指定版本。
+**资源市场** 卡片上的 **LeviMC** 会打开 **资源市场** 页面，它列出了 [levimc.org](https://levimc.org/zh-Hans/mods/) 上提供 Windows x64 客户端构建的模组（即含 `side = "client"` 且 `platform = "win-x64"` 条目的模组）。你可以按名称、ID、作者、标签或简介搜索；按相关性、热度、最近更新或最新发布（首次发布）排序；还可以按游戏版本、LeviLamina 版本、标签（与 Modrinth 分类一致的前置库、经济等推荐标签排在最前，也支持排除特定标签）、许可证（宽松等类别或 SPDX ID）、依赖和作者（模组页面上的 **…的更多项目**）筛选。安装模组时会优先选择 `client` 变体，若无则选择默认变体，若仍无则选择第一个含客户端构建的其他变体；你也可以在模组页面中手动改选其他含客户端构建的变体。levimc.org 模组页面上的 **用 LeviLauncher 安装** 按钮是一个 `levilauncher://install/<mod id>?version=<version>` 链接，点击后会调用 LeviLauncher 安装该模组的指定版本。
+
+每个模组都显示下载量、热度（由星标和下载量算出，与 levimc.org 一致）以及距上次更新的时间。CurseForge 的模组在同一卡片上 **CurseForge** 打开的单独页面里，不会和这些模组混在一起。
 
 ## 原生模组 <Badge platform="android" />
 

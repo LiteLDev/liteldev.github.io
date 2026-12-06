@@ -59,9 +59,11 @@ lip v0.40 以降、`lip.toml` と `.lip/state.json` の各エントリは、実�
 
 クライアントのバージョンに LeviLamina を追加する方法は、LeviLamina ドキュメントの [Install client on Windows](https://levimc.org/LeviLamina/user_guides/install_on_client/)（英語）を参照してください。
 
-### LeviMC Mods ページ
+### リソースマーケットページ
 
-**LeviMC Mods** ページには、[マーケット](https://levimc.org/mods/) の Mod のうち、Windows x64 のクライアント向けビルド（`side = "client"` かつ `platform = "win-x64"` のエントリ）があるものが表示されます。名前、ID、作者、タグ、説明で検索できるほか、関連度、スター数、更新順、新着順での並べ替えに対応しています。また、ゲームバージョン、LeviLamina バージョン、タグ（ライブラリ / API や経済などの推奨タグが先頭に並び、特定タグの除外も可能）、ライセンス（寛容型などの分類または SPDX ID）、依存関係、作者（Mod ページの **… の他の Mod**）で絞り込めます。Mod をインストールする際は、`client` バリアント、なければ既定のバリアント、それもなければクライアント向けビルドを含む最初のバリアントが選ばれます。Mod ページでは、これらのバリアントを手動で切り替えることもできます。levimc.org の Mod ページにある **Install with LeviLauncher** ボタンは `levilauncher://install/<mod id>?version=<version>` 形式のリンクになっており、指定されたバージョンの Mod のインストールを LeviLauncher に渡します。
+**リソースマーケット** カードの **LeviMC** で開く **リソースマーケット** ページには、[levimc.org](https://levimc.org/mods/) の Mod のうち、Windows x64 のクライアント向けビルド（`side = "client"` かつ `platform = "win-x64"` のエントリ）があるものが表示されます。名前、ID、作者、タグ、説明で検索できるほか、関連度、人気、更新順、新着順（初回リリース）での並べ替えに対応しています。また、ゲームバージョン、LeviLamina バージョン、タグ（ライブラリ / API や経済などの推奨タグが先頭に並び、特定タグの除外も可能）、ライセンス（寛容型などの分類または SPDX ID）、依存関係、作者（Mod ページの **… の他の Mod**）で絞り込めます。Mod をインストールする際は、`client` バリアント、なければ既定のバリアント、それもなければクライアント向けビルドを含む最初のバリアントが選ばれます。Mod ページでは、これらのバリアントを手動で切り替えることもできます。levimc.org の Mod ページにある **Install with LeviLauncher** ボタンは `levilauncher://install/<mod id>?version=<version>` 形式のリンクになっており、指定されたバージョンの Mod のインストールを LeviLauncher に渡します。
+
+各 Mod にはダウンロード数、人気の数値（スター数とダウンロード数から levimc.org と同じ方法で計算）、最終更新からの経過時間が表示されます。CurseForge の Mod は同じカードの **CurseForge** から開く別のページにあり、これらと混在することはありません。
 
 ## ネイティブ Mod <Badge platform="android" />
 

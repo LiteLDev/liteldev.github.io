@@ -34,7 +34,7 @@ LeviLauncher 安裝或準備實例時，會將自帶的載入器 `LeviLauncher.d
 
 | 加入項目 | LeviLauncher 的做法 |
 | --- | --- |
-| **LeviMC 模組** 中的模組（或 `mod install owner/repo`） | 透過內置且相容於 [lip](https://github.com/LiteLDev/lip) 的套件管理器安裝：下載適用於當前平台的發佈版本，安裝相依套件，並記錄於實例的 `.lip\state.json`。若模組需要 LeviLamina，但目前尚未安裝或已安裝的版本不相容，則會先安裝相容的 LeviLamina。以此方式安裝的模組可作為套件更新與移除。 |
+| **資源市場** 中的模組（或 `mod install owner/repo`） | 透過內置且相容於 [lip](https://github.com/LiteLDev/lip) 的套件管理器安裝：下載適用於當前平台的發佈版本，安裝相依套件，並記錄於實例的 `.lip\state.json`。若模組需要 LeviLamina，但目前尚未安裝或已安裝的版本不相容，則會先安裝相容的 LeviLamina。以此方式安裝的模組可作為套件更新與移除。 |
 | `.mcmod` 模組包（或 `.zip`） | 解壓縮到 `mods\` 下的新資料夾。壓縮檔內必須包含 `manifest.json`。 |
 | 單個 `.dll` | 放進 `mods\` 下的新資料夾，並自動產生 `manifest.json`：預設以檔案名稱為名稱，類型設為 `preload-native`，版本設為 `0.0.0`。 |
 

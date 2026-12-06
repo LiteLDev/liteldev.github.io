@@ -59,9 +59,11 @@ lip v0.40부터 `lip.toml`과 `.lip/state.json`의 각 엔트리는 실행 위�
 
 클라이언트 버전에 LeviLamina를 추가하려면 LeviLamina 문서의 [Install client on Windows](https://levimc.org/LeviLamina/user_guides/install_on_client/)(영어)를 참고하세요.
 
-### LeviMC Mods 페이지
+### 리소스 마켓 페이지
 
-**LeviMC Mods** 페이지에는 [마켓](https://levimc.org/mods/)의 모드 중 Windows x64 클라이언트용 빌드(`side = "client"`, `platform = "win-x64"`인 엔트리)가 있는 모드가 표시됩니다. 이름, ID, 작성자, 태그, 설명으로 검색하고, 관련도, 스타, 업데이트됨, 최신순으로 정렬할 수 있습니다. 또한 게임 버전, LeviLamina 버전, 태그(라이브러리 / API나 경제 같은 추천 태그가 먼저 표시되며, 특정 태그를 제외할 수도 있음), 라이선스(허용적 같은 분류 또는 SPDX ID), 의존성, 작성자(모드 페이지의 **…의 다른 모드**)로 필터링할 수 있습니다. 모드를 설치할 때는 `client` 변형을 우선 선택하고, 없으면 기본 변형을, 그것도 없으면 클라이언트용 빌드가 있는 첫 번째 다른 변형을 선택합니다. 모드 페이지에서 다른 변형을 직접 고를 수도 있습니다. levimc.org 모드 페이지의 **Install with LeviLauncher** 버튼은 `levilauncher://install/<mod id>?version=<version>` 링크로 연결되며, LeviLauncher에 해당 모드의 지정된 버전을 설치하도록 요청합니다.
+**리소스 마켓** 카드의 **LeviMC**로 여는 **리소스 마켓** 페이지에는 [levimc.org](https://levimc.org/mods/)의 모드 중 Windows x64 클라이언트용 빌드(`side = "client"`, `platform = "win-x64"`인 엔트리)가 있는 모드가 표시됩니다. 이름, ID, 작성자, 태그, 설명으로 검색하고, 관련도, 인기, 업데이트됨, 최신순(첫 릴리스)으로 정렬할 수 있습니다. 또한 게임 버전, LeviLamina 버전, 태그(라이브러리 / API나 경제 같은 추천 태그가 먼저 표시되며, 특정 태그를 제외할 수도 있음), 라이선스(허용적 같은 분류 또는 SPDX ID), 의존성, 작성자(모드 페이지의 **…의 다른 모드**)로 필터링할 수 있습니다. 모드를 설치할 때는 `client` 변형을 우선 선택하고, 없으면 기본 변형을, 그것도 없으면 클라이언트용 빌드가 있는 첫 번째 다른 변형을 선택합니다. 모드 페이지에서 다른 변형을 직접 고를 수도 있습니다. levimc.org 모드 페이지의 **Install with LeviLauncher** 버튼은 `levilauncher://install/<mod id>?version=<version>` 링크로 연결되며, LeviLauncher에 해당 모드의 지정된 버전을 설치하도록 요청합니다.
+
+각 모드에는 다운로드 수, 인기 수치(스타와 다운로드 수로 levimc.org와 같은 방식으로 계산), 마지막 업데이트 후 지난 시간이 표시됩니다. CurseForge 모드는 같은 카드의 **CurseForge**로 여는 별도 페이지에 있으며 이 목록과 섞이지 않습니다.
 
 ## 네이티브 모드 <Badge platform="android" />
 

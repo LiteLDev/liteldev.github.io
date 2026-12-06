@@ -59,9 +59,11 @@ Best practices:
 
 To add LeviLamina to a client version, see [Install client on Windows](https://levimc.org/LeviLamina/user_guides/install_on_client/) in the LeviLamina documentation.
 
-### LeviMC Mods page
+### Marketplace page
 
-The **LeviMC Mods** page lists mods from the [Marketplace](https://levimc.org/mods/) that have a Windows x64 client build (an entry with `side = "client"` and `platform = "win-x64"`). You can search them by name, id, author, tag, or description; sort them by relevance, stars, last update, or newest; and filter them by game version, LeviLamina version, tags (featured tags such as Library / API or Economy appear first, and tags can also be excluded), license (a family such as Permissive, or an SPDX id), dependencies, and author (**More by …** on a mod's page). Installing a mod selects its `client` variant, or else its default variant, or else the first other variant with a client build; on a mod's page, you can also pick any of these variants manually. The **Install with LeviLauncher** button on a mod's page on levimc.org is a `levilauncher://install/<mod id>?version=<version>` link, which prompts LeviLauncher to install that version of the mod.
+The **Marketplace** page, which **LeviMC** on the **Marketplace** card opens, lists the mods of [levimc.org](https://levimc.org/mods/) that have a Windows x64 client build (an entry with `side = "client"` and `platform = "win-x64"`). You can search them by name, id, author, tag, or description; sort them by relevance, popularity, last update, or newest (first release); and filter them by game version, LeviLamina version, tags (featured tags such as Library / API or Economy appear first, and tags can also be excluded), license (a family such as Permissive, or an SPDX id), dependencies, and author (**More by …** on a mod's page). Installing a mod selects its `client` variant, or else its default variant, or else the first other variant with a client build; on a mod's page, you can also pick any of these variants manually. The **Install with LeviLauncher** button on a mod's page on levimc.org is a `levilauncher://install/<mod id>?version=<version>` link, which prompts LeviLauncher to install that version of the mod.
+
+Each mod shows its downloads, its heat (a figure of popularity made from its stars and downloads, the same as on levimc.org), and how long ago it was updated. Mods from CurseForge are on their own page, **CurseForge** on the same card, and are never mixed with these.
 
 ## Native mods <Badge platform="android" />
 

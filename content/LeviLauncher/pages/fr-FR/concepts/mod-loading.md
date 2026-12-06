@@ -34,7 +34,7 @@ Au démarrage du jeu, le chargeur natif parcourt les dossiers de `mods\` par ord
 
 | Vous ajoutez | Ce que fait LeviLauncher |
 | --- | --- |
-| Un mod de **LeviMC Mods** (ou `mod install owner/repo`) | L'installe comme paquet via le gestionnaire de paquets intégré, compatible avec [lip](https://github.com/LiteLDev/lip) : il télécharge la version publiée pour cette plateforme, installe ses dépendances et l'enregistre dans le fichier `.lip\state.json` de l'instance. Si le mod requiert LeviLamina et qu'aucune version compatible n'est présente, une version compatible de LeviLamina est d'abord installée. Ces mods peuvent être mis à jour et désinstallés comme des paquets. |
+| Un mod du **Marché de ressources** (ou `mod install owner/repo`) | L'installe comme paquet via le gestionnaire de paquets intégré, compatible avec [lip](https://github.com/LiteLDev/lip) : il télécharge la version publiée pour cette plateforme, installe ses dépendances et l'enregistre dans le fichier `.lip\state.json` de l'instance. Si le mod requiert LeviLamina et qu'aucune version compatible n'est présente, une version compatible de LeviLamina est d'abord installée. Ces mods peuvent être mis à jour et désinstallés comme des paquets. |
 | Un paquet `.mcmod` (ou un `.zip`) | L'extrait dans un nouveau sous-dossier de `mods\`. L'archive doit contenir un fichier `manifest.json`. |
 | Un simple `.dll` | Le place dans un nouveau sous-dossier de `mods\` et génère un fichier `manifest.json` avec, par défaut, le nom du fichier comme nom, `preload-native` comme type et `0.0.0` comme version. |
 

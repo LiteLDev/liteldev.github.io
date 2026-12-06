@@ -34,7 +34,7 @@ LeviLauncher는 인스턴스를 설치하거나 준비할 때 자체 로더인 `
 
 | 추가하는 항목 | LeviLauncher의 동작 |
 | --- | --- |
-| **LeviMC Mods**의 모드(또는 `mod install owner/repo`) | [lip](https://github.com/LiteLDev/lip) 호환 내장 패키지 관리자를 통해 패키지로 설치합니다. 현재 플랫폼용 릴리스를 다운로드하고, 의존성 패키지를 설치한 뒤, 인스턴스의 `.lip\state.json`에 기록합니다. 모드에 LeviLamina가 필요한데 설치되어 있지 않거나 버전이 맞지 않으면, 호환되는 LeviLamina를 먼저 설치합니다. 이렇게 설치한 모드는 패키지 단위로 업데이트하고 제거할 수 있습니다. |
+| **리소스 마켓**의 모드(또는 `mod install owner/repo`) | [lip](https://github.com/LiteLDev/lip) 호환 내장 패키지 관리자를 통해 패키지로 설치합니다. 현재 플랫폼용 릴리스를 다운로드하고, 의존성 패키지를 설치한 뒤, 인스턴스의 `.lip\state.json`에 기록합니다. 모드에 LeviLamina가 필요한데 설치되어 있지 않거나 버전이 맞지 않으면, 호환되는 LeviLamina를 먼저 설치합니다. 이렇게 설치한 모드는 패키지 단위로 업데이트하고 제거할 수 있습니다. |
 | `.mcmod` 패키지(또는 `.zip`) | `mods\` 안의 새 폴더에 압축을 풉니다. 압축 파일 안에는 `manifest.json`이 있어야 합니다. |
 | 단일 `.dll` | `mods\` 안의 새 폴더에 파일을 넣고 `manifest.json`을 생성합니다. 기본값으로 이름은 파일 이름, 타입은 `preload-native`, 버전은 `0.0.0`이 설정됩니다. |
 
