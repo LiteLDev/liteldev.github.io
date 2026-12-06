@@ -8,7 +8,7 @@
 
 正确做法是先修改 `lip.toml`（调高 `version`），再打上新标签（如 `v0.2.0`）发布新版本。目录每小时构建一次，新标签会在下一次构建中生效。
 
-详情页的 README 同样取自该版本标签下的仓库文件（`raw.githubusercontent.com/<作者>/<仓库>/v<版本>/README.md`），仅修改默认分支上的 README 也不会更新；只有 Gallery（默认分支上的 `docs/showcase/showcase.json`）会在下一次构建中直接生效。
+详情页的 README 同样取自该版本标签下的仓库文件（`raw.githubusercontent.com/<作者>/<仓库>/v<版本>/README.md`），Gallery（`docs/showcase/showcase.json`）也一样，仅修改默认分支上的 README 或 Gallery 不会更新。
 
 *适用版本：当前 LeviMC 模组目录（levimc.org/mods）*
 

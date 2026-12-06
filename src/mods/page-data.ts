@@ -42,8 +42,6 @@ export type PageData = (
       repository: string;
       /** The selection the page is prerendered for, and its details. */
       prerendered: ModSelection & ModDetails;
-      /** The README files to fetch for another version (`README.md`, `README.zh.md` …, see `readmeFiles`). */
-      readmeFiles: string[];
       /** GitHub releases by version (empty without GitHub data). */
       releases: Record<string, ReleaseInfo>;
       /** What each version runs on, per variant (variant → version → target). */

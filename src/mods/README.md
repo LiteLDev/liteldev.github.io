@@ -20,7 +20,9 @@ It is one part of levimc.org's one package and one build (the [root README](../.
 - **Mod pages** (`/mods/<id>/`, e.g. `/mods/github.com/LiteLDev/LegacyScriptEngine/`) are prerendered with the README and
   package file of the default variant's latest version; other variants and
   versions (`?variant=&version=`) are fetched in the browser: the package file's data from the mod's
-  JSON, the README from GitHub. Tabs: Description, Gallery (`?tab=gallery`, when the mod has one, see
+  JSON, the README from GitHub. A README is read at the version's tag, never the default branch, and only as
+  `README.md`, `README.zh-Hans.md`, `README.zh-Hant.md`, or `README.zh.md` (its script told from its text; an explicit
+  one wins), one per site language (`src/mods/lib/readme-language.ts`). Tabs: Description, Gallery (`?tab=gallery`, when the mod has one, see
   [Galleries](#galleries)), Versions (`?tab=versions`), Dependencies
   (`?tab=dependencies`). The sidebar shows the sides, platforms and LeviLamina range of the selection, the
   license's family and SPDX id, the links (the selection's release among them), the author (the repository owner,
@@ -190,7 +192,7 @@ At build time (`src/mods/server/catalog.ts`) the registry is enriched with:
 | every version's package file | "Required by", Game Version (every version's dependency ranges, followed to LeviLamina and its `bds` version), each version's sides, platforms and LeviLamina range | — |
 | GitHub GraphQL (`GITHUB_TOKEN`) | where renamed repositories live, stars, release dates, creation date, license (SPDX id; `src/mods/data/licenses.ts` overrides the few GitHub cannot tell), organization owner | links keep the id's path, no stars, dates are when the build first saw a version, no "Newest" sort and no License filter |
 | GitHub REST releases (`GITHUB_TOKEN`; one request per repository, as GraphQL refuses release files for a batch) | downloads: release files' download counts, over every release | no downloads (popularity is stars alone) |
-| `docs/showcase/showcase.json` on each mod's default branch | the Gallery tab (`src/mods/server/showcase.ts`) | no Gallery tab |
+| `docs/showcase/showcase.json` at the tag of the version a mod's page shows (its default variant's latest version) | the Gallery tab (`src/mods/server/showcase.ts`) | no Gallery tab |
 | each mod's logo (`info.logo`, a `tooth.json`'s `avatar_url`; `https://` only) | the icon in rows and on pages, downloaded once and scaled with [sharp](https://sharp.pixelplumbing.com) (a devDependency) to 96/144/288 px WebP under `/mods/icons/` (`src/mods/server/icons.ts`), served with `srcset` | no logo, or one that does not load: a drawn one (see [Drawn logos](#drawn-logos)); one sharp cannot read: the original file |
 
 ### Drawn logos
@@ -219,8 +221,8 @@ text: the name is next to the logo wherever it is shown.
 ### Galleries
 
 A mod gets a Gallery tab by committing `docs/showcase/showcase.json` and the files it lists to its
-repository's default branch. The gallery is not tied to a version; the next build picks it up (one starts with any push to this repository or
-when a listed repository's version tags change).
+repository and tagging a version. Like the README, the gallery is read at the tag of the version the mod's page shows (its default
+variant's latest version), never the default branch, so it changes with the next release (a new version tag starts a build).
 
 ```json
 {
