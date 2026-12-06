@@ -30,12 +30,7 @@ jobs:
           # full history for the docs' "Last updated" dates (content/<Site>/pages/)
           fetch-depth: 0
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-
-      - run: npm ci
+      - uses: ./.github/actions/setup-node
 
       # What earlier builds read from the mods' repositories (.cache/mods/registry.json, see
       # src/mods/server/registry.ts), so this one reads only new tags. Without it, everything is read again (about a
@@ -60,31 +55,51 @@ jobs:
 
       # LeviLamina's API reference (/LeviLamina/api/): Doxygen over the headers of LiteLDev/LeviLamina, written into
       # dist/LeviLamina/api/ with the docs' chrome (doxygen/build.sh).
-      - uses: actions/checkout@v7
+      - id: levilamina
+        uses: actions/checkout@v7
         with:
           repository: LiteLDev/LeviLamina
           path: .cache/doxygen/LeviLamina
 
+      # The reference made by an earlier deploy from the same inputs: LeviLamina's commit, Doxygen's version, doxygen/
+      # (Doxyfile, build.sh and what it runs, the pinned doxygen-awesome-css), the kit's script and stylesheet the pages
+      # load, and the docs' navigation the header is made from. With it, Doxygen is neither installed nor run (about a
+      # minute). No restore-keys: a reference made from other inputs is never published.
+      - id: api
+        uses: actions/cache/restore@v6
+        with:
+          path: dist/LeviLamina/api
+          key: doxygen-api-v1-${{ env.DOXYGEN_VER }}-${{ steps.levilamina.outputs.commit }}-${{ hashFiles('doxygen/**', 'src/kit/static/kit.js', 'src/kit/static/kit-chrome.css', 'dist/LeviLamina/_kit/nav.json') }}
+
       - name: Cache Doxygen
         id: cache-doxygen
+        if: steps.api.outputs.cache-hit != 'true'
         uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/doxygen.tar.gz
           key: doxygen-cache-${{ env.DOXYGEN_VER }}
 
       - name: Download Doxygen
-        if: steps.cache-doxygen.outputs.cache-hit != 'true'
+        if: steps.api.outputs.cache-hit != 'true' && steps.cache-doxygen.outputs.cache-hit != 'true'
         run: |
           wget -qO "$RUNNER_TEMP/doxygen.tar.gz" https://www.doxygen.nl/files/doxygen-$DOXYGEN_VER.linux.bin.tar.gz
-      
+
       - name: Install Doxygen
+        if: steps.api.outputs.cache-hit != 'true'
         run: |
           tar -xzf "$RUNNER_TEMP/doxygen.tar.gz" -C "$RUNNER_TEMP"
           sudo cp -r "$RUNNER_TEMP"/doxygen-*/bin/* /usr/local/bin/
 
       - name: Build Doxygen Docs
+        if: steps.api.outputs.cache-hit != 'true'
         run: |
           bash doxygen/build.sh
+
+      - if: steps.api.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: dist/LeviLamina/api
+          key: ${{ steps.api.outputs.cache-primary-key }}
 
       - uses: actions/upload-pages-artifact@v5
         with:
