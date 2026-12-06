@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-L'installation d'une build GDK nécessite d'être connecté à un compte Microsoft qui possède Minecraft (`LeviLauncher.exe account login`). Dans la fenêtre, les mêmes étapes correspondent à la page **Télécharger**, à la page **LeviMC Mods** et au bouton **Lancer**. La référence [Ligne de commande](./reference/command-line) liste toutes les commandes.
+L'installation d'une build GDK nécessite d'être connecté à un compte Microsoft qui possède Minecraft (`LeviLauncher.exe account login`). Dans la fenêtre, les mêmes étapes correspondent à la page **Télécharger**, à la page **Marché de ressources** et au bouton **Lancer**. La référence [Ligne de commande](./reference/command-line) liste toutes les commandes.
 
 ## Contenu de ce site
 

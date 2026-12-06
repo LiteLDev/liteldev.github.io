@@ -34,7 +34,7 @@ LeviLauncher 安装或准备实例时，会把自带的加载器 `LeviLauncher.d
 
 | 你添加的是 | LeviLauncher 的做法 |
 | --- | --- |
-| **LeviMC 模组** 中的模组（或 `mod install owner/repo`） | 用内置的 [lip](https://github.com/LiteLDev/lip) 兼容包管理器将其作为软件包安装：下载适用于当前平台的发布版本，安装依赖的软件包，并记录到实例的 `.lip\state.json` 中。如果模组需要 LeviLamina，而已安装的版本不兼容（或尚未安装），则会先安装兼容的 LeviLamina。按这种方式安装的模组可以作为软件包更新和删除。 |
+| **资源市场** 中的模组（或 `mod install owner/repo`） | 用内置的 [lip](https://github.com/LiteLDev/lip) 兼容包管理器将其作为软件包安装：下载适用于当前平台的发布版本，安装依赖的软件包，并记录到实例的 `.lip\state.json` 中。如果模组需要 LeviLamina，而已安装的版本不兼容（或尚未安装），则会先安装兼容的 LeviLamina。按这种方式安装的模组可以作为软件包更新和删除。 |
 | `.mcmod` 模组包（或 `.zip`） | 解压到 `mods\` 下的新文件夹中。压缩包内必须包含 `manifest.json`。 |
 | 单个 `.dll` | 放入 `mods\` 下的新文件夹中，并为它生成 `manifest.json`：默认以文件名为名称，类型为 `preload-native`，版本为 `0.0.0`。 |
 

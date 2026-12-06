@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-GDK 版をインストールするには、Minecraft を所有する Microsoft アカウントでサインインしておく必要があります（`LeviLauncher.exe account login`）。ウィンドウ上では、同じ手順を **ダウンロード** ページ、**LeviMC Mods** ページ、**起動** ボタンで行えます。全コマンドの一覧は[コマンドライン](./reference/command-line)リファレンスを参照してください。
+GDK 版をインストールするには、Minecraft を所有する Microsoft アカウントでサインインしておく必要があります（`LeviLauncher.exe account login`）。ウィンドウ上では、同じ手順を **ダウンロード** ページ、**リソースマーケット** ページ、**起動** ボタンで行えます。全コマンドの一覧は[コマンドライン](./reference/command-line)リファレンスを参照してください。
 
 ## このサイトには何が載っていますか
 

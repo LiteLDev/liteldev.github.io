@@ -34,7 +34,7 @@ When the game starts, the native loader scans the folders in `mods\` in alphabet
 
 | You add | What LeviLauncher does |
 | --- | --- |
-| A mod from **LeviMC Mods** (or `mod install owner/repo`) | Installs it as a package using the built-in, [lip](https://github.com/LiteLDev/lip)-compatible package manager: it downloads the release for this platform, installs any required dependencies, and records the package in the instance's `.lip\state.json`. If the mod requires LeviLamina and none is installed (or the installed version is incompatible), LeviLauncher installs a compatible LeviLamina first. You can update and remove these mods as packages. |
+| A mod from the **Marketplace** (or `mod install owner/repo`) | Installs it as a package using the built-in, [lip](https://github.com/LiteLDev/lip)-compatible package manager: it downloads the release for this platform, installs any required dependencies, and records the package in the instance's `.lip\state.json`. If the mod requires LeviLamina and none is installed (or the installed version is incompatible), LeviLauncher installs a compatible LeviLamina first. You can update and remove these mods as packages. |
 | A `.mcmod` package (or a `.zip`) | Extracts it into a new folder in `mods\`. The archive must contain a `manifest.json`. |
 | A single `.dll` | Places it into a new folder in `mods\` and generates a `manifest.json` for it, defaulting to the file's name as the name, `preload-native` as the type, and `0.0.0` as the version. |
 

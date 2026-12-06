@@ -59,9 +59,11 @@ LeviLauncher 內置相容 [lip](https://github.com/LiteLDev/lip) 的套件管理
 
 若要為用戶端版本加入 LeviLamina，請參閱 LeviLamina 文檔中的[在Windows上安裝用戶端](https://levimc.org/zh-Hant/LeviLamina/user_guides/install_on_client/)。
 
-### LeviMC 模組頁面
+### 資源市場頁面
 
-**LeviMC 模組** 頁面會列出[資源市場](https://levimc.org/zh-Hant/mods/)上提供 Windows x64 用戶端建置的模組（即含有 `side = "client"` 且 `platform = "win-x64"` 項目的模組）。你可按名稱、ID、作者、標籤或簡介搜尋；按相關性、星標、最近更新或最新發佈排序；並按遊戲版本、LeviLamina 版本、標籤（前置庫 / API、經濟等推薦標籤置頂，亦可排除特定標籤）、授權條款（寬鬆等類別或 SPDX ID）、依賴項目，以及作者（模組頁面上的 **…的更多專案**）篩選。安裝模組時會優先選用 `client` 變體，若無則選預設變體，再無則選第一個提供用戶端建置的其他變體；你也可以在模組頁面中改選其他符合條件的變體。levimc.org 模組頁面上的 **用 LeviLauncher 安裝** 按鈕為 `levilauncher://install/<mod id>?version=<version>` 連結，點擊後會要求 LeviLauncher 安裝該模組的這個版本。
+**資源市場** 卡片上的 **LeviMC** 會開啟 **資源市場** 頁面，它會列出 [levimc.org](https://levimc.org/zh-Hant/mods/) 上提供 Windows x64 用戶端建置的模組（即含有 `side = "client"` 且 `platform = "win-x64"` 項目的模組）。你可按名稱、ID、作者、標籤或簡介搜尋；按相關性、熱度、最近更新或最新發布（首次發布）排序；並按遊戲版本、LeviLamina 版本、標籤（前置庫 / API、經濟等推薦標籤置頂，亦可排除特定標籤）、授權條款（寬鬆等類別或 SPDX ID）、依賴項目，以及作者（模組頁面上的 **…的更多專案**）篩選。安裝模組時會優先選用 `client` 變體，若無則選預設變體，再無則選第一個提供用戶端建置的其他變體；你也可以在模組頁面中改選其他符合條件的變體。levimc.org 模組頁面上的 **用 LeviLauncher 安裝** 按鈕為 `levilauncher://install/<mod id>?version=<version>` 連結，點擊後會要求 LeviLauncher 安裝該模組的這個版本。
+
+每個模組都會顯示下載次數、熱度（由星標和下載次數算出，與 levimc.org 一致）以及距上次更新的時間。CurseForge 的模組位於同一卡片上 **CurseForge** 開啟的獨立頁面，不會與這些模組混在一起。
 
 ## 原生模組 <Badge platform="android" />
 
