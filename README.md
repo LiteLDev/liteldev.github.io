@@ -66,6 +66,11 @@ Workflows (`.github/workflows/`):
   committed or when a mod's version tags, LeviLamina or BeDD changed (`scripts/sources.mjs`); proposes newly found
   mod repositories in pull requests (`scripts/mods/discover.mjs`).
 
+What the workflows keep in the Actions cache, each under a key made from everything it depends on: `node_modules`
+(`.github/actions/setup-node/`, by `package-lock.json`), what the Mods build read from the mods' repositories
+(`.cache/mods/`) and, in `deploy.yml`, LeviLamina's API reference (by LeviLamina's commit, Doxygen's version,
+`doxygen/` and the docs' navigation).
+
 ## Contributing
 
 PRs accepted. Open an issue at [LiteLDev/liteldev.github.io](https://github.com/LiteLDev/liteldev.github.io/issues) for anything else.
