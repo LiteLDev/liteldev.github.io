@@ -140,7 +140,7 @@ See [Settings](../interface/settings.md#github-proxy).
 | Mod configuration files under `mods/` | Reads them; writes the `.json` files on **Save**. |
 | `lip.toml` in a workspace | Reads it on the Develop Tools page; writes it when you save the form and confirm. |
 | `.lip/logs/` in a workspace | Writes a failure report when a command fails. |
-| `https://levimc.org/api/v4/mods/` | Reads the mod catalogue for the Marketplace page and for the dependencies in the `lip.toml` form. None of it is written to disk, and `github_proxy` is not used for it. |
+| `https://levimc.org/api/v4/mods/` | Reads the resources of the Marketplace for the Marketplace page and for the dependencies in the `lip.toml` form. None of it is written to disk, and `github_proxy` is not used for it. |
 
 The commands that the interface runs read and write the files described on their respective pages. [Files](files.md) lists all files and directories used by lip.
 

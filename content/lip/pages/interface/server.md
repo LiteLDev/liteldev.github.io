@@ -134,7 +134,7 @@ The column next to the version indicates whether it supports mods:
 Mods do not run on the game itself. They need **LeviLamina**, the loader, and each LeviLamina release is built for one specific game version. The newest game version is not always supported yet.
 :::
 
-lip gets this column from the mod catalogue on levimc.org. If the catalogue does not respond within a few seconds, the list appears without this column; the loader step will still tell you what is compatible.
+lip gets this column from the Marketplace on levimc.org. If the Marketplace does not respond within a few seconds, the list appears without this column; the loader step will still tell you what is compatible.
 
 Select a version with `↑` and `↓`, then press `Enter`.
 

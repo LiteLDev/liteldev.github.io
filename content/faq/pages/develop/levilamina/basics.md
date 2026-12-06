@@ -85,6 +85,6 @@ Client-related headers are in the `src-client` directory of the LeviLamina repos
 
 ## Can I use a release version format such as `v[mod version]-mc[MC version]` (for example `v0.3.1-mc26.51`) to mark the MC version a mod supports?
 
-This is not recommended. Under SemVer 2.0.0, a version containing "-" is parsed as a pre-release (testing) version, and tools such as lip also follow SemVer (treating pre-release versions differently during version selection and self-updates). To attach MC version information, use build metadata instead (a "+" suffix, for example `1.0.0+mc26.51`).
+This is not recommended. Under SemVer 2.0.0, a version containing "-" is parsed as a pre-release (testing) version, and tools such as lip also follow SemVer (treating pre-release versions differently during version selection and self-updates). To attach MC version information, use build metadata instead (a "+" suffix, for example `1.0.0+mc26.51`). Keep "-" out of the build metadata too: the Marketplace, and lip's Marketplace page with it, takes a version with a "-" anywhere for a pre-release.
 
 *Applies to: All current versions (lip uses lip.toml, and versions must follow SemVer 2.0.0)*

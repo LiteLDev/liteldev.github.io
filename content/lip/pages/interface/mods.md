@@ -82,15 +82,15 @@ A dependency does not have an Uninstall option:
 
 ## Details
 
-**Details** shows the mod as it appears on the Marketplace page: its description, author, downloads, stars, license, and dependencies.
+**Details** shows the mod as it appears on the Marketplace page: its description, author, downloads, popularity, license, and dependencies.
 
 ![The details of a mod in a dialog, with the buttons README, Open in browser and Close.](/screenshots/en/mods-03-details.svg)
 
 **README** opens the text written by the author about the mod. **Open in browser** opens the mod's page on levimc.org.
 
-The details come from the levimc.org catalogue. If the catalogue does not list the mod—for example, one that you installed from your own disk—lip says "The catalogue has no entry for this mod."
+The details come from the Marketplace on levimc.org. If the Marketplace does not list the mod—for example, one that you installed from your own disk—lip says "The Marketplace has no entry for this mod."
 
-If the catalogue cannot be read, lip says "Cannot read the catalogue." Try again once your connection is back.
+If the Marketplace cannot be read, lip says "Cannot read the Marketplace." Try again once your connection is back.
 
 ## Installing from a source
 

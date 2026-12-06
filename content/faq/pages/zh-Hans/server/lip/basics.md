@@ -115,7 +115,7 @@ Windows、x64 的 Linux 以及 macOS。在 Linux 和 macOS 上，lip 会自行�
 
 ### 包从哪里来？
 
-来自公开的 git 仓库，大多托管在 GitHub 上。lip 没有中央仓库，而是通过仓库地址来指定包，例如 `github.com/LiteLDev/LegacyScriptEngine`。界面的**市场**页面列出的是收录在 [levimc.org](https://levimc.org) 上的模组。见[指定一个包](https://levimc.org/zh-Hans/lip/guides/managing_packages.html#指定一个包)。
+来自公开的 git 仓库，大多托管在 GitHub 上。lip 没有中央仓库，而是通过仓库地址来指定包，例如 `github.com/LiteLDev/LegacyScriptEngine`。界面的**资源市场**页面列出的是收录在 [levimc.org](https://levimc.org) 上的模组。见[指定一个包](https://levimc.org/zh-Hans/lip/guides/managing_packages.html#指定一个包)。
 
 ### 怎么安装磁盘上的包？
 
