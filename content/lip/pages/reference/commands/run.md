@@ -69,7 +69,9 @@ The server writes to the standard output and standard error of `lip`, and reads 
 
 lip is **asked to stop** by Ctrl+C, by the `SIGINT`, `SIGTERM`, and `SIGHUP` signals, and on Windows by any console control signal, such as closing the console window.
 
-The first time lip is asked to stop, it sends the line `stop` to the server, which saves the world and exits. If lip is asked to stop before the server has started, it sends the line as soon as the server starts. lip never exits before the server does, no matter how many times it is asked. If the server hangs, terminate the server process yourself.
+The first time lip is asked to stop, it sends the line `stop` to the server, which saves the world and exits. If lip is asked to stop before the server has started, it sends the line as soon as the server starts. lip never exits before the server does, no matter how many times it is asked.
+
+If the server has not exited 10 seconds after it received `stop`, asking lip to stop again (for example, pressing Ctrl+C again) **ends the server at once**: on Windows lip terminates the process, elsewhere it sends `SIGKILL`. Anything the server had not saved is lost. If you ask again sooner, lip ends nothing and writes a message saying that it is waiting for the server.
 
 ### Restarting
 
