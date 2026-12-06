@@ -2,8 +2,7 @@
 // (content/README.md). Imported from LiteLDev/LegacyScriptEngine (develop), where it was ported 1:1 from the former
 // mkdocs.yml (MkDocs Material + mkdocs-static-i18n). English at /LegacyScriptEngine/, Simplified Chinese at
 // /zh-Hans/LegacyScriptEngine/ (sources stay x.zh.md), Traditional Chinese at /zh-Hant/LegacyScriptEngine/, converted
-// from it: levimc.org's one scheme, the language first (2026-11-16). The URLs before
-// (/LegacyScriptEngine/zh-Hans/…, /LegacyScriptEngine/zh/…, /LegacyScriptEngine/zh-Hant/…) redirect.
+// from it: levimc.org's one scheme, the language first (2026-11-16).
 import { defineDocsConfig } from '../../src/kit/docs/node/config.ts';
 
 export default defineDocsConfig({
@@ -26,9 +25,9 @@ export default defineDocsConfig({
     locales: [
       { code: 'en', label: 'English', lang: 'en', prefix: '' },
       // Simplified Chinese (sources *.zh.md); the project published it at zh-Hans/ and before that at zh/
-      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', formerPrefixes: ['zh-Hans/', 'zh/'] },
+      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/' },
       // Traditional Chinese, generated from the zh pages (levimc-kit convertFrom)
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh', formerPrefixes: ['zh-Hant/'] },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh' },
     ],
   },
   urlStyle: 'directory',
@@ -130,19 +129,6 @@ export default defineDocsConfig({
       ],
     },
   ],
-  // The tutorial moved to levimc.org/tutorials/: every URL it had (English, zh-Hans/, the former zh/, zh-Hant/) goes to
-  // the tutorial in the matching language.
-  redirects: {
-    'tutorials/create_your_first_plugin/': 'https://levimc.org/tutorials/develop/first-script-plugin/',
-    'zh-Hans/tutorials/create_your_first_plugin/': 'https://levimc.org/zh-Hans/tutorials/develop/first-script-plugin/',
-    'zh/tutorials/create_your_first_plugin/': 'https://levimc.org/zh-Hans/tutorials/develop/first-script-plugin/',
-    'zh-Hant/tutorials/create_your_first_plugin/': 'https://levimc.org/zh-Hant/tutorials/develop/first-script-plugin/',
-    // The FAQ moved to levimc.org/faq/, with the questions of the other LeviMC projects.
-    'faq/': 'https://levimc.org/faq/scripts/lse/basics/',
-    'zh-Hans/faq/': 'https://levimc.org/zh-Hans/faq/scripts/lse/basics/',
-    'zh/faq/': 'https://levimc.org/zh-Hans/faq/scripts/lse/basics/',
-    'zh-Hant/faq/': 'https://levimc.org/zh-Hant/faq/scripts/lse/basics/',
-  },
   // Section titles; the pages are titled by their H1 in each locale.
   navTranslations: {
     zh: { Overview: '概览', Install: '安装', Guides: '指南', Concepts: '概念', Reference: '参考' },

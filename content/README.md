@@ -41,23 +41,19 @@ npm run preview                              # http://127.0.0.1:4173/
 `build` runs, per site: its `scripts/prebuild.mjs` when it has one (lip writes its Traditional Chinese pages, BeDD
 downloads the protocol's AsyncAPI document), the build, and the link check of its own pages. `npm run build` then
 copies each site's build into `dist/`, without its `404.html` and `.nojekyll` (the site's root `404.html` serves
-every missing path and forwards old URLs, `src/legacy/build.mjs`); a file two builds publish fails the build.
+every missing path); a file two builds publish fails the build.
 
 A project without a folder here is taken to publish its docs from its own repository: levimc.org's link check
-treats that project's paths (under every language) as another site's (`node scripts/docs-sites.mjs other-sites`), and
-the 404 page forwards its language-first URLs (`/zh-Hans/<Project>/x`) to where the repository publishes them
-(`/<Project>/zh-Hans/x`; `LANGUAGE_SEGMENTS` in `src/legacy/redirects.mjs`). Adding `content/<Project>/docs.config.ts`
-turns both off for it. All six projects are here now.
+treats that project's paths (under every language) as another site's (`node scripts/docs-sites.mjs other-sites`).
+Adding `content/<Project>/docs.config.ts` turns that off for it. All six projects are here now.
 
 ### URLs
 
 The language is the first segment of every levimc.org URL: English at `/<Site>/…`, Simplified Chinese at
 `/zh-Hans/<Site>/…`, Traditional Chinese at `/zh-Hant/<Site>/…` (LeviLauncher also `/es/`, `/ru/`, `/de/`, `/ja/`,
 `/ko/`, `/fr/`). A site says so with `i18n.localeFirst: true`; its build then mirrors the host root
-(`<Site>/…`, `zh-Hans/<Site>/…`, `404.html`) and is merged into levimc.org's `dist/` as it is. The URLs a project
-published before (`/<Project>/zh-Hans/…`, `/<Project>/zh/…`, `/lip/zh/x.html`, `/LeviLauncher/ja-JP/…`) keep working:
-they are listed in each locale's `formerPrefixes` and the build writes a redirect page at each old URL (query and
-#hash kept).
+(`<Site>/…`, `zh-Hans/<Site>/…`, `404.html`) and is merged into levimc.org's `dist/` as it is. The URLs from before the language came first
+(`/<Project>/zh-Hans/…`, `/<Project>/zh/…`, `/LeviLauncher/ja-JP/…`) no longer answer (MIGRATION.md).
 
 ### "Last updated"
 
@@ -93,9 +89,7 @@ in a step of its own, and names the Install page for the rest), questions and an
    history if you can.
 2. Add `content/<Project>/docs.config.ts` (below); `node scripts/docs-sites.mjs build <Project>`, then the
    whole-site check above.
-3. `formerPrefixes`: every prefix the project published a locale under, relative to the base — its current one too
-   (`['zh-Hans/', 'zh/']`, LeviLauncher `['es-ES/']` …). Keep `folder` / `suffix` as they were: the sources need not
-   move. The project's `redirects` stay as they are (relative to the base).
+3. Keep `folder` / `suffix` as they were: the sources need not move.
 4. Links into the other sites use language-first URLs (`https://levimc.org/zh-Hans/tutorials/…`).
 5. In the project's repository, turn GitHub Pages off and delete its docs workflow: while Pages is on there, GitHub
    serves `/<Project>/` from that repository and the pages here only answer the language-first URLs.
@@ -121,8 +115,8 @@ export default defineDocsConfig({
     localeFirst: true,
     locales: [
       { code: 'en', label: 'English', lang: 'en', prefix: '' },
-      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh', formerPrefixes: ['zh-Hans/', 'zh/'] },
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh', formerPrefixes: ['zh-Hant/'] },
+      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh' },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh' },
     ],
   },
   sidebar: 'tabs',
@@ -131,8 +125,8 @@ export default defineDocsConfig({
 });
 ```
 
-LeviLauncher's other languages: `{ code: 'ja-JP', label: '日本語', lang: 'ja', prefix: 'ja/', folder: 'ja-JP',
-formerPrefixes: ['ja-JP/'] }` and so on (the prefixes are the kit's `docsLocales`: `es`, `ru`, `de`, `ja`, `ko`, `fr`).
+LeviLauncher's other languages: `{ code: 'ja-JP', label: '日本語', lang: 'ja', prefix: 'ja/', folder: 'ja-JP' }`
+and so on (the prefixes are the kit's `docsLocales`: `es`, `ru`, `de`, `ja`, `ko`, `fr`).
 
 The site's link check is derived from the config: its base, the prefixes of its locales, and for LeviLamina
 `--ignore-paths /LeviLamina/api/` (the API reference is made after the docs build, see `doxygen/`).

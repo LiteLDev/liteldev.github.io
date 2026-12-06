@@ -52,20 +52,6 @@ export interface ModIndex {
   packages: Record<string, RawModEntry>;
 }
 
-/** A package of lipr's index (tooth.json-sourced only, see `server/api.ts` liprFiles). */
-export interface LiprEntry {
-  info: ModInfo;
-  updated_at: string;
-  stargazer_count: number;
-  variants: Record<string, { versions: string[] }>;
-}
-
-export interface LiprIndex {
-  format_version: number;
-  format_uuid: string;
-  packages: Record<string, LiprEntry>;
-}
-
 /** One variant of a version's manifest (`tooth.json`), as far as the site uses it. */
 export interface ManifestVariant {
   label: string;
@@ -199,8 +185,7 @@ export interface ShowcaseItem {
 // ---------------------------------------------------------------------------
 // The site's JSON (`/api/v4/mods/index.json`, `/api/v4/mods/<id>/index.json`):
 // what each page shows, for programs (see `server/api.ts`). Launchers read it
-// too (LeviLauncher): its keys are a contract. The JSON from before version 4
-// is in `server/legacy-json.ts`.
+// too (LeviLauncher): its keys are a contract.
 // ---------------------------------------------------------------------------
 
 /** A mod the JSON refers to. */

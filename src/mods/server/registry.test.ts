@@ -39,11 +39,9 @@ const resolver: RepoResolver = async (path) => github[path] ?? null;
 async function file(repos: Record<string, Record<string, string | CachedTag>>, cache: RegistryCache = { version: 3, repos: {}, aliases: {} }, resolve = resolver) {
   const read = readOf(repos);
   const own = await ownTooths(read, cache, resolve);
-  const { docs, lipr } = fileManifests(read, Object.keys(repos), own);
+  const { docs } = fileManifests(read, Object.keys(repos), own);
   const filed = Object.fromEntries([...docs].map(([id, versions]) => [id, [...versions.keys()]]));
-  // lipr files the same tooth.json files the same way
-  assert.deepEqual(Object.fromEntries([...lipr.manifests].map(([tooth, versions]) => [tooth, [...versions.keys()]])), filed);
-  return { own, cache, filed, docs, lipr };
+  return { own, cache, filed, docs };
 }
 
 test("ownTooths: listed under the old owner, a tag naming the new one keeps it", async () => {
@@ -103,24 +101,23 @@ const fromLip = (id: string, tag: string, tooth?: string): CachedTag => ({
   seen: "2026-01-01T00:00:00Z",
 });
 
-test("lip.toml: filed under the repository's id; another package's id is not read; its tooth.json is still lipr's", async () => {
+test("lip.toml: filed under the repository's id; another package's id is not read", async () => {
   const read = readOf({
     "someone/coolmod": {
       "v1.0.0": "github.com/someone/coolmod",
-      // a lip.toml and a tooth.json at one tag: the site reads the lip.toml, lipr the tooth.json
+      // a lip.toml and a tooth.json at one tag: the site reads the lip.toml
       "v2.0.0": fromLip("github.com/someone/CoolMod", "v2.0.0", "github.com/someone/coolmod"),
-      // lip.toml only: not lipr's
+      // lip.toml only
       "v3.0.0": fromLip("github.com/someone/coolmod", "v3.0.0"),
       // another package's id (a template's): not read
       "v4.0.0": fromLip("github.com/LiteLDev/levilamina-mod-template", "v4.0.0"),
-      // a lip.toml lip cannot read: no version (no fallback to the tooth.json, which lipr still has)
+      // a lip.toml lip cannot read: no version (no fallback to the tooth.json)
       "v5.0.0": { sha: "v5.0.0", kind: "lip", v3: manifest("github.com/someone/coolmod", "5.0.0"), v4: null, seen: "2026-01-01T00:00:00Z" },
     },
   });
   const own = await ownTooths(read, { version: 3, repos: {}, aliases: {} }, resolver);
-  const { docs, origins, lipr } = fileManifests(read, ["someone/coolmod"], own);
+  const { docs, origins } = fileManifests(read, ["someone/coolmod"], own);
   assert.deepEqual([...docs.get("github.com/someone/coolmod")!.keys()], ["1.0.0", "2.0.0", "3.0.0"]);
-  assert.deepEqual([...lipr.manifests.get("github.com/someone/coolmod")!.keys()], ["1.0.0", "2.0.0", "5.0.0"]);
   assert.deepEqual([...origins.get("github.com/someone/coolmod")!.values()].map((o) => o.file), ["tooth.json", "lip.toml", "lip.toml"]);
   assert.deepEqual([...docs.keys()], ["github.com/someone/coolmod"]);
 });
@@ -155,7 +152,7 @@ test("sides of tooth.json versions narrowed through every package's latest versi
   assert.deepEqual(sides("github.com/o/Both"), ["server", "client"]);
 });
 
-test("a tag: lip.toml first, tooth.json only for lipr and when there is none; a version 2 cache's tags only look for lip.toml", async (t) => {
+test("a tag: lip.toml first, tooth.json beside it and when there is none; a version 2 cache's tags only look for lip.toml", async (t) => {
   const files: Record<string, string> = {};
   const asked: string[] = [];
   t.mock.method(globalThis, "fetch", async (url: string) => {

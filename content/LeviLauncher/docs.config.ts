@@ -1,7 +1,6 @@
 // LeviLauncher user documentation — levimc-kit site config. Built from this folder by levimc.org's deploy since
 // 2026-11-16 (before: LiteLDev/LeviLauncher's docs/) and published language first: English at /LeviLauncher/,
-// the other languages at /<language>/LeviLauncher/ (/zh-Hans/, /zh-Hant/, /es/, /ru/, /de/, /ja/, /ko/, /fr/); the
-// URLs before (/LeviLauncher/zh-CN/…, /LeviLauncher/ja-JP/…) redirect (formerPrefixes).
+// the other languages at /<language>/LeviLauncher/ (/zh-Hans/, /zh-Hant/, /es/, /ru/, /de/, /ja/, /ko/, /fr/).
 // One guide for both versions of LeviLauncher (Windows: LiteLDev/LeviLauncher; Android: LiteLDev/LeviLauncher-Android), organised
 // by task like mainstream multi-platform docs: where the platforms differ, a page shows `=== "Windows"` /
 // `=== "Android"` tabs (one site-wide choice: the visitor's device, their last pick or ?platform=), sections that
@@ -333,19 +332,17 @@ const NAV: Record<string, NavLabels> = {
 
 // In the order of the LeviMC bar's language menu on every site. levimc.org's one scheme, the language first
 // (kit 2.23): /zh-Hans/LeviLauncher/, /zh-Hant/LeviLauncher/, and the short segments of the other languages
-// (kit `docsLocales`: /ja/LeviLauncher/ …). The sources stay in their folders (zh-CN/, zh-HK/, ja-JP/ …); every
-// prefix a locale was published under after base (/LeviLauncher/zh-Hans/, /LeviLauncher/zh-CN/,
-// /LeviLauncher/ja-JP/ …) redirects to the new URLs (formerPrefixes). zh-HK is written by hand, not converted.
+// (kit `docsLocales`: /ja/LeviLauncher/ …). The sources stay in their folders (zh-CN/, zh-HK/, ja-JP/ …). zh-HK is written by hand, not converted.
 const LOCALES: LocaleConfig[] = [
   { code: 'en-US', label: 'English', lang: 'en', prefix: '' },
-  { code: 'zh-CN', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh-CN', formerPrefixes: ['zh-Hans/', 'zh-CN/'] },
-  { code: 'zh-HK', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', folder: 'zh-HK', formerPrefixes: ['zh-Hant/', 'zh-HK/'] },
-  { code: 'es-ES', label: 'Español', lang: 'es', prefix: 'es/', folder: 'es-ES', formerPrefixes: ['es-ES/'] },
-  { code: 'ru-RU', label: 'Русский', lang: 'ru', prefix: 'ru/', folder: 'ru-RU', formerPrefixes: ['ru-RU/'] },
-  { code: 'de-DE', label: 'Deutsch', lang: 'de', prefix: 'de/', folder: 'de-DE', formerPrefixes: ['de-DE/'] },
-  { code: 'ja-JP', label: '日本語', lang: 'ja', prefix: 'ja/', folder: 'ja-JP', formerPrefixes: ['ja-JP/'] },
-  { code: 'ko-KR', label: '한국어', lang: 'ko', prefix: 'ko/', folder: 'ko-KR', formerPrefixes: ['ko-KR/'] },
-  { code: 'fr-FR', label: 'Français', lang: 'fr', prefix: 'fr/', folder: 'fr-FR', formerPrefixes: ['fr-FR/'] },
+  { code: 'zh-CN', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh-CN' },
+  { code: 'zh-HK', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', folder: 'zh-HK' },
+  { code: 'es-ES', label: 'Español', lang: 'es', prefix: 'es/', folder: 'es-ES' },
+  { code: 'ru-RU', label: 'Русский', lang: 'ru', prefix: 'ru/', folder: 'ru-RU' },
+  { code: 'de-DE', label: 'Deutsch', lang: 'de', prefix: 'de/', folder: 'de-DE' },
+  { code: 'ja-JP', label: '日本語', lang: 'ja', prefix: 'ja/', folder: 'ja-JP' },
+  { code: 'ko-KR', label: '한국어', lang: 'ko', prefix: 'ko/', folder: 'ko-KR' },
+  { code: 'fr-FR', label: 'Français', lang: 'fr', prefix: 'fr/', folder: 'fr-FR' },
 ];
 
 // VitePress docFooter / editLink.text / returnToTopLabel / sidebarMenuLabel, as kit UI strings. The LeviMC bar's own
@@ -372,50 +369,6 @@ const UI: Record<string, UiLabels> = {
   'fr-FR': { previous: 'Page précédente', next: 'Page suivante', editPage: 'Modifier cette page sur GitHub', backToTop: 'Retour en haut', menu: 'Menu' },
 };
 
-
-// Old URLs → their new place, under each prefix the locale was published under (formerPrefixes only covers the
-// pages that still exist; English: base itself). Relative to base: a redirect under a locale's own prefix also
-// answers at its language-first URL (/zh-Hans/LeviLauncher/guide/quick-start as well as
-// /LeviLauncher/zh-Hans/guide/quick-start); the new prefixes (/ja/LeviLauncher/ …) never had these pages.
-const urlPrefixes = (l: LocaleConfig): string[] => l.formerPrefixes ?? [l.prefix ?? ''];
-
-// The getting-started pages (Quick Start, Requirements & Installation, First Launch) became one tutorial on
-// levimc.org, in English, Simplified and Traditional Chinese: levimc.org/tutorials/play/play-with-mods/.
-const TUTORIAL: Record<string, string> = {
-  'en-US': 'https://levimc.org/tutorials/play/play-with-mods/',
-  'zh-CN': 'https://levimc.org/zh-Hans/tutorials/play/play-with-mods/',
-  'zh-HK': 'https://levimc.org/zh-Hant/tutorials/play/play-with-mods/',
-};
-const TUTORIAL_PAGES = ['guide/quick-start', 'guide/requirements-installation', 'guide/first-launch'];
-
-// The separate Android section (android/, live 2026-10-29) became part of the guide; its developer docs moved to
-// LeviLamina's (developer_guides/android/).
-const LEVILAMINA_ANDROID: Record<string, string> = {
-  'en-US': 'https://levimc.org/LeviLamina/developer_guides/android/',
-  'zh-CN': 'https://levimc.org/zh-Hans/LeviLamina/developer_guides/android/',
-  'zh-HK': 'https://levimc.org/zh-Hant/LeviLamina/developer_guides/android/',
-};
-const ANDROID_API = ['mod', 'mod-menu', 'config', 'input', 'hook', 'signature', 'patch', 'memory-hook-macros', 'types-and-macros'];
-const REDIRECTS: Record<string, string> = Object.fromEntries(
-  LOCALES.flatMap((l) => {
-    const p = l.prefix ?? '';
-    const ll = LEVILAMINA_ANDROID[l.code] ?? LEVILAMINA_ANDROID['en-US']!;
-    const tutorial = TUTORIAL[l.code] ?? TUTORIAL['en-US']!;
-    return urlPrefixes(l).flatMap((from) => [
-      ...TUTORIAL_PAGES.map((page) => [`${from}${page}`, tutorial]),
-      // the Download page became the Install page (2026-11-26)
-      [`${from}download`, `${p}install`],
-      [`${from}android/`, `${p}install?platform=android`],
-      [`${from}android/guide/getting-started`, `${p}install?platform=android`],
-      [`${from}android/guide/features`, `${p}guide/version-management?platform=android`],
-      [`${from}android/guide/compatibility`, `${p}guide/faq-community-feedback`],
-      [`${from}android/guide/developer`, ll],
-      [`${from}android/guide/build`, 'https://github.com/LiteLDev/LeviLauncher-Android#development-setup'],
-      [`${from}android/privacy-policy`, `${p}privacy-policy`],
-      ...ANDROID_API.map((a) => [`${from}android/api/${a}`, `${ll}api/${a.replace(/-/g, '_')}/`]),
-    ]);
-  }),
-);
 
 const perLocale = <T>(fn: (code: string, prefix: string) => T): Record<string, T> =>
   Object.fromEntries(LOCALES.map((l) => [l.code, fn(l.code, l.prefix ? `/${l.prefix}` : '/')]));
@@ -447,5 +400,4 @@ export default defineDocsConfig({
   sidebar: 'tabs',
   nav: perLocale((code, prefix) => buildNav(prefix, SIDEBAR[code]!, NAV[code]!)),
   ui: UI,
-  redirects: REDIRECTS,
 });
