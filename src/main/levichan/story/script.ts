@@ -128,7 +128,7 @@ export const SCRIPT: Node[] = [
       L('我是 LeviChan。平时就躲在首页那张卡片后面，只露出一个头顶偷看。', 'I’m LeviChan. I usually hide behind the card on the home page, just the top of my head peeking out.', { act: 'curtsy', mood: { にこり: 0.8 } }),
       L('只要页面还散着，我就能在这里走来走去……', 'As long as the page stays apart, I can walk around in here…', { act: 'look_around' }),
       L('可是这样，其他访客就看不到网站了。', 'But then nobody else can see the website.', { mood: { 困る: 0.6 } }),
-      L('页面里藏着几块「基石」。把它们都唤醒，页面才能好好地拼回去。', 'There are «keystones» hidden in the page. Wake them all and it can go back together properly.', { act: 'point_left' }),
+      L('页面里藏着几块“基石”。把它们都唤醒，页面才能好好地拼回去。', 'There are “keystones” hidden in the page. Wake them all and it can go back together properly.', { act: 'point_left' }),
       L('你……愿意陪我一起找吗？', 'Would you… look for them with me?', { act: 'finger_twiddle', mood: { 照れ: 0.7 } }),
     ],
     choices: [
@@ -193,7 +193,7 @@ export const SCRIPT: Node[] = [
     enter: [{ do: 'awaken', kind: 'title' }],
     lines: [
       L('……我想起来了。', '…I remember now.', { act: 'daydream' }),
-      L('这里是大家第一眼看到的地方。「随心所欲地改造基岩版」。', 'This is the first thing everyone sees. «Mod Bedrock, your way.»'),
+      L('这里是大家第一眼看到的地方。“随心所欲地改造基岩版”。', 'This is the first thing everyone sees. “Mod Bedrock, your way.”'),
       L('第一次有人读到这句话的时候，我在卡片后面偷偷高兴了好久。', 'The first time someone read it, I was quietly happy behind the card for ages.', { mood: { にこり: 0.9 } }),
       L('你喜欢这句话吗？', 'Do you like that line?'),
     ],
@@ -214,7 +214,7 @@ export const SCRIPT: Node[] = [
     id: 'c2c',
     enter: [{ do: 'awaken', kind: 'bar' }],
     lines: [
-      L('导航栏……以前我会沿着它跑来跑去，从首页一直跑到「关于」。', 'The bar… I used to run along it, from Home all the way to About.', { act: 'skirt_spin' }),
+      L('导航栏……以前我会沿着它跑来跑去，从首页一直跑到“关于”。', 'The bar… I used to run along it, from Home all the way to About.', { act: 'skirt_spin' }),
       L('但从来没人看见过我。大家都在看链接。', 'But nobody ever saw me. Everyone was looking at the links.', { mood: { 困る: 0.5 } }),
       L('现在你看见了。', 'Now you have.', { if: warm, mood: { にこり: 1 } }),
       L('下一块是按钮。按钮要按下去才会醒，按三次！', 'Next is a button. Buttons wake when pressed — three times!', { act: 'ganbare' }),
@@ -228,7 +228,7 @@ export const SCRIPT: Node[] = [
     lines: [
       L('每次有人按下按钮，我都会被叫醒一下。', 'Every time someone pressed a button, I’d wake up a little.', { act: 'heel_rock' }),
       L('有时候是下载，有时候是跳转……有时候只是不小心点到。', 'Sometimes a download, sometimes a new page… sometimes just a misclick.', { act: 'ehehe' }),
-      L('三块基石亮了！不过……它们要先「构建」一下才能稳定。', 'Three keystones lit! But… they need to «build» before they settle.', { act: 'thumbs_up' }),
+      L('三块基石亮了！不过……它们要先“构建”一下才能稳定。', 'Three keystones lit! But… they need to “build” before they settle.', { act: 'thumbs_up' }),
     ],
     next: 'c3',
   },

@@ -1,6 +1,6 @@
 # 📦 方块对象 API
 
-脚本引擎使用「方块对象」来操作方块并获取相关方块信息。
+脚本引擎使用“方块对象”来操作方块并获取相关方块信息。
 
 ### 获取一个方块对象
 
@@ -40,7 +40,7 @@
 | bl.id                   | 方块的游戏内id       | `Integer` |
 | bl.pos                  | 方块所在坐标         | `IntPos`  |
 | bl.tileData             | 方块数据值           | `Integer` |
-| bl.variant              | The block variant    | `Integer` |
+| bl.variant              | 方块变种       | `Integer` |
 | bl.translucency         | 方块透明度           | `Integer` |
 | bl.thickness            | 方块厚度             | `Integer` |
 | bl.isAir                | 方块是否为空气       | `Boolean` |

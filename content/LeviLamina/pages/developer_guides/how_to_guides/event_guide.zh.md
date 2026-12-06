@@ -7,7 +7,7 @@ LeviLamina内置了一套事件系统，既提供现成的简单事件，也支�
 
 ## 监听事件
 
-### 示例: 服务端启动完成事件
+### 示例：服务端启动完成事件
 
 ```cpp
 #include "ll/api/event/EventBus.h"
@@ -24,7 +24,7 @@ void ListenEvents() {
 
 ## 发布事件
 
-### 示例: 服务端启动完成事件
+### 示例：服务端启动完成事件
 
 - 创建`ServerStartedEvent.h`头文件，并在其中定义继承自`ll::event::Event`类的`ServerStartedEvent`类。
 

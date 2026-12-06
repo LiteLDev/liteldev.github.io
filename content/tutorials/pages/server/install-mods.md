@@ -1,6 +1,6 @@
 # Install mods on your server
 
-By the end of this tutorial, your server will run two mods: LeviOptimize, which makes the server faster, and LegacyScriptEngine, which runs script plugins. You will find mods in the LeviMC Mods catalog, install them with `lip` (either in its interface or from the command line), verify that LeviLamina loads them, and learn how to update and remove them.
+By the end of this tutorial, your server will run two mods: LeviOptimize, which makes the server faster, and LegacyScriptEngine, which runs script plugins. You will find mods on the Marketplace on levimc.org, install them with `lip` (either in its interface or from the command line), verify that LeviLamina loads them, and learn how to update and remove them.
 
 ## What you need
 
@@ -12,7 +12,7 @@ A server in Docker installs mods through its `PACKAGES` variable instead: see [A
 
 ## 1. Find a mod in the catalog
 
-1. Open [LeviMC Mods](https://levimc.org/mods/) and search for `LeviOptimize`.
+1. Open the [Marketplace](https://levimc.org/mods/) and search for `LeviOptimize`.
 2. Open its page. Check **Side**: a mod for your server must list the server. Check the game versions: one of them must match your server's version.
 3. Press **Install**. The dialog lets you choose a **Variant** and a **Version**, and shows the command under "Run this in your server folder with lip:", for example:
 

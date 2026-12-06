@@ -97,9 +97,9 @@
 
 `data.getAllPlayerInfo()`
 
-- 返回值: 所有玩家的信息
-- 返回值类型: `Array<Object>`
-  - 每个对象均包含以下属性:
+- 返回值：所有玩家的信息
+- 返回值类型： `Array<Object>`
+  - 每个对象均包含以下属性：
     - `name`: 玩家名
     - `xuid`: 玩家 XUID
     - `uuid`: 玩家 UUID
@@ -112,7 +112,7 @@
 
 `data.fromXuid(xuid)`
 
-- 参数:
+- 参数：
   - xuid: `String`
     要查询的玩家 XUID
 - 返回值：玩家信息条目，例如 `{xuid:1145141919810,name:yjsp,uuid:2a30fa4a-3a63-3370-88a8-144a941101e2}`
@@ -123,7 +123,7 @@
 
 `data.fromUuid(uuid)`
 
-- 参数:
+- 参数：
   - uuid: `String`
     要查询的玩家 UUID
 - 返回值：玩家信息条目，例如 `{xuid:1145141919810,name:yjsp,uuid:2a30fa4a-3a63-3370-88a8-144a941101e2}`
@@ -134,7 +134,7 @@
 
 `data.fromName(name)`
 
-- 参数:
+- 参数：
   - name: `String`
     要查询的玩家名字
 - 返回值：玩家信息条目，例如 `{xuid:1145141919810,name:yjsp,uuid:2a30fa4a-3a63-3370-88a8-144a941101e2}`

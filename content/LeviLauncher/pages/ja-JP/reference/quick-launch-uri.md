@@ -16,7 +16,7 @@ Android 版の **クイック起動** は、`minecraft://` URI で Minecraft を
 | **プロフィール / 更衣室** | `minecraft://showProfileScreen` | — |
 | **マーケットプレイスのホーム** | `minecraft://openStore` | — |
 | **Minecoins** | `minecraft://?showMineCoinOffers=1` | — |
-| **マーケットプレイス パス** | `minecraft://?openCsbPDPScreen=<tab>` | タブ: `Home`、`Content`、`Faq`、`Subscribe` |
+| **マーケットプレイス パス** | `minecraft://?openCsbPDPScreen=<tab>` | タブ：`Home`、`Content`、`Faq`、`Subscribe` |
 | **サーバーに接続** | `minecraft://connect/?serverUrl=<アドレス>&serverPort=<ポート>` | サーバーのアドレスとポート（既定値 `19132`） |
 | **外部サーバーを追加** | `minecraft://?addExternalServer=<名前>\|<アドレス>:<ポート>` | 名前、アドレス、ポート（既定値 `19132`） |
 | **Realm に参加** | `minecraft://acceptRealmInvite?inviteID=<コード>` | Realm の招待コード |

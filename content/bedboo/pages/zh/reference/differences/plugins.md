@@ -27,7 +27,7 @@
 ## 长距离搜索与部分路径  {#pathfinder-long}
 
 - **影响：** mineflayer-pathfinder 对 100 格以外、跨越山丘的目标执行 `goto()`（Java 上表现相同）
-- **Java / Bedrock：** 上游行为一致：调用 `goto(GoalLookAtBlock(<90 格外的矿石>))` 会以 "Took to long to decide path to goal!" reject——一旦搜索状态变为 `timeout`，`goto` 就会直接 reject，而不是引导 bot 沿已算出的最佳部分路径前进；虽然 pathfinder 随后确实会走完这段部分路径，但走到尽头后不会重新规划后续路径。
+- **Java / Bedrock：** 上游行为一致：调用 `goto(GoalLookAtBlock(<90 格外的矿石>))` 会以 "Took to long to decide path to goal!" 拒绝——一旦搜索状态变为 `timeout`，`goto` 就会直接拒绝，而不是引导 bot 沿已算出的最佳部分路径前进；虽然 pathfinder 随后确实会走完这段部分路径，但走到尽头后不会重新规划后续路径。
 - **bedboo：** 库本身和补丁均未修改此行为。可采用如下变通方案（本仓库自带的 agent `packages/agent` 即采用此做法）：将远距离目标拆分为每段 32 格进行分段寻路（使用 `GoalNearXZ` 路点，某段失败时改走侧向偏移 16 格的路点），并将 `thinkTimeout` 设为 10 s；若发生超时，先等待当前部分路径走完，再以终点为新起点重新搜索；若 bot 连续 30 s 没有移动则放弃目标。此外，1×1 垂直垫高要求 bot 在当前方块列内保持居中（若碰撞箱与相邻列重叠，起跳时会顶到相邻列上方的方块），因此在每次跳跃前需先将 bot 居中。
 
 ## 穿过刚放置的门出去时找不到路径  {#own-door}

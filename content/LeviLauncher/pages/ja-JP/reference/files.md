@@ -62,16 +62,16 @@ Instances\<インスタンス>\
 | `%APPDATA%\lip\` | lip の設定ファイル `config.toml`。たとえば `github_proxy` の設定は内蔵パッケージマネージャーも読み込みます。 |
 | `%LOCALAPPDATA%\lip\Cache\` | 内蔵パッケージマネージャーのパッケージキャッシュ（lip と共通）。**設定 → パッケージ管理** の **キャッシュを削除** で空にできます。 |
 | `%APPDATA%\Minecraft Bedrock\`、`%APPDATA%\Minecraft Bedrock Preview\` | 隔離していない GDK インスタンスの共有ゲームデータ。 |
-| `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\`（プレビュー版: `Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`） | 隔離していない UWP インスタンスの共有ゲームデータ。 |
+| `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\`（プレビュー版：`Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`） | 隔離していない UWP インスタンスの共有ゲームデータ。 |
 
 ## ファイルの書き込み方
 
 - ファイルは保存先と同じ場所に一旦 `<名前>.<ランダム文字列>.tmp` として書き込まれ、完了後に本来の名前に変更されます。そのため、書きかけのファイルが見えることはありません。再開可能な未完了のダウンロードは `<名前>.partial.tmp` として保存されます。
 - ユーザーが付けた名前（インスタンスやワールド）は Windows の命名規則に合わせて整形されます。`<>:"/\|?*` の文字および末尾のピリオドや空白は取り除かれ、`CON` や `NUL` などの予約名は避けられます。
-- ランチャーが生成するファイルの名前は `<名前>_<yyyyMMdd-HHmmss>.<拡張子>` の形式になります（例: `MyWorld_20261107-142301.mcworld`）。
+- ランチャーが生成するファイルの名前は `<名前>_<yyyyMMdd-HHmmss>.<拡張子>` の形式になります（例：`MyWorld_20261107-142301.mcworld`）。
 
 ## 旧レイアウト
 
-1.1.0 より前の LeviLauncher は、すべてのデータを `%APPDATA%\<プログラム名>\`（例: `%APPDATA%\levilauncher.exe\`）に保存していました。この中に `versions\`、`backups\`、`installers\`、`updates\`、`logs\` フォルダーと、`config.json`、`user_gamertag_map.json`、`gdk_pending_versions.json` ファイルがあり、各インスタンスには `version.json` と `LargeLogo.ico` がありました。
+1.1.0 より前の LeviLauncher は、すべてのデータを `%APPDATA%\<プログラム名>\`（例：`%APPDATA%\levilauncher.exe\`）に保存していました。この中に `versions\`、`backups\`、`installers\`、`updates\`、`logs\` フォルダーと、`config.json`、`user_gamertag_map.json`、`gdk_pending_versions.json` ファイルがあり、各インスタンスには `version.json` と `LargeLogo.ico` がありました。
 
 LeviLauncher 1.1.0 以降は初回起動時に、これらのデータを上記の新しいレイアウトへ一度だけ移行します（元のデータは削除しません）。同じドライブ内のデータは名前を変更して移動し、別ドライブのデータは元のファイルを残したままコピーし、古い `config.json` は `config.migrated.json` に名前を変更します。独自に指定したデータルートはそのままの場所に残ります。インスタンスからゲームを実行中であるなど、移行できないデータがある場合は、すべての処理が元に戻され、次回の起動まで旧レイアウトのまま動作します。何をどこへ移したかは `storage-migration.json` に記録され、最後にデスクトップショートカットのリンク先が新しい場所へ更新されます。

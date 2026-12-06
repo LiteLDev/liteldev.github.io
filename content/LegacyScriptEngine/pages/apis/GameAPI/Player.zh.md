@@ -1,6 +1,6 @@
 # 🏃‍♂️ 玩家对象 API
 
-脚本引擎使用「玩家对象」来操作和获取特定玩家的相关信息。
+脚本引擎使用“玩家对象”来操作和获取特定玩家的相关信息。
 
 ### 获取一个玩家对象
 
@@ -76,8 +76,8 @@
 | pl.speed                 | 玩家当前速度                      | `Float`          |
 | pl.direction             | 玩家当前朝向                      | `DirectionAngle` |
 | pl.uniqueId              | 玩家（实体的）唯一标识符                | `String`         |
-| pl.runtimeId             | 玩家（实体的）运行时标识符(在 0.9.5 时被加入) | `String`         |
-| pl.langCode              | 玩家设置的语言的标识符(形如 zh_CN)       | `String`         |
+| pl.runtimeId             | 玩家（实体的）运行时标识符（在 0.9.5 时被加入） | `String`         |
+| pl.langCode              | 玩家设置的语言的标识符（形如 zh_CN）       | `String`         |
 | pl.isLoading             | 玩家是否正在加载                    | `Boolean`        |
 | pl.isInvisible           | 玩家是否隐身中                     | `Boolean`        |
 | pl.isInsidePortal        | 玩家在传送门中                     | `Boolean`        |
@@ -276,7 +276,7 @@
       mc.broadcast("Hello everyone ~ ")
       ```
 
-#### 在屏幕上方显示消息(类似于成就完成)
+#### 在屏幕上方显示消息（类似于成就完成）
 
 `pl.sendToast(title,message)`
 

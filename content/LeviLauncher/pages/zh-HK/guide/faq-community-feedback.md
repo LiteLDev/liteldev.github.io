@@ -1,6 +1,6 @@
 # 社群與回饋
 
-有關 LeviLauncher 的常見問題與簡短解答，請參閱 [LeviMC 問答](https://levimc.org/zh-Hant/faq/play/levilauncher/)。
+有關 LeviLauncher 的常見問題與簡短解答，請參閱 [問答](https://levimc.org/zh-Hant/faq/play/levilauncher/)。
 
 ## 社群入口
 
@@ -12,7 +12,7 @@
 
 請透過 [GitHub Issues](https://github.com/LiteLDev/LeviLauncher/issues) 回報以下事項：
 
-- 可重現的錯誤 (Bug)
+- 可重現的錯誤（Bug）
 - 明確與 LeviLauncher 相關的安裝問題
 - 針對文件表達不清處的改進建議
 - 具明確使用情境的功能請求

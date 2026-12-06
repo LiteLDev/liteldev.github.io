@@ -255,22 +255,22 @@ export function patchNotFound(html) {
 // Same structure as the kit's root redirect page: the heading links the target.
 const STUB_TEXT = {
   en: {
-    title: (page) => `Moved: ${page} - LeviMC Docs`,
+    title: (page) => `Moved: ${page} - LeviMC`,
     eyebrow: 'Page moved',
     heading: (link) => `Redirecting to ${link}…`,
     text: (s) => `The ${s.oldName} docs are now part of the ${s.newName} documentation.`,
     button: 'Continue',
   },
   'zh-CN': {
-    title: (page) => `已迁移：${page} - LeviMC Docs`,
-    eyebrow: 'Page moved',
+    title: (page) => `已迁移：${page} - LeviMC`,
+    eyebrow: '页面已迁移',
     heading: (link) => `正在跳转到 ${link}…`,
     text: (s) => `${s.oldName} 文档已并入 ${s.newName} 文档。`,
     button: '继续',
   },
   'zh-HK': {
-    title: (page) => `已遷移：${page} - LeviMC Docs`,
-    eyebrow: 'Page moved',
+    title: (page) => `已遷移：${page} - LeviMC`,
+    eyebrow: '頁面已遷移',
     heading: (link) => `正在跳轉到 ${link}…`,
     text: (s) => `${s.oldName} 文檔已併入 ${s.newName} 文檔。`,
     button: '繼續',

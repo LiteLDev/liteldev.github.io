@@ -39,7 +39,7 @@
   - 产品或服务（包括活动、服务器、书籍和手工制品）由您（而非我们）负责。
   - 谁是出版商、制造商、卖家、组织者和/或所有者。
   - 产品、服务或任何相关购买事宜的联系方式和联系信息（不接受聊天和论坛链接）。
-- 切勿尝试获取违反 [Minecraft EULA](https://www.minecraft.net/en-us/eula) 的数据，或从事可能危害 [Minecraft](https://www.minecraft.net/zh-hans) 安全的行为，例如对 [*LeviLamina*](https://github.com/LiteLDev/LeviLamina) 或我们的其他产品进行 dump（详见 [EULA](https://github.com/LiteLDev/LeviLamina/blob/HEAD/EULA.zh.md) 中 "**定义**" 部分的第一个条目）——这么做很不明智！
+- 切勿尝试获取违反 [Minecraft EULA](https://www.minecraft.net/en-us/eula) 的数据，或从事可能危害 [Minecraft](https://www.minecraft.net/zh-hans) 安全的行为，例如对 [*LeviLamina*](https://github.com/LiteLDev/LeviLamina) 或我们的其他产品进行 dump（详见 [EULA](https://github.com/LiteLDev/LeviLamina/blob/HEAD/EULA.zh.md) 中 “**定义**” 部分的第一个条目）——这么做很不明智！
 - **不要**出于恶意目的对 *LeviLamina* 进行反向工程！
 - 我们**不**希望您使用 *LeviLamina* 开发任何可能危害 Minecraft 安全的程序，或任何我们认为会危害 Minecraft 安全的其他产品。
 

@@ -97,7 +97,7 @@ LeviLauncher.exe instance list --json
 | `installer list` | ダウンロード済みのインストーラーを一覧表示（未完了のダウンロードを含む） |
 | `installer remove <version\|file>...` | ダウンロード済みのインストーラーを削除してディスク容量を空ける |
 | `installer mirrors <version>` | GDK ビルドのダウンロードミラーの速度を計測 |
-| `curseforge search [<words>]` | CurseForge でワールド、アドオン、パック、スキンを検索（名詞の別名: `cf`） |
+| `curseforge search [<words>]` | CurseForge でワールド、アドオン、パック、スキンを検索（名詞の別名：`cf`） |
 | `curseforge show <id>` | CurseForge のプロジェクト情報を表示 |
 | `curseforge categories` | 絞り込みに使える CurseForge のクラスとカテゴリーを一覧表示 |
 | `curseforge install <id>` | CurseForge のファイルをダウンロードしてインスタンスにインポート |
@@ -106,7 +106,7 @@ LeviLauncher.exe instance list --json
 
 | コマンド | 内容 |
 | --- | --- |
-| `process list` | 実行中の Minecraft のプロセスを一覧表示（ランチャーが起動していないものも含む。別名: `ps`） |
+| `process list` | 実行中の Minecraft のプロセスを一覧表示（ランチャーが起動していないものも含む。別名：`ps`） |
 | `process stop [<instance>\|<pid>...]` | 実行中の Minecraft を強制終了（最後の自動保存以降の進行状況は失われる） |
 | `account status` | サインイン中の Microsoft アカウントと、所有するエディションを表示 |
 | `account login` | Microsoft アカウントにサインイン、またはアカウントを切り替え |
@@ -144,7 +144,7 @@ LeviLauncher.exe instance list --json
 | `-h`、`--help` | コマンドのヘルプ |
 | `--version` | バージョンを表示 |
 
-**どのインスタンスか:** `-i`、環境変数 `LEVILAUNCHER_INSTANCE`、既定のインスタンス（`use`）、唯一のインスタンスの順で選ばれます。**どのプレイヤーか:** `-p`、`LEVILAUNCHER_PLAYER`、唯一のプロファイル、サインイン中のアカウントのプロファイルの順で選ばれます。
+**どのインスタンスか：**`-i`、環境変数 `LEVILAUNCHER_INSTANCE`、既定のインスタンス（`use`）、唯一のインスタンスの順で選ばれます。**どのプレイヤーか：**`-p`、`LEVILAUNCHER_PLAYER`、唯一のプロファイル、サインイン中のアカウントのプロファイルの順で選ばれます。
 
 ## 出力
 

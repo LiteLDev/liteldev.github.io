@@ -28,7 +28,7 @@ LeviLauncher는 인스턴스를 설치하거나 준비할 때 자체 로더인 `
 
 ### LeviLamina
 
-[LeviLamina](https://levimc.org/LeviLamina/)는 LeviMC의 모드 로더입니다. [LeviMC Mods](https://levimc.org/mods/)에 있는 모드 대부분은 LeviLamina 모드로, 인스턴스의 게임 버전을 지원하는 LeviLamina 버전이 필요합니다. LeviLauncher는 지원되는 버전의 GDK 인스턴스에 내장 패키지 관리자를 통해 LeviLamina를 패키지로 설치합니다(버전 설치 시 **LeviLamina 설치** 스위치 또는 **인스턴스 설정**의 **로더** 탭에서 설정).
+[LeviLamina](https://levimc.org/LeviLamina/)는 LeviMC의 모드 로더입니다. [마켓](https://levimc.org/mods/)에 있는 모드 대부분은 LeviLamina 모드로, 인스턴스의 게임 버전을 지원하는 LeviLamina 버전이 필요합니다. LeviLauncher는 지원되는 버전의 GDK 인스턴스에 내장 패키지 관리자를 통해 LeviLamina를 패키지로 설치합니다(버전 설치 시 **LeviLamina 설치** 스위치 또는 **인스턴스 설정**의 **로더** 탭에서 설정).
 
 ## 모드를 추가하는 세 가지 방법 <Badge platform="windows" />
 

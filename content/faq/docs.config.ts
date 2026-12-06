@@ -11,8 +11,8 @@ const repo = 'https://github.com/LiteLDev/liteldev.github.io';
 
 export default defineDocsConfig({
   base: '/faq/',
-  title: 'LeviMC FAQ',
-  titleTemplate: ':title - LeviMC FAQ',
+  title: 'FAQ',
+  titleTemplate: ':title - FAQ - LeviMC',
   description: 'Frequently asked questions about LeviMC: running a modded Minecraft Bedrock server with LeviLamina and lip, playing with LeviLauncher, writing mods and script plugins.',
   // marks the FAQ tab of the LeviMC bar (kit 2.25)
   project: 'faq',

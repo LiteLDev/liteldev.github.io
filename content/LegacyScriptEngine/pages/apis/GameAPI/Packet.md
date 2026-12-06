@@ -6,14 +6,14 @@ Using these APIs requires knowledge of the Bedrock network protocol. If the clie
 
 This documentation does not list packet IDs or structures; please look them up yourself.
 
-## 目录
+## Contents
 
 - 🔉 [Packet Object API](#-packet-object-api)
 - 🔌 [Binary stream object API](#-binary-stream-object-api)
 
 ## 🔉 Packet Object API
 
-In LSE, the 「Packet Object」 is used to get information about packets.
+In LSE, the "Packet Object" is used to get information about packets.
 
 ### Get a packet object
 

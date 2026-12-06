@@ -24,7 +24,7 @@ LeviLauncher ofrece una **versión para Windows** para Minecraft Bedrock Edition
 
 ## Un ejemplo breve
 
-En Windows, todo lo que ofrece la interfaz gráfica también se puede hacer desde la terminal. Estos tres comandos instalan la versión oficial más reciente de Minecraft como una nueva instancia con LeviLamina y la definen como predeterminada, le añaden un mod de [LeviMC Mods](https://levimc.org/mods/) e inician el juego:
+En Windows, todo lo que ofrece la interfaz gráfica también se puede hacer desde la terminal. Estos tres comandos instalan la versión oficial más reciente de Minecraft como una nueva instancia con LeviLamina y la definen como predeterminada, le añaden un mod del [Mercado](https://levimc.org/mods/) e inician el juego:
 
 ```text
 LeviLauncher.exe install latest --loader --use

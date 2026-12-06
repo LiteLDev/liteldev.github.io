@@ -74,7 +74,7 @@
 
 ## 5. 安装模组
 
-1. 在**启动**页面上，通过**内容下载**卡片打开 **LeviMC 模组**。这里列出了 [LeviMC 模组](https://levimc.org/zh-Hans/mods/)中提供 Windows 客户端构建、且适用于当前实例中 LeviLamina 的模组。
+1. 在**启动**页面上，通过**内容下载**卡片打开 **LeviMC 模组**。这里列出了[资源市场](https://levimc.org/zh-Hans/mods/)中提供 Windows 客户端构建、且适用于当前实例中 LeviLamina 的模组。
 2. 在**搜索模组…**里输入 `LeviOptimize`，然后打开 LeviOptimize。
 
    ![LeviLauncher 的“LeviMC 模组”页面，搜索了 LeviOptimize：一个结果，作者是 LiteLDev。](../../play/images/zh-Hans/play-with-mods-08-levimc-mods.svg)

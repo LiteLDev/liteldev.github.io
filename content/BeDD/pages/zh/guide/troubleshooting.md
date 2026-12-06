@@ -12,7 +12,7 @@
 | 找不到实例 | → `LeviLauncher.exe install 1.26.60 --loader`；有多个实例：设置 `BEDD_INSTANCE`；见 `instance list --bases --all` |
 | 没有 WebSocket，模组未加载 | 版本不是 1.26.60 + LeviLamina 26.60.x（见 `latest.log`）→ `LeviLauncher.exe loader install`、`instance refresh` |
 | 克隆中的 BeDD 模组过旧或版本不对 | 使用了 `--keep-mod`、游戏正在运行或 `--from` 固定了来源 → `mod install <instance>`（[升级](/zh/guide/installs#升级)） |
-| "发生错误"（"Blaze"） | 共用登录 → `world singleplayer`；在线：`--exclusive-signaling` |
+| “发生错误”（“Blaze”） | 共用登录 → `world singleplayer`；在线：`--exclusive-signaling` |
 | 游戏使用了平时的存档和设置 | 不是用 `launch` 启动的，或基础实例不是用 LeviLauncher 1.1+ 安装的 |
 | 每个克隆都弹出防火墙提示 | `loopbackOnly` 已关闭 → 将其打开；未装 BeDD 的服务端会询问一次（点取消） |
 | 启动时闪现控制台窗口 | `CrashLogger.exe` → `launch` 会自动修复（[配置](/zh/guide/configuration)） |

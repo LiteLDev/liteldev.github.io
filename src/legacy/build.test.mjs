@@ -294,8 +294,8 @@ test('every page: the kit chrome — skip link, no-JS dark theme, generator, foo
     assert.ok(page.indexOf(NOJS_DARK_CSS) > page.indexOf(`${ASSET_BASE}kit.css`), `${f}: after kit.css`);
     assert.match(page, /<meta name="generator" content="levimc-kit \d+\.\d+\.\d+[^"]*">/, `${f}: generator`);
     assert.match(page, /<span>© <span data-kit-year="">\d{4}<\/span> LeviMC<\/span>/, f);
-    // the GlobalBar: canonical tabs, Mods label, the blog on levimc.org, language + theme menus, GitHub
-    const mods = { 'zh-CN': '模组', 'zh-HK': '模組' }[lang] ?? 'Mods';
+    // the GlobalBar: canonical tabs, Marketplace label, the blog on levimc.org, language + theme menus, GitHub
+    const mods = { 'zh-CN': '资源市场', 'zh-HK': '資源市場' }[lang] ?? 'Marketplace';
     // levimc.org links in the bar's language (kit 2.22.2), the language first (kit 2.23): /zh-Hans/mods/, /zh-Hant/blog/
     const seg = { 'zh-CN': 'zh-Hans/', 'zh-HK': 'zh-Hant/' }[lang] ?? '';
     assert.ok(page.includes(`<a class="kit-gbar-link" href="https://levimc.org/${seg}mods/"><span data-kit-t="mods">${mods}</span></a>`), `${f}: Mods tab`);

@@ -10,7 +10,7 @@
 
 详情页的 README 同样取自该版本标签下的仓库文件（`raw.githubusercontent.com/<作者>/<仓库>/v<版本>/README.md`），仅修改默认分支上的 README 也不会更新；只有 Gallery（默认分支上的 `docs/showcase/showcase.json`）会在下一次构建中直接生效。
 
-*适用版本：当前 LeviMC 模组目录（levimc.org/mods）*
+*适用版本：当前资源市场（levimc.org/mods）*
 
 ### 发布给 lip 的插件需要把编译好的二进制提交到源码仓库或单独开仓库存放吗？
 
@@ -54,7 +54,7 @@ curl.exe -s -o NUL -w "%{http_code}" "https://v4.gh-proxy.org/https://github.com
 
 *适用版本：lip 0.40 及以上*
 
-### mod 迁移到新的 GitHub 仓库后，要被 lip/模组列表收录需要改什么？
+### mod 迁移到新的 GitHub 仓库后，要被 lip/资源市场收录需要改什么？
 
 包 ID 必须与仓库路径一致。现在的包使用 `lip.toml`，需要将其中 `id` 字段改为新仓库路径。例如，仓库为 `https://github.com/user/repo` 时，应写为 `id = "github.com/user/repo"`；否则该提交不会被视为包，lip 不会安装（模组列表自然也无法正常安装它；收录方式见 levimc.org 的「用 lip 发布你的模组」教程）。
 
@@ -117,7 +117,7 @@ lip 的仓库地址为 <https://github.com/LiteLDev/lip>（旧地址 `futrime/li
 
 ### 发布供 lip 安装的包时，GitHub 版本标签有什么格式要求？标签没带 `v` 导致装不上、目录搜不到怎么办？
 
-lip 只把名称恰好为 `v` 加 SemVer 2.0.0 版本号的标签当作版本，例如 `v1.1.0-rc.1`、`v2.0.0`。像 `1.1.0-rc.1`、`2.0.0`、`v1.2`、`v01.2.3` 等标签都会被忽略，lip、LeviMC 模组目录以及 LeviLauncher 都会跳过它们。此外，标签处 `lip.toml` 的 `version` 必须与标签一致（不带 `v`，如 `version = "2.0.0"`）。
+lip 只把名称恰好为 `v` 加 SemVer 2.0.0 版本号的标签当作版本，例如 `v1.1.0-rc.1`、`v2.0.0`。像 `1.1.0-rc.1`、`2.0.0`、`v1.2`、`v01.2.3` 等标签都会被忽略，lip、资源市场以及 LeviLauncher 都会跳过它们。此外，标签处 `lip.toml` 的 `version` 必须与标签一致（不带 `v`，如 `version = "2.0.0"`）。
 
 修复方法：补发一个带 `v` 的标签或 Release。现在的 lip 直接通过 git 协议查询仓库标签，不经过 Go 模块代理，也不缓存标签列表，因此新标签会立刻生效，不需要再换 GOPROXY。
 

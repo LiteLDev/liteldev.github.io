@@ -104,7 +104,7 @@ bedrock-protocol 3.60.1。
   `canDigBlock` 触及范围、点击距离、敌对生物）；会等待 `activateBlock` 完成（在 Bedrock 上是异步的）；3 s 后报 'bot is not
   sleeping'。`wake()` 发送 `player_action stop_sleeping` 并立即返回，与上游一致。
 
-## 刚放下的床是"半张床"  {#bed-halves}
+## 刚放下的床是“半张床”  {#bed-halves}
 
 - **影响：** 在 `bot.placeBlock` 放下床后立即调用 `bot.sleep(bed)`。
 - **Java：** 服务器为床的两半各发送一次方块变化；客户端在能点击之前就能看到整张床。

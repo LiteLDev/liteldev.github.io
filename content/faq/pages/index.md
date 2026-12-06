@@ -1,4 +1,4 @@
-# LeviMC FAQ
+# FAQ
 
 More than 1,300 questions from the LeviMC community about servers, the launcher, mods, and script plugins—each answered and checked against the current versions. Search with Ctrl K, or pick a topic.
 

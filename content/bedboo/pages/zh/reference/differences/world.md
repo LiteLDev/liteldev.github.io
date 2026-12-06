@@ -13,7 +13,7 @@
 
 - **影响：** `bot.blockAt(…).isWaterlogged` / `.superimposed` / `.computedStates.waterlogged`、`blockUpdate`、物理引擎中的水（会读取 `isWaterlogged`）。
 - **Java：** `waterlogged` 是方块状态，每次方块更新都会携带。
-- **Bedrock：** 含水状态位于方块层 1。当方块替换水源或含水方块时，BDS 只发送层 0 的变化（层 0 的 `update_block`，或 `extra` 为空的 `update_subchunk_blocks`），液体层规则由客户端自行应用。实测观察（以重新加入后的结果为准）：放入水源中的栅栏、梯子、台阶、地毯或墙会含水；含水栅栏被台阶 / 地毯 / 墙替换后依然含水，被石头 / 玻璃替换后变干，被空气或水替换后则变为普通的水；流动的水（非水源）和岩浆永远不会进入层 1。Bedrock 的"可容纳液体"方块集合与 Java 的 `waterlogged` 方块不同（例如地毯可以含水），且客户端数据中没有列出这一集合。
+- **Bedrock：** 含水状态位于方块层 1。当方块替换水源或含水方块时，BDS 只发送层 0 的变化（层 0 的 `update_block`，或 `extra` 为空的 `update_subchunk_blocks`），液体层规则由客户端自行应用。实测观察（以重新加入后的结果为准）：放入水源中的栅栏、梯子、台阶、地毯或墙会含水；含水栅栏被台阶 / 地毯 / 墙替换后依然含水，被石头 / 玻璃替换后变干，被空气或水替换后则变为普通的水；流动的水（非水源）和岩浆永远不会进入层 1。Bedrock 的“可容纳液体”方块集合与 Java 的 `waterlogged` 方块不同（例如地毯可以含水），且客户端数据中没有列出这一集合。
 - **bedboo：** 层 0 更新后的新方块若为空气或液体，则清除层 1；同一方块变为另一状态（如活板门开关、海带生长）则保留原有的液体层；这两种情况是确定的。对于其他任何替换水源或含水方块的情况，会先做预测（完整方块为干，其他方块保留 / 吸收水；单次 `blockUpdate` 同时包含两层），再向服务器确认：机器人重新请求该子区块（每个子区块同一时间最多只有一个 `subchunk_request`，5 s 无响应则重发，最多 3 次），并对这些方块应用服务器的层 1 数据（预测错误的位置会再触发一次 `blockUpdate`；在此期间层 0 再次变化的方块交由其自身的更新处理，而在请求发出期间发生变化的方块则会重新请求）。
 
 ## 下落的方块（`update_block_synced`）  {#falling-blocks}
@@ -23,7 +23,7 @@
 - **Bedrock：** 沙砾、沙子、混凝土粉末、铁砧等方块的起落都只通过 `update_block_synced` 发送，从不使用 `update_block`：起始位置以 `transition_type: 'create'` 变为空气（随后发送 `add_entity minecraft:falling_block`），落点以 `'destroy'` 变为该方块（约 150 ms 后发送下落方块的 `remove_entity`）。悬空放置的方块（通过 `/setblock` 或放置操作）先以 `update_block` 到达，约 100 ms 后开始下落。`entity_unique_id` 是下落方块的 unique id，按无符号 varint64 写入（bedrock-protocol 按 zigzag64 读取，因此 -4294967288 会读成 9223372034707292164）。如果客户端忽略这些数据包，已下落的方块会留在空中，落地的方块也无法显示，最终导致机器人在客户端显示为空气的方块里被服务器判定为窒息。
 - **bedboo：** 按 `update_block` 的方式同样处理 `update_block_synced`（层、runtime id → state id、[液体层规则](#liquid-layer)、方块实体），并触发 `blockUpdate` 事件：pathfinder 会重新规划路径，针对已下落方块的挖掘也会正常结束（与 Java 版中方块变为空气时的行为一致）。
 
-## 燃烧中的熔炉等"点亮"方块是独立的方块  {#block-variants}
+## 燃烧中的熔炉等“点亮”方块是独立的方块  {#block-variants}
 
 - **影响：** 对熔炉、高炉、烟熏炉、红石矿石、红石灯、红石火把、中继器、比较器、阳光探测器使用 `bot.findBlock` / `bot.findBlocks` / `bot.blockAt`；`bot.openFurnace`。
 - **Java：** 同一个方块，附带 `lit` / `powered` / `inverted` 状态（如 `furnace[lit=true]`）；按方块 id 匹配即可找到所有状态。

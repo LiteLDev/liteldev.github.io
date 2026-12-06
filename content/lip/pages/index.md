@@ -9,7 +9,7 @@ Set up a Minecraft Bedrock server, add mods, and run it from one screen in your 
 With `lip` you can:
 
 - **Set up a server.** `lip` downloads compatible versions of the game and LeviLamina and puts them in a folder.
-- **Add and remove mods.** `lip` installs a mod along with all its dependencies, updates it, and removes it. Mods on [LeviMC Mods](https://levimc.org/mods/) appear on its Marketplace page, and each mod's page there gives its `lip install` command. Unlisted mods install the same way from a Git repository, a URL, or a file.
+- **Add and remove mods.** `lip` installs a mod along with all its dependencies, updates it, and removes it. Mods on the [Marketplace on levimc.org](https://levimc.org/mods/) also appear on lip's own Marketplace page, and each mod's page on levimc.org gives its `lip install` command. Unlisted mods install the same way from a Git repository, a URL, or a file.
 - **Run the server.** `lip` starts the server, shows its output, forwards the commands you type, and can restart it after a crash.
 - **Edit the configuration.** `lip` displays and lets you edit `server.properties`, the allowlist, permissions, and mod configuration files.
 
@@ -36,7 +36,7 @@ LeviMC's step-by-step tutorials take you from scratch to a finished task:
 
 - [Your first server](https://levimc.org/tutorials/server/first-server/): install `lip` and go from an empty folder to a running server with one mod using the interface.
 - [A server from the command line](https://levimc.org/tutorials/server/command-line/): do the same with `lip setup`, `lip install`, and `lip run`.
-- [Publish your mod with lip](https://levimc.org/tutorials/develop/publish-a-package/): package your mod, publish it, and list it on LeviMC Mods.
+- [Publish your mod with lip](https://levimc.org/tutorials/develop/publish-a-package/): package your mod, publish it, and list it on the Marketplace on levimc.org.
 
 ## Five words to know
 
@@ -66,6 +66,6 @@ The [Install](install.md) page has the Windows installer, the macOS and Linux in
 
 ## The rest of this site
 
-- **Guide**: [using the interface](interface/tour.md) page by page; [managing packages](guides/managing_packages.md), [configuration](guides/configuration.md), and [Linux and macOS](guides/linux_macos.md) from the command line; [migrating packages](authors/migrating_packages.md) from lip v0.x; and [troubleshooting](guides/troubleshooting.md). For short answers to common questions, see the [LeviMC FAQ](https://levimc.org/faq/server/lip/basics/).
+- **Guide**: [using the interface](interface/tour.md) page by page; [managing packages](guides/managing_packages.md), [configuration](guides/configuration.md), and [Linux and macOS](guides/linux_macos.md) from the command line; [migrating packages](authors/migrating_packages.md) from lip v0.x; and [troubleshooting](guides/troubleshooting.md). For short answers to common questions, see the [FAQ](https://levimc.org/faq/server/lip/basics/).
 - **Concepts**: [how lip works](concepts/how_lip_works.md), [lip.toml](concepts/lip_toml.md), the [state file](concepts/state_file.md), and the [internals](concepts/internals.md).
 - **Reference**: the [command line](reference/cli.md), every [command](reference/commands/setup.md), the [interface](reference/interface.md), the [configuration](reference/configuration.md), and the [files](reference/files.md).

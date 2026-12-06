@@ -27,7 +27,7 @@ under: toast_screen, debug_screen, cubemap_background_screen
 
 输出内容（`compact`）：仅输出可见、可读或可操作的控件。按钮取其第一个可见标签；与所属控件重复的文字会被丢弃；分组仅在可点击且不含其他行时输出；名为 `button`、`default`、`panel`、`image`、`label`、`content`、`control` 或自身角色名的 JSON UI 控件，会显示所在分组的名字。
 
-Ref（`e1`、...）：每个控件（场景 + 路径）分配一个，只要所在界面仍在栈上，就由所有读取和连接共用，从不重新分配。忽略 `snapshot` 字段。
+Ref（`e1`、……）：每个控件（场景 + 路径）分配一个，只要所在界面仍在栈上，就由所有读取和连接共用，从不重新分配。忽略 `snapshot` 字段。
 
 ## 读取
 

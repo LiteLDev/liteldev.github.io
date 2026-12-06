@@ -28,7 +28,7 @@ Beim Spielstart geht der native Loader die Ordner in `mods\` alphabetisch durch 
 
 ### LeviLamina
 
-[LeviLamina](https://levimc.org/LeviLamina/) ist der Mod-Loader von LeviMC. Die meisten Mods auf [LeviMC Mods](https://levimc.org/mods/) sind LeviLamina-Mods: Sie setzen LeviLamina in einer Version voraus, die zur Spielversion der Instanz passt. Auf GDK-Instanzen unterstützter Versionen installiert LeviLauncher LeviLamina über den integrierten Paketmanager (über den Schalter **LeviLamina installieren** beim Installieren einer Version oder im Tab **Loader** der **Instanz-Einstellungen**).
+[LeviLamina](https://levimc.org/LeviLamina/) ist der Mod-Loader von LeviMC. Die meisten Mods auf dem [Marktplatz](https://levimc.org/mods/) sind LeviLamina-Mods: Sie setzen LeviLamina in einer Version voraus, die zur Spielversion der Instanz passt. Auf GDK-Instanzen unterstützter Versionen installiert LeviLauncher LeviLamina über den integrierten Paketmanager (über den Schalter **LeviLamina installieren** beim Installieren einer Version oder im Tab **Loader** der **Instanz-Einstellungen**).
 
 ## Drei Wege, einen Mod hinzuzufügen <Badge platform="windows" />
 

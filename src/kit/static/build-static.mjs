@@ -126,7 +126,7 @@ ${main}
 writeFileSync(
   join(out, 'pages', 'index.html'),
   page({
-    title: 'LeviMC Docs',
+    title: 'LeviMC',
     first: `<link rel="canonical" href="https://levimc.org/">\n  <meta http-equiv="refresh" content="0; url=https://levimc.org/">\n  <script>location.replace("https://levimc.org/");</script>`,
     main: `    <section class="kit-static-card px-card kit-painted">
       <p class="kit-pixel-label kit-static-eyebrow">docs.levimc.org</p>
@@ -144,7 +144,7 @@ const en = i18n.UI_STRINGS.en;
 writeFileSync(
   join(out, 'pages', '404.html'),
   page({
-    title: `${esc(docsStrings ? docsStrings('en').pageNotFound : 'Page not found')} - LeviMC Docs`,
+    title: `${esc(docsStrings ? docsStrings('en').pageNotFound : 'Page not found')} - LeviMC`,
     extraHead: '<meta name="robots" content="noindex">',
     mainClass: 'kit-notfound',
     main: `    <div class="kit-notfound-card px-card kit-painted">

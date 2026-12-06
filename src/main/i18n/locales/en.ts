@@ -50,7 +50,7 @@ const en = {
     androidMods: "Android mods",
     launcherFeatures: [
       { title: "Version isolation", desc: "Keep multiple game versions, each with its own data." },
-      { title: "Mods", desc: "Load mods from LeviMC Mods or add your own." },
+      { title: "Mods", desc: "Load mods from the Marketplace or add your own." },
       { title: "Worlds & packs", desc: "Import, export, and back up worlds and packs." },
       { title: "Accounts", desc: "Switch Xbox accounts before you play." },
     ],
@@ -124,7 +124,7 @@ const en = {
       "LeviLauncher runs on PCs and phones; LeviLamina runs mods on Windows servers and clients.",
     oneCommand: "One-command installs",
     oneCommandDesc:
-      "lip installs a mod with its dependencies, and LeviMC Mods lists every mod with its install command.",
+      "lip installs a mod with its dependencies, and the Marketplace lists every mod with its install command.",
     multiLang: "Your language",
     multiLangDesc:
       "Write native mods in modern C++, or plugins in JavaScript, Node.js, Lua, or Python with LegacyScriptEngine.",

@@ -4,10 +4,10 @@
 
 ## 这篇文档给谁看
 
-如果你只是想把普通结构体存成 JSON，或为某个类型编写"字符串形式"的特化，请先阅读 [Reflection（反射）](reflection.zh.md)。本文面向有以下需求的读者：
+如果你只是想把普通结构体存成 JSON，或为某个类型编写“字符串形式”的特化，请先阅读 [Reflection（反射）](reflection.zh.md)。本文面向有以下需求的读者：
 
 - 编写自定义特化，精确控制字段名、必选规则和输出形态；
-- 厘清框架选择特化的规则，排查特化"明明写了却没生效"的原因；
+- 厘清框架选择特化的规则，排查特化“明明写了却没生效”的原因；
 - 随时查阅完整的签名表、返回值约束与编译期报错对照表。
 
 文中所有复杂示例均摘自测试文件 `src-test/server/ReflectionTest.cpp`。每个示例末尾都标注了对应的 gtest 用例名，可直接搜索并运行。
@@ -16,7 +16,7 @@
 
 ### 优先级标签
 
-框架不靠嵌套 `if constexpr` 逐一排查，而是通过「标签继承 + 重载决议」实现**编译期优先级派发**：所有候选函数均命名为 `serialize_impl` / `deserialize_impl`，仅凭最后一个参数 `meta::PriorityTag<N>` 区分（`PriorityTag<N>` 继承自 `PriorityTag<N-1>`，编号越大越"特化"）。传入 `PriorityTag<11>` 时，重载决议会自动选中当前类型所能满足的最高优先级分支。
+框架不靠嵌套 `if constexpr` 逐一排查，而是通过“标签继承 + 重载决议”实现**编译期优先级派发**：所有候选函数均命名为 `serialize_impl` / `deserialize_impl`，仅凭最后一个参数 `meta::PriorityTag<N>` 区分（`PriorityTag<N>` 继承自 `PriorityTag<N-1>`，编号越大越“特化”）。传入 `PriorityTag<11>` 时，重载决议会自动选中当前类型所能满足的最高优先级分支。
 
 | 优先级 | 命中条件（以反序列化方向为例） |
 | --- | --- |
@@ -37,7 +37,7 @@
 
 ### 探测 trait
 
-框架在 `ll::reflection::detail` 中定义了一组变量模板，用于判断"某种形态的特化到底存不存在"：
+框架在 `ll::reflection::detail` 中定义了一组变量模板，用于判断“某种形态的特化到底存不存在”：
 
 | trait | 判断的内容 |
 | --- | --- |
@@ -51,7 +51,7 @@
 | `has_typed_key_formatter_v<T, F>` | formatter 有没有 `operator()<T>(value)` 这种按类型定制的重载 |
 | `is_key_stringifiable_v<T>` | 能不能当关联容器的键（字符串 / 枚举 / 有 `to_string` + `from_string`） |
 
-有一个细节容易忽略：探测值式特化时采用的是**不带返回类型约束**的复合要求 `{ expr };`。这样设计是为了让你能直接返回 `J` 而不必包装 `Expected<J>`，但副作用是 `void` 也算"满足"。因此，返回 `void` 的值式特化仍会被选中，随后在框架内部引发编译错误。`void` 绝不是合法的返回值。
+有一个细节容易忽略：探测值式特化时采用的是**不带返回类型约束**的复合要求 `{ expr };`。这样设计是为了让你能直接返回 `J` 而不必包装 `Expected<J>`，但副作用是 `void` 也算“满足”。因此，返回 `void` 的值式特化仍会被选中，随后在框架内部引发编译错误。`void` 绝不是合法的返回值。
 
 ### 三种特化形态
 
@@ -92,7 +92,7 @@
 2. **聚合体下没有报错**：特化一旦被忽略，框架会直接回退到默认的聚合反射——代码能顺利编译，但运行行为却与预期不符。
 3. **非聚合体才会报错**：只有非聚合体在特化失效时，才会落入兜底分支并触发 `cannot serialize this type` / `cannot deserialize this type`。
 4. **不要返回 `void`**：虽然能通过探测，但会在后续实现中编译失败或被忽略。
-5. **需要"只对某种目标生效"时用 `Serializer<T, J>`**（参见下文 NBT / JSON 双形态示例）。
+5. **需要“只对某种目标生效”时用 `Serializer<T, J>`**（参见下文 NBT / JSON 双形态示例）。
 
 ## 键的字符串化
 
@@ -150,14 +150,14 @@ formatter 会传给成员键名和关联键，但**不会漏进值式特化内�
 补充语义：
 
 - 写出方向：当成员是空的 `std::optional<T>` 时，框架不会写出这个键，而不是写出 `null`；
-- 参数顺序：序列化是"先 json 后值"，反序列化是"先值后 json"，容易写反；
+- 参数顺序：序列化是“先 json 后值”，反序列化是“先值后 json”，容易写反；
 - 成员指针版会自动提取反射成员名；当字段名与成员名不一致时，请改用固定键名版。
 
 ## 复杂示例（摘自测试）
 
 ### 1. 判别字段决定必选字段
 
-`ItemInfo` 用 `type` 字段决定 `name` 和 `snbt` 中哪一个是必选字段。只有原地式才能实现"先读取判别字段、再决定后续字段"：
+`ItemInfo` 用 `type` 字段决定 `name` 和 `snbt` 中哪一个是必选字段。只有原地式才能实现“先读取判别字段、再决定后续字段”：
 
 ```cpp
 template <>
@@ -343,7 +343,7 @@ struct OnlyDeserialize : T {
 
 ## 自定义目标类型（把新的数据结构接到反射上）
 
-框架对目标类型 `J` 完全泛型：没有基类、没有 trait，也没有适配接口。唯一的契约是：调用 `serialize<J>` 或 `deserialize_to<T>(J)` 时，`J` 具备所需的成员函数。因此，"支持一种新的数据结构"（如脚本引擎对象、`Json::Value` 或自定义的 `Value` 类型），只需让该类型满足以下契约。
+框架对目标类型 `J` 完全泛型：没有基类、没有 trait，也没有适配接口。唯一的契约是：调用 `serialize<J>` 或 `deserialize_to<T>(J)` 时，`J` 具备所需的成员函数。因此，“支持一种新的数据结构”（如脚本引擎对象、`Json::Value` 或自定义的 `Value` 类型），只需让该类型满足以下契约。
 
 ### 契约
 
@@ -351,25 +351,25 @@ struct OnlyDeserialize : T {
 | --- | --- | --- |
 | 构造 | `static J object()`、`static J array()` | 序列化对象或数组时 |
 | 构造 | 可由 `nullptr_t` 构造 | 序列化空的 `std::optional` 时（框架会执行 `return t ? … : nullptr;`） |
-| 构造 | 标量 / 字符串可直接构造（见下文"两步转换"） | 序列化算术类型、字符串、枚举时 |
+| 构造 | 标量 / 字符串可直接构造（见下文“两步转换”） | 序列化算术类型、字符串、枚举时 |
 | 构造 | 可默认构造、可赋值 | 仅在原地式特化分支和 `serialize_to` 中使用 |
 | 查询 | `is_object` / `is_array` / `is_string` / `is_null` / `is_boolean` / `is_number` / `is_number_float` / `is_number_integer` / `is_number_unsigned`、`type_name()`、`size()` | 按实际用到的分支裁剪即可 |
 | 对象 | `contains(key)`、`operator[](key)`、`items()`（支持 `for (auto&& [k, v] : …)`） | 读写对象时 |
 | 数组 | `operator[](index)`、`push_back(value)` | 读写数组与 tuple 时 |
 | 标量 | 可 `static_cast` 为算术类型，可隐式转换为 `std::string` 与 `std::string_view` | 读取标量时；后者供 LeviLamina 内置的字符串型特化（如 `mce::UUID`、`ll::data::Version`）使用 |
 | variant 专用 | `get<bool>()` / `get<double>()` / `get<int64>()` / `get<uint64>()`、`dump()` | 仅当类型中包含 `std::variant` 时 |
-| string_view 专用 | 成员别名 `using string_t = ...;` + `template <class T> T const& get_ref() const`（即 `BorrowableStringSource`） | 仅当类型中包含 `std::string_view` 时；见下文"借用字符串" |
+| string_view 专用 | 成员别名 `using string_t = ...;` + `template <class T> T const& get_ref() const`（即 `BorrowableStringSource`） | 仅当类型中包含 `std::string_view` 时；见下文“借用字符串” |
 
 ### 三条硬约束
 
-1. **`operator[]` 必须交出"同一个 J"**。对于普通 `J`，框架直接执行 `return static_cast<J&&>(j[key]);`（见 `object_child_at` / `array_child_at`），只有 `CompoundTagVariant` 和 `UniqueTagPtr` 有专门的分支将子节点封装一层。因此，"返回裸句柄"的类型（如 `JSValue`、`lua_State*`）不能直接作为 `J`，必须封装成"子节点也是自己"的节点类型。
+1. **`operator[]` 必须交出“同一个 J”**。对于普通 `J`，框架直接执行 `return static_cast<J&&>(j[key]);`（见 `object_child_at` / `array_child_at`），只有 `CompoundTagVariant` 和 `UniqueTagPtr` 有专门的分支将子节点封装一层。因此，“返回裸句柄”的类型（如 `JSValue`、`lua_State*`）不能直接作为 `J`，必须封装成“子节点也是自己”的节点类型。
 2. **左值来源要求引用，右值来源走拷贝**。在同一个函数中，`J` 是左值引用时要求 `j[key]` 返回真实引用；是右值时则会通过 `std::remove_cvref_t<J>(j[key])` 拷贝一份。因此，如果适配类型的 `operator[]` 返回临时对象，就只能以右值形式传入（`deserialize_to<T>(makeNode())`），否则要么无法通过编译，要么会产生悬垂引用。
 3. **写入口的名字是固定的**：写入对象使用 `(*res)[key] = value`，写入数组使用 `res->push_back(value)`。因此，`operator[]` 必须返回可赋值的引用，且类型必须提供 `push_back`。
 
 ### 三个实测会踩到的坑
 
-- **不要只提供"从中间类型构造"的构造函数**。框架中存在 `return t;` 这类隐式转换（例如序列化 `int` 以得到 `Expected<J>`），而 `int → Json::Value → J` 属于**两步用户定义转换**，在隐式转换语境下不成立。因此，必须为标量和字符串提供直达的构造函数（`is_arithmetic_v<T>` 的模板 + `std::string` + `char const*`）。
-- **算术转换运算符会和内置下标运算符打架**。为了读取数值，适配类型通常会定义 `template <class T> operator T()`。这会导致 `node["a"]` 被解析为"把 node 转成 `__ptrdiff_t` 再用内置 `operator[](__ptrdiff_t, const char*)`"，从而与自定义的 `operator[](std::string_view)` 产生歧义。补充一个 `operator[](char const* key)` 让字符串字面量精确匹配，即可消除歧义。
+- **不要只提供“从中间类型构造”的构造函数**。框架中存在 `return t;` 这类隐式转换（例如序列化 `int` 以得到 `Expected<J>`），而 `int → Json::Value → J` 属于**两步用户定义转换**，在隐式转换语境下不成立。因此，必须为标量和字符串提供直达的构造函数（`is_arithmetic_v<T>` 的模板 + `std::string` + `char const*`）。
+- **算术转换运算符会和内置下标运算符打架**。为了读取数值，适配类型通常会定义 `template <class T> operator T()`。这会导致 `node["a"]` 被解析为“把 node 转成 `__ptrdiff_t` 再用内置 `operator[](__ptrdiff_t, const char*)`”，从而与自定义的 `operator[](std::string_view)` 产生歧义。补充一个 `operator[](char const* key)` 让字符串字面量精确匹配，即可消除歧义。
 - **别给字符类型提供转换**。`std::string{j}` 采用花括号初始化：只要适配类型能隐式转换为 `char`，编译器就会选中 `initializer_list<char>` 构造函数，把 `static_cast<char>(j)` 变成一个 1 字节的字符串（读出的值为 `\0`，导致字符串成员静默变为垃圾数据，直到处理枚举成员时才会报 `invalid enum value`）。因此，转换运算符的约束必须写成 `std::is_arithmetic_v<T> && !ll::traits::is_char_v<T>`——`CompoundTagVariant` 一直就是这么写的。
 
 ### 借用字符串（`string_t` + `get_ref`）
@@ -476,7 +476,7 @@ struct GameOptions {
 
 ### 定位手法
 
-1. **先确认是不是"被静默忽略"**：在特化中临时加上 `static_assert(ll::traits::always_false<std::remove_cvref_t<T>>, "");`。如果编译依然通过，说明框架根本没有选中它。
+1. **先确认是不是“被静默忽略”**：在特化中临时加上 `static_assert(ll::traits::always_false<std::remove_cvref_t<T>>, "");`。如果编译依然通过，说明框架根本没有选中它。
 2. **缩小到单个成员**：直接用 `deserialize_to<MemberType>(json)` / `serialize<J>(member)` 单独验证，比在大结构体里试错快得多。
 3. **看报的是哪一层**：若报枚举值非法、缺少字段等错误，说明命中的是内建分支而非你的特化；若报 `cannot serialize`，则说明所有分支均未命中。
 4. **聚合体却报 PFR 断言**：这是 PFR 自身的字段计数失败，只能显式编写特化来绕开。
@@ -484,9 +484,9 @@ struct GameOptions {
 ## 实现注记
 
 - **数值转换是严格的**：越界、带小数、将负值写入无符号类型均会报错，JSON 与 NBT 的行为一致；范围检查在 `ll::reflection` 内部实现（因为 MSVC STL 的 `std::in_range` 不接受 `char` 系列类型）。
-- **失败原子性**：值式路径先在临时对象中构造，成功后再写回目标，失败时目标保持不变；原地式路径逐个字段写入，中途失败会留下"半写"状态。若需强一致性，请选择值式路径。
+- **失败原子性**：值式路径先在临时对象中构造，成功后再写回目标，失败时目标保持不变；原地式路径逐个字段写入，中途失败会留下“半写”状态。若需强一致性，请选择值式路径。
 - **变体错误的构造是懒的**：只有当所有分支都失败时，才会生成带完整 dump 的错误；命中分支无需为此序列化整棵子树。
-- **入口一致性**：`deserialize_to` 与 `deserialize` 都会优先使用原地式特化（`deserialize_to` 会先默认构造出目标），因此"只写原地式"的类型必须可默认构造；若不可默认构造，请编写值式特化。
+- **入口一致性**：`deserialize_to` 与 `deserialize` 都会优先使用原地式特化（`deserialize_to` 会先默认构造出目标），因此“只写原地式”的类型必须可默认构造；若不可默认构造，请编写值式特化。
 
 ## 相关文档
 

@@ -2,7 +2,7 @@
 
 Windows・Android 向け Minecraft Bedrock ランチャー。Windows PC や Android デバイスで、Minecraft 統合版のインストール、管理、分離、Mod 導入、起動を行えます。
 
-**インストール:** [インストール](./install)ページに、各バージョンの動作要件、入手先、更新方法、ベータ版の試し方が載っています。
+**インストール：**[インストール](./install)ページに、各バージョンの動作要件、入手先、更新方法、ベータ版の試し方が載っています。
 
 ::: info Windows 版と Android 版
 LeviLauncher には Minecraft Bedrock Edition (GDK / UWP) 向けの **Windows 版**と、Google Play の公式 Minecraft 向けの **Android 版**があります。どちらも**正規版のライセンス**が必要です。iOS 版はなく、開発予定もありません。
@@ -24,7 +24,7 @@ LeviLauncher が初めての方は、チュートリアル[Play with mods on Win
 
 ## 簡単な例
 
-Windows では、ランチャーのウィンドウでできる操作をすべてターミナルからも実行できます。次の 3 つのコマンドで、最新の Minecraft 正式版を LeviLamina 付きの新しいインスタンスとしてインストールして既定に設定し、[LeviMC Mods](https://levimc.org/mods/) の Mod を 1 つ追加して、ゲームを起動します。
+Windows では、ランチャーのウィンドウでできる操作をすべてターミナルからも実行できます。次の 3 つのコマンドで、最新の Minecraft 正式版を LeviLamina 付きの新しいインスタンスとしてインストールして既定に設定し、[マーケット](https://levimc.org/mods/) の Mod を 1 つ追加して、ゲームを起動します。
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -38,15 +38,15 @@ GDK 版をインストールするには、Minecraft を所有する Microsoft �
 
 このドキュメントは**最終ユーザー**向けであり、メンテナーや開発者向けではありません。
 
-- **ガイド**: 1 ページにつき 1 つの作業を解説します。[インストール](./install)ページでアプリを入手し、[バージョン](./guide/version-management)、[ダウンロードとミラー](./guide/downloads-mirrors)、[コンテンツ](./guide/content-management)、[アカウントとクイック起動](./guide/accounts-quick-launch)（Android）、[Mod](./guide/mods-integrations)、[ワールド](./guide/world-tools)、[設定](./guide/settings-personalization)を管理します。「ヘルプ」グループでは、[更新とトラブルシューティング](./guide/update-troubleshooting)および[コミュニティとフィードバック](./guide/faq-community-feedback)を扱います。
-- **概念**: LeviLauncher の仕組みを解説します。[インスタンスとゲームバージョン](./concepts/instances)（正式版とプレビュー版、GDK と UWP、Windows と Android）、[インスタンスの隔離](./concepts/isolation)、[Mod の読み込み](./concepts/mod-loading)。
-- **リファレンス**: [コマンドライン](./reference/command-line)、[すべての設定](./reference/settings)、LeviLauncher が使う[フォルダーとファイル](./reference/files)、Android の[クイック起動 URI](./reference/quick-launch-uri)、Android 版の[プライバシーポリシー](./privacy-policy)。
+- **ガイド**：1 ページにつき 1 つの作業を解説します。[インストール](./install)ページでアプリを入手し、[バージョン](./guide/version-management)、[ダウンロードとミラー](./guide/downloads-mirrors)、[コンテンツ](./guide/content-management)、[アカウントとクイック起動](./guide/accounts-quick-launch)（Android）、[Mod](./guide/mods-integrations)、[ワールド](./guide/world-tools)、[設定](./guide/settings-personalization)を管理します。「ヘルプ」グループでは、[更新とトラブルシューティング](./guide/update-troubleshooting)および[コミュニティとフィードバック](./guide/faq-community-feedback)を扱います。
+- **概念**：LeviLauncher の仕組みを解説します。[インスタンスとゲームバージョン](./concepts/instances)（正式版とプレビュー版、GDK と UWP、Windows と Android）、[インスタンスの隔離](./concepts/isolation)、[Mod の読み込み](./concepts/mod-loading)。
+- **リファレンス**：[コマンドライン](./reference/command-line)、[すべての設定](./reference/settings)、LeviLauncher が使う[フォルダーとファイル](./reference/files)、Android の[クイック起動 URI](./reference/quick-launch-uri)、Android 版の[プライバシーポリシー](./privacy-policy)。
 
-おすすめの読み順: まずはチュートリアル[Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/)から始め、次に[バージョン管理](./guide/version-management)と[コンテンツ管理](./guide/content-management)へ進んでください。
+おすすめの読み順：まずはチュートリアル[Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/)から始め、次に[バージョン管理](./guide/version-management)と[コンテンツ管理](./guide/content-management)へ進んでください。
 
 ## コミュニティとフィードバック
 
 - **公式 Discord:** [discord.gg/v5R5P4vRZk](https://discord.gg/v5R5P4vRZk)
-- **個人 Discordチャンネル:** [discord.gg/VqQaC8vWz8](https://discord.gg/VqQaC8vWz8)
-- **QQグループ:** [458083875](https://qm.qq.com/q/1z791rJgJG)
-- **問題報告:** [GitHub Issues](https://github.com/LiteLDev/LeviLauncher/issues)
+- **個人 Discordチャンネル：**[discord.gg/VqQaC8vWz8](https://discord.gg/VqQaC8vWz8)
+- **QQグループ：**[458083875](https://qm.qq.com/q/1z791rJgJG)
+- **問題報告：**[GitHub Issues](https://github.com/LiteLDev/LeviLauncher/issues)

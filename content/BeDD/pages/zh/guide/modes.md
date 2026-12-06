@@ -33,7 +33,7 @@ BeDD.exe server stop s1                     # sends stop (saves); kills after 30
 | `--from <dir>` | 服务端模组路径；默认依次查找 `BEDD_SERVER_MOD_DIR`、`BeDD.exe` 同级的 `mod\BeDD-server`、最近的 `bin\BeDD-server` |
 | `--set key=value` | 设置任意 `server.properties` 键值，可重复指定 |
 
-新服务器的默认配置如下：`transport=nethernet`（设为 `raknet` 会报错："Terracotta"），使用 TCP `server-port` 进行信令传输，UDP 为 `127.0.0.1:<port>`（`server-udp-ports`），首次加入时会询问"信任此服务器吗？"；`server-ip=127.0.0.1`（仅限本机加入；若需监听所有网卡，请传入 `--set server-ip=`）；`online-mode=false`（设为 `true` 则需要 Xbox 登录）；`gamemode=creative`、`difficulty=peaceful`、`allow-cheats=true`。服务端模组自身的配置项（如 `timeScale`、`trace` 等）位于 `mods\BeDD-server\config\config.json`。
+新服务器的默认配置如下：`transport=nethernet`（设为 `raknet` 会报错：“Terracotta”），使用 TCP `server-port` 进行信令传输，UDP 为 `127.0.0.1:<port>`（`server-udp-ports`），首次加入时会询问“信任此服务器吗？”；`server-ip=127.0.0.1`（仅限本机加入；若需监听所有网卡，请传入 `--set server-ip=`）；`online-mode=false`（设为 `true` 则需要 Xbox 登录）；`gamemode=creative`、`difficulty=peaceful`、`allow-cheats=true`。服务端模组自身的配置项（如 `timeScale`、`trace` 等）位于 `mods\BeDD-server\config\config.json`。
 
 `server list` 显示目录、端口和状态；`server path <name>` 输出服务器目录路径；`server remove <name> --yes` 删除指定服务器；`server stop --all` 停止所有服务器。并行运行时，请为每台服务器指定各自的名称（例如对应游戏的槽位名），且不要指定 `--port`。
 

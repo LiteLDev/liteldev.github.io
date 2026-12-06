@@ -2,7 +2,7 @@
 
 ## lip 安装包时反复失败（下载中断、缓存损坏等），如何清理 lip 缓存？缓存在哪里？
 
-执行 `lip cache clean` 删除 lip 缓存后再重新安装（旧命令 `lip cache purge` 已移除），也可在 lip 自带界面的设置页点击 "Clear cache"。缓存位置与服务端或 lip 安装在哪个盘无关：Windows 上为 `%LOCALAPPDATA%\lip\Cache`，其他系统为 `$XDG_CACHE_HOME/lip`（默认 `~/.cache/lip`）。缓存只保存可重新下载的内容，清理不会影响服务端、已安装的包和配置；注意不要在其他 lip 命令正在下载时清理。新版 lip 会自动替换非有效 ZIP 的缓存文件，通常很少需要手动清理。
+执行 `lip cache clean` 删除 lip 缓存后再重新安装（旧命令 `lip cache purge` 已移除），也可在 lip 自带界面的设置页点击“清理缓存”。缓存位置与服务端或 lip 安装在哪个盘无关：Windows 上为 `%LOCALAPPDATA%\lip\Cache`，其他系统为 `$XDG_CACHE_HOME/lip`（默认 `~/.cache/lip`）。缓存只保存可重新下载的内容，清理不会影响服务端、已安装的包和配置；注意不要在其他 lip 命令正在下载时清理。新版 lip 会自动替换非有效 ZIP 的缓存文件，通常很少需要手动清理。
 
 排查失败原因时，请查看命令输出的 error/hint 以及服务端目录 `.lip/logs/` 下的完整报告。配置项可用 `lip config set <键> <值>` 设置、`lip config list` 查看（如 GitHub 代理 `github_proxy`）。
 

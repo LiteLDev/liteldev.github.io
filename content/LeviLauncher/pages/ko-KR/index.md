@@ -24,7 +24,7 @@ LeviLauncher가 처음이라면 [Play with mods on Windows](https://levimc.org/t
 
 ## 간단한 예
 
-Windows에서는 런처 창에서 하는 모든 작업을 터미널에서도 수행할 수 있습니다. 다음 세 명령은 최신 Minecraft 정식판 빌드를 LeviLamina와 함께 새 인스턴스로 설치하고 기본 인스턴스로 지정한 다음, [LeviMC Mods](https://levimc.org/mods/)의 모드 하나를 추가하고 게임을 실행합니다.
+Windows에서는 런처 창에서 하는 모든 작업을 터미널에서도 수행할 수 있습니다. 다음 세 명령은 최신 Minecraft 정식판 빌드를 LeviLamina와 함께 새 인스턴스로 설치하고 기본 인스턴스로 지정한 다음, [마켓](https://levimc.org/mods/)의 모드 하나를 추가하고 게임을 실행합니다.
 
 ```text
 LeviLauncher.exe install latest --loader --use

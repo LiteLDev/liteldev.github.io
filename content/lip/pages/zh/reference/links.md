@@ -1,6 +1,6 @@
 # 安装链接
 
-本页介绍 `lip://` 链接：链接的构成、打开链接时 `lip` 的行为，以及 Windows 如何关联并由 `lip` 打开这类链接。读完后，你可以使用 [LeviMC 模组](https://levimc.org/zh-Hans/mods/)页面上的**用 lip 安装**按钮，也可以在自己的页面上放置这类链接。
+本页介绍 `lip://` 链接：链接的构成、打开链接时 `lip` 的行为，以及 Windows 如何关联并由 `lip` 打开这类链接。读完后，你可以使用[资源市场](https://levimc.org/zh-Hans/mods/)页面上的**用 lip 安装**按钮，也可以在自己的页面上放置这类链接。
 
 规范性定义见协议的 [lip-uri(7)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-uri.md) 页面。
 
@@ -28,7 +28,7 @@ lip://install/github.com/IceBlcokMC/PLand?version=0.26.1&variant=headless
 
 链接对应 [`lip install`](commands/install.md) 的包参数 `<module path>[#<variant>][@<version>]`：上面的链接就相当于 `lip install github.com/IceBlcokMC/PLand#headless@0.26.1`。
 
-LeviLauncher 读取格式相同的 `levilauncher://` 链接；对于在客户端运行的模组，LeviMC 模组页面会显示**用 LeviLauncher 安装**按钮。
+LeviLauncher 读取格式相同的 `levilauncher://` 链接；对于在客户端运行的模组，资源市场页面会显示**用 LeviLauncher 安装**按钮。
 
 ## 打开链接
 
@@ -38,7 +38,7 @@ LeviLauncher 读取格式相同的 `levilauncher://` 链接；对于在客户端
 
 1. 如果链接无效，或者标准输入或标准输出不是终端，`lip` 会将错误信息写入标准错误并以非零代码退出。在 Windows 上，如果控制台仅由它独占，它会先等待你按任意键，以便你看清消息。
 2. 启动 `lip` 时所在的文件夹不会加入工作区列表。默认选中列表中的最后一个工作区；若列表为空，则不选中任何工作区。
-3. 在进行任何其他操作之前，会先弹出**从链接安装**对话框询问是否安装该包。对话框会显示包、[LeviMC 模组目录](../interface/get_mods.md)中关于它的信息（**名称**、**作者**、**版本**、**变体**、**依赖**），以及将要**安装到**的工作区（可在该处切换工作区）。
+3. 在进行任何其他操作之前，会先弹出**从链接安装**对话框询问是否安装该包。对话框会显示包、[资源市场](../interface/get_mods.md)中关于它的信息（**名称**、**作者**、**版本**、**变体**、**依赖**），以及将要**安装到**的工作区（可在该处切换工作区）。
 4. 如果模组目录未收录该模组或无法读取，对话框会发出警告，并默认高亮“什么都不安装”的选项。如果目录中没有链接指定的版本，同样会发出警告。不过你依然可以像使用 `lip install` 一样继续安装该包。
 5. **安装…**会在当前工作区对该包执行 `lip install`：与界面中的其他操作一样，你可以先查看计划，再选择**应用**或**取消**（见[先预览再应用](../interface/tour.md#先预览再应用)）。如果工作区还没有游戏，界面会改为提议为其配置服务器。如果未选中工作区，可通过**选择文件夹…**选择一个。
 6. 如果你拒绝，则不会安装任何内容，界面继续运行。

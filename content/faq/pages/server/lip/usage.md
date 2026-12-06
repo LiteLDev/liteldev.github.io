@@ -10,7 +10,7 @@ Instead, update `lip.toml` first (bump `version`), then publish a new version wi
 
 The README on the detail page also comes from the repository file at that version tag (`raw.githubusercontent.com/<author>/<repo>/v<version>/README.md`), so changing only the README on the default branch will not update it either. Only the Gallery (`docs/showcase/showcase.json` on the default branch) takes effect directly in the next build.
 
-*Applies to: current LeviMC mod catalog (levimc.org/mods)*
+*Applies to: the current Marketplace (levimc.org/mods)*
 
 ### Do I need to commit compiled binaries to the source repository, or keep them in a separate repository, for a plugin published for lip?
 
@@ -117,7 +117,7 @@ The lip repository is at <https://github.com/LiteLDev/lip> (the old address, `fu
 
 ### What format must GitHub version tags have when publishing a package for lip? What if a tag without `v` cannot be installed and does not appear in the catalog?
 
-lip only treats a tag as a version if its name is `v` followed by an exact SemVer 2.0.0 version, such as `v1.1.0-rc.1` or `v2.0.0`. Tags like `1.1.0-rc.1`, `2.0.0`, `v1.2`, and `v01.2.3` are ignored by lip, the LeviMC mod catalog, and LeviLauncher. Also, `version` in `lip.toml` at that tag must match the tag without the `v` (for example, `version = "2.0.0"`).
+lip only treats a tag as a version if its name is `v` followed by an exact SemVer 2.0.0 version, such as `v1.1.0-rc.1` or `v2.0.0`. Tags like `1.1.0-rc.1`, `2.0.0`, `v1.2`, and `v01.2.3` are ignored by lip, the Marketplace, and LeviLauncher. Also, `version` in `lip.toml` at that tag must match the tag without the `v` (for example, `version = "2.0.0"`).
 
 To fix this, publish a new tag or Release with the `v` prefix. Because lip now queries repository tags directly over the git protocol without using a Go module proxy or caching the tag list, new tags take effect immediately and you no longer need to change GOPROXY.
 

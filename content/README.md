@@ -5,7 +5,7 @@ Everything levimc.org publishes that is written rather than programmed:
 | Folder | Published at | What |
 | --- | --- | --- |
 | `blog/` | `/blog/` | posts, pages and authors of the blog (rendered by `src/main/blog/`) |
-| `mods/repos.txt` | `/mods/` | the repositories LeviMC Mods lists (read by `src/mods/`) |
+| `mods/repos.txt` | `/mods/` | the repositories the Marketplace lists (read by `src/mods/`) |
 | `tutorials/` | `/tutorials/` | step-by-step tutorials from a clean PC — a docs site |
 | `faq/` | `/faq/` | questions and answers — a docs site |
 | `LeviLamina/`, `LegacyScriptEngine/`, `lip/`, `LeviLauncher/`, `BeDD/`, `bedboo/` | `/<Project>/` | each project's documentation — a docs site |
