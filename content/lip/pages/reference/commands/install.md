@@ -72,7 +72,7 @@ If an argument names the server or the loader, `lip install` runs as [`lip setup
 
 #### Packs
 
-A package that depends on `github.com/LiteLDev/bds` is a **pack**: a modpack that states which game it needs, and optionally which LeviLamina. An argument that names neither the server nor the loader is a pack when the package it names first is one. Installing a pack also runs `lip install` as `lip setup`, with the game and the loader chosen for the pack:
+A package whose `deps` has `"@modpack" = "*"` is a **pack** (a modpack; see [Modpacks](../../concepts/lip_toml.md#modpacks)). It states which game it needs by depending on `github.com/LiteLDev/bds`, and optionally which LeviLamina; a modpack without a dependency on `github.com/LiteLDev/bds` fails the command. Depending on `github.com/LiteLDev/bds` alone does not make a package a pack: such a package is installed like any other, without changing the game. An argument that names neither the server nor the loader is a pack when the package it names first is one. Installing a pack also runs `lip install` as `lip setup`, with the game and the loader chosen for the pack:
 
 | Setting | Value |
 | --- | --- |

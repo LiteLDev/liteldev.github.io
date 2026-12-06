@@ -151,6 +151,19 @@ tags = ["management", "economy"]
 
 版本范围采用 [Semver for .NET 3.0.0](https://github.com/WalkerCodeRanger/semver/tree/v3.0.0) 中 `SemVersionRange.Parse` 在默认选项下的语法和语义，例如 `^1.2.0`、`~1.2.0`、`>=1.0.0 <2.0.0`、`1.2.*` 或 `>=1.0.0 || 0.9.0`。不带运算符的完整版本（如 `1.2.3`）只匹配该版本。
 
+#### 整合包
+
+以 `@` 开头的键是**虚拟依赖**：它不指向任何包，也不会安装任何东西。目前唯一的虚拟依赖是 `@modpack`，其值必须为 `"*"`；它让这个包成为**整合包**：
+
+```toml
+[variants."".deps]
+"@modpack" = "*"
+"github.com/LiteLDev/bds" = "1.21.*"
+"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+```
+
+用 [`lip install`](../reference/commands/install.md#整合包) 安装整合包时，会设置它所依赖的游戏，以及它所依赖的 LeviLamina（如果有）。整合包必须依赖 `github.com/LiteLDev/bds`。其他以 `@` 开头的键，或值不为 `"*"` 的 `@modpack`，都会使 `lip.toml` 无效。
+
 #### CurseForge 的包
 
 依赖也可以用项目 ID（项目页面上 “Project ID” 的数字）指向 [CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的 Bedrock 附加包、资源包或世界：
