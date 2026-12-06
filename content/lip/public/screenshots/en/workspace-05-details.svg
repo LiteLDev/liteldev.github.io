@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="528" viewBox="0 0 944 528" role="img" font-family="ui-monospace,'Cascadia Mono','Cascadia Code',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono','Liberation Mono','Noto Sans Mono CJK SC','Sarasa Mono SC','Microsoft YaHei UI','PingFang SC','Noto Sans CJK SC',monospace" font-size="15">
+<title>lip</title>
+<rect x="10" y="10" width="924" height="450" rx="10" fill="#1a1d24"/>
+<path d="M10 40V20a10 10 0 0 1 10 -10H924a10 10 0 0 1 10 10V40z" fill="#272b35"/>
+<circle cx="28" cy="25" r="5.5" fill="#ff5f57"/>
+<circle cx="46" cy="25" r="5.5" fill="#febc2e"/>
+<circle cx="64" cy="25" r="5.5" fill="#28c840"/>
+<text x="472" y="29.5" text-anchor="middle" font-size="13" fill="#9aa3b5">lip</text>
+<rect x="10.5" y="10.5" width="923" height="449" rx="9.5" fill="none" stroke="#3d4454"/>
+<g shape-rendering="crispEdges">
+<rect x="31" y="88" width="162" height="20" fill="#4a5364"/>
+<rect x="238" y="108" width="234" height="20" fill="#4a5364"/>
+<rect x="238" y="148" width="234" height="20" fill="#4a5364"/>
+</g>
+<g fill="none" stroke-width="1.25" shape-rendering="crispEdges">
+<path stroke="#8b95a7" d="M25.88 78H198.13M223.88 98H238M382 98H486.13M238 138H472M223.88 398H486.13M25.88 418H198.13M26.5 77.38V418.63M197.5 77.38V418.63M224.5 97.38V398.63M485.5 97.38V398.63"/>
+<path stroke="#56c8d8" d="M205.88 78H220M319 78H918.13M493.88 98H508M589 98H900.13M493.88 398H900.13M205.88 418H918.13M206.5 77.38V418.63M494.5 97.38V398.63M899.5 97.38V398.63M917.5 77.38V418.63"/>
+</g>
+<g fill="#d8dee9">
+<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.41.0</text>
+<text x="134.5" y="62.5" text-anchor="middle" fill="#8b95a7">·</text>
+<text x="148" y="62.5" textLength="171" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">D:\servers\survival</text>
+<text x="229" y="82.5" textLength="81" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">Workspace</text>
+<text x="40" y="102.5" textLength="81" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Workspace</text>
+<text x="247" y="102.5" textLength="126" lengthAdjust="spacingAndGlyphs" font-weight="700">Workspace list</text>
+<text x="517" y="102.5" textLength="63" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">Details</text>
+<text x="40" y="122.5" textLength="54" lengthAdjust="spacingAndGlyphs">Server</text>
+<text x="238" y="122.5" textLength="90" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Add folder</text>
+<text x="332.5" y="122.5" text-anchor="middle" fill="#ffffff">…</text>
+<text x="508" y="122.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Path</text>
+<text x="634" y="122.5" textLength="171" lengthAdjust="spacingAndGlyphs">D:\servers\survival</text>
+<text x="40" y="142.5" textLength="36" lengthAdjust="spacingAndGlyphs">Mods</text>
+<text x="508" y="142.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Game</text>
+<text x="634" y="142.5" textLength="63" lengthAdjust="spacingAndGlyphs">1.26.60</text>
+<text x="710.5" y="142.5" text-anchor="middle">·</text>
+<text x="724" y="142.5" textLength="63" lengthAdjust="spacingAndGlyphs">Windows</text>
+<text x="40" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Marketplace</text>
+<text x="242.5" y="162.5" text-anchor="middle" fill="#ffffff">●</text>
+<text x="256" y="162.5" textLength="171" lengthAdjust="spacingAndGlyphs" fill="#ffffff">D:\servers\survival</text>
+<text x="508" y="162.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Loader</text>
+<text x="634" y="162.5" textLength="162" lengthAdjust="spacingAndGlyphs">LeviLamina 26.60.3</text>
+<text x="40" y="182.5" textLength="54" lengthAdjust="spacingAndGlyphs">Config</text>
+<text x="256" y="182.5" textLength="171" lengthAdjust="spacingAndGlyphs">D:\servers\creative</text>
+<text x="508" y="182.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Mods</text>
+<text x="634" y="182.5" textLength="9" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="40" y="202.5" textLength="117" lengthAdjust="spacingAndGlyphs">Develop Tools</text>
+<text x="256" y="202.5" textLength="171" lengthAdjust="spacingAndGlyphs">D:\servers\skyblock</text>
+<text x="508" y="202.5" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Dependencies</text>
+<text x="634" y="202.5" textLength="9" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="40" y="222.5" textLength="72" lengthAdjust="spacingAndGlyphs">Settings</text>
+<text x="508" y="222.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Server</text>
+<text x="638.5" y="222.5" text-anchor="middle" fill="#8b95a7">○</text>
+<text x="652" y="222.5" textLength="63" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Stopped</text>
+<text x="508" y="242.5" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Auto restart</text>
+<text x="634" y="242.5" textLength="27" lengthAdjust="spacingAndGlyphs">Off</text>
+<text x="508" y="262.5" textLength="45" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">World</text>
+<text x="634" y="262.5" textLength="117" lengthAdjust="spacingAndGlyphs">Bedrock level</text>
+<text x="508" y="282.5" textLength="81" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Game mode</text>
+<text x="634" y="282.5" textLength="72" lengthAdjust="spacingAndGlyphs">survival</text>
+<text x="508" y="302.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Port</text>
+<text x="634" y="302.5" textLength="45" lengthAdjust="spacingAndGlyphs">19132</text>
+<text x="508" y="322.5" textLength="72" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">lip.toml</text>
+<text x="634" y="322.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Absent</text>
+<text x="31" y="442.5" textLength="27" lengthAdjust="spacingAndGlyphs" font-weight="700">Tab</text>
+<text x="67" y="442.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Next</text>
+<text x="121" y="442.5" textLength="27" lengthAdjust="spacingAndGlyphs" font-weight="700">Esc</text>
+<text x="157" y="442.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Back</text>
+</g>
+<path fill="#0b0d11" fill-opacity="0.62" fill-rule="evenodd" d="M16 42H928V454H16zM487 85H907V411H487z"/>
+<rect x="10.5" y="470.5" width="923" height="47" rx="9.5" fill="#272b35" stroke="#3d4454"/>
+<rect x="24.5" y="482.5" width="38.4" height="23" rx="5" fill="#1a1d24" stroke="#ffa94d"/>
+<text x="32" y="498.5" textLength="23.4" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="700" fill="#d8dee9">Tab</text>
+</svg>

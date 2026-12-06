@@ -88,7 +88,7 @@ const CASES = [
     '按 **新建服务器…**，然后选 **应用**。',
     '按 **建立伺服器…**，然後選 **套用**。',
   ],
-  ['a text of the interface in corner quotes', '打开「主页」。', '開啟「首頁」。'],
+  ['a text of the interface in corner quotes', '打开「配置」。', '開啟「組態」。'],
   ['a text of the interface in curly quotes, which become corner quotes', '选择“应用”。', '選擇「套用」。'],
   [
     'the words of the Marketplace',

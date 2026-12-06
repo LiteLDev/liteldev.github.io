@@ -62,7 +62,7 @@ Windows、x64 的 Linux 以及 macOS。在 Linux 和 macOS 上，lip 会自行�
 
 ### 能运行多个服务器吗？
 
-能。只需将每个服务器放在单独的文件夹中，并在各自的 `server.properties` 里设置不同的端口。一个文件夹同一时间只能运行一个服务器。界面中的[工作区选择器](https://levimc.org/zh-Hans/lip/interface/workspaces.html)保存着你的服务器文件夹列表，点击屏幕顶部的工作区即可打开。
+能。只需将每个服务器放在单独的文件夹中，并在各自的 `server.properties` 里设置不同的端口。一个文件夹同一时间只能运行一个服务器。界面的[工作区](https://levimc.org/zh-Hans/lip/interface/workspace.html)页面（侧边栏第一项）保存着你的服务器文件夹列表。
 
 ### 怎么更新 lip？
 
@@ -84,7 +84,7 @@ Windows、x64 的 Linux 以及 macOS。在 Linux 和 macOS 上，lip 会自行�
 | 游戏的设置 | `server.properties`、`allowlist.json`、`permissions.json` |
 | 模组，通常还有它的设置 | `mods/<名字>/` |
 
-你可以在界面的[游戏配置](https://levimc.org/zh-Hans/lip/interface/game_config.html)和[模组配置](https://levimc.org/zh-Hans/lip/interface/mod_config.html)页面编辑这些设置。
+你可以在界面的[配置](https://levimc.org/zh-Hans/lip/interface/config.html)页面编辑这些设置。
 
 ### `.lip` 文件夹是什么？
 

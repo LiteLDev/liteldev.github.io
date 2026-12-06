@@ -62,7 +62,7 @@ Windows、x64 的 Linux，以及 macOS。在 Linux 和 macOS 上，lip 會自行
 
 ### 能執行多個伺服器嗎？
 
-能。請將每個伺服器放在獨立的資料夾，並在各自的 `server.properties` 中設定不同的連接埠。一個資料夾同一時間只能執行一個伺服器。介面會在[工作區選擇器](https://levimc.org/zh-Hant/lip/interface/workspaces.html)中儲存你的伺服器資料夾清單，可從畫面頂端的工作區開啟。
+能。請將每個伺服器放在獨立的資料夾，並在各自的 `server.properties` 中設定不同的連接埠。一個資料夾同一時間只能執行一個伺服器。介面的[工作區](https://levimc.org/zh-Hant/lip/interface/workspace.html)頁面（側邊欄第一項）儲存著你的伺服器資料夾清單。
 
 ### 怎麼更新 lip？
 
@@ -84,7 +84,7 @@ Windows、x64 的 Linux，以及 macOS。在 Linux 和 macOS 上，lip 會自行
 | 遊戲的設定 | `server.properties`、`allowlist.json`、`permissions.json` |
 | 模組，通常還有它的設定 | `mods/<名字>/` |
 
-你可以透過介面的[遊戲設定](https://levimc.org/zh-Hant/lip/interface/game_config.html)和[模組設定](https://levimc.org/zh-Hant/lip/interface/mod_config.html)頁面來編輯這些設定。
+你可以透過介面的[組態](https://levimc.org/zh-Hant/lip/interface/config.html)頁面來編輯這些設定。
 
 ### `.lip` 資料夾是什麼？
 

@@ -12,7 +12,7 @@ lip
 
 标准输入和标准输出都是终端时，不带参数的 `lip` 会打开界面；否则输出帮助（见[命令行](cli.md)）。
 
-- 界面同一时间只操作一个工作区，即**当前工作区**，初始为启动 `lip` 时所在的文件夹。从[安装链接](links.md)打开时（`lip --uri`），它不会添加文件夹，而是选中列表中的最后一个工作区，然后询问是否安装链接中的包。顶部一行显示当前工作区；选中后按 `Enter` 会打开[工作区选择器](../interface/workspaces.md)，用于切换、添加或移除工作区。
+- 界面同一时间只操作一个工作区，即**当前工作区**，初始为启动 `lip` 时所在的文件夹。从[安装链接](links.md)打开时（`lip --uri`），它不会添加文件夹，而是选中列表中的最后一个工作区，然后询问是否安装链接中的包。顶部一行显示当前工作区；[工作区](../interface/workspace.md)页面用于切换、添加或移除工作区。
 - 界面由 lip 的[守护进程](../concepts/how_lip_works.md)运行，支持同时打开多个界面。
 - 终端至少要有 60 列、16 行。如果终端太小，lip 会提示你放大终端；此时唯一可用的按键是 `Ctrl+C`，按后会直接退出，不作询问。
 - 终端不足 80 列且焦点在页面上时，侧边栏中的每个页面只显示为一个符号。
@@ -23,7 +23,7 @@ lip
 
 | 按键 | 作用 |
 | --- | --- |
-| `↑` `↓` | 在列表或菜单中移动。在侧边栏中切换到上一个或下一个页面；在第一个页面上按 `↑` 或在最后一个页面上按 `↓`，焦点会移到顶部一行的工作区。 |
+| `↑` `↓` | 在列表或菜单中移动。在侧边栏中切换到上一个或下一个页面；最后一个页面之后又是第一个，反之亦然。 |
 | `←` `→` | 在侧边栏与页面之间、并排的窗格或按钮之间移动；更改有多个取值的选项。 |
 | `Enter` | 打开或执行选中的内容。在列表某一行上时，打开该行的操作。 |
 | `Space` | 在支持多选的地方勾选一行；开启或关闭某个选项。 |
@@ -37,12 +37,11 @@ lip
 
 | 页面 | 作用 | 命令 |
 | --- | --- | --- |
-| [主页](../interface/home.md) | 显示当前工作区的状态和下一步建议的操作。 | |
+| [工作区](../interface/workspace.md) | 列出各个工作区；添加文件夹、切换工作区、把工作区从列表移除；显示每个工作区里有什么、服务器是否在运行。 | |
 | [服务器](../interface/server.md) | [安装服务器](../interface/server.md#安装服务器)，[更改游戏或加载器的版本](../interface/server.md#更改游戏或加载器的版本)；启动和停止服务器，显示服务器输出，并向其发送你输入的内容。 | [`lip setup`](commands/setup.md)、[`lip run --managed --detach`](commands/run.md)、[`lip config set restart … --workspace`](commands/config.md) |
 | [模组](../interface/mods.md) | 列出已安装的模组及其依赖包（不含游戏和加载器）；安装、更新和卸载它们。 | [`lip list`](commands/list.md)、[`lip install`](commands/install.md)、[`lip update`](commands/update.md)、[`lip uninstall`](commands/uninstall.md) |
 | [资源市场](../interface/get_mods.md) | 搜索 levimc.org 上的模组，并安装指定版本。 | [`lip install`](commands/install.md) |
-| [游戏配置](../interface/game_config.md) | 编辑 `server.properties`、`allowlist.json` 和 `permissions.json`。 | 无 |
-| [模组配置](../interface/mod_config.md) | 编辑已安装模组的配置文件。 | 无 |
+| [配置](../interface/config.md) | 编辑 `server.properties`、`allowlist.json` 和 `permissions.json`，以及已安装模组的配置文件。 | 无 |
 | [开发工具](../interface/tools.md) | 在带内容校验的表单中创建和编辑 `lip.toml`；迁移 `tooth.json`。 | [`lip pkg migrate`](commands/pkg_migrate.md)；表单除涵盖 [`lip pkg init`](commands/pkg_init.md) 的功能外，还支持更多操作 |
 | [设置](../interface/settings.md) | 语言、GitHub 代理、自动重启、缓存、lip 更新、守护进程、版本。 | [`lip config`](commands/config.md)、[`lip cache clean`](commands/cache_clean.md)、[`lip self-update`](commands/self_update.md)、[`lip daemon status`](commands/daemon.md)、`lip --version` |
 
@@ -76,8 +75,8 @@ lip
 | --- | --- |
 | 安装、更新和卸载包（[模组](../interface/mods.md)、[资源市场](../interface/get_mods.md)） | 不可用。 |
 | 安装服务器（[服务器](../interface/server.md#安装服务器)）、更改其游戏或加载器（[服务器](../interface/server.md#更改游戏或加载器的版本)） | 不可用。 |
-| `server.properties`、`allowlist.json`、`permissions.json`（[游戏配置](../interface/game_config.md)） | 仅可查看，不能修改或保存。未保存的更改会保留到服务器停止。 |
-| 模组的配置文件（[模组配置](../interface/mod_config.md)） | 照常修改和保存。页面会提示更改可能需要重启才能生效。 |
+| `server.properties`、`allowlist.json`、`permissions.json`（[配置](../interface/config.md)） | 仅可查看，不能修改或保存。未保存的更改会保留到服务器停止。 |
+| 模组的配置文件（[配置](../interface/config.md)） | 照常修改和保存。页面会提示更改可能需要重启才能生效。 |
 | 其他所有功能：浏览模组、切换工作区、[开发工具](../interface/tools.md)、[设置](../interface/settings.md) | 照常。 |
 
 不可用的项目仍会显示在屏幕上，但呈灰色，并注明原因：**请先停止服务器。**
@@ -90,9 +89,9 @@ lip
 
 | 文件 | 读取 | 写入 |
 | --- | --- | --- |
-| `server.properties` | 显示“游戏配置”页时。 | **保存**时：只写入修改过的属性值，不改动其他任何字符。文件不存在时不会创建。 |
+| `server.properties` | 打开“配置”页的游戏部分时。 | **保存**时：只写入修改过的属性值，不改动其他任何字符。文件不存在时不会创建。 |
 | `allowlist.json`、`permissions.json` | 同上。不存在的文件视为空列表。 | **保存**时：写入整个文件，不含注释。文件不存在时会创建。 |
-| 模组的 `.json` 文件 | 在“模组配置”页选中该文件时。 | **保存**时：写入整个文件，不含注释，各个键名保持原位。文件已不存在时不会创建。 |
+| 模组的 `.json` 文件 | 在“配置”页选中该文件时。 | **保存**时：写入整个文件，不含注释，各个键名保持原位。文件已不存在时不会创建。 |
 | 模组的其他文件 | 同上。 | 从不写入。 |
 
 - lip 无法解析的文件仅作显示，从不写入。

@@ -12,7 +12,7 @@ lip
 
 Running `lip` without arguments opens the interface when both standard input and standard output are terminals; otherwise, it prints its help message (see [Command line](cli.md)).
 
-- The interface works on one workspace at a time—the **selected workspace**, which initially defaults to the folder where `lip` was started. When opened from an [install link](links.md) (`lip --uri`), it does not add a folder; instead, it selects the last workspace in the list and asks whether to install the link's package. The top line shows the selected workspace; pressing `Enter` on it opens the [workspace picker](../interface/workspaces.md) to select, add, or remove a workspace.
+- The interface works on one workspace at a time—the **selected workspace**, which initially defaults to the folder where `lip` was started. When opened from an [install link](links.md) (`lip --uri`), it does not add a folder; instead, it selects the last workspace in the list and asks whether to install the link's package. The top line shows the selected workspace; the [Workspace](../interface/workspace.md) page selects, adds, and removes workspaces.
 - The lip [daemon](../concepts/how_lip_works.md) runs the interface. Several interfaces can be open at once.
 - The terminal must have at least 60 columns and 16 rows. If it is smaller, lip asks you to enlarge it, and the only key that works is `Ctrl+C`, which quits without asking.
 - In a terminal narrower than 80 columns, the sidebar shows one symbol per page while a page has focus.
@@ -23,7 +23,7 @@ Keys work the same way on every page. The bottom line of the screen lists the ke
 
 | Key | Action |
 | --- | --- |
-| `↑` `↓` | Moves through a list or menu. In the sidebar, switches to the previous or next page; pressing `↑` on the first page or `↓` on the last page moves focus to the workspace on the top line. |
+| `↑` `↓` | Moves through a list or menu. In the sidebar, switches to the previous or next page; past the last page comes the first again, and the other way round. |
 | `←` `→` | Moves between the sidebar and the page, or between side-by-side panes or buttons; changes an option that has several values. |
 | `Enter` | Opens or runs the selected item. On a list row, opens its actions. |
 | `Space` | Checks a row in a multi-select list; toggles an option on or off. |
@@ -37,12 +37,11 @@ Keys work the same way on every page. The bottom line of the screen lists the ke
 
 | Page | Description | Commands |
 | --- | --- | --- |
-| [Home](../interface/home.md) | Shows the state of the selected workspace and the next step to take. | |
+| [Workspace](../interface/workspace.md) | Lists the workspaces; adds a folder, switches to a workspace, and removes one from the list; shows what each workspace holds and whether its server runs. | |
 | [Server](../interface/server.md) | [Sets up the server](../interface/server.md#set-up-the-server) and [changes its game or loader version](../interface/server.md#change-the-game-or-the-loader-version); starts and stops the server, shows its output, and sends it what you type. | [`lip setup`](commands/setup.md), [`lip run --managed --detach`](commands/run.md), [`lip config set restart … --workspace`](commands/config.md) |
 | [Mods](../interface/mods.md) | Lists installed mods and their dependencies (excluding the game and loader); installs, updates, and uninstalls them. | [`lip list`](commands/list.md), [`lip install`](commands/install.md), [`lip update`](commands/update.md), [`lip uninstall`](commands/uninstall.md) |
 | [Marketplace](../interface/get_mods.md) | Searches for mods on levimc.org and installs a specific version of a mod. | [`lip install`](commands/install.md) |
-| [Game Config](../interface/game_config.md) | Edits `server.properties`, `allowlist.json`, and `permissions.json`. | None |
-| [Mod Config](../interface/mod_config.md) | Edits the configuration files of installed mods. | None |
+| [Config](../interface/config.md) | Edits `server.properties`, `allowlist.json`, and `permissions.json`, and the configuration files of installed mods. | None |
 | [Develop Tools](../interface/tools.md) | Creates and edits a `lip.toml` in a form that validates it; migrates a `tooth.json`. | [`lip pkg migrate`](commands/pkg_migrate.md); the form does what [`lip pkg init`](commands/pkg_init.md) does, and more |
 | [Settings](../interface/settings.md) | Language, GitHub proxy, auto restart, cache, lip updates, the daemon, and the version. | [`lip config`](commands/config.md), [`lip cache clean`](commands/cache_clean.md), [`lip self-update`](commands/self_update.md), [`lip daemon status`](commands/daemon.md), `lip --version` |
 
@@ -76,8 +75,8 @@ A workspace's server is considered running while lip runs it, no matter how it w
 | --- | --- |
 | Installing, updating, and uninstalling packages ([Mods](../interface/mods.md), [Marketplace](../interface/get_mods.md)) | Disabled. |
 | Setting up the server ([Server](../interface/server.md#set-up-the-server)), changing its game or loader ([Server](../interface/server.md#change-the-game-or-the-loader-version)) | Disabled. |
-| `server.properties`, `allowlist.json`, `permissions.json` ([Game Config](../interface/game_config.md)) | Shown, but cannot be edited or saved. Unsaved changes are kept until the server stops. |
-| Mod configuration files ([Mod Config](../interface/mod_config.md)) | Edited and saved as usual. The page notes that changes may require a restart. |
+| `server.properties`, `allowlist.json`, `permissions.json` ([Config](../interface/config.md)) | Shown, but cannot be edited or saved. Unsaved changes are kept until the server stops. |
+| Mod configuration files ([Config](../interface/config.md)) | Edited and saved as usual. The page notes that changes may require a restart. |
 | Everything else: browsing mods, switching workspaces, [Develop Tools](../interface/tools.md), [Settings](../interface/settings.md) | Works as usual. |
 
 Disabled controls remain on screen, dimmed, with the reason **Stop the server first.**
@@ -90,9 +89,9 @@ Quitting the interface does not stop a server run by the daemon. If lip runs the
 
 | File | Read | Written |
 | --- | --- | --- |
-| `server.properties` | When the Game Config page opens. | On **Save**: only the values of changed properties, and no other characters. Not created if it does not exist. |
+| `server.properties` | When the game part of the Config page opens. | On **Save**: only the values of changed properties, and no other characters. Not created if it does not exist. |
 | `allowlist.json`, `permissions.json` | The same. A missing file is read as an empty list. | On **Save**: the whole file, without comments. Created if it does not exist. |
-| A mod's `.json` file | When the file is selected on the Mod Config page. | On **Save**: the whole file, without comments, keeping each key in its original position. Not created if it no longer exists. |
+| A mod's `.json` file | When the file is selected on the Config page. | On **Save**: the whole file, without comments, keeping each key in its original position. Not created if it no longer exists. |
 | Any other mod file | The same. | Never. |
 
 - A file that lip cannot read is still shown, and is never written.

@@ -20,8 +20,8 @@ node scripts/docs-sites.mjs build lip      # scripts/prebuild.mjs (the converter
 node scripts/docs-sites.mjs dev lip        # the site on a local server, rebuilt as you edit (prebuild first)
 ```
 
-`docs.config.ts` holds what is not a page: the tabs and their sidebars, the labels in each language, and the
-redirects of the pages that moved. A new page needs an entry in `nav` there; a page that moves needs one in `MOVED`.
+`docs.config.ts` holds what is not a page: the tabs and their sidebars and the labels in each language. A new page
+needs an entry in `nav` there. A page that moves or goes keeps no redirect: change the links to it.
 
 The site has no tutorials: the introduction is the home page, and the rest are guides, concepts and reference. The
 tutorials (your first server, a server from the command line, publishing a package) are at
@@ -55,9 +55,9 @@ The script exists because the interface of lip does not say in Traditional Chine
 makes of its Simplified text: 服务器 is 伺服器 there, not 服務器; 设置 is 設定, 缓存 is 快取, 界面 is 介面. For a
 page, outside its code, its link targets and its URLs, the script does three things:
 
-1. **Texts of the interface.** A text in bold or in quotes (`**新建服务器…**`, `「主页」`, `“应用”`) that is a text
+1. **Texts of the interface.** A text in bold or in quotes (`**新建服务器…**`, `「配置」`, `“应用”`) that is a text
    of the interface in Simplified Chinese becomes the text that the interface shows in Traditional Chinese
-   (`**建立伺服器…**`, `「首頁」`, `「套用」`: the quotation marks “ ” become 「 」 everywhere). The pairs are those of
+   (`**建立伺服器…**`, `「組態」`, `「套用」`: the quotation marks “ ” become 「 」 everywhere). The pairs are those of
    `scripts/interface-texts.json`, read from the `L.T(en, zhHans, zhHant)` calls of lip's `src/Lip.Cli/Tui/` by
    `node content/lip/scripts/interface-texts.mjs [<lip checkout>]` (by default `LIP_DIR`, else a `lip` checkout next
    to this repository's). Run it again, and commit the file, when the interface changes its texts.
@@ -88,5 +88,5 @@ So, in a Simplified Chinese page:
 - lip's protocol (`protocol/` in LiteLDev/lip) is right where a page and the protocol disagree. The texts of the
   interface are taken from the `…Text.cs` files of lip's `src/Lip.Cli/Tui/`, in the language of the page.
 - Link to another page by its relative path with `.md` (`../interface/server.md`); refer to a picture by its
-  path below `public/`, with a leading slash (`/screenshots/en/home-01-empty.svg`).
+  path below `public/`, with a leading slash (`/screenshots/en/workspace-01-empty.svg`).
 - No page recommends a GitHub proxy by name.

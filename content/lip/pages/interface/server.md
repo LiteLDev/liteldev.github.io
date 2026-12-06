@@ -104,7 +104,7 @@ There is no output and no input line, because they belong to the terminal that s
 
 **Set up server…** installs a server in the selected workspace: the game and, for a modded server, LeviLamina. It asks a few questions, one dialog after another, and then runs the installation. `Esc` goes back one step; in the first step, it closes the dialogs without changing anything.
 
-Step 2 on the [Home](home.md) page starts the same process. [Your first server](https://levimc.org/tutorials/server/first-server/) walks through it once from start to finish; this section describes every choice.
+[Your first server](https://levimc.org/tutorials/server/first-server/) walks through it once from start to finish; this section describes every choice.
 
 ### Where the server goes
 
@@ -114,7 +114,7 @@ The server is installed in the selected workspace—the folder named on the top 
 
 1. The server goes into the selected workspace, which is named on the top line.
 
-To set up a server in another folder, select that folder first in the [workspace picker](workspaces.md): either an existing folder or a new one created with **Add folder…**. Then return to this page and press `Enter` on **Set up server…**.
+To set up a server in another folder, select that folder first on the [Workspace](workspace.md) page: either an existing folder or a new one created with **Add folder…**. Then return to this page and press `Enter` on **Set up server…**.
 
 ### Step 1: the game version
 
@@ -276,7 +276,7 @@ The plan then reflects the build change in its title, **Switch to windows**, and
 
 ## Starting and stopping
 
-To start the server, select **Start** and press `Enter`. Step 4 on the [Home](./home.md) page does the same.
+To start the server, select **Start** and press `Enter`.
 
 To stop the server, either:
 

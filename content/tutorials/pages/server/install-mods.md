@@ -28,7 +28,7 @@ You do not need the website to install mods: the **Marketplace** page in `lip` s
 
 ### In the interface
 
-1. Start `lip` in the server folder (`cd D:\servers\survival`, then `lip`). On **Home**, select **Install mods** and press `Enter`. The **Marketplace** page opens.
+1. Start `lip` in the server folder (`cd D:\servers\survival`, then `lip`). Press `Esc` to move to the sidebar, `↓` until **Marketplace** is selected, and `Enter`.
 2. Press `↑` until you reach **Search**, type `optim`, and press `Enter`. LeviOptimize is selected.
 3. Press `Enter`, then press `Enter` again on **Install…**.
 4. `lip` lists only the versions compatible with your game and LeviLamina. Keep the newest version selected and press `Enter`.
@@ -93,7 +93,7 @@ Plugins go into the server's `mods/` folder, each in its own subfolder with a Le
 
 ## 4. Check that the mods load
 
-1. Start the server: select **Start the server** on **Home**, or run `lip run`.
+1. Start the server: press `Enter` on **Start** on the **Server** page, or run `lip run`.
 2. Look for `[LeviLamina]` lines in the output. You should see a `Loading` and a `loaded` line for each mod, such as `Loading LeviOptimize v0.18.0` and `LeviOptimize loaded`, along with a total such as `5 mod(s) loaded` (dependencies count as mods too).
 3. Stop the server with `Ctrl+C`.
 
@@ -121,7 +121,7 @@ Stop the server first. Then:
 
 - Write a plugin for the engine you just installed: [Your first script plugin](../develop/first-script-plugin.md).
 - Let other players join: [Let friends join your server](let-friends-join.md).
-- Change a mod's settings: [Mod Config](https://levimc.org/lip/interface/mod_config.html).
+- Change a mod's settings: [Config](https://levimc.org/lip/interface/config.html).
 - Search, sort, and filter the catalog in `lip`: [Marketplace](https://levimc.org/lip/interface/get_mods.html). Manage installed mods: [Mods](https://levimc.org/lip/interface/mods.html).
 - See every way to specify a package (versions, branches, ZIP files, folders): [Managing packages](https://levimc.org/lip/guides/managing_packages.html).
 - Learn about the script engines and their languages: [LegacyScriptEngine](https://levimc.org/LegacyScriptEngine/).
