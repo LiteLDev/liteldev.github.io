@@ -95,7 +95,7 @@ lip will not open the form if `lip.toml` is not a valid TOML file or if a key ha
 
 Each variant entry has a **Dependencies** row ending with **+ Add…**. Pressing `Enter` on it offers:
 
-- **Find in Marketplace…**: type a name, an ID, or a tag to search the mods in the [Marketplace](get_mods.md), then press `Enter` on one;
+- **Find in Marketplace…**: type a name, an ID, or a tag to search the resources of the [Marketplace](get_mods.md), then press `Enter` on one;
 - **Type a package id…**: enter any package ID, adding `#` and a variant name for a non-default variant.
 
 lip then lists the package's versions, newest first; if the package has variants, choose one with `←` and `→` above the list. Press `Enter` on a version, or on the last row, **Without a version: type a range**. lip then offers version ranges:

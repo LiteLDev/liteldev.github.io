@@ -1,61 +1,64 @@
 # Marketplace
 
-The Marketplace page shows the [levimc.org](https://levimc.org/mods/) mod list inside lip, mixed with add-ons, worlds and packs from [CurseForge](https://www.curseforge.com/minecraft-bedrock). After reading this page, you will know how to find a mod by searching, sorting, and filtering, read about it, and install the version that fits your server.
+The Marketplace page shows the resources of the [Marketplace on levimc.org](https://levimc.org/mods/) inside lip: mods, and the other packages that it lists. It can show add-ons, worlds and packs from [CurseForge](https://www.curseforge.com/minecraft-bedrock) instead. After reading this page, you will know how to find a resource by searching, sorting, and filtering, read about it, and install the version that fits your server.
 
 If the keys or the parts of the screen are new to you, read [A tour of the interface](./tour.md) first.
 
 ## The page
 
-![The Marketplace page. Numbers mark the search, sort and filter rows, the list of mods, and the details of the highlighted mod.](/screenshots/en/get-mods-01-list.svg)
+![The Marketplace page. Numbers mark the search, sort and filter rows, the list of resources, and the details of the highlighted resource.](/screenshots/en/get-mods-01-list.svg)
 
-1. **Search**, **Sort**, and **Filters** control which mods are listed and in what order.
-2. **The list** of mods. The page opens with the focus here.
-3. **The details** of the highlighted mod.
+1. **Search**, **Sort**, and **Filters** control which resources are listed and in what order.
+2. **The list** of resources. The page opens with the focus here.
+3. **The details** of the highlighted resource.
 
-Pressing `↑` on the first mod moves up to Filters, Sort, and Search. Pressing `↓` from there, or `Enter` in the search box, returns to the list. `Tab` cycles through these parts too.
+Pressing `↑` on the first resource moves up to Filters, Sort, and Search. Pressing `↓` from there, or `Enter` in the search box, returns to the list. `Tab` cycles through these parts too.
 
-Because lip manages servers, the list contains only mods that can run on a server. lip fetches the list from levimc.org each time you open it and saves none of it to disk.
+Because lip manages servers, the list contains only resources that can run on a server. lip fetches the list from levimc.org each time you open it and saves none of it to disk.
 
 ### CurseForge
 
-The list also holds projects from CurseForge that a server can use: add-ons, worlds, texture packs and scripts with a `.mcaddon`, `.mcpack` or `.mcworld` file. They install as `curseforge.com/<project id>`, like any [package of CurseForge](../concepts/lip_toml.md#packages-of-curseforge).
+The list shows one source at a time: **LeviMC**, the resources of levimc.org, which is where the page starts, or **CurseForge**. Choose the source in the **Source** section of the [filters](#filtering). The two are never listed together.
 
-CurseForge has many thousands of projects, so lip reads them 50 at a time, as you scroll toward the end of the list. While it reads, the line above the list says "Reading CurseForge…". A mod appears only once lip knows its place, so the list can grow as you scroll.
+With CurseForge chosen, the list holds the projects from CurseForge that a server can use: add-ons, worlds, texture packs and scripts with a `.mcaddon`, `.mcpack` or `.mcworld` file. They install as `curseforge.com/<project id>`, like any [package of CurseForge](../concepts/lip_toml.md#packages-of-curseforge).
 
-The releases of lip can read CurseForge. A build of lip without a CurseForge key lists only the mods of levimc.org.
+The projects come in CurseForge's own order: CurseForge searches them and sorts them, by popularity for **Relevance** and **Popularity**, by the date of the last update for **Updated**, and by the release date for **Newest**. CurseForge has many thousands of projects, so lip reads them 50 at a time, as you scroll toward the end of the list. While it reads, the line above the list says "Reading CurseForge…", and the list grows as you scroll.
+
+A project from CurseForge has no popularity on levimc.org and no license that lip knows of, and the Marketplace does not list its dependencies: with CurseForge chosen, the list has no `♨` column, and the filters have no License or Depends on section.
+
+The releases of lip can read CurseForge. A build of lip without a CurseForge key lists only the resources of levimc.org, and its filters have no Source section.
 
 ## The list
 
-![The list of mods in a server that has mods. Numbers mark the check marks, the name and author, the downloads, the stars, the date and the count.](/screenshots/en/get-mods-06-columns.svg)
+![The list of resources in a server that has mods. Numbers mark the check marks, the name and author, the downloads, the popularity, how long ago each was updated, and the count.](/screenshots/en/get-mods-06-columns.svg)
 
-1. `✓` marks a mod that is installed in this workspace.
-2. The name of the mod, followed by a dot and its author.
-3. `↓` is the number of downloads. `186k` is about 186,000.
-4. `★` is the number of stars on GitHub.
-5. The date of the last update.
-6. The line above the list shows how many mods are currently listed.
+1. `✓` marks a resource that is installed in this workspace.
+2. The name of the resource, followed by a dot and its author.
+3. `↓` is the number of downloads, in short: `186.2K` is about 186,200, and `1.2M` about 1,200,000.
+4. `♨` is the popularity of the resource on levimc.org: the higher, the more popular. [Sorting](#sorting) explains where it comes from.
+5. How long ago the resource was last updated, such as "last week" or "3 weeks ago".
+6. The line above the list shows how many resources are currently listed.
 
-A project from CurseForge has no stars: `CF` stands in their column instead.
-
-If a mod has no downloads or stars, that column is left blank. In a narrow terminal, the date is hidden first, then the downloads.
+If a resource has no downloads or no popularity, that cell is left blank, and a column that no listed resource has a value in is left out: a project from CurseForge has no popularity, so the list of CurseForge has no `♨` column. In a narrow terminal, the dates are hidden first, then the downloads.
 
 ### The details
 
-The details update as you move through the list. They show the mod's description, followed by:
+The details update as you move through the list. They show the resource's description, followed by:
 
 | Row | Shows |
 | --- | --- |
-| Author | Who publishes the mod. |
+| Author | Who publishes the resource. |
 | Source | CurseForge, for a project from CurseForge. |
-| Downloads, Stars | The exact numbers. |
-| ID | The address of the mod's repository. This is the name of the mod on the [Mods](./mods.md) page. |
-| Latest | The newest version, and its variant after `#` when the mod has variants. |
-| Platform | The systems the mod is built for. |
+| Downloads | The exact number of downloads. |
+| Popularity | The exact popularity, the number after `♨` in the list. A project from CurseForge has none. |
+| Resource ID | The address of the resource's repository, or `curseforge.com/<project id>`. This is the name of the mod on the [Mods](./mods.md) page. |
+| Latest | The newest version that is not a prerelease, and its variant after `#` when the resource has variants. |
+| Platform | The systems the resource is built for. |
 | Game | The game versions it supports. |
-| Tags | What kind of mod it is. |
-| License | The license of the mod. |
-| Depends | What the mod needs, along with the versions it accepts. lip installs these for you. |
-| Updated | The date of the last update. |
+| Tags | What kind of resource it is. |
+| License | The license of the resource. A project from CurseForge has none that lip knows of, so the row is left out. |
+| Depends | What the resource needs, along with the versions it accepts. lip installs these for you. |
+| Updated | The date of the last update, such as Oct 19, 2026. |
 
 When the details are too long for their box, a `▼` appears at the right edge. Press `Tab` to focus the details, then scroll.
 
@@ -75,40 +78,42 @@ In a terminal of about 106 columns or wider, the details appear to the right of 
 
 Press `↑` until **Search** is highlighted, then type. The list updates as you type each letter.
 
-![The word "legacy" is typed into the search. The list holds the three mods that match.](/screenshots/en/get-mods-02-search.svg)
+![The word "legacy" is typed into the search. The list holds the three resources that match.](/screenshots/en/get-mods-02-search.svg)
 
-The search checks each mod's name, author, description, tags, and license. If you type several words, a mod must match all of them.
+The search checks each resource's name, its ID and author, its tags, and its description, as the Marketplace on levimc.org does. If you type several words, separated by spaces or commas, a resource must match all of them. Under the **Relevance** order, the best match comes first: a word in the name counts the most and a word in the description the least, and a whole word counts more than part of one. A resource whose name is exactly what you typed comes first of all.
 
-The search also understands the interface language. Tags appear in your language, and you can search for them as shown: in the Chinese interface, `经济` finds mods with the Economy tag, just as `economy` does.
+Common tags can be searched in every language of lip, whatever the language of the interface: `经济` finds resources with the Economy tag, just as `economy` does.
 
-![The search holds the word "economy". One mod is listed, and its details show the tag Economy.](/screenshots/en/get-mods-09-search-language.svg)
+![The search holds the word "economy". One resource is listed, and its details show the tag Economy.](/screenshots/en/get-mods-09-search-language.svg)
 
-Press `Enter` to move to the matching mods. To see all mods again, delete what you typed.
+With CurseForge chosen as the source, CurseForge does the searching, its own way.
+
+Press `Enter` to move to the matching resources. To see all resources again, delete what you typed.
 
 When nothing matches, the list says so:
 
-![The search holds "dynmap". The list says "No mods match."](/screenshots/en/get-mods-10-no-match.svg)
+![The search holds "dynmap". The list says "No resources match."](/screenshots/en/get-mods-10-no-match.svg)
 
 ## Sorting
 
 Press `↑` until **Sort** is highlighted. Use `←` and `→` to change the sort order.
 
-![The sort order is "Popularity". A mod with many downloads but few stars is listed below one with more stars.](/screenshots/en/get-mods-11-sort.svg)
+![The sort order is "Popularity". A mod with many downloads but few stars is listed last.](/screenshots/en/get-mods-11-sort.svg)
 
-| Order | The mods come |
+| Order | The resources come |
 | --- | --- |
-| Relevance | When you search, the best match first; then, and without a search, the most popular first. |
-| Popularity | Most popular first. |
-| Updated | Most recently updated first. |
-| Newest | Most recently published first. |
+| Relevance | Without a search, in the order of the Marketplace on levimc.org. When you search, the best match first, then in that order. |
+| Popularity | Most popular first; among equally popular ones, the most recently updated first. |
+| Updated | Most recently updated first; then the most popular first. |
+| Newest | Most recently first released first; then the most popular first. |
 
-lip ranks the mods of levimc.org by stars and by downloads, and each mod takes the lower of its two ranks. A mod is only as popular as its weaker count: in the screenshot, a mod with 171,000 downloads but 61 stars ranks below a mod with 152 stars and 64,000 downloads.
+These are the orders of the Marketplace on levimc.org, and popularity is counted as it counts it, among every resource that it lists. lip ranks the resources by stars on GitHub and by downloads, and each resource takes the lower of its two ranks: a resource is only as popular as its weaker count. The popularity after `♨` is a number that follows this rank, drawn from the stars and the downloads at that place among all resources: the higher it is, the more popular the resource. In the screenshot, a mod with 171,200 downloads but 61 stars is last, below mods with far fewer downloads but more stars.
 
-A project from CurseForge takes its rank in CurseForge's own order of popularity. lip compares the ranks of both sources as shares of their lists (the top tenth of levimc.org beside the top tenth of CurseForge), then moves each project from CurseForge 10 places down, so that the mods of levimc.org come first among equals.
+With CurseForge chosen as the source, the projects come in CurseForge's own order (see [CurseForge](#curseforge)).
 
 ## Filtering
 
-Filters narrow the list to mods that have—or do not have—certain attributes.
+Filters choose the source of the list and narrow it to resources that have—or do not have—certain attributes.
 
 1. Press `↑` until **Filters** is highlighted, then press `Enter`.
 
@@ -118,53 +123,55 @@ Filters narrow the list to mods that have—or do not have—certain attributes.
 
    ![The filter panel: Clear filters, then the sections Game version, Tags, License and Depends on, each with a number.](/screenshots/en/get-mods-13-filter-sections.svg)
 
-   1. **Clear filters** removes every filter.
+   1. **Clear filters** removes every filter and goes back to the LeviMC source.
    2. The sections. The number shows how many values each section contains.
-   3. How many mods match the filters. The list behind the panel updates immediately.
+   3. How many resources match the filters. The list behind the panel updates immediately.
 
 3. Press `Enter` on a section to open or close it, and press `Space` on a value to select it.
 
-   ![The section Tags is open. One tag is marked [+], another [-], and the bottom of the panel says "Excluded" and "3 mods".](/screenshots/en/get-mods-14-filter-exclude.svg)
+   ![The section Tags is open. One tag is marked [+], another [-], and the bottom of the panel says "Excluded" and "1 resource".](/screenshots/en/get-mods-14-filter-exclude.svg)
 
-   1. `[+]` **included**: lists only mods with this value.
-   2. `[-]` **excluded**: leaves out mods with this value.
+   1. `[+]` **included**: lists only resources with this value.
+   2. `[-]` **excluded**: leaves out resources with this value.
    3. The state of the highlighted value, in words.
 
 4. Press `Esc` to close the panel. The Filters row shows how many filters are active.
 
-   ![The row "Filters" says "1 active", and the list holds two mods.](/screenshots/en/get-mods-16-filters-active.svg)
+   ![The row "Filters" says "1 active", and the list holds two resources.](/screenshots/en/get-mods-16-filters-active.svg)
 
 `Space` cycles through the states in turn: not chosen, included, and, where a section allows it, excluded.
 
 | Section | Filters by | Include | Exclude |
 | --- | --- | --- | --- |
-| Source | Where a mod is listed: LeviMC or CurseForge. Shown when lip can read CurseForge. | Yes | No |
-| Game version | The game versions that a mod supports. | Yes | No |
-| Tags | The kind of mod. Common tags come first, in your language. | Yes | Yes |
-| License | The kind of license: permissive, weak copyleft, copyleft, other, or none. | Yes | No |
-| Depends on | What a mod requires, such as a library. | Yes | Yes |
+| Source | Where the resources come from: LeviMC or CurseForge. Shown when lip can read CurseForge. | One of the two | No |
+| Game version | The game versions that a resource supports. | Yes | No |
+| Tags | The kind of resource. Common tags come first, in your language. | Yes | Yes |
+| License | The kind of license: permissive, weak copyleft, copyleft, other, or none. LeviMC only. | Yes | No |
+| Depends on | What a resource requires, such as a library. LeviMC only. | Yes | Yes |
 
-The number to the right of a value shows how many mods have it.
+The Source section always has one source chosen, marked `(•)`: `Space` on the other one chooses it instead. The heading of the section names the chosen source. LeviMC, where the page starts, does not count as an active filter; CurseForge does.
+
+The number to the right of a value shows how many resources have it. A value that you chose stays chosen when no listed resource has it any more, with the number 0: for example, after you switch the source.
 
 ![The sections License and Depends on are open. "LegacyRemoteCall" is included, and two mods are left.](/screenshots/en/get-mods-15-filter-depends.svg)
 
 1. License lists license categories rather than individual licenses.
-2. Only mods that require LegacyRemoteCall are listed.
-3. Two mods remain.
+2. Only resources that require LegacyRemoteCall are listed.
+3. Two resources remain.
 
 Filters stay active until you clear them or quit lip, and they work together with search.
 
-## The menu of a mod
+## The menu of a resource
 
-Press `Enter` on a mod to open its menu.
+Press `Enter` on a resource to open its menu.
 
 ![The menu of a mod: Install…, README, Open in browser.](/screenshots/en/get-mods-04-menu.svg)
 
 | Action | Does |
 | --- | --- |
-| Install… | Prompts for a version, then installs the mod. |
-| README | Shows the text that the author wrote about the mod. |
-| Open in browser | Opens the mod's page on levimc.org in your web browser. |
+| Install… | Prompts for a version, then installs the resource. |
+| README | Shows the text that the author wrote about the resource. For a project from CurseForge, its description on CurseForge. |
+| Open in browser | Opens the resource's page on levimc.org, or on CurseForge for a project from CurseForge, in your web browser. |
 
 ### README
 
@@ -172,24 +179,24 @@ The README opens in a full-screen window. Scroll with the arrow keys, `PgUp`, an
 
 ![The README of a mod in a window that fills the screen.](/screenshots/en/get-mods-17-readme.svg)
 
-The README appears as plain text, just as the author wrote it. A mod without one says "No README."
+The README appears as plain text, just as the author wrote it. A resource without one says "No README."
 
 ### Open in browser
 
 ![The menu of a mod with "Open in browser" highlighted.](/screenshots/en/get-mods-18-open-in-browser.svg)
 
-lip asks your system to open the page. On a server without a desktop environment, nothing may happen; use the README instead to read about the mod. For a mod without a page, the action is grayed out and says "This mod has no page."
+lip asks your system to open the page. On a server without a desktop environment, nothing may happen; use the README instead to read about the resource. For a resource without a page, the action is grayed out and says "This resource has no page."
 
 ## Installing a mod
 
 Installing a mod always involves choosing a version. lip shows only the versions that fit your server, so you cannot pick an incompatible one.
 
 1. Highlight the mod, press `Enter`, and choose **Install…**.
-2. Choose a version. The newest compatible version is highlighted by default, so pressing `Enter` is usually all you need.
+2. Choose a version. The newest compatible version that is not a prerelease is highlighted by default, so pressing `Enter` is usually all you need.
 
    ![The versions of LegacyMoney: 0.16.1 and 0.16.0, then "Custom…". The last line shows the mod and version that would be installed.](/screenshots/en/get-mods-25-versions-simple.svg)
 
-   1. The compatible versions, newest first, each with its date.
+   1. The compatible versions, newest first, each with its date. A version with a `-` in it, such as `1.0.0-rc.1`, is a prerelease and is marked "prerelease"; it is highlighted only when every compatible version is one.
    2. What lip installs when you press `Enter`.
 
 3. Review the plan. It lists the mod and every other mod it requires.
@@ -272,9 +279,9 @@ Stop the server on the [Server](./server.md) page first.
 
 ## When the list cannot be read
 
-If lip cannot read the list from levimc.org, the page shows an error instead of the mod list.
+If lip cannot read the list from levimc.org, the page shows an error instead of the list.
 
-![The Marketplace page says "Cannot read the catalogue.", then why, and has a Retry button.](/screenshots/en/get-mods-24-unreachable.svg)
+![The Marketplace page says "Cannot read the Marketplace.", then why, and has a Retry button.](/screenshots/en/get-mods-24-unreachable.svg)
 
 1. The list could not be read.
 2. The reason reported by lip.
@@ -282,6 +289,6 @@ If lip cannot read the list from levimc.org, the page shows an error instead of 
 
 Check your connection, then press `Enter`. The GitHub proxy on the [Settings](./settings.md) page is not used for levimc.org, so it will not help here.
 
-If only CurseForge cannot be read, the list shows the mods of levimc.org, and the line above it says "CurseForge unavailable". lip tries again when you change the search or the order, or open the page again.
+If CurseForge is the source and cannot be read, the line above the list says "CurseForge unavailable", and the list keeps the projects that lip had already read. lip tries again when you change the search or the order, or open the page again. The LeviMC source is not affected.
 
 If you already know the mod's name, you can still install it with **Install from source…** on the [Mods](./mods.md#installing-from-a-source) page.
