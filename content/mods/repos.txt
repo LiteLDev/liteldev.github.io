@@ -36,6 +36,7 @@ Dofes/DataDrivenTagRegistry
 Dofes/FuckCursorItemDump-release
 dreamguxiang/DynamicLights
 dreamguxiang/Glacie-Release
+easybot-team/EasyBot-LeviLamina
 edshPC/PlayerRegister
 engsr6982/FastMiner
 engsr6982/TeleportSystem
