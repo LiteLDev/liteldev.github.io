@@ -2,11 +2,7 @@
 // (the listing as `/mods/` shows it, unfiltered and in the default order) and
 // `/api/v4/mods/<id>/index.json` (the mod page, every version included — the
 // page loads another version's manifest from it). Launchers read both.
-// Next to the pages, `/mods/index.json` and `/mods/<id>/index.json` keep the
-// JSON from before version 4 for older launchers (see `legacy-json.ts`).
 // Only the server bundle imports this.
-// Also lipr's indexes under `/mods/lipr/`, which LiteLDev/lipr serves at
-// lipr.levimc.org for lip and older LeviLaunchers (see `liprFiles`).
 import { BASE } from "../base-path";
 import { DEFAULT_STATE, runQuery } from "../lib/catalog-query";
 import { compareVersions } from "../lib/game-versions";
@@ -21,8 +17,6 @@ import {
   iconPath,
   installCommand,
   isPrerelease,
-  LEGACY_CATALOG_JSON,
-  legacyModJsonPath,
   modJsonPath,
   modPath,
   ownerAvatar,
@@ -31,7 +25,6 @@ import { SITE_ORIGIN } from "../page-data";
 import type { CatalogEntry, CatalogEntryJson, CatalogJson, ModJson, ModRefJson, RelatedMod, VersionJson } from "../types";
 import { listPageRoutes, loadPageData, variantsJson } from "./build-data";
 import { loadBuildData } from "./catalog";
-import { legacyCatalogEntry, legacyModJson, type LegacyCatalogJson, type LegacyModJson } from "./legacy-json";
 
 const url = (path: string) => `${SITE_ORIGIN}${encodeURI(path)}`;
 
@@ -74,43 +67,6 @@ export async function catalogJson(): Promise<CatalogJson> {
     sort: DEFAULT_STATE.sort as "relevance",
     mods: matched.map(entryJson),
   };
-}
-
-/**
- * `/mods/index.json`: the listing before version 4. It also has the mods that
- * are unlisted only because they do not depend on LeviLamina (after the
- * listed ones, most stars first), as the listing before version 4 had them.
- */
-export async function legacyCatalogJson(): Promise<LegacyCatalogJson> {
-  const { catalog, byId, listings } = await loadBuildData();
-  const listed = (await catalogJson()).mods;
-  const extra = [...byId.values()]
-    .filter((e) => {
-      const l = listings.get(e.id);
-      return l?.status === "unlisted" && l.reason === "no-levilamina";
-    })
-    .sort((a, b) => b.stars - a.stars || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
-    .map(entryJson);
-  return {
-    url: url(BASE),
-    stats: catalog.stats,
-    sort: "relevance",
-    mods: await Promise.all(
-      [...listed, ...extra].map(async (e) =>
-        legacyCatalogEntry(e, url(legacyModJsonPath(e.id)), (await legacyModJsonOf(e.id))?.env ?? e.side),
-      ),
-    ),
-  };
-}
-
-/** `/mods/<id>/index.json`: a mod page's JSON before version 4; `null` when `id` has no page. */
-export async function legacyModJsonOf(id: string): Promise<LegacyModJson | null> {
-  const json = await modJson(id);
-  if (!json) return null;
-  const { lipr } = await loadBuildData();
-  const packages = lipr.launcher.packages;
-  const pkg = packages[id] ?? Object.entries(packages).find(([tooth]) => tooth.toLowerCase() === id.toLowerCase())?.[1];
-  return legacyModJson(json, pkg);
 }
 
 /** A mod page's JSON; `null` when `id` has no page. */
@@ -180,57 +136,10 @@ export async function modJson(id: string): Promise<ModJson | null> {
   };
 }
 
-const sortedKeys = <T>(record: Record<string, T>) => Object.fromEntries(Object.keys(record).sort().map((key) => [key, record[key]!]));
-
-/**
- * lipr's two indexes, as its `generate-indexes.py` wrote them: `index.json`
- * (lip's: each variant's versions) and `levilauncher.json` (LeviLauncher's:
- * each version's dependencies too), plus `sources.json`, where each version's
- * `tooth.json` is (lipr serves it, migrated, at `packages/<tooth>@<version>/`).
- * Every package of the registry with a `tooth.json` is in them, listed on the
- * site or not, read as lipr always read it (a version with a `lip.toml` too
- * has its `tooth.json` here; one with a `lip.toml` alone is not here: lip
- * before v0.40 cannot read it).
- */
-export async function liprFiles(): Promise<Map<string, string>> {
-  const { index, launcher, origins } = (await loadBuildData()).lipr;
-  const root = { format_version: index.format_version, format_uuid: index.format_uuid };
-  const tooths = Object.keys(index.packages).sort();
-  const meta = (tooth: string) => {
-    const { stargazer_count, updated_at, info } = index.packages[tooth]!;
-    return { stargazer_count, updated_at, info: { name: info.name, description: info.description, tags: info.tags, avatar_url: info.avatar_url ?? "" } };
-  };
-  const lip = Object.fromEntries(tooths.map((tooth) => [tooth, { ...meta(tooth), variants: index.packages[tooth]!.variants }]));
-  const levilauncher = Object.fromEntries(
-    tooths.map((tooth) => {
-      const variants = launcher.packages[tooth]?.variants ?? {};
-      return [
-        tooth,
-        {
-          ...meta(tooth),
-          variants: Object.fromEntries(
-            Object.entries(variants).map(([label, { versions }]) => [
-              label,
-              { versions: Object.fromEntries(Object.entries(versions).map(([version, { dependencies }]) => [version, { dependencies: sortedKeys(dependencies ?? {}) }])) },
-            ]),
-          ),
-        },
-      ];
-    }),
-  );
-  const sources = Object.fromEntries(tooths.map((tooth) => [tooth, Object.fromEntries(origins.get(tooth) ?? [])]));
-  return new Map([
-    ["lipr/index.json", JSON.stringify({ ...root, packages: lip })],
-    ["lipr/levilauncher.json", JSON.stringify({ ...root, packages: levilauncher })],
-    ["lipr/sources.json", JSON.stringify({ packages: sources })],
-  ]);
-}
-
-/** Every JSON file, by its path on the site without the leading `/` (`api/v4/mods/…`, `mods/…`). */
+/** Every JSON file, by its path on the site without the leading `/` (`api/v4/mods/…`). */
 export async function jsonFiles(): Promise<Map<string, string>> {
   const files = new Map<string, string>([
     [CATALOG_JSON.slice(1), JSON.stringify(await catalogJson())],
-    [LEGACY_CATALOG_JSON.slice(1), JSON.stringify(await legacyCatalogJson())],
   ]);
   for (const route of await listPageRoutes()) {
     if (route === BASE) continue;
@@ -238,8 +147,6 @@ export async function jsonFiles(): Promise<Map<string, string>> {
     const json = await modJson(id);
     if (!json) continue;
     files.set(modJsonPath(id).slice(1), JSON.stringify(json));
-    files.set(legacyModJsonPath(id).slice(1), JSON.stringify(await legacyModJsonOf(id)));
   }
-  for (const [path, body] of await liprFiles()) files.set(`${BASE.slice(1)}${path}`, body);
   return files;
 }

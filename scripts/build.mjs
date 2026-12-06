@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Builds levimc.org into dist/: one static site, made of
 //
-//   main    levimc.org itself (src/main/: home, about, community, support, the blog), its 404 page and the redirect
-//           pages of the retired sites (src/legacy/)
+//   main    levimc.org itself (src/main/: home, about, community, support, the blog) and its 404 page
 //   mods    LeviMC Mods (src/mods/) → /mods/, /<lang>/mods/, /api/v4/mods/; and /api/v4/mc/versions/ (src/versions/)
 //   docs    the docs sites (content/<Site>/, scripts/docs-sites.mjs): tutorials, FAQ and every project's docs
 //   search  the site-wide search index over all of the above (scripts/search-index.mjs)
@@ -39,12 +38,11 @@ const steps = {
     node(VITE, 'build', 'src/main');
     node(VITE, 'build', 'src/main', '--ssr', 'entry-server.tsx', '--outDir', join(REPO, '.kit/ssr'));
     node('src/main/prerender.mjs');
-    node('src/legacy/build.mjs', 'dist');
   },
   mods() {
     runMods('build');
-    // the pages and the JSON from before version 4 at /mods/, the pages in the other languages at /<lang>/mods/ (beside
-    // levimc.org's own /<lang>/ pages), the JSON (version 4) at /api/v4/mods/
+    // the pages at /mods/, the pages in the other languages at /<lang>/mods/ (beside levimc.org's own /<lang>/ pages),
+    // the JSON (version 4) at /api/v4/mods/
     place(join(MODS_BUILD, 'dist'), 'mods');
     for (const lang of readdirSync(join(MODS_BUILD, 'dist-locales'))) place(join(MODS_BUILD, 'dist-locales', lang), `${lang}/mods`);
     place(join(MODS_BUILD, 'dist-api'), 'api');

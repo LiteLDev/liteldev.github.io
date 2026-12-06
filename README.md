@@ -11,7 +11,7 @@ It is one static site, built by one package into `dist/`:
 | `src/main/` | levimc.org itself: home, about, community, support and the blog |
 | `src/mods/` | LeviMC Mods (`/mods/`) |
 | `src/kit/` | the shared design system and the docs engine ([README](src/kit/README.md)) |
-| `src/legacy/`, `src/versions/` | redirect pages of retired sites and the 404 page; Minecraft's release versions (`/api/v4/mc/versions/`) |
+| `src/versions/` | Minecraft's release versions (`/api/v4/mc/versions/`) |
 | `content/` | what the site says: the blog, the list of mods, the tutorials, the FAQ and every project's docs ([README](content/README.md)) |
 | `public/` | static files of levimc.org itself |
 | `doxygen/` | LeviLamina's API reference (`/LeviLamina/api/`), made by Doxygen after the build |

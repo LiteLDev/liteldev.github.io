@@ -4,10 +4,6 @@
 // `tooth.json` (read as a package file, see `lib/manifest.ts` toothToV4). A
 // `lip.toml` lip cannot read makes the tag no version.
 //
-// lipr's indexes (server/api.ts liprFiles) are what lipr always was: every
-// tag's `tooth.json` (migrated to format 3), whether or not it has a
-// `lip.toml`; a package with only `lip.toml` files is not in them.
-//
 // Manifests are taken as their repositories have them,
 // with the repairs lipr's maintainers made by hand:
 //
@@ -42,7 +38,7 @@ import {
 } from "../lib/manifest.ts";
 import { fetchWithRetry } from "../lib/mods.ts";
 import { parseRepoList } from "../lib/repo-list.ts";
-import type { LipDoc, LiprEntry, LiprIndex, ModIndex, RawModEntry, Side } from "../types";
+import type { LipDoc, ModIndex, RawModEntry, Side } from "../types";
 import { mapLimit } from "./map-limit.ts";
 
 // content/mods/repos.txt: scripts/mods/run.mjs names it (it runs this app in .build/mods/)
@@ -61,7 +57,7 @@ export interface CachedTag {
   sha: string;
   /** The file the package was read from: `lip.toml`, else (only when there is none) `tooth.json`; absent: neither. */
   kind?: "lip" | "tooth";
-  /** The tag's `tooth.json`, as lipr reads it (absent: none lip before v0.40 can read). */
+  /** The tag's `tooth.json`, as lip before v0.40 reads it (absent: none it can read); names the tooth it claims. */
   v3?: RegistryManifest;
   /** The package at the tag, as lip v0.40 reads it (`null`: none it can read). */
   v4: LipDoc | null;
@@ -101,29 +97,14 @@ export interface Registry {
   sources: Map<string, string>;
   /** Id → version → where its package file was read. */
   origins: Map<string, Map<string, ManifestOrigin>>;
-  /** lipr's indexes: every version with a `tooth.json` (see `server/api.ts` liprFiles). */
-  lipr: LiprRegistry;
 }
 
-export interface LiprRegistry {
-  /** The packages, as lipr's index.json has them. */
-  index: LiprIndex;
-  /** Every version's dependencies, as lipr's levilauncher.json has them. */
-  launcher: LauncherIndex;
-  /** Tooth → version → the repository, tag and commit its `tooth.json` was read at. */
-  origins: Map<string, Map<string, LiprOrigin>>;
-}
-
-/** Where a version's `tooth.json` was read: lipr serves it from there (see `server/api.ts`). */
-export interface LiprOrigin {
+/** Where a version's package file was read. */
+export interface ManifestOrigin {
   repo: string;
   tag: string;
   /** The commit (or tag object) the tag pointed to. */
   sha: string;
-}
-
-/** Where a version's package file was read. */
-export interface ManifestOrigin extends LiprOrigin {
   file: "lip.toml" | "tooth.json";
 }
 
@@ -334,17 +315,12 @@ const tightRange = (range: string) => range.trim().replace(/(>=|<=|>|<|=|\^|~)\s
 
 const tightDeps = (deps: Record<string, string> | undefined) => Object.fromEntries(Object.entries(deps ?? {}).map(([k, r]) => [k, tightRange(r)]));
 
-/** Files each version under its tooth (id) and tag (see the top of this file): the site's package files, and lipr's manifests. */
+/** Files each version under its id and tag (see the top of this file). */
 export function fileManifests(read: Map<string, Map<string, CachedTag>>, repos: string[], own: (repo: string, tooth: string) => boolean) {
-  // the site's
   const docs = new Map<string, Map<string, LipDoc>>();
   const sources = new Map<string, string>();
   const origins = new Map<string, Map<string, ManifestOrigin>>();
   const seen = new Map<string, string>();
-  // lipr's
-  const manifests = new Map<string, Map<string, RegistryManifest>>();
-  const liprOrigins = new Map<string, Map<string, LiprOrigin>>();
-  const liprSeen = new Map<string, string>();
   const repaired = { tooth: 0, version: 0, foreign: 0 };
   /** Where a version naming `id` is filed: the repository's address as GitHub spells it, or `id` when GitHub serves it there too. */
   const fileAs = (repo: string, id: string) => {
@@ -355,7 +331,7 @@ export function fileManifests(read: Map<string, Map<string, CachedTag>>, repos: 
     if (!map.get(key) || date > map.get(key)!) map.set(key, date);
   };
   for (const repo of repos) {
-    for (const [tag, { sha, kind, v3, v4, seen: date }] of read.get(repo) ?? []) {
+    for (const [tag, { sha, kind, v4, seen: date }] of read.get(repo) ?? []) {
       const version = tag.slice(1);
       if (v4 && kind) {
         const id = fileAs(repo, v4.id);
@@ -383,25 +359,13 @@ export function fileManifests(read: Map<string, Map<string, CachedTag>>, repos: 
           later(seen, id, date);
         }
       }
-      if (v3) {
-        const tooth = fileAs(repo, v3.tooth);
-        if (!manifests.has(tooth)) manifests.set(tooth, new Map());
-        const versions = manifests.get(tooth)!;
-        if (!versions.has(version)) {
-          const variants = v3.variants.map((v) => ({ ...v, dependencies: tightDeps(v.dependencies) }));
-          versions.set(version, { ...v3, tooth, version, variants });
-          if (!liprOrigins.has(tooth)) liprOrigins.set(tooth, new Map());
-          liprOrigins.get(tooth)!.set(version, { repo, tag, sha });
-        }
-        later(liprSeen, tooth, date);
-      }
     }
   }
   console.log(
     `registry: filed ${repaired.tooth} manifests under their repository's address, ${repaired.version} under their tag's version` +
       `${repaired.foreign ? `; left out ${repaired.foreign} lip.toml files of another package` : ""}`,
   );
-  return { docs, sources, origins, seen, lipr: { manifests, origins: liprOrigins, seen: liprSeen } };
+  return { docs, sources, origins, seen };
 }
 
 const byVersion = (a: { version: string }, b: { version: string }) => compareVersions(a.version, b.version);
@@ -474,9 +438,9 @@ export function defaultVariantOf(latest: LipDoc, lipToml: boolean): string | und
   return preferredVariant(latest.variants, "server", undefined, lipToml) ?? preferredVariant(latest.variants, "client", undefined, lipToml);
 }
 
-/** Assembles the site's index and lipr's two indexes (`generate-indexes.py`) from the manifests. */
+/** Assembles the site's index from the manifests. */
 export function assemble(filed: ReturnType<typeof fileManifests>): Registry {
-  const { docs, sources, origins, seen, lipr } = filed;
+  const { docs, sources, origins, seen } = filed;
   const kinds = (id: string, version: string) => {
     const file = origins.get(id)?.get(version)?.file;
     return file === "lip.toml" ? "lip" : file === "tooth.json" ? "tooth" : undefined;
@@ -512,31 +476,7 @@ export function assemble(filed: ReturnType<typeof fileManifests>): Registry {
     launcher.packages[id] = { variants: Object.fromEntries(ordered.map((name) => [name, launcherVariants[name]!])) };
   }
 
-  const liprIndex: LiprIndex = { format_version: 3, format_uuid: "289f771f-2c9a-4d73-9f3f-8492495a924d", packages: {} };
-  const liprLauncher: LauncherIndex = { packages: {} };
-  for (const tooth of [...lipr.manifests.keys()].sort()) {
-    const versions = [...lipr.manifests.get(tooth)!.values()].sort(byVersion);
-    const variants: LiprEntry["variants"] = {};
-    const launcherVariants: LauncherIndex["packages"][string]["variants"] = {};
-    for (const manifest of versions) {
-      for (const variant of manifest.variants) {
-        const versionList = (variants[variant.label] ??= { versions: [] }).versions;
-        if (!versionList.includes(manifest.version)) versionList.push(manifest.version);
-        const entry = ((launcherVariants[variant.label] ??= { versions: {} }).versions[manifest.version] ??= { dependencies: {} });
-        Object.assign(entry.dependencies!, variant.dependencies);
-      }
-    }
-    if (!Object.keys(variants).length) continue;
-    const ordered = Object.keys(variants).sort(variantOrder);
-    liprIndex.packages[tooth] = {
-      info: { ...versions.at(-1)!.info },
-      stargazer_count: 0,
-      updated_at: lipr.seen.get(tooth)!,
-      variants: Object.fromEntries(ordered.map((label) => [label, variants[label]!])),
-    };
-    liprLauncher.packages[tooth] = { variants: Object.fromEntries(ordered.map((label) => [label, launcherVariants[label]!])) };
-  }
-  return { index, launcher, docs, sources, origins, lipr: { index: liprIndex, launcher: liprLauncher, origins: lipr.origins } };
+  return { index, launcher, docs, sources, origins };
 }
 
 /** The registry, read from the repositories in repos.txt (and the cache). */
@@ -560,8 +500,7 @@ export async function loadRegistry(): Promise<Registry> {
   const registry = assemble(fileManifests(read, repos, own));
   const versions = [...registry.docs.values()].reduce((n, m) => n + m.size, 0);
   console.log(
-    `registry: ${Object.keys(registry.index.packages).length} packages, ${versions} versions; ` +
-      `lipr: ${Object.keys(registry.lipr.index.packages).length} packages`,
+    `registry: ${Object.keys(registry.index.packages).length} packages, ${versions} versions`,
   );
   return registry;
 }

@@ -76,8 +76,8 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // Written for every browser the pages may meet, and (legacyForward) put into pages as it is: `catch (e)`.
-    files: ["src/kit/static/kit.src.js", "src/legacy/build.mjs"],
+    // Written for every browser the pages may meet: `catch (e)`.
+    files: ["src/kit/static/kit.src.js"],
     rules: {
       "no-unused-vars": ["error", { caughtErrors: "none" }],
     },

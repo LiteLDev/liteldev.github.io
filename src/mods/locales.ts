@@ -44,34 +44,12 @@ export const stripLocale = (pathname: string) => splitLocale(pathname).path;
 export const isSitePath = (pathname: string) => stripLocale(pathname).startsWith(BASE);
 
 /**
- * The language an old URL names after the base (`/mods/zh-Hans/x/`, from before the language came first) and the
- * page's English path; `null` for any other path.
- */
-export function legacyLocale(pathname: string): { locale: Locale; path: string } | null {
-  if (!pathname.startsWith(BASE)) return null;
-  const rest = pathname.slice(BASE.length);
-  for (const l of LOCALES) {
-    if (!l.prefix) continue;
-    if (rest === l.prefix.slice(0, -1)) return { locale: l.code, path: BASE };
-    if (rest.startsWith(l.prefix)) return { locale: l.code, path: BASE + rest.slice(l.prefix.length) };
-  }
-  return null;
-}
-
-/**
  * A link to a page of the site (`/mods/…`, may carry ?query / #hash) in `locale`: `/mods/x/` → `/zh-Hans/mods/x/`.
- * A link that names a language already keeps it (`/zh-Hant/mods/x/`; the old `/mods/zh-Hant/x/` becomes
- * `/zh-Hant/mods/x/`), and one that leads outside the site stays as it is.
+ * A link that names a language already keeps it (`/zh-Hant/mods/x/`), and one that leads outside the site stays as it
+ * is.
  */
 export function withLocale(href: string, locale: Locale): string {
   if (!href.startsWith(BASE)) return href;
-  const bare = href.replace(/[?#].*$/, "");
-  const legacy = legacyLocale(bare);
-  if (legacy) {
-    // what follows the old locale segment: "", "/x/…", "?q=…" or "#…"
-    const rest = href.slice(BASE.length + localeInfo(legacy.locale).prefix.length - 1);
-    return localeBase(legacy.locale) + rest.replace(/^\//, "");
-  }
   const { prefix } = localeInfo(locale);
   return prefix ? `/${prefix}${href.slice(1)}` : href;
 }
