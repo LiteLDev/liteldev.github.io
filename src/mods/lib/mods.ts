@@ -2,6 +2,7 @@ import { BASE } from "../base-path.ts";
 import { stripLocale } from "../locales.ts";
 import type { EntryJson, ModJson, RawModEntry, VersionJson } from "../types";
 import { labelReadmes, README_FILES, type Readme } from "./readme-language.ts";
+import { isVirtualDependency } from "./virtual-deps.ts";
 
 // ---------------------------------------------------------------------------
 // Data fetching
@@ -168,6 +169,8 @@ export function variantDeps(entries: readonly EntryJson[] | undefined): Record<s
   const ranges = new Map<string, string[]>();
   for (const e of entries ?? []) {
     for (const [key, range] of Object.entries(e.deps)) {
+      // a virtual dependency (`@modpack`) names no package
+      if (isVirtualDependency(key)) continue;
       const seen = ranges.get(key) ?? [];
       if (!seen.includes(range)) ranges.set(key, [...seen, range]);
     }

@@ -338,10 +338,10 @@ export function sidesIn(entries: Iterable<Pick<LipEntry, "side">>): Side[] {
 
 /**
  * What a variant's entries run on (one version of it): their sides, their
- * platforms in the order pages list them, and the LeviLamina range they
- * depend on (several joined by ` || `).
+ * platforms in the order pages list them, the LeviLamina range they
+ * depend on (several joined by ` || `), and whether they are a modpack's.
  */
-export function targetOf(entries: readonly Pick<LipEntry, "side" | "platform" | "deps">[]): VersionTarget {
+export function targetOf(entries: readonly Pick<LipEntry, "side" | "platform" | "deps" | "modpack">[]): VersionTarget {
   const ranges = new Set<string>();
   for (const e of entries) {
     for (const [key, range] of Object.entries(e.deps)) if (splitDependency(key).id.toLowerCase() === LEVILAMINA_PATH) ranges.add(range);
@@ -350,6 +350,7 @@ export function targetOf(entries: readonly Pick<LipEntry, "side" | "platform" | 
     side: sidesIn(entries),
     platform: [...new Set(entries.map((e) => e.platform))].sort(comparePlatforms),
     ...(ranges.size ? { leviLamina: [...ranges].join(" || ") } : {}),
+    ...(entries.some((e) => e.modpack) ? { modpack: true as const } : {}),
   };
 }
 

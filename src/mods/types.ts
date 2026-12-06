@@ -23,8 +23,10 @@ export interface LipEntry {
   side: Side;
   /** A .NET runtime identifier (`win-x64`). */
   platform: string;
-  /** Dependency key (`<id>[#<variant>]`) → version range. */
+  /** Dependency key (`<id>[#<variant>]`) → version range, without the virtual dependencies. */
   deps: Record<string, string>;
+  /** Its `deps` have the virtual dependency `@modpack`: the package is a modpack. */
+  modpack?: true;
   /** Where its assets put files (`lib/listing.ts` tells mods by them); not in the site's JSON. */
   dests: string[];
 }
@@ -96,6 +98,8 @@ export interface CatalogEntry {
   gameVersions: string[];
   /** What the latest version depends on: bare id (as the index spells it) → range (several ranges joined by ` || `). */
   deps: Record<string, string>;
+  /** The latest version is a modpack (an entry has `@modpack`); absent: a mod. */
+  modpack?: true;
   /** Mods whose latest version depends on this one (absent: none). */
   requiredBy?: number;
   stars: number;
@@ -126,6 +130,8 @@ export interface VersionTarget {
   platform: string[];
   /** The LeviLamina range its entries depend on (several joined by ` || `). */
   leviLamina?: string;
+  /** An entry has `@modpack`: the version is a modpack. */
+  modpack?: true;
 }
 
 /** Totals shown in the home page's hero. */
@@ -214,6 +220,8 @@ export interface CatalogEntryJson {
   platform: string[];
   gameVersions: string[];
   deps: Record<string, string>;
+  /** The latest version is a modpack; absent: a mod. */
+  modpack?: true;
   stars: number;
   /** How many times its GitHub releases' files were downloaded; absent when unknown. */
   downloads?: number;

@@ -1,3 +1,4 @@
+import { CATEGORY_BY_ID } from "../data/categories";
 import { FEATURED_BY_ID } from "../data/featured-tags";
 import { LICENSE_FAMILY_BY_ID } from "../data/licenses";
 import { SIDE_BY_ID } from "../data/sides";
@@ -21,6 +22,10 @@ export function useActiveChips(state: QueryState, names?: ReadonlyMap<string, st
   const { t, locale } = useI18n();
   const reset = { page: 1 };
   const chips: ActiveChip[] = [];
+  for (const id of state.category) {
+    const c = CATEGORY_BY_ID.get(id);
+    if (c) chips.push({ key: `c${id}`, label: c.label[locale], icon: c.icon, without: { ...state, ...reset, category: state.category.filter((x) => x !== id) } });
+  }
   for (const v of state.gv) {
     chips.push({ key: `g${v}`, label: v, without: { ...state, ...reset, gv: state.gv.filter((x) => x !== v) } });
   }

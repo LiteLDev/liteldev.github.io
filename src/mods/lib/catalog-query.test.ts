@@ -70,12 +70,12 @@ test("parse/serialize: defaults are omitted, so the default state is /", () => {
 
 test("parse/serialize round-trip in a fixed parameter order", () => {
   const query =
-    "page=2&sort=stars&author=LiteLDev&dep=github.com/LiteLDev/LeviLamina&license=permissive,GPL-3.0&tags=economy,-library&platform=win-x64&env=client&gv=1.21.0&q=land claim";
+    "page=2&sort=stars&author=LiteLDev&dep=github.com/LiteLDev/LeviLamina&license=permissive,GPL-3.0&tags=economy,-library&platform=win-x64&env=client&gv=1.21.0&category=modpack,MOD,other&q=land claim";
   const state = parse(query);
   const url = serializeQuery(state);
   assert.equal(
     url,
-    "/mods/?q=land%20claim&gv=1.21.0&side=client&platform=win-x64&tags=economy,-library&license=permissive,GPL-3.0&dep=github.com/LiteLDev/LeviLamina&author=LiteLDev&sort=popularity&page=2",
+    "/mods/?q=land%20claim&category=mod,modpack&gv=1.21.0&side=client&platform=win-x64&tags=economy,-library&license=permissive,GPL-3.0&dep=github.com/LiteLDev/LeviLamina&author=LiteLDev&sort=popularity&page=2",
   );
   assert.deepEqual(parse(url.split("?")[1]!), state);
 });
@@ -304,4 +304,23 @@ test("without a search, relevance is the rank, at most three mods of one author 
   // a search orders by its score; the rank breaks ties
   const searched = runQuery(entries, DEFAULT_STATE, new Map(entries.map((e) => [e.id, 1]))).matched.map((e) => e.name);
   assert.deepEqual(searched, ["P0", "P1", "P2", "P3", "P4", "Other"]);
+});
+
+test("category: mods and modpacks (OR), none selecting every resource; counted as the group's only value", () => {
+  const catalog = scored([
+    entry("github.com/a/mod1"),
+    entry("github.com/a/mod2", { side: ["client"] }),
+    entry("github.com/b/pack", { modpack: true }),
+  ]);
+  const query = (q: string) => runQuery(catalog, parseQuery(new URLSearchParams(q)), null);
+  const ids = (q: string) => query(q).matched.map((e) => e.id).sort();
+  assert.deepEqual(ids(""), ["github.com/a/mod1", "github.com/a/mod2", "github.com/b/pack"]);
+  assert.deepEqual(ids("category=modpack"), ["github.com/b/pack"]);
+  assert.deepEqual(ids("category=mod"), ["github.com/a/mod1", "github.com/a/mod2"]);
+  assert.deepEqual(ids("category=mod,modpack"), ids(""));
+  assert.deepEqual(query("side=server").counts.category, { mod: 1, modpack: 1 });
+  assert.deepEqual(query("category=modpack").counts.category, { mod: 2, modpack: 1 });
+  assert.equal(filterCount(parseQuery(new URLSearchParams("category=mod"))), 1);
+  assert.deepEqual(clearFilters(parseQuery(new URLSearchParams("category=mod&q=x"))).category, []);
+  assert.deepEqual(facetOptions(catalog).category, ["mod", "modpack"]);
 });

@@ -11,6 +11,7 @@
 import { parse as parseToml, TomlDate } from "smol-toml";
 import type { LipDoc, LipEntry, LipInfo, Side } from "../types.ts";
 import { renderDocument, TemplateError, TemplateNumber, TemplateObject, type TemplateValue } from "./scriban.ts";
+import { isVirtualDependency, MODPACK_KEY, MODPACK_RANGE } from "./virtual-deps.ts";
 
 /** The format of `lip.toml`. */
 export const LIP_FORMAT = 4;
@@ -151,17 +152,25 @@ function readEntry(v: TemplateValue, path: string): LipEntry {
   const rid = string(required(o, "platform", path), `${path}.platform`);
   if (!RID.test(rid)) throw invalid(`${path}.platform`, `'${rid}' is not a runtime identifier`);
   const deps: Record<string, string> = {};
+  let modpack = false;
   const depsValue = o.get("deps");
   if (depsValue !== undefined) {
     for (const [key, range] of object(depsValue, `${path}.deps`).members) {
       const at = `${path}.deps["${key}"]`;
+      if (isVirtualDependency(key)) {
+        const text = string(range, at);
+        if (key !== MODPACK_KEY) throw invalid(at, `'${key}' is not a virtual dependency: the only one is '${MODPACK_KEY}'`);
+        if (text !== MODPACK_RANGE) throw invalid(at, `the value of '${MODPACK_KEY}' must be "${MODPACK_RANGE}", not '${text}'`);
+        modpack = true;
+        continue;
+      }
       if (!isDependencyKey(key)) throw invalid(at, `'${key}' is not <package id> or <package id>#<variant>`);
       const text = string(range, at);
       if (!text.trim()) throw invalid(at, `'${text}' is not a version range`);
       deps[key] = text;
     }
   }
-  return { side, platform: rid, deps, dests };
+  return { side, platform: rid, deps, dests, ...(modpack ? { modpack: true as const } : {}) };
 }
 
 /** Validates a rendered package file (protocol/package.md §3, lip.schema.toml), in lip's order. */

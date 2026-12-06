@@ -1,4 +1,5 @@
 import { useId, useMemo, useState, type ReactNode } from "react";
+import { CATEGORY_DEFS } from "../data/categories";
 import { FEATURED_BY_ID } from "../data/featured-tags";
 import { LICENSE_FAMILY_BY_ID } from "../data/licenses";
 import { SIDES } from "../data/sides";
@@ -14,7 +15,7 @@ import { MaskIcon, Sprite } from "./sprite";
 /** Options of the long groups shown before "Show more". */
 const OPTION_LIMIT = 8;
 
-type GroupId = "gameVersion" | "side" | "platform" | "tags" | "license";
+type GroupId = "category" | "gameVersion" | "side" | "platform" | "tags" | "license";
 
 const readCollapsed = () => readStorage(STORAGE_KEYS.groups) ?? "[]";
 
@@ -264,7 +265,8 @@ interface FilterGroupsProps {
 }
 
 /**
- * The filter groups of the sidebar and the phone drawer: Game version, Side,
+ * The filter groups of the sidebar and the phone drawer: Category (mods,
+ * modpacks), Game version, Side,
  * Platform, Tags (the featured ones first, see `data/featured-tags.ts`),
  * License (families, then their SPDX ids). Dependencies have no group: `dep=`
  * still filters, and its chip (see `active-filters.tsx`) takes it off.
@@ -282,6 +284,21 @@ export function FilterGroups({ state, counts, options, features, apply, flat = f
 
   return (
     <div className="mods-groups mods-groups-flat">
+      {
+        <Group id="category" title={t.groupCategory} collapsed={collapsed.has("category")} onToggle={() => toggle("category")} flat={flat}>
+          {CATEGORY_DEFS.map((c) => (
+            <Option
+              key={c.id}
+              id={c.id}
+              label={c.label[locale]}
+              icon={c.icon}
+              count={counts.category[c.id] ?? 0}
+              included={state.category.includes(c.id)}
+              onInclude={() => set({ category: CATEGORY_DEFS.map((x) => x.id).filter((id) => (id === c.id) !== state.category.includes(id)) })}
+            />
+          ))}
+        </Group>
+      }
       {options.gv.length ? (
         <Group id="gameVersion" title={t.groupGameVersion} collapsed={collapsed.has("gameVersion")} onToggle={() => toggle("gameVersion")} flat={flat} list={false}>
           <LongOptions

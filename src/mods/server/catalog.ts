@@ -207,6 +207,7 @@ async function build(): Promise<BuildData> {
       platform: [...new Set(entries.map((e) => e.platform))].sort(),
       gameVersions: gameVersions.get(id.toLowerCase()) ?? [],
       deps: deps.get(id) ?? {},
+      ...(entries.some((e) => e.modpack) ? { modpack: true as const } : {}),
       ...(dependents.get(id.toLowerCase())?.length ? { requiredBy: dependents.get(id.toLowerCase())!.length } : {}),
       stars: mod.stargazer_count ?? 0,
       ...(repo?.downloads !== undefined ? { downloads: repo.downloads } : {}),
