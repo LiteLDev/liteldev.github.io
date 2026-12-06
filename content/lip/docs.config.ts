@@ -254,10 +254,10 @@ export default defineDocsConfig({
     locales: [
       { code: 'root', label: 'English', lang: 'en', prefix: '' },
       // Simplified Chinese: the pages stay in zh/; the URLs moved from /lip/zh/ to /lip/zh-Hans/, then to /zh-Hans/lip/.
-      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh' },
+      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh', description: '运行 LeviLamina 服务器并管理它的包' },
       // Traditional Chinese: scripts/zh-hant.mjs writes zh-Hant/ from zh/ before every build, with the words of the
       // interface. A zh page that it did not write is still converted by the kit, character by character.
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh' },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh', description: '執行 LeviLamina 伺服器並管理它的套件' },
     ],
   },
   // Existing URLs are /lip/<page>.html (VitePress without cleanUrls); keep them.

@@ -55,6 +55,8 @@ export interface UiStrings {
   backToTop: string;
   sidebarNav: string;
   mainNav: string;
+  /** The small label above the 404 title ("Error 404"). */
+  notFoundCode: string;
   notFoundTitle: string;
   notFoundText: string;
   goHome: string;
@@ -115,6 +117,7 @@ const en: UiStrings = {
   backToTop: 'Back to top',
   sidebarNav: 'Section navigation',
   mainNav: 'Main navigation',
+  notFoundCode: 'Error 404',
   notFoundTitle: 'This page wandered off',
   notFoundText: 'Your compass is spinning — the page you are looking for does not exist or has moved.',
   goHome: 'Back to the docs home',
@@ -181,6 +184,7 @@ const zhCN: UiStrings = {
   backToTop: '返回顶部',
   sidebarNav: '章节导航',
   mainNav: '主导航',
+  notFoundCode: '错误 404',
   notFoundTitle: '这个页面走丢了',
   notFoundText: '指南针在原地打转——你要找的页面不存在或已被移动。',
   goHome: '返回文档首页',
@@ -246,6 +250,7 @@ const zhHK: UiStrings = {
   backToTop: '返回頂部',
   sidebarNav: '章節導覽',
   mainNav: '主導覽',
+  notFoundCode: '錯誤 404',
   notFoundTitle: '這個頁面走失了',
   notFoundText: '指南針在原地打轉——你要找的頁面不存在或已被移動。',
   goHome: '返回文檔首頁',
@@ -312,6 +317,7 @@ const es: UiStrings = {
   backToTop: 'Volver arriba',
   sidebarNav: 'Navegación de la sección',
   mainNav: 'Navegación principal',
+  notFoundCode: 'Error 404',
   notFoundTitle: 'Esta página se ha perdido',
   notFoundText: 'Tu brújula da vueltas: la página que buscas no existe o se ha movido.',
   goHome: 'Volver al inicio de la documentación',
@@ -378,6 +384,7 @@ const ru: UiStrings = {
   backToTop: 'Наверх',
   sidebarNav: 'Навигация по разделу',
   mainNav: 'Основная навигация',
+  notFoundCode: 'Ошибка 404',
   notFoundTitle: 'Эта страница потерялась',
   notFoundText: 'Компас крутится на месте: страница не существует или была перемещена.',
   goHome: 'На главную документации',
@@ -444,6 +451,7 @@ const de: UiStrings = {
   backToTop: 'Nach oben',
   sidebarNav: 'Abschnittsnavigation',
   mainNav: 'Hauptnavigation',
+  notFoundCode: 'Fehler 404',
   notFoundTitle: 'Diese Seite hat sich verlaufen',
   notFoundText: 'Dein Kompass dreht sich – die gesuchte Seite existiert nicht oder wurde verschoben.',
   goHome: 'Zur Startseite der Dokumentation',
@@ -510,6 +518,7 @@ const ja: UiStrings = {
   backToTop: 'トップへ戻る',
   sidebarNav: 'セクションナビゲーション',
   mainNav: 'メインナビゲーション',
+  notFoundCode: 'エラー 404',
   notFoundTitle: 'このページは迷子になりました',
   notFoundText: 'コンパスがくるくる回っています。お探しのページは存在しないか、移動しました。',
   goHome: 'ドキュメントのホームへ',
@@ -576,6 +585,7 @@ const ko: UiStrings = {
   backToTop: '맨 위로',
   sidebarNav: '섹션 탐색',
   mainNav: '주 탐색',
+  notFoundCode: '오류 404',
   notFoundTitle: '이 페이지는 길을 잃었습니다',
   notFoundText: '나침반이 빙글빙글 돌고 있어요. 찾는 페이지가 없거나 이동되었습니다.',
   goHome: '문서 홈으로',
@@ -642,6 +652,7 @@ const fr: UiStrings = {
   backToTop: 'Retour en haut',
   sidebarNav: 'Navigation de la section',
   mainNav: 'Navigation principale',
+  notFoundCode: 'Erreur 404',
   notFoundTitle: 'Cette page s’est égarée',
   notFoundText: 'Votre boussole tourne en rond : la page recherchée n’existe pas ou a été déplacée.',
   goHome: 'Retour à l’accueil de la documentation',
@@ -691,6 +702,11 @@ export function resolveUiLocale(tag: string | undefined | null): UiLocale {
   const primary = t.split(/[-_]/)[0];
   const hit = UI_LOCALES.find((l) => l === primary);
   return hit ?? 'en';
+}
+
+/** "Label: value" with the colon of the label's script (full-width after Chinese or Japanese). */
+export function labelled(label: string, value: string): string {
+  return /[\u3040-\u30ff\u4e00-\u9fff]$/.test(label) ? `${label}：${value}` : `${label}: ${value}`;
 }
 
 export function uiStrings(tag: string | undefined | null, overrides?: Partial<UiStrings>): UiStrings {

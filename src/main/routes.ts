@@ -145,11 +145,9 @@ export function localeAlternates(pathname: string): Record<Locale, string | null
   return Object.fromEntries(LOCALES.map((l) => [l.code, doc ? (l.code === info.locale ? info.path : null) : withLocale(info.path, l.code)])) as Record<Locale, string | null>;
 }
 
-export const HOME_TITLE = 'LeviMC - Open-Source Tools for Minecraft Bedrock';
-
 /**
  * The site's name in every <title>. Titles follow one convention across the LeviMC sites (kit 2.19, D7):
- * "<Page> - LeviMC" for the site's pages (the home keeps HOME_TITLE), "<Page> - <Section> - LeviMC" inside the
+ * "<Page> - LeviMC" for the site's pages (the home keeps `meta.homeTitle`), "<Page> - <Section> - LeviMC" inside the
  * blog (and the Marketplace: "<mod> - Marketplace - LeviMC"), "Page not found - LeviMC" for the 404; the docs use
  * "<Page> - <Project> Docs".
  */
@@ -162,7 +160,7 @@ export function routeMeta(pathname: string, t: Messages): { title: string; descr
   const id = routeIdOf(pathname);
   switch (id) {
     case 'home':
-      return { title: HOME_TITLE, description: hero };
+      return { title: t.meta.homeTitle, description: hero };
     case 'community':
       return { title: titled(t.nav.community), description: t.community.description };
     case 'about':

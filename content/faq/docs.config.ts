@@ -28,8 +28,8 @@ export default defineDocsConfig({
     localeFirst: true,
     locales: [
       { code: 'en', label: 'English', lang: 'en', prefix: '' },
-      { code: 'zh-Hans', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/' },
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh-Hans' },
+      { code: 'zh-Hans', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', title: '问答', description: '关于 LeviMC 的常见问题：用 LeviLamina 和 lip 开设模组服务器、用 LeviLauncher 游玩、编写模组和脚本插件。' },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh-Hans', title: '問答', description: '關於 LeviMC 的常見問題：用 LeviLamina 和 lip 架設模組伺服器、用 LeviLauncher 遊玩、編寫模組和腳本外掛。' },
     ],
   },
   urlStyle: 'directory',

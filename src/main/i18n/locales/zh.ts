@@ -6,6 +6,7 @@ const zh: typeof en = {
   meta: {
     blog: "博客",
     notFound: "页面未找到",
+    homeTitle: "LeviMC - Minecraft 基岩版开源工具",
     pickProject: "或者打开一个项目的文档：",
   },
 
@@ -24,7 +25,7 @@ const zh: typeof en = {
     title2: "玩转基岩版。",
     tagline:
       "面向 Minecraft 基岩版的开源工具：给玩家的启动器、给服主的模组加载器，以及给模组开发者的 API。",
-    eyebrow: "Open source · Bedrock Edition",
+    eyebrow: "开源 · 基岩版",
     languages: "开发语言",
   },
 
@@ -165,8 +166,8 @@ const zh: typeof en = {
     pageDesc: "参与共建基岩版模组生态——贡献代码或赞助项目。",
     contributeTitle: "贡献代码",
     contributeDesc:
-      "认领 Issue、完善文档或开发新功能。每一个 PR 都在助力社区。",
-    contributeCta: "挑选一个 Issue",
+      "认领议题、完善文档或开发新功能。每一个拉取请求都在助力社区。",
+    contributeCta: "挑选一个议题",
     donateTitle: "捐助项目",
     donateDesc: "你的支持能帮助我们维护基础设施，并投入更多时间开发新功能。",
     donateChannels: "捐助渠道",
@@ -184,6 +185,18 @@ const zh: typeof en = {
 
 
   // Project descriptions
+  projectTags: {
+    LeviLamina: "模组加载器",
+    LegacyScriptEngine: "脚本引擎",
+    LeviStone: "插件运行时",
+    lip: "服务器管理",
+    LeviLauncher: "Windows · Android",
+    BeDD: "测试",
+    LeviOptimize: "性能",
+    LeviAntiCheat: "安全",
+    MoreDimensions: "库",
+    bedboo: "机器人库",
+  },
   projects_desc: {
     levilamina: "轻量、模块化、多功能的 Minecraft 基岩版模组加载器。",
     legacyscriptengine: "在 LeviLamina 上运行用 JavaScript、Node.js、Lua 或 Python 编写的 LLSE 插件。",
@@ -193,12 +206,12 @@ const zh: typeof en = {
     levianticheat: "为 LeviLamina 服务器提供反作弊解决方案。",
     moredimensions: "供 LeviLamina 模组向基岩版专用服务器添加自定义维度的 API。",
     levistone: "在 LeviLamina 上运行 Endstone 插件的运行时。",
-    bedd: "让 LeviLamina 客户端模组的端到端测试在后台运行：脚本或 agent 同时操控多个游戏，键鼠照常归你使用。",
+    bedd: "让 LeviLamina 客户端模组的端到端测试在后台运行：脚本或 AI 智能体同时操控多个游戏，键鼠照常归你使用。",
     bedboo: "兼容 mineflayer API 的 Minecraft 基岩版机器人库：让机器人和 mineflayer 插件直接连上基岩版专用服务器（BDS）。",
   },
   // 博客
   blog: {
-    name: "LeviMC's blog",
+    name: "LeviMC 博客",
     tagline: "关于开发的一切",
     eyebrow: "博客",
     sections: "博客栏目",

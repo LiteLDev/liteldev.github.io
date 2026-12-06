@@ -69,10 +69,10 @@ const zh: Labels = {
   beddMode: 'BeDD 模式',
   bdsNotes: 'BDS 备忘',
   versions: '支持的版本',
-  v12640: 'Bedrock 1.26.40',
-  v12645: 'Bedrock 1.26.45',
-  v12651: 'Bedrock 1.26.51',
-  v12660: 'Bedrock 1.26.60',
+  v12640: '基岩版 1.26.40',
+  v12645: '基岩版 1.26.45',
+  v12651: '基岩版 1.26.51',
+  v12660: '基岩版 1.26.60',
 };
 
 // The LeviMC navigation model (src/kit/README.md "Navigation model"): every top-level entry is a section, i.e. an entry
@@ -164,8 +164,8 @@ export default defineDocsConfig({
     localeFirst: true,
     locales: [
       { code: 'en', label: 'English', lang: 'en', prefix: '' },
-      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh' },
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh' },
+      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh', description: '兼容 mineflayer API 的 Minecraft 基岩版机器人库：让 mineflayer 机器人和插件直接连上基岩版专用服务器。' },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh', description: '相容 mineflayer API 的 Minecraft 基岩版機械人函式庫：讓 mineflayer 機械人和外掛直接連上基岩版專用伺服器。' },
     ],
   },
   urlStyle: 'html',
