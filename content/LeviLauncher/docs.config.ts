@@ -335,14 +335,14 @@ const NAV: Record<string, NavLabels> = {
 // (kit `docsLocales`: /ja/LeviLauncher/ …). The sources stay in their folders (zh-CN/, zh-HK/, ja-JP/ …). zh-HK is written by hand, not converted.
 const LOCALES: LocaleConfig[] = [
   { code: 'en-US', label: 'English', lang: 'en', prefix: '' },
-  { code: 'zh-CN', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh-CN' },
-  { code: 'zh-HK', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', folder: 'zh-HK' },
-  { code: 'es-ES', label: 'Español', lang: 'es', prefix: 'es/', folder: 'es-ES' },
-  { code: 'ru-RU', label: 'Русский', lang: 'ru', prefix: 'ru/', folder: 'ru-RU' },
-  { code: 'de-DE', label: 'Deutsch', lang: 'de', prefix: 'de/', folder: 'de-DE' },
-  { code: 'ja-JP', label: '日本語', lang: 'ja', prefix: 'ja/', folder: 'ja-JP' },
-  { code: 'ko-KR', label: '한국어', lang: 'ko', prefix: 'ko/', folder: 'ko-KR' },
-  { code: 'fr-FR', label: 'Français', lang: 'fr', prefix: 'fr/', folder: 'fr-FR' },
+  { code: 'zh-CN', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh-CN', description: 'LeviLauncher 用户文档：适用于 Windows（GDK / UWP）与 Android 的 Minecraft 基岩版启动器。' },
+  { code: 'zh-HK', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', folder: 'zh-HK', description: 'LeviLauncher 使用者文檔：適用於 Windows（GDK / UWP）與 Android 的 Minecraft 基岩版啟動器。' },
+  { code: 'es-ES', label: 'Español', lang: 'es', prefix: 'es/', folder: 'es-ES', description: 'Documentación de usuario de LeviLauncher, el lanzador de Minecraft Bedrock Edition para Windows (GDK / UWP) y Android.' },
+  { code: 'ru-RU', label: 'Русский', lang: 'ru', prefix: 'ru/', folder: 'ru-RU', description: 'Документация для пользователей LeviLauncher — лаунчера Minecraft Bedrock Edition для Windows (GDK / UWP) и Android.' },
+  { code: 'de-DE', label: 'Deutsch', lang: 'de', prefix: 'de/', folder: 'de-DE', description: 'Benutzerdokumentation für LeviLauncher, den Launcher für Minecraft Bedrock Edition unter Windows (GDK / UWP) und Android.' },
+  { code: 'ja-JP', label: '日本語', lang: 'ja', prefix: 'ja/', folder: 'ja-JP', description: 'LeviLauncher のユーザードキュメント。Windows（GDK / UWP）と Android 向けの Minecraft 統合版ランチャーです。' },
+  { code: 'ko-KR', label: '한국어', lang: 'ko', prefix: 'ko/', folder: 'ko-KR', description: 'LeviLauncher 사용자 문서: Windows(GDK / UWP)와 Android용 Minecraft 베드락 에디션 런처.' },
+  { code: 'fr-FR', label: 'Français', lang: 'fr', prefix: 'fr/', folder: 'fr-FR', description: 'Documentation utilisateur de LeviLauncher, le lanceur de Minecraft Bedrock Edition pour Windows (GDK / UWP) et Android.' },
 ];
 
 // VitePress docFooter / editLink.text / returnToTopLabel / sidebarMenuLabel, as kit UI strings. The LeviMC bar's own

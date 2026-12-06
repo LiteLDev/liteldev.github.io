@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useTheme, type ThemePreference } from './theme';
 import { PixelIcon } from './PixelIcon';
 import { useDismissableDetails } from './menu';
-import { uiStrings, type UiStrings } from './i18n';
+import { labelled, uiStrings, type UiStrings } from './i18n';
 import type { PixelIconName } from './pixel-icons';
 
 export interface ThemeSwitcherProps {
@@ -37,7 +37,7 @@ export function ThemeSwitcher({ locale, strings, showLabel = true, className }: 
       <summary
         className="mc-icon-btn kit-menu-trigger kit-theme-trigger"
         data-kit-theme-toggle=""
-        aria-label={cur ? `${t.theme}: ${t[cur.key]}` : t.theme}
+        aria-label={cur ? labelled(t.theme, t[cur.key]) : t.theme}
         title={t.theme}
         data-kit-t-title="theme"
       >

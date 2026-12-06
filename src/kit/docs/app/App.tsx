@@ -48,7 +48,7 @@ function RoutePageBody({ route, page, t }: { route: RouteMeta; page: PageData; t
 /** Keep <head> in sync after client-side navigation (SSR writes the initial head). */
 function useHead(route: RouteMeta | undefined, locale: string) {
   useEffect(() => {
-    document.title = pageTitle(site, route, docsStrings(langOf(locale)).pageNotFound);
+    document.title = pageTitle(site, route, docsStrings(langOf(locale)).pageNotFound, locale);
     document.documentElement.lang = langOf(locale);
     if (!route || !site.hostname) return;
     document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', site.hostname + href(route.path));

@@ -7,6 +7,10 @@ export interface LocaleInfo {
   lang: string;
   /** URL prefix ('' for the default locale, e.g. 'zh/' or 'zh-Hans/'): after base, or before it with localeFirst. */
   prefix: string;
+  /** The site's title in this locale, when it differs from `SiteData.title`. */
+  title?: string;
+  /** The <title> template in this locale, when it differs from `SiteData.titleTemplate`. */
+  titleTemplate?: string;
 }
 
 export interface NavLink {

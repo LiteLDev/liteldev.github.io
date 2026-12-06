@@ -1,7 +1,7 @@
 import { useRef, type ComponentType, type MouseEvent, type ReactNode } from 'react';
 import { PixelIcon } from './PixelIcon';
 import { useDismissableDetails } from './menu';
-import { uiStrings, type UiStrings } from './i18n';
+import { labelled, uiStrings, type UiStrings } from './i18n';
 import { writePref } from './prefs';
 
 export interface LocaleOption {
@@ -64,7 +64,7 @@ export function LocaleSwitcher({ options, current, onSelect, persist = true, lin
   };
   return (
     <details ref={ref} className={className ? `kit-menu kit-locale ${className}` : 'kit-menu kit-locale'}>
-      <summary className="mc-icon-btn kit-menu-trigger" data-kit-locale-switcher="" aria-label={`${t.language}: ${cur.label}`} title={t.language} data-kit-t-title="language">
+      <summary className="mc-icon-btn kit-menu-trigger" data-kit-locale-switcher="" aria-label={labelled(t.language, cur.label)} title={t.language} data-kit-t-title="language">
         <PixelIcon name="globe" />
         {showLabel ? (
           <span className="kit-menu-trigger-label" lang={cur.lang}>

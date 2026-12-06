@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import { PixelIcon, BrandIcon } from './PixelIcon';
-import { uiStrings, type UiStrings } from './i18n';
+import { labelled, uiStrings, type UiStrings } from './i18n';
 import { LINKS, SOCIAL, COPYRIGHT_HOLDER, localizeNetworkUrl, sameSitePath } from './projects';
 import { BrandMark } from './GlobalBar';
 import type { LinkLikeProps } from './LocaleSwitcher';
@@ -77,7 +77,7 @@ export function SiteFooter({ locale, strings, year = BUILD_YEAR, siteOrigin, lin
           <ul className="kit-footer-social" aria-label={t.footerConnect} data-kit-t-aria="footerConnect">
             {social.map((s) => (
               <li key={s.id}>
-                <a href={s.url} className="kit-footer-social-link" aria-label={s.id === 'email' ? `${t.email}: ${s.label}` : s.label} title={s.label}>
+                <a href={s.url} className="kit-footer-social-link" aria-label={s.id === 'email' ? labelled(t.email, s.label) : s.label} title={s.label}>
                   <BrandIcon name={s.id} size={18} />
                 </a>
               </li>

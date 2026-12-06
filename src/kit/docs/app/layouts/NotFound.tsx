@@ -10,7 +10,7 @@ export function NotFound({ locale, t, onSearch }: { locale: string; t: UiStrings
         <div className="kit-notfound-compass kit-slot" aria-hidden="true">
           <PixelIcon name="compass" size={64} className="kit-notfound-spin" />
         </div>
-        <p className="kit-notfound-code kit-pixel-label">Error 404</p>
+        <p className="kit-notfound-code kit-pixel-label">{t.notFoundCode}</p>
         <h1 className="kit-notfound-title">{t.notFoundTitle}</h1>
         <p className="kit-notfound-text">{t.notFoundText}</p>
         <div className="kit-notfound-actions">

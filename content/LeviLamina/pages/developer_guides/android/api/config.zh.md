@@ -1,4 +1,4 @@
-# Config API
+# 配置 API
 
 ## 作用
 
