@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Runs LeviMC Mods (src/mods/, levimc.org/mods/). The app writes dist/, dist-api/, dist-locales/ and .kit/ into its
+// Runs the Marketplace (src/mods/, levimc.org/mods/). The app writes dist/, dist-api/, dist-locales/ and .kit/ into its
 // working directory, so every command runs in .build/mods/ with Vite's root at src/mods/:
 //
 //   node scripts/mods/run.mjs dev [vite options]   the dev server (pages rendered on the server, like the build)

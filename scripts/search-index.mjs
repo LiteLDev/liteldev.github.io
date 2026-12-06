@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The site-wide search of levimc.org (2026-11-23): one index per language over every LeviMC site this repository
-// publishes — levimc.org itself (home, about, community, support, the blog), LeviMC Mods, the tutorials, the FAQ and
+// publishes — levimc.org itself (home, about, community, support, the blog), the Marketplace, the tutorials, the FAQ and
 // each project's docs — so the search of any page finds the pages of all of them. Before, each docs site searched
 // only itself and levimc.org's own pages and Mods had no search at all.
 //
@@ -144,7 +144,7 @@ export function htmlSections(html) {
   // "<page> - <section …> - LeviMC" (the home page: "LeviMC - <tagline>"); without the site name, the parts between
   // the page and the site are the breadcrumbs
   const titleParts = (titleEl ? clean(toString(titleEl)) : '').split(/\s+[-–|·]\s+/)
-    // not the site's name, nor a word of it ("Mods", "LeviMC" of "LeviMC Mods")
+    // not the site's name, nor a word of it ("LeviMC" of a site named "LeviMC …")
     .filter((x) => x && x !== site && !site.split(/\s+/).includes(x));
   const translated = !!head && !!find(head, (e) => e.tagName === 'link' && e.properties?.hrefLang != null && String(e.properties.hrefLang) !== 'x-default');
   const main = find(tree, (e) => e.tagName === 'main') ?? find(tree, (e) => e.tagName === 'body');

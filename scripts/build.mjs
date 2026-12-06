@@ -2,7 +2,7 @@
 // Builds levimc.org into dist/: one static site, made of
 //
 //   main    levimc.org itself (src/main/: home, about, community, support, the blog) and its 404 page
-//   mods    LeviMC Mods (src/mods/) → /mods/, /<lang>/mods/, /api/v4/mods/; and /api/v4/mc/versions/ (src/versions/)
+//   mods    the Marketplace (src/mods/) → /mods/, /<lang>/mods/, /api/v4/mods/; and /api/v4/mc/versions/ (src/versions/)
 //   docs    the docs sites (content/<Site>/, scripts/docs-sites.mjs): tutorials, FAQ and every project's docs
 //   search  the site-wide search index over all of the above (scripts/search-index.mjs)
 //

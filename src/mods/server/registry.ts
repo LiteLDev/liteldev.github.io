@@ -36,7 +36,7 @@ import {
   type RegistryManifest,
   type SideResolver,
 } from "../lib/manifest.ts";
-import { fetchWithRetry } from "../lib/mods.ts";
+import { fetchWithRetry, latestOf as latestVersion } from "../lib/mods.ts";
 import { parseRepoList } from "../lib/repo-list.ts";
 import type { LipDoc, ModIndex, RawModEntry, Side } from "../types";
 import { mapLimit } from "./map-limit.ts";
@@ -376,12 +376,13 @@ const variantOrder = (a: string, b: string) => (a === "" ? -1 : b === "" ? 1 : a
 /**
  * The sides each `tooth.json`-sourced version runs on, narrowed by what its
  * entries depend on (lib/manifest.ts narrowSides), through every package's
- * latest version. A `lip.toml` says its sides; it is taken as it is.
+ * latest version (`lib/mods.ts` latestOf: a pre-release only when it has
+ * nothing else). A `lip.toml` says its sides; it is taken as it is.
  */
 export function narrowRegistrySides(docs: Map<string, Map<string, LipDoc>>, kinds: (id: string, version: string) => "lip" | "tooth" | undefined) {
   const latest = new Map<string, LipDoc>();
   for (const [id, versions] of docs) {
-    const doc = [...versions.values()].sort(byVersion).at(-1);
+    const doc = latestVersion([...versions.values()].sort(byVersion), (d) => d.version);
     if (doc) latest.set(id.toLowerCase(), doc);
   }
   const narrowed = new Map<string, LipDoc>();
@@ -463,7 +464,8 @@ export function assemble(filed: ReturnType<typeof fileManifests>): Registry {
     }
     if (!Object.keys(variants).length) continue;
     const ordered = Object.keys(variants).sort(variantOrder);
-    const latest = versions.at(-1)!;
+    // what the listing describes: the version installed by default
+    const latest = latestVersion(versions, (d) => d.version)!;
     const defaultVariant = defaultVariantOf(latest, versionFormat(origins.get(id)?.get(latest.version)?.file).format === 4);
     index.packages[id] = {
       info: { ...latest.info },

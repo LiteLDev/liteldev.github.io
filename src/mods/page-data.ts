@@ -72,10 +72,10 @@ export const SITE_NAME = "Marketplace";
 export const SITE_TAGLINE = "Resources for Minecraft Bedrock";
 /**
  * Tab titles follow the LeviMC convention (kit 2.19): "<Page> - LeviMC" on levimc.org, with the section in between
- * inside it — the listing is "Mods - LeviMC", a mod "<name> - Mods - LeviMC" — and every 404 "Page not found - LeviMC".
+ * inside it — the listing is "Marketplace - LeviMC", a mod "<name> - Marketplace - LeviMC" — and every 404 "Page not found - LeviMC".
  */
 export const titled = (...parts: string[]) => [...parts, "LeviMC"].join(" - ");
-/** LeviMC Mods is part of levimc.org (at `BASE`); it was pkg.levimc.org. */
+/** The Marketplace is part of levimc.org (at `BASE`); it was pkg.levimc.org. */
 export const SITE_ORIGIN = "https://levimc.org";
 
 /** The home page's description, with the live counts. */
@@ -124,7 +124,7 @@ export interface PageMeta {
 export function pageMeta(data: PageData, pathname: string = BASE): PageMeta {
   const { locale } = splitLocale(pathname);
   const t = STRINGS[locale];
-  // "Mods" as the LeviMC bar says it in this language
+  // the Marketplace's name as the LeviMC bar says it in this language ("Marketplace", "资源市场")
   const mods = uiStrings(localeInfo(locale).lang).mods;
   const absolute = (path: string) => {
     const alternates = localeAlternates(path);

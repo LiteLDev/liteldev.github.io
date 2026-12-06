@@ -14,7 +14,7 @@
 // variants as published, as launchers expect.
 import { comparePlatforms } from "./manifest.ts";
 import { compareVersions } from "./game-versions.ts";
-import type { ModSelection } from "./mods.ts";
+import { latestVersionOf, type ModSelection } from "./mods.ts";
 import type { EntryJson, RawModEntry, Side, VersionTarget } from "../types.ts";
 
 /** The variant a legacy client variant stands for (`client` → `""`, `client_lua` → `lua`); `null` for any other name. */
@@ -56,7 +56,7 @@ export function foldMod(mod: RawModEntry, fold: VariantFold): RawModEntry {
   const variants = Object.fromEntries([...byName].map(([name, set]) => [name, { versions: [...set].sort(compareVersions) }]));
   let defaultVariant = mod.defaultVariant;
   if (defaultVariant !== undefined) {
-    const latest = mod.variants[defaultVariant]?.versions.at(-1);
+    const latest = latestVersionOf(mod, defaultVariant);
     if (latest !== undefined) defaultVariant = fold(defaultVariant, latest);
   }
   return { ...mod, variants, ...(defaultVariant !== undefined ? { defaultVariant } : {}) };

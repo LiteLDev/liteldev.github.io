@@ -260,22 +260,27 @@ const time = (iso: string | undefined) => {
 };
 
 /**
- * The order of the listing. Relevance is the search score or, without a
- * search, the default-order score (`entry.rank`: stars and dependents
- * against what a mod like it would get, and how likely it runs on the newest
- * game version; see `lib/ranking.ts`), which also breaks search ties.
+ * The order of the listing, as every Marketplace client sorts (ties last by
+ * the lower-case id):
+ *
+ * - relevance: the search score or, without a search, the default-order score
+ *   (`entry.rank`: stars and dependents against what a mod like it would get,
+ *   and how likely it runs on the newest game version; see `lib/ranking.ts`),
+ *   which also breaks search ties; then as popularity;
+ * - popularity: the popularity rank (`lib/popularity.ts` k, lower first; the percentile k / N orders alike), then the latest update;
+ * - updated: the latest update, then the popularity rank;
+ * - newest: `created` (the first release), then the popularity rank.
  */
 export function compareEntries(sort: SortKey, scores: Map<string, number> | null) {
-  // popularity (release downloads and stars, see `lib/popularity.ts`), then stars, then the latest update
-  const byPopularity = (a: CatalogEntry, b: CatalogEntry) => b.popularity - a.popularity || b.stars - a.stars || time(b.updated) - time(a.updated);
+  const byPopularity = (a: CatalogEntry, b: CatalogEntry) => a.popularityRank - b.popularityRank || time(b.updated) - time(a.updated);
   const byName = (a: CatalogEntry, b: CatalogEntry) =>
     a.id.toLowerCase() < b.id.toLowerCase() ? -1 : a.id.toLowerCase() > b.id.toLowerCase() ? 1 : 0;
   return (a: CatalogEntry, b: CatalogEntry): number => {
     let d: number;
     if (sort === "relevance") d = (scores ? (scores.get(b.id) ?? 0) - (scores.get(a.id) ?? 0) : 0) || b.rank - a.rank || byPopularity(a, b);
     else if (sort === "popularity") d = byPopularity(a, b);
-    else if (sort === "updated") d = time(b.updated) - time(a.updated) || b.popularity - a.popularity;
-    else d = time(b.created) - time(a.created) || b.popularity - a.popularity;
+    else if (sort === "updated") d = time(b.updated) - time(a.updated) || a.popularityRank - b.popularityRank;
+    else d = time(b.created) - time(a.created) || a.popularityRank - b.popularityRank;
     return d || byName(a, b);
   };
 }

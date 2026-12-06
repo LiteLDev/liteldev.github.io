@@ -65,7 +65,7 @@ jobs:
           fi
           subject=""
           if [ -n "$ADDED" ]; then subject="versions: add $(echo "$ADDED" | awk '{print $2}' | sort -u | paste -sd, -)"; fi
-          if [ -n "$REMOVED" ]; then subject="${subject:+$subject; }LeviMC Mods: remove ${REMOVED//,/, } (gone from GitHub)"; fi
+          if [ -n "$REMOVED" ]; then subject="${subject:+$subject; }Marketplace: remove ${REMOVED//,/, } (gone from GitHub)"; fi
           message=(-m "$subject")
           if [ -n "$ADDED" ]; then message+=(-m "$ADDED"); fi
           git config user.name "github-actions[bot]"

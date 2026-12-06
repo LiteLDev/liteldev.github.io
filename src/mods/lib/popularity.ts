@@ -1,44 +1,61 @@
-// The "Popularity" sort: how widely a mod is used, from the two counts GitHub
-// gives — how many times its release files were downloaded (lip and the
-// launchers install from them, so these are installs, players' and servers'
-// alike) and its stars (mostly developers'). Neither alone is enough: a
-// library everything needs is downloaded tens of thousands of times with a
-// dozen stars, and a mod installed some other way has no release files to
-// count. Fitted at build time over the whole catalogue (`popularityScores`),
-// like the default order (`lib/ranking.ts`); nothing here is hand-tuned.
+// The "Popularity" sort and the heat value rows show: how widely a mod is used,
+// from the two counts GitHub gives — how many times its release files were
+// downloaded (lip and the launchers install from them, so these are installs,
+// players' and servers' alike) and its stars (mostly developers'). Neither
+// alone is enough: a library everything needs is downloaded tens of thousands
+// of times with a dozen stars, and a mod installed some other way has no
+// release files to count.
 //
-// Both counts are heavy-tailed, so each is taken as ln(1 + n) and standardised
-// over the catalogue (one row per repository); the score is the mean of the
-// two z-scores, so each count weighs the same. A mod without release files
-// (or without GitHub data on them) has unknown downloads, not none: it gets
-// its stars' z-score for both.
+// The rule is lip's, shared by every Marketplace client (the site, lip,
+// LeviLauncher, LeviLauncher-Android) so they agree to the integer; the
+// fixture `testdata/heat.json` pins it. Over the whole listing (`index.json`,
+// not a search's or a filter's result), with N mods:
+//
+//   aboveS = how many mods have more stars, aboveD = more downloads (missing = 0)
+//   k = max(aboveS, aboveD)          a mod is as popular as its weaker count
+//   percentile p = k / N             lower is more popular (the sort's key)
+//   heat = round(sqrt((S[k] + 1) * (D[k] + 1))) - 1
+//
+// where S and D are every mod's stars and downloads sorted from most to least:
+// the geometric mean of the counts at the mod's rank, so it grows with the
+// rank and never exceeds the mod's own counts' mean.
 
-/** One mod as the score sees it. */
+/** One mod as the rule sees it. */
 export interface PopularityRow {
-  /** Mods with the same key are one repository listed under several tooths: they count once in the fit. */
-  key: string;
   stars: number;
-  /** Release downloads; undefined when unknown. */
+  /** Release downloads; undefined when unknown (counted as 0). */
   downloads?: number;
 }
 
-/** Standardises ln(1 + x) with the mean and standard deviation of `fit` (0 when they do not vary). */
-function standardiser(fit: readonly number[]): (x: number) => number {
-  const logs = fit.map((x) => Math.log1p(x));
-  const mean = logs.reduce((s, v) => s + v, 0) / (logs.length || 1);
-  const sd = Math.sqrt(logs.reduce((s, v) => s + (v - mean) ** 2, 0) / (logs.length || 1));
-  return (x) => (sd > 0 ? (Math.log1p(x) - mean) / sd : 0);
+export interface Popularity {
+  /** How many mods have more stars or more downloads, whichever is more. */
+  k: number;
+  /** `k / N`: lower is more popular. */
+  percentile: number;
+  /** The value rows show. */
+  heat: number;
 }
 
-/** The popularity of every row (higher first), rounded to keep the embedded catalogue small. */
-export function popularityScores(rows: readonly PopularityRow[]): number[] {
-  const seen = new Set<string>();
-  const fitRows = rows.filter((row) => !seen.has(row.key) && seen.add(row.key));
-  const zStars = standardiser(fitRows.map((row) => row.stars));
-  const zDownloads = standardiser(fitRows.flatMap((row) => (row.downloads === undefined ? [] : [row.downloads])));
+/** How many of `sortedDesc` are greater than `x`. */
+function countAbove(sortedDesc: readonly number[], x: number): number {
+  let lo = 0;
+  let hi = sortedDesc.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sortedDesc[mid]! > x) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/** The popularity of every row, over the rows given (the whole listing). */
+export function popularity(rows: readonly PopularityRow[]): Popularity[] {
+  const n = rows.length;
+  const stars = rows.map((row) => row.stars).sort((a, b) => b - a);
+  const downloads = rows.map((row) => row.downloads ?? 0).sort((a, b) => b - a);
   return rows.map((row) => {
-    const s = zStars(row.stars);
-    const d = row.downloads === undefined ? s : zDownloads(row.downloads);
-    return Math.round(((s + d) / 2) * 1000) / 1000;
+    const k = Math.max(countAbove(stars, row.stars), countAbove(downloads, row.downloads ?? 0));
+    const heat = Math.round(Math.sqrt((stars[k]! + 1) * (downloads[k]! + 1))) - 1;
+    return { k, percentile: k / n, heat };
   });
 }

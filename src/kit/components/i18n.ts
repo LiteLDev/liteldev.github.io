@@ -14,7 +14,7 @@ export interface UiStrings {
   tutorials: string;
   /** The bar tab of levimc.org/faq/ (kit 2.25): questions and answers for every project. */
   faq: string;
-  /** Top-bar / footer label of LeviMC Mods, levimc.org/mods/ ("Mods"). */
+  /** Top-bar / footer label of the Marketplace, levimc.org/mods/ ("Marketplace"). */
   mods: string;
   community: string;
   blog: string;
@@ -63,7 +63,7 @@ export interface UiStrings {
   copyCode: string;
   copied: string;
   external: string;
-  /** Display name of levimc.org/mods/ ("LeviMC Mods"). */
+  /** Display name of levimc.org/mods/ ("Marketplace"). */
   modsName: string;
   /** One-line description of levimc.org/mods/. */
   modsBlurb: string;

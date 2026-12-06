@@ -1,5 +1,5 @@
 /*
- * LeviMC Mods (levimc.org/mods/) — Tailwind v4 + the levimc-kit theme ("Impression, Craft"), plus the
+ * The Marketplace (levimc.org/mods/) — Tailwind v4 + the levimc-kit theme ("Impression, Craft"), plus the
  * site-specific pieces below. Colours, fonts and pixel geometry all come from the kit's tokens; nothing
  * here introduces a colour of its own.
  */
@@ -764,7 +764,7 @@
     gap: 0.375rem;
   }
   .mods-stat-downloads,
-  .mods-stat-stars {
+  .mods-stat-heat {
     font-weight: 650;
     color: var(--color-ink);
   }
@@ -843,9 +843,6 @@
       gap: 0.75rem;
       align-self: center;
     }
-    .mods-stat-required {
-      display: none;
-    }
     .mods-row-desc {
       margin-top: 0.125rem;
     }
@@ -911,9 +908,6 @@
     padding-top: 0.625rem;
     border-top: 1px solid var(--color-line);
     font-size: 0.875rem;
-  }
-  html[data-view="grid"] .mods-stat-required {
-    display: none;
   }
 
   /* While a query in the URL is being applied (see vite.config.ts), placeholders stand in for the rows. */

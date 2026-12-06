@@ -215,9 +215,27 @@ export function getAllVersions(mod: RawModEntry): string[] {
   return Array.from(new Set(Object.values(mod.variants).flatMap((v) => v.versions)));
 }
 
-/** A semver pre-release (`1.0.0-rc.1`, `0.3.0-mc26.51`). */
+/**
+ * A pre-release (`1.0.0-rc.1`, `0.3.0-mc26.51`): the version has a `-`, as
+ * semver writes one. Every Marketplace client uses this rule (GitHub's
+ * pre-release flag is not asked).
+ */
 export function isPrerelease(version: string): boolean {
-  return /^\d+\.\d+\.\d+-/.test(version);
+  return version.includes("-");
+}
+
+/**
+ * The latest of versions listed oldest first: the newest release, else (only
+ * pre-releases) the newest version. What every Marketplace client installs by
+ * default and marks "Latest", and what the listing describes.
+ */
+export function latestOf<T>(oldestFirst: readonly T[], versionOf: (item: T) => string): T | undefined {
+  return oldestFirst.findLast((item) => !isPrerelease(versionOf(item))) ?? oldestFirst.at(-1);
+}
+
+/** A variant's latest version ({@link latestOf}), the one installed by default and marked "Latest". */
+export function latestVersionOf(mod: RawModEntry, variant: string): string | undefined {
+  return latestOf(getVersionsForVariant(mod, variant), (v) => v);
 }
 
 export interface ModSelection {
@@ -227,16 +245,17 @@ export interface ModSelection {
 
 /**
  * What a mod page shows when the URL asks for nothing in particular: the
- * server's variant of the latest version (`defaultVariant`, see
- * `lib/manifest.ts` preferredVariant), else the first variant with a version.
+ * server's variant (`defaultVariant`, see `lib/manifest.ts` preferredVariant),
+ * else the first variant with a version, at its latest version
+ * ({@link latestVersionOf}: a pre-release only when it has nothing else).
  */
 export function getDefaultSelection(
   mod: RawModEntry,
 ): ModSelection | null {
-  const preferred = mod.defaultVariant !== undefined ? getVersionsForVariant(mod, mod.defaultVariant).at(-1) : undefined;
+  const preferred = mod.defaultVariant !== undefined ? latestVersionOf(mod, mod.defaultVariant) : undefined;
   if (preferred) return { variant: mod.defaultVariant!, version: preferred };
   for (const variant of getSortedVariants(mod)) {
-    const version = getVersionsForVariant(mod, variant).at(-1);
+    const version = latestVersionOf(mod, variant);
     if (version) return { variant, version };
   }
   return null;
@@ -244,7 +263,7 @@ export function getDefaultSelection(
 
 /**
  * Honors the requested variant and version where the mod has them, and
- * falls back to the default variant and its latest version otherwise.
+ * falls back to the default variant and the variant's latest version otherwise.
  */
 export function resolveSelection(
   mod: RawModEntry,
@@ -263,7 +282,7 @@ export function resolveSelection(
   const version =
     requestedVersion !== null && versions.includes(requestedVersion)
       ? requestedVersion
-      : versions.at(-1)!;
+      : latestVersionOf(mod, variant)!;
   return { variant, version };
 }
 

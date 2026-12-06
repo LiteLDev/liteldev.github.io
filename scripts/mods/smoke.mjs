@@ -163,16 +163,18 @@ const { page: home, errors: homeErrors } = await open("");
 const catalog = await entries(home);
 const total = catalog.length;
 // the most popular mod: search and sort checks look for it
-const TOP = [...catalog].sort((a, b) => b.popularity - a.popularity || b.stars - a.stars)[0];
+const TOP = [...catalog].sort(
+  (a, b) => a.popularityRank - b.popularityRank || Date.parse(b.updated) - Date.parse(a.updated) || (a.id.toLowerCase() < b.id.toLowerCase() ? -1 : 1),
+)[0];
 
 await check("home renders and hydrates without errors; title and status", async () => {
   assert((await home.title()) === HOME_TITLE, `title "${await home.title()}"`);
   assert(total > 0, "no catalogue");
   assert((await rows(home).count()) === Math.min(20, total), `${await rows(home).count()} rows on page 1`);
   const status = await statusText(home);
-  assert(status.startsWith(`Showing 1–${Math.min(20, total)} of ${total} projects`), `status "${status}"`);
+  assert(status.startsWith(`Showing 1–${Math.min(20, total)} of ${total} resources`), `status "${status}"`);
   assert(!homeErrors.length, homeErrors.join(" | "));
-  return `${total} projects; ${status}`;
+  return `${total} resources; ${status}`;
 });
 
 await check("default order: by rank, at most three mods of one author on page 1", async () => {
@@ -217,7 +219,7 @@ await check("search as you type: no Enter, URL replaced, no page load", async ()
   assert((await home.evaluate(() => history.length)) === length, "a history entry was added");
   assert(await sameDocument(home), "page reloaded");
   const status = await statusText(home);
-  assert(/^\d+ results? of \d+ projects/.test(status), `status "${status}"`);
+  assert(/^\d+ results? of \d+ resources/.test(status), `status "${status}"`);
   return `${took}ms; ${status}`;
 });
 
@@ -316,7 +318,7 @@ await check("author: ?author= keeps one owner's mods (any case)", async () => {
   const ids = await rowIds(home);
   const expected = catalog.filter((e) => e.owner.toLowerCase() === owner.toLowerCase()).map((e) => e.id);
   assert(ids.length === Math.min(20, expected.length) && ids.every((id) => expected.includes(id)), `${ids.length} rows, ${expected.length} expected`);
-  assert((await home.locator(".mods-active .mods-chip-active", { hasText: `by ${owner.toLowerCase()}` }).count()) === 1, "no chip");
+  assert((await home.locator(".mods-active .mods-chip-active", { hasText: `By ${owner.toLowerCase()}` }).count()) === 1, "no chip");
   return `${owner}: ${expected.length}`;
 });
 
@@ -348,8 +350,11 @@ await check("sort by popularity (hotbar, arrow keys) orders the rows", async () 
   await settled(home);
   assert((await home.locator('.mods-sort [aria-checked="true"]').innerText()) === "Popularity", "Popularity not checked");
   const order = await rowIds(home);
-  const scores = order.map((id) => catalog.find((e) => e.id === id).popularity);
-  assert(scores.every((n, i) => i === 0 || scores[i - 1] >= n), `not descending: ${scores.slice(0, 6)}`);
+  // the popularity rank (k) rises down the list (lib/popularity.ts), so the heat shown never does
+  const ranks = order.map((id) => catalog.find((e) => e.id === id).popularityRank);
+  assert(ranks.every((n, i) => i === 0 || ranks[i - 1] <= n), `not ascending: ${ranks.slice(0, 6)}`);
+  const heat = order.map((id) => catalog.find((e) => e.id === id).heat);
+  assert(heat.every((n, i) => i === 0 || heat[i - 1] >= n), `heat not descending: ${heat.slice(0, 6)}`);
   return `top: ${order.slice(0, 3).join(", ")}`;
 });
 
@@ -391,7 +396,7 @@ await check("empty state: one message, no pagers, Clear search works", async () 
   await settled(page);
   assert((await page.locator(".mods-empty").count()) === 1, "not one empty state");
   assert((await page.locator(".mods-pager").count()) === 0, "a pager is shown");
-  assert((await statusText(page)).startsWith(`0 results of ${total} projects`), await statusText(page));
+  assert((await statusText(page)).startsWith(`0 results of ${total} resources`), await statusText(page));
   await page.locator(".mods-empty button", { hasText: "Clear search" }).click();
   await page.waitForURL((u) => new URL(u).search === "");
   await settled(page);

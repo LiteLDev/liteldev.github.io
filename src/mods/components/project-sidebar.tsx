@@ -56,7 +56,6 @@ export function ProjectSidebar({ modId, entry, repository, selection, targets, l
   // the selection's sides and platforms (the mod's latest, when the build did not read that version)
   const target: VersionTarget = targets[selection.variant]?.[selection.version] ?? { side: entry.side, platform: entry.platform };
   const release = releases[selection.version];
-  const firstRelease = Object.values(releases).reduce<string | undefined>((min, r) => (!min || r.date < min ? r.date : min), undefined);
   const license = licenseOf(entry);
   const family = LICENSE_FAMILY_BY_ID.get(licenseFamily(license))!;
   const featured = featuredTagsOf(entry.tags);
@@ -116,11 +115,12 @@ export function ProjectSidebar({ modId, entry, repository, selection, targets, l
               </dd>
             </div>
           ) : null}
-          {firstRelease ? (
+          {/* the first release, else the repository's creation: the date the "Newest" sort orders by */}
+          {entry.created ? (
             <div className="mods-meta-row">
               <dt>{t.published}</dt>
               <dd>
-                <LocalDate value={firstRelease} />
+                <LocalDate value={entry.created} />
               </dd>
             </div>
           ) : null}

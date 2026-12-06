@@ -11,6 +11,7 @@ import {
   getRepoBaseUrls,
   getSortedVariants,
   getVersionsForVariant,
+  latestVersionOf,
   ownerUrl,
   variantDeps,
   type ModSelection,
@@ -24,9 +25,9 @@ import { useRenames } from "../repository-renames";
 import type { EntryJson, LipInfo } from "../types";
 import { DependenciesList } from "./dependencies-list";
 import { HotbarRadio } from "./hotbar-radio";
-import { InstallActions, latestVersionOf } from "./install-actions";
+import { InstallActions } from "./install-actions";
 import { LazyMarkdown } from "./lazy-markdown";
-import { RelativeDate } from "./local-date";
+import { LocalDate } from "./local-date";
 import { ProjectIcon } from "./project-icon";
 import { RouterLink } from "./router-link";
 import { Sprite } from "./sprite";
@@ -132,7 +133,7 @@ export function ModDetail({ data, selection, tab: requestedTab, info: manifestIn
             ) : null}
           </div>
           <p className="mods-project-by">
-            {t.by}{" "}
+            {t.by}
             <a href={ownerUrl(entry.owner)} target="_blank" rel="noopener noreferrer">
               {entry.owner}
             </a>
@@ -151,25 +152,16 @@ export function ModDetail({ data, selection, tab: requestedTab, info: manifestIn
                 {t.downloadsCount(formatNumber(entry.downloads!, locale))}
               </li>
             ) : null}
-            {entry.stars > 0 ? (
+            {entry.heat > 0 ? (
               <li>
-                <Sprite name="diamond" />
-                {t.starsCount(formatNumber(entry.stars, locale))}
+                <Sprite name="torch" />
+                {t.heatValue(formatNumber(entry.heat, locale))}
               </li>
             ) : null}
             <li>
               <Sprite name="clock" />
-              <span>
-                {t.updatedRelative("")}
-                <RelativeDate value={entry.updated} />
-              </span>
+              <LocalDate value={entry.updated} format={t.updatedExact} />
             </li>
-            {(entry.requiredBy ?? 0) > 0 ? (
-              <li>
-                <Sprite name="bookQuill" />
-                {t.requiredBy(entry.requiredBy ?? 0)}
-              </li>
-            ) : null}
             {featuredTagsOf(entry.tags).map((tag) => (
               <li key={tag.id} className="mods-project-cat">
                 <RouterLink href={serializeQuery({ ...DEFAULT_STATE, tags: { inc: [tag.id], exc: [] } })} className="mods-chip mods-chip-link">

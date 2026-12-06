@@ -12,9 +12,9 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, headingLevel = 3 }: ProjectCardProps) {
   const Name = headingLevel === 2 ? 'h2' : 'h3';
   const kind = project.tags[0];
-  // LeviMC Mods pages stay in this tab; docs and repositories open beside it, as before
+  // Marketplace pages stay in this tab; docs and repositories open beside it, as before
   const external = !project.link.startsWith(LINKS.home);
-  // a LeviMC Mods page in the page's language (/zh-Hans/mods/…)
+  // a Marketplace page in the page's language (/zh-Hans/mods/…)
   const { href } = useI18n();
 
   return (

@@ -5,7 +5,7 @@ import { HeaderSearch } from "./search";
 
 /**
  * The site's own row on the mod and 404 pages, under the LeviMC bar:
- * the LeviMC Mods brand and a search field. A light row on the page's canvas,
+ * the Marketplace brand and a search field. A light row on the page's canvas,
  * not a second bar: it has no controls of its own (theme, language and GitHub
  * live in the LeviMC bar) and scrolls away with the page.
  */

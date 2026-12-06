@@ -101,15 +101,20 @@ export interface CatalogEntry {
   stars: number;
   /** How many times its GitHub releases' files were downloaded; absent when unknown (no release has a file, or no GitHub data). */
   downloads?: number;
-  /** The "Popularity" sort's score (see `lib/popularity.ts`): higher first. */
-  popularity: number;
+  /**
+   * The "Popularity" sort's key: how many listed mods are more popular (`lib/popularity.ts` k; the
+   * percentile k / N orders alike, and an integer keeps the embedded catalogue small). Lower first; 0 for an unlisted mod.
+   */
+  popularityRank: number;
+  /** The popularity rows show (see `lib/popularity.ts`); 0 for an unlisted mod. */
+  heat: number;
   /** The default-order score (see `lib/ranking.ts`): higher first. */
   rank: number;
   /** SPDX id; absent when GitHub reports none or was not asked. */
   license?: string;
   /** Latest release date, or the index's `updated_at`. */
   updated: string;
-  /** Repository creation date (needs GitHub data). */
+  /** The first GitHub release's date, else the repository's creation (needs GitHub data): the "Newest" sort's key. */
   created?: string;
 }
 
@@ -132,7 +137,7 @@ export interface CatalogStats {
 
 /** What the listing can sort and filter on, given the data the build had. */
 export interface CatalogFeatures {
-  /** Repository creation dates are known ("Newest"). */
+  /** First-release and creation dates are known for every mod ("Newest"). */
   created: boolean;
   /** Licenses are known (the License filter). */
   license: boolean;
@@ -149,7 +154,6 @@ export interface ReleaseInfo {
   /** The release's tag (`v1.2.0`). */
   tag: string;
   date: string;
-  prerelease: boolean;
 }
 
 /** A mod another one refers to (dependencies, dependents). */
@@ -215,6 +219,7 @@ export interface CatalogEntryJson {
   downloads?: number;
   license?: string;
   updated: string;
+  /** The first GitHub release, else the repository's creation (needs GitHub data): the "Newest" sort's key. */
   created?: string;
   url: string;
   json: string;
@@ -250,6 +255,7 @@ export interface DeepLinksJson {
 /** A version of a mod, newest first in {@link ModJson.versions}. */
 export interface VersionJson {
   version: string;
+  /** A semver pre-release: the version has a `-` (`lib/mods.ts` isPrerelease). */
   prerelease: boolean;
   /** When its GitHub release was published (needs GitHub data). */
   released?: string;
@@ -292,7 +298,7 @@ export interface ModJson {
   updated: string;
   /** The first GitHub release (needs GitHub data). */
   published?: string;
-  /** Repository creation date (needs GitHub data). */
+  /** The first GitHub release, else the repository's creation (needs GitHub data). */
   created?: string;
   license?: string;
   side: Side[];
