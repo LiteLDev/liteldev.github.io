@@ -6,6 +6,8 @@ const en = {
   meta: {
     blog: "Blog",
     notFound: "Page not found",
+    /** The home page's <title>. */
+    homeTitle: "LeviMC - Open-Source Tools for Minecraft Bedrock",
     pickProject: "Or open a project's docs:",
   },
 
@@ -190,6 +192,18 @@ const en = {
 
 
   // Project descriptions
+  projectTags: {
+    LeviLamina: "Mod Loader",
+    LegacyScriptEngine: "Script Engine",
+    LeviStone: "Plugin Runtime",
+    lip: "Server Manager",
+    LeviLauncher: "Windows · Android",
+    BeDD: "Testing",
+    LeviOptimize: "Performance",
+    LeviAntiCheat: "Security",
+    MoreDimensions: "Library",
+    bedboo: "Bot Library",
+  } as Record<string, string>,
   projects_desc: {
     levilamina:
       "A lightweight, modular, and versatile mod loader for Minecraft Bedrock Edition.",

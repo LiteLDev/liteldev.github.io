@@ -8,23 +8,9 @@ export interface Project {
   /** The project's logo (the kit's registry), shown at the top of its card. */
   logo: string;
   tags: string[];
-  /** Home page: the LeviMC Mods page of an official mod, else the docs, else the repository. */
+  /** Home page: the Marketplace page of an official mod, else the docs, else the repository. */
   link: string;
 }
-
-/** Card tag of each project (the kit's project registry holds names, links and icons). */
-const TAGS: Record<string, string> = {
-  LeviLamina: 'Mod Loader',
-  LegacyScriptEngine: 'Script Engine',
-  LeviStone: 'Plugin Runtime',
-  lip: 'Server Manager',
-  LeviLauncher: 'Windows · Android',
-  BeDD: 'Testing',
-  LeviOptimize: 'Performance',
-  LeviAntiCheat: 'Security',
-  MoreDimensions: 'Library',
-  bedboo: 'Bot Library',
-};
 
 /**
  * Every LeviMC project (the kit's registry, in the order of the bar's Projects menu) with this site's
@@ -38,7 +24,7 @@ export function useProjects(): Project[] {
     name: p.name,
     description: t.projects_desc[p.id.toLowerCase() as keyof typeof t.projects_desc],
     logo: p.logo,
-    tags: [TAGS[p.id] ?? ''],
+    tags: [t.projectTags[p.id] ?? ''],
     link: projectHome(p),
   }));
 }

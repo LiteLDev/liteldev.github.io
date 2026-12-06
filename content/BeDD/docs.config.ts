@@ -136,8 +136,8 @@ export default defineDocsConfig({
     localeFirst: true,
     locales: [
       { code: 'root', label: 'English', lang: 'en', prefix: '' },
-      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh' },
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh' },
+      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh', description: '让 LeviLamina 客户端模组的端到端测试在后台运行：脚本操控 Minecraft 基岩版，鼠标、键盘和窗口照常归你使用。' },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh', description: '讓 LeviLamina 用戶端模組的端對端測試在背景執行：由腳本操作 Minecraft 基岩版，滑鼠、鍵盤和視窗照常歸你使用。' },
     ],
   },
   urlStyle: 'html',

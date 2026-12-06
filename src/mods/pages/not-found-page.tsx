@@ -19,7 +19,7 @@ export function NotFoundPage() {
         <div className="kit-slot mods-notfound-compass" aria-hidden="true">
           <PixelIcon name="compass" size={64} className="kit-notfound-spin" />
         </div>
-        <p className="kit-pixel-label mods-notfound-code">Error 404</p>
+        <p className="kit-pixel-label mods-notfound-code">{ui.notFoundCode}</p>
         <h1 className="mods-notfound-title">{ui.notFoundTitle}</h1>
         <p className="mods-notfound-text">{t.notFoundText}</p>
         <div className="mods-notfound-actions">

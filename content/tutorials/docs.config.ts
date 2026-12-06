@@ -117,8 +117,8 @@ export default defineDocsConfig({
     localeFirst: true,
     locales: [
       { code: 'en', label: 'English', lang: 'en', prefix: '' },
-      { code: 'zh-Hans', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/' },
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh-Hans' },
+      { code: 'zh-Hans', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', title: '教程', description: 'LeviMC 分步教程：开设模组服务器、用模组游玩 Minecraft 基岩版、编写第一个模组、自动化游戏。' },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh-Hans', title: '教學', description: 'LeviMC 逐步教學：架設模組伺服器、用模組遊玩 Minecraft 基岩版、編寫第一個模組、自動化遊戲。' },
     ],
   },
   urlStyle: 'directory',

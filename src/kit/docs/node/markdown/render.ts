@@ -40,7 +40,8 @@ export interface RenderOptions {
   literalBackslashes?: boolean;
   outline: [number, number];
   styles: TokenStyles;
-  strings: { copyCode: string; copied: string; footnotes: string; backToRef: string };
+  /** `admonitions`: default admonition titles in the page's language (else the English defaults below). */
+  strings: { copyCode: string; copied: string; footnotes: string; backToRef: string; admonitions?: Partial<Record<string, string>> };
   /** Rewrite a link/src found in the page. Return null to leave it unchanged (and report it). */
   resolveLink: (href: string, kind: 'a' | 'img') => LinkResolution | null;
   /** Called for every link that could not be resolved. */
@@ -166,7 +167,7 @@ function remarkKit(opts: { onPseudo: (t: string) => void; titles: 'mkdocs' | 'vi
       const title = opts.titles === 'vitepress' ? type.toUpperCase() : type.charAt(0).toUpperCase() + type.slice(1);
       parent.children.splice(index, 1, {
         type: 'html',
-        value: `<div data-kit-container="adm" data-type="${type}" data-kind-override="${kind}" data-classes="${type}" data-title="${escAttr(title)}" data-collapse="none">`,
+        value: `<div data-kit-container="adm" data-type="${type}" data-kind-override="${kind}" data-classes="${type}" data-title="${escAttr(title)}" data-default-title="1" data-collapse="none">`,
       } as Html, ...(node.children as MdRoot['children']), { type: 'html', value: '</div>' } as Html);
       return [SKIP, index];
     });
@@ -289,7 +290,7 @@ export async function renderMarkdown(source: string, o: RenderOptions): Promise<
         const styleKind = String(node.properties.dataKindOverride ?? KIND[type] ?? 'note');
         let title = String(node.properties.dataTitle ?? '');
         if (node.properties.dataDefaultTitle === '1') {
-          title = o.admonitionTitles === 'vitepress' ? (VP_DEFAULT_TITLES[type] ?? type.toUpperCase()) : type.charAt(0).toUpperCase() + type.slice(1);
+          title = o.strings.admonitions?.[type] ?? (o.admonitionTitles === 'vitepress' ? (VP_DEFAULT_TITLES[type] ?? type.toUpperCase()) : type.charAt(0).toUpperCase() + type.slice(1));
         }
         const collapse = String(node.properties.dataCollapse ?? 'none');
         const bodyEl = h('div', { className: ['kit-adm-body'] }, node.children.filter((c) => !(c.type === 'text' && !c.value.trim())));
@@ -304,7 +305,7 @@ export async function renderMarkdown(source: string, o: RenderOptions): Promise<
             h(
               'summary',
               { className: ['kit-adm-title'] },
-              titleChildren.length ? titleChildren : [h('span', { className: ['kit-adm-title-text'] }, [text(type.charAt(0).toUpperCase() + type.slice(1))])],
+              titleChildren.length ? titleChildren : [h('span', { className: ['kit-adm-title-text'] }, [text(o.strings.admonitions?.[type] ?? type.charAt(0).toUpperCase() + type.slice(1))])],
             ),
             bodyEl,
           ]);

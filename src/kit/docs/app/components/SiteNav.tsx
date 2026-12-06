@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { newTabProps, opensInNewTab } from '../../../components/projects.ts';
 import type { NavItem, ResourceLink, RouteMeta, SidebarData } from '../../shared/types';
 import { href, site } from '../data';
+import { siteTitle } from '../../shared/head';
 import { KitLink } from './KitLink';
 import { SidebarTree } from './Sidebar';
 import { afterPaint, revealIn } from './reveal';
@@ -98,7 +99,7 @@ export function SiteNav({ route, locale, t, onNavigate }: { route?: RouteMeta; l
     <nav ref={ref} className="kit-sitenav" aria-label={t.mainNav}>
       <KitLink className={isHome ? 'kit-site-brand kit-sn-brand is-active' : 'kit-site-brand kit-sn-brand'} href={home} aria-current={isHome ? 'page' : undefined} onClick={onNavigate}>
         {site.logo ? <img className="kit-site-logo" src={site.logo.src} alt="" width={28} height={28} /> : <PixelIcon name="grass" size={28} className="kit-site-logo" />}
-        <span className="kit-site-title">{site.title}</span>
+        <span className="kit-site-title">{siteTitle(site, locale)}</span>
       </KitLink>
       {items.length ? (
         <ul className="kit-sn-sections">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { HeroData, PageData, RouteMeta } from '../../shared/types';
 import { preferredPlatform, type DevicePlatform } from '../../shared/platform';
 import { langOf, site } from '../data';
+import { siteTitle } from '../../shared/head';
 import { KitLink } from '../components/KitLink';
 import { SiteNav } from '../components/SiteNav';
 import { useContentEnhancements } from '../enhance';
@@ -54,8 +55,8 @@ export function HomeLayout({ route, page, t }: { route: RouteMeta; page: PageDat
     <main id="kit-main" className="kit-home" tabIndex={-1}>
       <div ref={heroRef} className="kit-home-hero">
         <PaintedHero
-          eyebrow={site.project && /^[\x00-\x7f]+$/.test(site.project) ? `LeviMC · Docs` : undefined}
-          name={hero.name ?? site.title}
+          eyebrow={site.project && /^[\x00-\x7f]+$/.test(site.project) ? `LeviMC · ${t.docs}` : undefined}
+          name={hero.name ?? siteTitle(site, route.locale)}
           text={hero.text}
           tagline={hero.tagline}
           image={hero.image ? { src: hero.image.src, alt: hero.image.alt ?? '' } : undefined}
@@ -71,7 +72,7 @@ export function HomeLayout({ route, page, t }: { route: RouteMeta; page: PageDat
         </div>
         <div className="kit-home-body">
       {features.length ? (
-        <section className="kit-home-features" aria-label={hero.name ?? site.title}>
+        <section className="kit-home-features" aria-label={hero.name ?? siteTitle(site, route.locale)}>
           <div className="kit-home-features-grid">
             {features.map((f, i) => {
               const icon = (f.icon && f.icon in PIXEL_ICONS ? f.icon : FEATURE_ICONS[i % FEATURE_ICONS.length]) as PixelIconName;

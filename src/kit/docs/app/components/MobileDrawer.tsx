@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { newTabProps, opensInNewTab } from '../../../components/projects.ts';
 import type { NavItem, RouteMeta, SidebarData } from '../../shared/types';
 import { href, langOf, site } from '../data';
+import { siteTitle } from '../../shared/head';
 import { docsStrings } from '../../shared/strings';
 import { KitLink } from './KitLink';
 import { Sidebar } from './Sidebar';
@@ -64,7 +65,7 @@ export function MobileDrawer({
         <div className="kit-drawer-head">
           <KitLink className="kit-drawer-brand" href={href(site.homePaths[locale] ?? '')} onClick={onClose}>
             {site.logo ? <img className="kit-site-logo" src={site.logo.src} alt="" width={24} height={24} /> : <PixelIcon name="grass" size={24} className="kit-site-logo" />}
-            <span className="kit-drawer-title">{site.title}</span>
+            <span className="kit-drawer-title">{siteTitle(site, locale)}</span>
           </KitLink>
           <button type="button" className="mc-icon-btn" onClick={onClose} aria-label={t.close} data-autofocus="">
             <PixelIcon name="close" />

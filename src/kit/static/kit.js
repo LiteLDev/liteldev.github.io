@@ -66,12 +66,16 @@
     });
     labelTheme();
   }
+  // "Label: value", with a full-width colon after a Chinese or Japanese label (labelled() in components/i18n.ts)
+  function lbl(l, v) {
+    return /[\u3040-\u30ff\u4e00-\u9fff]$/.test(l) ? l + '\uff1a' + v : l + ': ' + v;
+  }
   function labelTheme() {
     var S = strings();
     var pref = root.getAttribute('data-theme-pref') || 'auto';
     if (pref === 'system') pref = 'auto';
     each('[data-kit-theme-toggle]', function (b) {
-      b.setAttribute('aria-label', S.theme + ': ' + S[THEME_KEYS[pref]]);
+      b.setAttribute('aria-label', lbl(S.theme, S[THEME_KEYS[pref]]));
     });
     each('[data-kit-theme-value]', function (o) {
       o.setAttribute('aria-checked', String(o.getAttribute('data-kit-theme-value') === pref));
@@ -138,7 +142,7 @@
       if (check && !o.querySelector('.kit-menu-check')) o.appendChild(check.cloneNode(true));
     });
     each('[data-kit-locale-switcher]', function (s) {
-      s.setAttribute('aria-label', S.language + ': ' + (NAMES[code] || code));
+      s.setAttribute('aria-label', lbl(S.language, NAMES[code] || code));
       var l = s.querySelector('.kit-menu-trigger-label');
       if (l) {
         l.textContent = NAMES[code] || code;

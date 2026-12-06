@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import MiniSearch from 'minisearch';
 import picomatch from 'picomatch';
-import type { ResolvedConfig } from './config.ts';
+import { DEFAULT_TITLE_TEMPLATE, type ResolvedConfig } from './config.ts';
 import { scanContent, type ContentScan, type PageRoute } from './content.ts';
 import { createLinkResolver, type AssetRef } from './links.ts';
 import { renderMarkdown, type RenderResult } from './markdown/render.ts';
@@ -49,6 +49,8 @@ const cache = new Map<string, { mtime: string; result: RenderResult }>();
 const styles = new TokenStyles();
 
 export async function buildSite(cfg: ResolvedConfig, opts: { changed?: Set<string> } = {}): Promise<BuiltSite> {
+  const localeTitle = (code: string) => cfg.locales.find((l) => l.code === code)?.title || cfg.title;
+  const localeDescription = (code: string) => cfg.locales.find((l) => l.code === code)?.description || cfg.description;
   const warnings: string[] = [];
   const converters = await prepareConvertedLocales(cfg);
   const scan = scanContent(cfg);
@@ -67,6 +69,7 @@ export async function buildSite(cfg: ResolvedConfig, opts: { changed?: Set<strin
         ? convertMarkdown(raw, converters.get(route.locale)!, from ? { from, to: route.locale, contentRoot: cfg.contentRoot, rel: route.source.rel } : undefined)
         : raw;
       const t = uiStrings(cfg.locales.find((l) => l.code === route.locale)?.lang, cfg.ui?.[route.locale]);
+      const ds = docsStrings(cfg.locales.find((l) => l.code === route.locale)?.lang);
       const resolve = createLinkResolver({ cfg, scan, assets }, route);
       const pageWarn = (m: string) => warnings.push(`${route.source.rel}${route.fallback ? ` (as ${route.locale})` : ''}: ${m}`);
       const cacheKey = `${route.id}|${route.source.abs}`;
@@ -86,7 +89,7 @@ export async function buildSite(cfg: ResolvedConfig, opts: { changed?: Set<strin
         literalBackslashes: cfg.markdown.literalBackslashes,
         outline: cfg.outline,
         styles,
-        strings: { copyCode: t.copyCode, copied: t.copied, footnotes: 'Footnotes', backToRef: 'Back to reference' },
+        strings: { copyCode: t.copyCode, copied: t.copied, footnotes: ds.footnotes, backToRef: ds.backToRef, admonitions: ds.admonitions },
         resolveLink: resolve,
         onWarning: pageWarn,
       });
@@ -101,7 +104,7 @@ export async function buildSite(cfg: ResolvedConfig, opts: { changed?: Set<strin
   for (const r of scan.routes) {
     const res = rendered.get(r.id)!;
     const hero = res.frontmatter.hero as HeroData | undefined;
-    titles.set(r.id, res.title || hero?.name || r.key.split('/').pop() || cfg.title);
+    titles.set(r.id, res.title || hero?.name || r.key.split('/').pop() || localeTitle(r.locale));
   }
   const { nav, sidebars, placement, navTitles } = buildNavigation({ cfg, scan, titles, warn: (m) => warnings.push(m) });
   // MkDocs: page.title = nav title > first H1 > prettified file name; Material prints it as the H1 when the
@@ -186,10 +189,10 @@ export async function buildSite(cfg: ResolvedConfig, opts: { changed?: Set<strin
       locale: r.locale,
       page: pageModuleId(r),
       key: r.key,
-      title: layout === 'home' && !res.title ? (hero?.name ?? cfg.title) : titles.get(r.id)!,
+      title: layout === 'home' && !res.title ? (hero?.name ?? localeTitle(r.locale)) : titles.get(r.id)!,
       // a home page describes the site (its first paragraph is often a notice for readers, S16)
       description:
-        (typeof fm.description === 'string' && fm.description) || (isHome ? cfg.description || res.description : res.description || cfg.description),
+        (typeof fm.description === 'string' && fm.description) || (isHome ? localeDescription(r.locale) || res.description : res.description || localeDescription(r.locale)),
       layout,
       alternates,
       source: r.source.rel,
@@ -238,7 +241,7 @@ export async function buildSite(cfg: ResolvedConfig, opts: { changed?: Set<strin
       else if (loc.isDefault) warnings.push(`header.links: '${h.link}' is no page of this site (linked as is)`);
       list.push({ kind: h.kind, text, link: rel });
     }
-    if (github) list.push({ kind: 'github', text: ds.onGithub.replace('{name}', () => cfg.title), link: github, external: true });
+    if (github) list.push({ kind: 'github', text: ds.onGithub.replace('{name}', () => localeTitle(loc.code)), link: github, external: true });
     resources[loc.code] = list;
   }
 
@@ -289,7 +292,12 @@ export async function buildSite(cfg: ResolvedConfig, opts: { changed?: Set<strin
     urlStyle: cfg.urlStyle,
     cleanUrls: cfg.cleanUrls,
     defaultLocale: cfg.defaultLocale,
-    locales: cfg.locales.map((l) => ({ code: l.code, label: l.label, lang: l.lang, prefix: l.prefix })),
+    locales: cfg.locales.map((l) => {
+      // the default template's ' Docs' in the locale's language ('LeviLamina 文档')
+      const docs = uiStrings(l.lang, cfg.ui?.[l.code]).docs;
+      const tpl = cfg.titleTemplate === DEFAULT_TITLE_TEMPLATE && docs !== 'Docs' ? `:title - :site ${docs}` : undefined;
+      return { code: l.code, label: l.label, lang: l.lang, prefix: l.prefix, ...(l.title ? { title: l.title } : {}), ...(tpl ? { titleTemplate: tpl } : {}) };
+    }),
     nav,
     sidebars,
     // the repository is the resources slot's GitHub icon; other social links stay in the docs header

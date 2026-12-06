@@ -6,14 +6,23 @@ import { KIT_GENERATOR } from '../../components/version.ts';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function pageTitle(site: SiteData, route: RouteMeta | undefined, fallback?: string): string {
-  // replacement functions: a title may contain `$&`-style patterns
-  const fill = (title: string) => site.titleTemplate.replace(':title', () => title).replace(':site', () => site.title);
+/** The site's title in `locale` (`LocaleConfig.title`), else `site.title`. */
+export function siteTitle(site: Pick<SiteData, 'title' | 'locales'>, locale?: string): string {
+  return (locale && site.locales.find((l) => l.code === locale)?.title) || site.title;
+}
+
+export function pageTitle(site: SiteData, route: RouteMeta | undefined, fallback?: string, locale = route?.locale): string {
+  const name = siteTitle(site, locale);
+  const base = (locale && site.locales.find((l) => l.code === locale)?.titleTemplate) || site.titleTemplate;
+  // replacement functions: a title may contain `$&`-style patterns; the template keeps its other words (' - LeviMC')
+  const tpl = name === site.title ? base : base.split(site.title).join(name);
+  const fill = (title: string) => tpl.replace(':title', () => title).replace(':site', () => name);
+  const loc = { ...site, title: name, titleTemplate: tpl };
   // the 404 page: 'Page not found - LeviLamina Docs' (the caller passes the localized 'Page not found')
-  if (!route) return fallback ? fill(fallback) : siteName(site);
+  if (!route) return fallback ? fill(fallback) : siteName(loc);
   // every home page (each locale's, hero or not) is titled with the site name alone, i.e. the title template
   // without its ':title' part: ':title - :site Docs' → 'LeviLamina Docs' (MkDocs Material's `page.is_homepage`)
-  if (route.key === 'index' || route.layout === 'home' || route.path === '' || route.title === site.title) return siteName(site);
+  if (route.key === 'index' || route.layout === 'home' || route.path === '' || route.title === name) return siteName(loc);
   return fill(route.title);
 }
 
@@ -106,6 +115,6 @@ export function routeHead(site: SiteData, route: RouteMeta | undefined, notFound
     xDefault: site.hostname && def !== undefined && alternates.length ? absoluteUrl(site, def) : undefined,
     locale: site.locales.find((l) => l.code === route.locale)?.lang,
     image: ((src) => (src && (/^https?:/.test(src) ? src : site.hostname ? site.hostname + src : undefined)))(site.ogImage ?? site.logo?.src),
-    siteName: site.title,
+    siteName: siteTitle(site, route.locale),
   });
 }

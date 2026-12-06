@@ -316,7 +316,7 @@ function processBlock(lines: string[], o: Required<PreprocessOptions>): string[]
           const title = rawTitle === undefined ? type.charAt(0).toUpperCase() + type.slice(1) : rawTitle;
           emitWrapped(
             ind,
-            `<div data-kit-container="adm" data-type="${escAttr(type)}" data-classes="${escAttr(classes)}" data-title="${escAttr(title)}" data-collapse="${collapse}">`,
+            `<div data-kit-container="adm" data-type="${escAttr(type)}" data-classes="${escAttr(classes)}" data-title="${escAttr(title)}"${rawTitle === undefined ? ' data-default-title="1"' : ''} data-collapse="${collapse}">`,
             inner,
           );
         } else {

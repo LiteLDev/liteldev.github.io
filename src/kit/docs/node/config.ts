@@ -10,6 +10,9 @@ import { existsSync } from 'node:fs';
 import { isAbsolute, join, resolve } from 'node:path';
 import type { UiStrings } from '../../components/i18n.ts';
 
+/** The default <title> template; ' Docs' follows each locale's language (`UiStrings.docs`). */
+export const DEFAULT_TITLE_TEMPLATE = ':title - :site Docs';
+
 export type I18nMode = 'suffix' | 'folder';
 
 export interface LocaleConfig {
@@ -31,6 +34,10 @@ export interface LocaleConfig {
    * opencc-js (devDependency). E.g. `{ code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', convertFrom: 'zh' }`.
    */
   convertFrom?: string;
+  /** The site's title in this locale (brand, home hero, <title>, "… on GitHub"); defaults to the config's `title`. */
+  title?: string;
+  /** The site's description in this locale (meta description of pages without one); defaults to `description`. */
+  description?: string;
   /**
    * URL prefixes this locale was published under before (kit 2.21), relative to base, e.g. `['zh/']` for a site
    * that moved its Simplified Chinese from /<base>/zh/ to `prefix: 'zh-Hans/'`. Every page of the locale gets a
@@ -222,6 +229,10 @@ export interface ResolvedLocale {
   isDefault: boolean;
   /** The locale this one is converted from (see `LocaleConfig.convertFrom`). */
   convertFrom?: string;
+  /** The site's title in this locale (see `LocaleConfig.title`). */
+  title?: string;
+  /** The site's description in this locale (see `LocaleConfig.description`). */
+  description?: string;
   /** Former URL prefixes, each ending in '/' (see `LocaleConfig.formerPrefixes`). */
   formerPrefixes: string[];
 }
@@ -277,6 +288,8 @@ export function resolveConfig(config: DocsConfig, root: string): ResolvedConfig 
       folder: l.folder ?? prefix.replace(/\/$/, ''),
       isDefault,
       ...(l.convertFrom ? { convertFrom: l.convertFrom } : {}),
+      ...(l.title ? { title: l.title } : {}),
+      ...(l.description ? { description: l.description } : {}),
       formerPrefixes: (l.formerPrefixes ?? []).map((f) => (f.endsWith('/') ? f : f + '/')),
     };
   });
@@ -341,7 +354,7 @@ export function resolveConfig(config: DocsConfig, root: string): ResolvedConfig 
     outline: outline as [number, number],
     logo,
     editLink,
-    titleTemplate: config.titleTemplate ?? ':title - :site Docs',
+    titleTemplate: config.titleTemplate ?? DEFAULT_TITLE_TEMPLATE,
     hostname: (config.hostname ?? (config.sitemap ? config.sitemap.hostname : undefined))?.replace(/\/$/, ''),
   };
 }

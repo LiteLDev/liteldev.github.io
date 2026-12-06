@@ -89,7 +89,7 @@ export function navJson(site: SiteData): Record<string, unknown> {
       lang: l.lang,
       label: l.label,
       prefix: l.prefix,
-      title: site.title,
+      title: l.title || site.title,
       home: pathUrl(site, site.homePaths[l.code] ?? l.prefix),
       tabs: (site.nav[l.code] ?? [])
         .filter((it) => it.link !== undefined)
