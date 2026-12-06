@@ -13,7 +13,7 @@ import { noJsDarkCss } from "../kit/static/nojs-dark.mjs";
 import { BASE } from "./base-path.ts";
 import { LISTING_KEYS } from "./lib/catalog-query.ts";
 import { STORAGE_KEYS } from "./lib/storage.ts";
-import { isSitePath, legacyLocale, LOCALES, localeBase, withLocale } from "./locales.ts";
+import { isSitePath, LOCALES, localeBase } from "./locales.ts";
 
 /**
  * The kit's pre-paint script: the cross-site theme preference (cookie on
@@ -146,35 +146,21 @@ function devServerRender(): Plugin {
           next(error);
         }
       };
-      // The JSON is written by prerender.mjs; built on request here: version 4
-      // under /api/v4/mods/ (outside the base, so before Vite's own handling),
-      // the one from before it next to the pages.
+      // The JSON is written by prerender.mjs; built on request here, under
+      // /api/v4/mods/ (outside the base, so before Vite's own handling).
       server.middlewares.use(async (req, res, next) => {
         const url = req.originalUrl ?? "/";
         // the pages in the other languages (/zh-Hans/mods/…) are outside the base too
         const path = url.split(/[?#]/)[0] ?? "";
-        // the old URLs (/mods/zh-Hans/…) redirect, like their redirect pages (prerender.mjs)
-        if (legacyLocale(path)) {
-          res.statusCode = 302;
-          res.setHeader("Location", withLocale(url, "en"));
-          res.end();
-          return;
-        }
         if (!path.startsWith(BASE) && isSitePath(path)) {
           await renderHtml(url, req, res, next);
           return;
         }
-        const json = /^\/(api\/v4\/)?mods\/(?:(.+)\/)?index\.json$/.exec(url.split("?")[0] ?? "");
+        const json = /^\/api\/v4\/mods\/(?:(.+)\/)?index\.json$/.exec(url.split("?")[0] ?? "");
         if (json) {
           const entry = await server.ssrLoadModule("/entry-server.tsx");
-          const id = json[2] ? decodeURIComponent(json[2]) : undefined;
-          const body = json[1]
-            ? id
-              ? await entry.modJson(id)
-              : await entry.catalogJson()
-            : id
-              ? await entry.legacyModJsonOf(id)
-              : await entry.legacyCatalogJson();
+          const id = json[1] ? decodeURIComponent(json[1]) : undefined;
+          const body = id ? await entry.modJson(id) : await entry.catalogJson();
           if (!body) {
             next();
             return;

@@ -1,6 +1,5 @@
 // Prerenders every page after `vite build` and the SSR build: `/mods/` and one page per mod, in every language
-// (`/zh-Hans/mods/…`), and 404.html, each page's index.json next to it; then writes sitemap.xml and the redirect
-// pages of the old URLs. See README.md.
+// (`/zh-Hans/mods/…`), and 404.html; then the JSON under /api/v4/mods/ and sitemap.xml. See README.md.
 // dist/ is the site's /mods/ folder, dist-locales/<lang>/ its /<lang>/mods/ folder (the pages in that language; the
 // files they load stay under /mods/) and dist-api/ its /api/ folder: the levimc.org build copies them there.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -57,17 +56,12 @@ for (const [path, body] of ssr.iconFiles()) {
   writeFileSync(`dist/${path}`, body);
 }
 
-// The JSON: /api/v4/mods/index.json and /api/v4/mods/<id>/index.json, and the
-// JSON from before version 4 next to the pages (see src/mods/server/api.ts).
+// The JSON: /api/v4/mods/index.json and /api/v4/mods/<id>/index.json (see src/mods/server/api.ts).
 const json = await ssr.jsonFiles();
 rmSync("dist-api", { recursive: true, force: true });
 for (const [sitePath, body] of json) {
-  const file = sitePath.startsWith("mods/")
-    ? `dist/${sitePath.slice("mods/".length)}`
-    : sitePath.startsWith("api/")
-      ? `dist-api/${sitePath.slice("api/".length)}`
-      : null;
-  if (!file) throw new Error(`${sitePath}: not under /mods/ or /api/`);
+  if (!sitePath.startsWith("api/")) throw new Error(`${sitePath}: not under /api/`);
+  const file = `dist-api/${sitePath.slice("api/".length)}`;
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, body);
 }
@@ -108,29 +102,7 @@ writeFileSync(
     `</sitemapindex>\n`,
 );
 
-// The old URLs of the pages in the other languages (/mods/zh-Hans/<page>, from before the language came first):
-// redirect pages to the page's URL now (/zh-Hans/mods/<page>), keeping the query (the listing's filters) and #hash
-// (without JavaScript, the meta refresh leads to the page without them).
-const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-let redirects = 0;
-for (const route of routes) {
-  const { locale, path } = ssr.splitLocale(route);
-  const { prefix, lang } = ssr.localeInfo(locale);
-  if (!prefix) continue;
-  const file = `dist/${prefix}${path.slice(BASE.length)}index.html`;
-  const url = ORIGIN + encodeURI(route);
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(
-    file,
-    `<!doctype html>\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<title>Redirecting…</title>\n<meta name="robots" content="noindex">\n` +
-      `<link rel="canonical" href="${escapeHtml(url)}">\n<meta http-equiv="refresh" content="0; url=${escapeHtml(url)}">\n` +
-      `<script>location.replace(${JSON.stringify(encodeURI(route)).replace(/</g, "\\u003c")}+location.search+location.hash);</script>\n</head>\n` +
-      `<body><p>This page has moved to <a href="${escapeHtml(url)}">${escapeHtml(url)}</a>.</p></body>\n</html>\n`,
-  );
-  redirects++;
-}
-
 console.log(
-  `prerendered ${files.length} pages, ${redirects} redirect pages of old URLs, ${json.size} JSON files and a sitemap of ` +
+  `prerendered ${files.length} pages, ${json.size} JSON files and a sitemap of ` +
     `${sitemap.length} URLs in ${((Date.now() - started) / 1000).toFixed(1)}s`,
 );

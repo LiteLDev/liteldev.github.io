@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isSitePath, legacyLocale, localeAlternates, localeBase, splitLocale, withLocale } from "./locales.ts";
+import { isSitePath, localeAlternates, localeBase, splitLocale, withLocale } from "./locales.ts";
 
 const MOD = "github.com/LiteLDev/LeviLamina/";
 
@@ -24,15 +24,8 @@ test("links to the site's pages in a language", () => {
   assert.equal(withLocale("/mods/?q=land#results", "zh-Hant"), "/zh-Hant/mods/?q=land#results");
   // a link naming a language keeps it
   assert.equal(withLocale("/zh-Hant/mods/", "zh-CN"), "/zh-Hant/mods/");
-  // the old URLs (the language after the base) become the new ones, in their language
-  assert.equal(withLocale(`/mods/zh-Hans/${MOD}`, "en"), `/zh-Hans/mods/${MOD}`);
-  assert.equal(withLocale("/mods/zh-Hant/?q=x", "zh-CN"), "/zh-Hant/mods/?q=x");
-  assert.equal(withLocale("/mods/zh-Hans?q=x", "en"), "/zh-Hans/mods/?q=x");
-  assert.equal(withLocale("/mods/zh-Hans", "en"), "/zh-Hans/mods/");
   // other paths stay as they are
   assert.equal(withLocale("/about/", "zh-CN"), "/about/");
-  assert.deepEqual(legacyLocale(`/mods/zh-Hant/${MOD}`), { locale: "zh-Hant", path: `/mods/${MOD}` });
-  assert.equal(legacyLocale(`/mods/${MOD}`), null);
 });
 
 test("every page has an alternate in each language", () => {

@@ -20,7 +20,9 @@ It is one part of levimc.org's one package and one build (the [root README](../.
 - **Mod pages** (`/mods/<id>/`, e.g. `/mods/github.com/LiteLDev/LegacyScriptEngine/`) are prerendered with the README and
   package file of the default variant's latest version; other variants and
   versions (`?variant=&version=`) are fetched in the browser: the package file's data from the mod's
-  JSON, the README from GitHub. Tabs: Description, Gallery (`?tab=gallery`, when the mod has one, see
+  JSON, the README from GitHub. A README is read at the version's tag, never the default branch, and only as
+  `README.md`, `README.zh-Hans.md`, `README.zh-Hant.md`, or `README.zh.md` (its script told from its text; an explicit
+  one wins), one per site language (`src/mods/lib/readme-language.ts`). Tabs: Description, Gallery (`?tab=gallery`, when the mod has one, see
   [Galleries](#galleries)), Versions (`?tab=versions`), Dependencies
   (`?tab=dependencies`). The sidebar shows the sides, platforms and LeviLamina range of the selection, the
   license's family and SPDX id, the links (the selection's release among them), the author (the repository owner,
@@ -42,19 +44,14 @@ It is one part of levimc.org's one package and one build (the [root README](../.
   installed, so a followed link shows only a hint in the Install menu: "Nothing happened?" with a link to get
   LeviLauncher or install lip.
 - **JSON**: every page has its data under `/api/v4/mods/` (linked from the page as `rel="alternate"`), see
-  [JSON](#json); the JSON from before version 4 stays next to the pages for older launchers.
-- **lipr**: `/mods/lipr/index.json` and `/mods/lipr/levilauncher.json` are lipr's two indexes, in lipr's format, with
-  every package of the registry that has `tooth.json` files (a package with only `lip.toml` files is not in them; a
-  version's `lip.toml` does not change what lipr gets); `/mods/lipr/sources.json` says where each version's `tooth.json`
-  is (repository, tag, commit). [LiteLDev/lipr](https://github.com/LiteLDev/lipr) builds lipr.levimc.org from them, for lip and
-  older LeviLaunchers, and stores nothing itself.
+  [JSON](#json).
 - Pages hydrate into a single-page app: following a link fetches the target's
   prerendered HTML and reads its embedded data, so a page looks the same
   however it was reached.
 - The interface is in English, 简体中文 and 繁體中文, each at its own URLs: the
   locale segment comes first, as everywhere on levimc.org — `/mods/…`, `/zh-Hans/mods/…`,
   `/zh-Hant/mods/…` (`src/mods/locales.ts`) — and every page is prerendered in each language, with
-  hreflang alternates. The old URLs (`/mods/zh-Hans/…`) are redirect pages to the new ones. `/mods/` alone redirects to the visitor's language preference
+  hreflang alternates. `/mods/` alone redirects to the visitor's language preference
   shared by every LeviMC site (else the browser's); the LeviMC bar's language menu
   links to the same page in another language and stores the choice. The theme
   (Auto, Light, Dark) is shared the same way. Mod data is shown as published.
@@ -133,17 +130,6 @@ default order (a query string does not reach the host, so filtering is left to t
 - `dependencies` names the ids the versions' `deps` use; `requiredBy` lists the listed mods whose latest version
   depends on this one.
 
-### Before version 4
-
-`/mods/index.json` and `/mods/<id>/index.json`, next to the pages, keep the shape they had before version 4, for the
-launchers that read them there (LeviLauncher 1.0.6 to 1.1.0-beta.3): `tooth` for `id`, `icon` for `logo`, `env` for
-`side`, `dependsOn` (the keys of `deps`), and each version's `variants` as
-`[ { label, platform?, dependencies, leviLamina?, install } ]`, with a top-level `variants: [ { label, versions } ]`.
-They are made from the version 4 JSON and lipr's `tooth.json` data (`src/mods/server/legacy-json.ts`), so a version
-without a `tooth.json` is not in them (lip before v0.40 cannot read it). The listing also has the mods unlisted only
-because they do not depend on LeviLamina, after the listed ones. `categories` and `platforms` stay empty. Frozen:
-new keys go to version 4 only.
-
 ## Registry
 
 [`content/mods/repos.txt`](../../content/mods/repos.txt) lists the GitHub repositories the catalogue is built from, one `owner/repo` per line. It
@@ -190,7 +176,7 @@ At build time (`src/mods/server/catalog.ts`) the registry is enriched with:
 | every version's package file | "Required by", Game Version (every version's dependency ranges, followed to LeviLamina and its `bds` version), each version's sides, platforms and LeviLamina range | — |
 | GitHub GraphQL (`GITHUB_TOKEN`) | where renamed repositories live, stars, release dates, creation date, license (SPDX id; `src/mods/data/licenses.ts` overrides the few GitHub cannot tell), organization owner | links keep the id's path, no stars, dates are when the build first saw a version, no "Newest" sort and no License filter |
 | GitHub REST releases (`GITHUB_TOKEN`; one request per repository, as GraphQL refuses release files for a batch) | downloads: release files' download counts, over every release | no downloads (popularity is stars alone) |
-| `docs/showcase/showcase.json` on each mod's default branch | the Gallery tab (`src/mods/server/showcase.ts`) | no Gallery tab |
+| `docs/showcase/showcase.json` at the tag of the version a mod's page shows (its default variant's latest version) | the Gallery tab (`src/mods/server/showcase.ts`) | no Gallery tab |
 | each mod's logo (`info.logo`, a `tooth.json`'s `avatar_url`; `https://` only) | the icon in rows and on pages, downloaded once and scaled with [sharp](https://sharp.pixelplumbing.com) (a devDependency) to 96/144/288 px WebP under `/mods/icons/` (`src/mods/server/icons.ts`), served with `srcset` | no logo, or one that does not load: a drawn one (see [Drawn logos](#drawn-logos)); one sharp cannot read: the original file |
 
 ### Drawn logos
@@ -219,8 +205,8 @@ text: the name is next to the logo wherever it is shown.
 ### Galleries
 
 A mod gets a Gallery tab by committing `docs/showcase/showcase.json` and the files it lists to its
-repository's default branch. The gallery is not tied to a version; the next build picks it up (one starts with any push to this repository or
-when a listed repository's version tags change).
+repository and tagging a version. Like the README, the gallery is read at the tag of the version the mod's page shows (its default
+variant's latest version), never the default branch, so it changes with the next release (a new version tag starts a build).
 
 ```json
 {
@@ -337,7 +323,7 @@ root is `src/mods/`), with `MODS_REPOS_FILE` naming `content/mods/repos.txt` and
 
 | Command | What it does |
 | --- | --- |
-| `node scripts/mods/run.mjs build` | client build, SSR build, then `prerender.mjs` writes every page, the JSON from before version 4, the hero paintings and `sitemap.xml` to `.build/mods/dist/` (the site's `/mods/`), the pages in the other languages to `dist-locales/<lang>/` (the site's `/<lang>/mods/`; the files they load stay under `/mods/`), and the JSON to `dist-api/` (the site's `/api/`). `npm run build -- mods` does this and copies them into the site's `dist/` (which `npm run build -- main` made) |
+| `node scripts/mods/run.mjs build` | client build, SSR build, then `prerender.mjs` writes every page, the hero paintings and `sitemap.xml` to `.build/mods/dist/` (the site's `/mods/`), the pages in the other languages to `dist-locales/<lang>/` (the site's `/<lang>/mods/`; the files they load stay under `/mods/`), and the JSON to `dist-api/` (the site's `/api/`). `npm run build -- mods` does this and copies them into the site's `dist/` (which `npm run build -- main` made) |
 | `node scripts/mods/run.mjs preview` | serves that build the way GitHub Pages does, on <http://127.0.0.1:4173/mods/> (`--port` for another port) |
 | `node scripts/mods/run.mjs linkcheck` | checks every internal link and anchor in the build |
 | `npm run budget` | `node scripts/mods/run.mjs budget`: checks the size budgets of the built home page, JavaScript and CSS |
@@ -353,7 +339,7 @@ src/mods/
   index.html          page template (the kit's pre-paint script and fonts, the listing's view/pending script)
   vite.config.ts      base /mods/, the head scripts, the dev server that renders every page like the build
   prerender.mjs       renders /mods/, /mods/<id>/ and 404.html into dist/ (and /<lang>/mods/… into dist-locales/<lang>/), plus the JSON
-                      (dist-api/), the hero paintings, sitemap.xml and the redirect pages of the old URLs (/mods/<lang>/…)
+                      (dist-api/), the hero paintings and sitemap.xml
   entry-client.tsx    hydrates a prerendered page
   entry-server.tsx    renders one page (prerender and dev server)
   App.tsx             shell: LeviMC bar, page, footer

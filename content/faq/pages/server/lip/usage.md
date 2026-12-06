@@ -8,7 +8,7 @@ The catalog reads the package file (`lip.toml`, or `tooth.json` only if there is
 
 Instead, update `lip.toml` first (bump `version`), then publish a new version with a new tag (such as `v0.2.0`). The catalog rebuilds every hour, and the new tag will appear in the next build.
 
-The README on the detail page also comes from the repository file at that version tag (`raw.githubusercontent.com/<author>/<repo>/v<version>/README.md`), so changing only the README on the default branch will not update it either. Only the Gallery (`docs/showcase/showcase.json` on the default branch) takes effect directly in the next build.
+The README on the detail page also comes from the repository file at that version tag (`raw.githubusercontent.com/<author>/<repo>/v<version>/README.md`), as does the Gallery (`docs/showcase/showcase.json`), so changing only the README or the Gallery on the default branch will not update them either.
 
 *Applies to: the current Marketplace (levimc.org/mods)*
 

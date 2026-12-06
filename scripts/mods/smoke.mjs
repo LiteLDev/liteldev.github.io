@@ -759,9 +759,6 @@ await check("language: 简体中文 links to /zh-Hans/mods/ (same page and query
   assert(page.url() === localeRoot("zh-Hans"), `/mods/ → ${page.url()}`);
   await page.goto(root + LEVILAMINA, { waitUntil: "networkidle" });
   assert(page.url() === root + LEVILAMINA, `${LEVILAMINA} → ${page.url()}`);
-  // the old URL of a page in another language (/mods/zh-Hans/<page>, before the language came first) redirects
-  await page.goto(`${root}zh-Hans/${LEVILAMINA}`, { waitUntil: "networkidle" });
-  assert(page.url() === `${localeRoot("zh-Hans")}${LEVILAMINA}`, `old URL → ${page.url()}`);
   await ctx.close();
   return JSON.stringify(ui);
 });

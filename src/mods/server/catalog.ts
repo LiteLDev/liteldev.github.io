@@ -14,7 +14,7 @@ import { getAllVersions, getDefaultSelection, ownerOf } from "../lib/mods";
 import type { Catalog, CatalogEntry, LipDoc, LipEntry, ModIndex, RelatedMod, VersionTarget } from "../types";
 import { fetchRepoMeta, repositoryRenames, type RepoMeta } from "./github";
 import { checkIcons, generateLogos } from "./icons";
-import { loadRegistry, type LiprRegistry, type ManifestOrigin } from "./registry";
+import { loadRegistry, type ManifestOrigin } from "./registry";
 
 const DESCRIPTION_MAX = 200;
 
@@ -36,8 +36,6 @@ export interface BuildData {
   origins: Map<string, Map<string, ManifestOrigin>>;
   /** Every version's dependencies, per variant. */
   launcher: LauncherIndex;
-  /** lipr's indexes (`tooth.json` only, see `server/api.ts` liprFiles). */
-  lipr: LiprRegistry;
   /** Lower-case id → the mods whose latest version depends on it. */
   dependents: Map<string, string[]>;
   /** Lower-case id → the id as the index spells it. */
@@ -83,21 +81,18 @@ function rankRow(e: Omit<CatalogEntry, "rank" | "popularity">, repo: RepoMeta | 
 }
 
 async function build(): Promise<BuildData> {
-  const { index, launcher, docs, origins, lipr } = await loadRegistry();
+  const { index, launcher, docs, origins } = await loadRegistry();
   const ids = Object.keys(index.packages);
   const canonical = new Map(ids.map((t) => [t.toLowerCase(), t]));
 
-  const liprOnly = Object.keys(lipr.index.packages).filter((t) => !index.packages[t]);
-  const { meta, complete: metaComplete } = await fetchRepoMeta([...ids, ...liprOnly]);
-  // stars, and the repository's last update, as lipr's index has them
-  for (const id of [...ids, ...liprOnly]) {
+  const { meta, complete: metaComplete } = await fetchRepoMeta(ids);
+  // stars, and the repository's last update
+  for (const id of ids) {
     const repo = meta.get(id);
-    if (!repo) continue;
-    for (const pkg of [index.packages[id], lipr.index.packages[id]]) {
-      if (!pkg) continue;
-      pkg.stargazer_count = repo.stars;
-      pkg.updated_at = repo.updatedAt;
-    }
+    const pkg = index.packages[id];
+    if (!repo || !pkg) continue;
+    pkg.stargazer_count = repo.stars;
+    pkg.updated_at = repo.updatedAt;
   }
   const latest = new Map(
     ids.map((id) => {
@@ -255,7 +250,6 @@ async function build(): Promise<BuildData> {
     docs,
     origins,
     launcher,
-    lipr,
     dependents,
     canonical,
   };

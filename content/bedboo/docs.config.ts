@@ -1,7 +1,6 @@
 // bedboo documentation — levimc-kit site config. Built from this folder by levimc.org's deploy (until 2026-11-16 in
 // LiteLDev/bedboo's docs/). The language first, as every levimc.org URL: English at /bedboo/, Simplified Chinese at
-// /zh-Hans/bedboo/ (sources in content/zh/), Traditional Chinese at /zh-Hant/bedboo/, converted from it. The URLs
-// before (/bedboo/zh-Hans/…, /bedboo/zh/…, /bedboo/zh-Hant/…) redirect.
+// /zh-Hans/bedboo/ (sources in content/zh/), Traditional Chinese at /zh-Hant/bedboo/, converted from it.
 import { defineDocsConfig, type NavEntry } from '../../src/kit/docs/node/config.ts';
 
 const repo = 'https://github.com/LiteLDev/bedboo';
@@ -146,23 +145,6 @@ const nav = (p: string, t: Labels): NavEntry[] => {
   ];
 };
 
-// Pages that left the site (kit README "Site config API", `redirects`): every URL they had, in every locale and under
-// the former zh/ prefix, answers with a redirect (a localized one at its language-first URL too). The first bot is the
-// levimc.org tutorial; the introduction is the home page.
-const TUTORIAL = 'https://levimc.org/tutorials/automate/first-bedboo-bot/';
-const TUTORIAL_HANS = 'https://levimc.org/zh-Hans/tutorials/automate/first-bedboo-bot/';
-const TUTORIAL_HANT = 'https://levimc.org/zh-Hant/tutorials/automate/first-bedboo-bot/';
-const redirects: Record<string, string> = {};
-for (const [prefix, tutorial, home] of [
-  ['', TUTORIAL, ''],
-  ['zh-Hans/', TUTORIAL_HANS, 'zh-Hans/'],
-  ['zh/', TUTORIAL_HANS, 'zh-Hans/'],
-  ['zh-Hant/', TUTORIAL_HANT, 'zh-Hant/'],
-] as const) {
-  redirects[`${prefix}guide/getting-started`] = tutorial;
-  redirects[`${prefix}guide/introduction`] = home;
-}
-
 export default defineDocsConfig({
   base: '/bedboo/',
   title: 'bedboo',
@@ -182,8 +164,8 @@ export default defineDocsConfig({
     localeFirst: true,
     locales: [
       { code: 'en', label: 'English', lang: 'en', prefix: '' },
-      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh', formerPrefixes: ['zh-Hans/', 'zh/'] },
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh', formerPrefixes: ['zh-Hant/'] },
+      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh' },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh' },
     ],
   },
   urlStyle: 'html',
@@ -192,6 +174,5 @@ export default defineDocsConfig({
   markdown: { compat: 'commonmark', containers: { vitepress: true } },
   outline: [2, 3],
   sidebar: 'tabs',
-  redirects,
   nav: { en: nav('/', root), zh: nav('/zh-Hans/', zh) },
 });

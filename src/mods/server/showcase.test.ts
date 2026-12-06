@@ -38,7 +38,7 @@ const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0
 const mp4 = new Uint8Array([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d]);
 
 test("loadShowcase: keeps valid items, copies their files, drops the rest", async (t) => {
-  const raw = "https://raw.githubusercontent.com/Owner/Repo/HEAD/docs/showcase/";
+  const raw = "https://raw.githubusercontent.com/Owner/Repo/v1.0.0/docs/showcase/";
   const served: Record<string, BodyInit> = {
     [`${raw}showcase.json`]: JSON.stringify({
       items: [
@@ -62,7 +62,7 @@ test("loadShowcase: keeps valid items, copies their files, drops the rest", asyn
     url in served ? new Response(served[url]) : new Response("Not Found", { status: 404 }),
   );
 
-  const items = await loadShowcase("https://github.com/Owner/Repo");
+  const items = await loadShowcase("https://github.com/Owner/Repo", "1.0.0");
   assert.deepEqual(
     items.map((i) => [i.kind, i.src, i.poster ?? null]),
     [
@@ -81,6 +81,6 @@ test("loadShowcase: keeps valid items, copies their files, drops the rest", asyn
   assert.equal(showcaseFiles().get("showcase/Owner/Repo/b.mp4")!.type, "video/mp4");
 
   // no manifest, or not on GitHub: no gallery
-  assert.deepEqual(await loadShowcase("https://github.com/Owner/Other"), []);
-  assert.deepEqual(await loadShowcase("https://gitee.com/Owner/Repo"), []);
+  assert.deepEqual(await loadShowcase("https://github.com/Owner/Other", "1.0.0"), []);
+  assert.deepEqual(await loadShowcase("https://gitee.com/Owner/Repo", "1.0.0"), []);
 });

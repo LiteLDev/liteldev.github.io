@@ -10,7 +10,6 @@ import {
   modPath,
   toothFromPath,
 } from "../lib/mods";
-import { DEFAULT_README_FILES } from "../lib/readme-language.ts";
 import { LOCALES, splitLocale, withLocale } from "../locales.ts";
 import type { PageData } from "../page-data";
 import type { EntryJson, LipDoc, RelatedMod } from "../types";
@@ -79,12 +78,9 @@ async function buildPageData(pathname: string): Promise<PageData> {
   if (tooth !== null && mod && entry && selection) {
     const repository = getRepositoryUrl(tooth, data.meta.get(tooth)?.url);
     const doc = data.latest.get(tooth) ?? null;
-    // without GitHub's file list, the usual names are tried on GitHub (README.md elsewhere)
-    const readmeFiles =
-      data.meta.get(tooth)?.readmeFiles ?? (repository.startsWith("https://github.com/") ? DEFAULT_README_FILES : ["README.md"]);
     const [readmes, showcase] = await Promise.all([
-      fetchReadmes(repository, selection.version, readmeFiles),
-      loadShowcase(repository),
+      fetchReadmes(repository, selection.version),
+      loadShowcase(repository, selection.version),
     ]);
     const relatedMap: Record<string, RelatedMod> = {};
     const deps = new Set(allDependencies(data, tooth));
@@ -104,7 +100,6 @@ async function buildPageData(pathname: string): Promise<PageData> {
         variants: doc ? variantsJson(doc) : null,
         readmes,
       },
-      readmeFiles,
       releases: data.meta.get(tooth)?.releases ?? {},
       targets: versionTargets(data, tooth),
       lipToml: [...(data.origins.get(tooth) ?? [])].filter(([, o]) => o.file === "lip.toml").map(([version]) => version),

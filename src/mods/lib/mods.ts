@@ -1,7 +1,7 @@
 import { BASE } from "../base-path.ts";
 import { stripLocale } from "../locales.ts";
 import type { EntryJson, ModJson, RawModEntry, VersionJson } from "../types";
-import { labelReadmes, type Readme } from "./readme-language.ts";
+import { labelReadmes, README_FILES, type Readme } from "./readme-language.ts";
 
 // ---------------------------------------------------------------------------
 // Data fetching
@@ -71,8 +71,7 @@ export function toothFromPath(pathname: string): string | null {
 
 /**
  * Where the site's JSON is (see `server/api.ts`): version 4, with lip v0.40's
- * keys. The pages stay under {@link BASE}; next to them is the JSON from
- * before version 4, for older launchers (see `server/legacy-json.ts`).
+ * keys. The pages stay under {@link BASE}.
  */
 export const API_BASE = "/api/v4/mods/";
 
@@ -82,14 +81,6 @@ export const CATALOG_JSON = `${API_BASE}index.json`;
 /** A mod's data, every version's included: `/api/v4/mods/github.com/LiteLDev/LeviLamina/index.json`. */
 export function modJsonPath(id: string): string {
   return `${API_BASE}${id}/index.json`;
-}
-
-/** The listing's data before version 4: `/mods/index.json`. */
-export const LEGACY_CATALOG_JSON = `${BASE}index.json`;
-
-/** A mod's data before version 4: `/mods/github.com/LiteLDev/LeviLamina/index.json`. */
-export function legacyModJsonPath(id: string): string {
-  return `${modPath(id)}index.json`;
 }
 
 export interface RepoBaseUrls {
@@ -195,13 +186,10 @@ async function fetchReadme(repository: string, version: string, file: string): P
   }
 }
 
-/**
- * A version's README in each of its languages (`files`: the README files the
- * repository has, see `readmeFiles`); empty when it has none.
- */
-export async function fetchReadmes(repository: string, version: string, files: readonly string[]): Promise<Readme[]> {
-  const texts = await Promise.all(files.map((file) => fetchReadme(repository, version, file)));
-  return labelReadmes(files.flatMap((file, i) => (texts[i] === null ? [] : [{ file, text: texts[i]! }])));
+/** A version's README in each of its languages (the `README_FILES` its tag has); empty when it has none. */
+export async function fetchReadmes(repository: string, version: string): Promise<Readme[]> {
+  const texts = await Promise.all(README_FILES.map((file) => fetchReadme(repository, version, file)));
+  return labelReadmes(README_FILES.flatMap((file, i) => (texts[i] === null ? [] : [{ file, text: texts[i]! }])));
 }
 
 /** Variants in display order, the default (`""`) variant first. */

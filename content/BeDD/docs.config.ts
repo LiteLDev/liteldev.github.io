@@ -1,7 +1,7 @@
 // levimc.org/BeDD/: the Be.D.D. documentation, built from this folder by levimc.org's deploy (until 2026-11 it was
 // built in LiteLDev/BeDD, docs/). English at /BeDD/, Simplified Chinese at /zh-Hans/BeDD/ (sources in content/zh/),
-// Traditional Chinese at /zh-Hant/BeDD/, converted from it: levimc.org's one scheme, the language first. The URLs
-// before (/BeDD/zh-Hans/…, /BeDD/zh/…, /BeDD/zh-Hant/…) redirect. The WebSocket API's AsyncAPI document is BeDD's
+// Traditional Chinese at /zh-Hant/BeDD/, converted from it: levimc.org's one scheme, the language first. The
+// WebSocket API's AsyncAPI document is BeDD's
 // spec/bedd.asyncapi.yaml, downloaded into public/ before every build (scripts/fetch-spec.mjs).
 import { defineDocsConfig, type NavEntry } from '../../src/kit/docs/node/config.ts';
 
@@ -115,28 +115,6 @@ const nav = (p: string, t: Labels): NavEntry[] => [
   },
 ];
 
-// Pages that left the site (kit README "Site config API", `redirects`): every URL they had, in every locale and under
-// the former zh/ prefix, answers with a redirect. Setting up and the first run are the levimc.org tutorial; the
-// introduction and the gallery (its recordings) are the home page; building and contributing is CONTRIBUTING.md in
-// the repository.
-const TUTORIAL = 'https://levimc.org/tutorials/automate/bedd/';
-const TUTORIAL_HANS = 'https://levimc.org/zh-Hans/tutorials/automate/bedd/';
-const TUTORIAL_HANT = 'https://levimc.org/zh-Hant/tutorials/automate/bedd/';
-const CONTRIBUTING = `${repo}/blob/main/CONTRIBUTING.md`;
-const redirects: Record<string, string> = {};
-for (const [prefix, tutorial, home] of [
-  ['', TUTORIAL, ''],
-  ['zh-Hans/', TUTORIAL_HANS, 'zh-Hans/'],
-  ['zh/', TUTORIAL_HANS, 'zh-Hans/'],
-  ['zh-Hant/', TUTORIAL_HANT, 'zh-Hant/'],
-] as const) {
-  redirects[`${prefix}guide/installation`] = tutorial;
-  redirects[`${prefix}guide/new-pc`] = tutorial;
-  redirects[`${prefix}guide/introduction`] = home;
-  redirects[`${prefix}gallery`] = home;
-  redirects[`${prefix}reference/building`] = CONTRIBUTING;
-}
-
 export default defineDocsConfig({
   base: '/BeDD/',
   title: 'Be.D.D.',
@@ -158,8 +136,8 @@ export default defineDocsConfig({
     localeFirst: true,
     locales: [
       { code: 'root', label: 'English', lang: 'en', prefix: '' },
-      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh', formerPrefixes: ['zh-Hans/', 'zh/'] },
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh', formerPrefixes: ['zh-Hant/'] },
+      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh' },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh' },
     ],
   },
   urlStyle: 'html',
@@ -168,6 +146,5 @@ export default defineDocsConfig({
   markdown: { compat: 'commonmark', containers: { vitepress: true } },
   outline: [2, 3],
   sidebar: 'tabs',
-  redirects,
   nav: { root: nav('/', LABELS.root!), zh: nav('/zh-Hans/', LABELS.zh!) },
 });

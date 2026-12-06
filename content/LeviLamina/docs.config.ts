@@ -1,36 +1,10 @@
 // LeviLamina docs, built from this folder by levimc.org's deploy (content/README.md) since 2026-11-16, before in
 // LiteLDev/LeviLamina (docs/main/). English at /LeviLamina/, Simplified Chinese at /zh-Hans/LeviLamina/, Traditional
-// Chinese at /zh-Hant/LeviLamina/ (converted from it): levimc.org's one scheme, the language first. The URLs before
-// (/LeviLamina/zh-Hans/…, /LeviLamina/zh/…, /LeviLamina/zh-Hant/…) redirect.
+// Chinese at /zh-Hant/LeviLamina/ (converted from it): levimc.org's one scheme, the language first.
 // The pages are in pages/ (x.md = English, x.zh.md = Chinese). Register new pages in `nav` below
 // and their Chinese nav labels in `navTranslations.zh`. See src/kit/README.md for every option.
 // The C++ reference (/LeviLamina/api/) is Doxygen over LeviLamina's headers, made by the deploy (doxygen/build.sh).
 import { defineDocsConfig } from '../../src/kit/docs/node/config.ts';
-
-// Pages that left this site keep answering at every URL they had: English, zh-Hans/, the former zh/ and zh-Hant/
-// (the localized ones also at /zh-Hans/LeviLamina/… and /zh-Hant/LeviLamina/…).
-const SITE = 'https://levimc.org/';
-const BLOB = 'https://github.com/LiteLDev/LeviLamina/blob/main/';
-/** A tutorial's URL per locale of this site (Simplified and Traditional Chinese have their own), language first. */
-const tutorial = (path: string) => ({
-  en: `${SITE}tutorials/${path}`,
-  zhHans: `${SITE}zh-Hans/tutorials/${path}`,
-  zhHant: `${SITE}zh-Hant/tutorials/${path}`,
-});
-/** A page of the FAQ (levimc.org/faq/), which has the same locales. */
-const faq = (path: string) => ({ en: `${SITE}faq/${path}`, zhHans: `${SITE}zh-Hans/faq/${path}`, zhHant: `${SITE}zh-Hant/faq/${path}` });
-/** A contributor guide in the repository (docs/contributing/): English, and the Chinese text beside it. */
-const repoFile = (file: string) => ({ en: BLOB + file, zhHans: BLOB + file.replace(/\.md$/, '.zh.md'), zhHant: BLOB + file.replace(/\.md$/, '.zh.md') });
-function moved(pages: Record<string, { en: string; zhHans: string; zhHant: string }>): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const [from, to] of Object.entries(pages)) {
-    out[from] = to.en;
-    out[`zh-Hans/${from}`] = to.zhHans;
-    out[`zh/${from}`] = to.zhHans;
-    out[`zh-Hant/${from}`] = to.zhHant;
-  }
-  return out;
-}
 
 export default defineDocsConfig({
   base: '/LeviLamina/',
@@ -51,11 +25,10 @@ export default defineDocsConfig({
     localeFirst: true,
     locales: [
       { code: 'en', label: 'English', lang: 'en', prefix: '' },
-      // Simplified Chinese at /zh-Hans/LeviLamina/ (sources stay *.zh.md); /LeviLamina/zh-Hans/… and the former
-      // /LeviLamina/zh/… redirect to it
-      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', formerPrefixes: ['zh-Hans/', 'zh/'] },
+      // Simplified Chinese at /zh-Hans/LeviLamina/ (sources stay *.zh.md)
+      { code: 'zh', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/' },
       // Traditional Chinese, generated from the zh pages (levimc-kit convertFrom)
-      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh', formerPrefixes: ['zh-Hant/'] },
+      { code: 'zh-Hant', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', convertFrom: 'zh' },
     ],
   },
   urlStyle: 'directory',
@@ -147,21 +120,6 @@ export default defineDocsConfig({
       ],
     },
   ],
-  // Moved pages. Tutorials went to levimc.org/tutorials/ (each locale to the tutorial's own locale); the contributor
-  // guides (building LeviLamina, the C++ style) went to docs/contributing/ in the repository (see CONTRIBUTING.md).
-  redirects: moved({
-    'user_guides/install/': tutorial('server/first-server/'),
-    'user_guides/install_on_docker/': tutorial('server/docker/'),
-    'user_guides/install_on_client/': tutorial('play/play-with-mods/'),
-    'user_guides/configure_server_under_nat/': tutorial('server/let-friends-join/'),
-    'developer_guides/tutorials/create_your_first_mod/': tutorial('develop/first-levilamina-mod/'),
-    'developer_guides/android/': tutorial('develop/first-android-mod/'),
-    'developer_guides/how_to_guides/build_guide/': repoFile('docs/contributing/building.md'),
-    'maintainer_guides/cpp_style_guide/': repoFile('docs/contributing/cpp_style.md'),
-    // The FAQ and the error codes moved to levimc.org/faq/, with the questions of the other LeviMC projects.
-    'developer_guides/faq/': faq('develop/levilamina/basics/'),
-    'user_guides/troubleshooting/': faq('server/levilamina/errors/'),
-  }),
   navTranslations: {
     zh: {
       Overview: '概览',

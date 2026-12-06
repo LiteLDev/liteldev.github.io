@@ -1,8 +1,7 @@
 // What GitHub knows about each mod's repository: where it lives today (a
 // tooth keeps the path it was published under; GitHub redirects renamed and
 // transferred repositories from there), its stars, when it was created and
-// last updated, its license, its releases and its README files (one GraphQL
-// request per 50 mods), and how many times its releases' files were downloaded
+// last updated, its license and its releases (one GraphQL request per 50 mods), and how many times its releases' files were downloaded
 // (one REST request per repository: GraphQL refuses release files for a whole
 // batch as too costly).
 //
@@ -12,7 +11,6 @@
 // dates are when the build first saw a version, and the "Newest" sort and the License filter are left out (also when
 // only some batches could be read).
 import type { RepositoryRenames } from "../lib/markdown";
-import { readmeFiles } from "../lib/readme-language.ts";
 import type { ReleaseInfo } from "../types";
 
 const GITHUB_PREFIX = "github.com/";
@@ -45,8 +43,6 @@ export interface RepoMeta {
   isTemplate: boolean;
   /** It belongs to an organization, not a user (a covariate of the default order). */
   orgOwned: boolean;
-  /** Its README files (`README.md`, `README.zh.md` …) on the default branch, see `readmeFiles`. */
-  readmeFiles?: string[];
 }
 
 interface ReleaseNode {
@@ -71,7 +67,6 @@ interface RepositoryNode {
   owner: { __typename: string };
   licenseInfo: { spdxId: string | null } | null;
   releases: ReleaseConnection;
-  defaultBranchRef: { target: { tree?: { entries: { name: string }[] } } | null } | null;
 }
 
 const RELEASE_FIELDS = `totalCount pageInfo { hasNextPage endCursor } nodes { tagName publishedAt isPrerelease }`;
@@ -114,8 +109,7 @@ async function queryBatch(token: string, tooths: string[]): Promise<Map<string, 
   const fields = tooths.map(
     (tooth, i) =>
       `r${i}: repository(${ownerAndName(tooth)}) { url stargazerCount updatedAt createdAt hasIssuesEnabled isTemplate owner { __typename } licenseInfo { spdxId } ` +
-      `releases(first: ${RELEASES}, orderBy: { field: CREATED_AT, direction: DESC }) { ${RELEASE_FIELDS} } ` +
-      `defaultBranchRef { target { ... on Commit { tree { entries { name } } } } } }`,
+      `releases(first: ${RELEASES}, orderBy: { field: CREATED_AT, direction: DESC }) { ${RELEASE_FIELDS} } }`,
   );
   const data = await graphql<Record<string, RepositoryNode | null> & { rateLimit: { cost: number } }>(
     token,
@@ -127,7 +121,6 @@ async function queryBatch(token: string, tooths: string[]): Promise<Map<string, 
     const node = data[`r${i}`] as RepositoryNode | null | undefined;
     if (!node) continue;
     const spdx = node.licenseInfo?.spdxId;
-    const files = node.defaultBranchRef?.target?.tree?.entries.map((e) => e.name);
     const meta: RepoMeta = {
       url: node.url,
       stars: node.stargazerCount,
@@ -138,7 +131,6 @@ async function queryBatch(token: string, tooths: string[]): Promise<Map<string, 
       hasIssues: node.hasIssuesEnabled,
       isTemplate: node.isTemplate,
       orgOwned: node.owner.__typename === "Organization",
-      ...(files ? { readmeFiles: readmeFiles(files) } : {}),
     };
     addReleases(meta, node.releases.nodes);
     // Mods with more releases than one page (LeviLamina, LegacyScriptEngine) get the rest one by one.
