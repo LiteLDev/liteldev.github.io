@@ -1,0 +1,25 @@
+# Node 24 and the repository's packages, for every workflow (ci.yml, deploy.yml, discover.yml). node_modules is kept in
+# the Actions cache under the hash of package-lock.json, so a run whose lockfile is unchanged skips `npm ci` (30-60 s).
+# The key also names the OS, the architecture and Node's major version: sharp's native binary is built for them. There
+# are no restore-keys: an older node_modules is never mixed with a newer lockfile. On a miss, npm's download cache
+# (~/.npm) is restored for `npm ci` instead.
+name: Set up Node
+description: Node 24 and node_modules, from the cache when package-lock.json is unchanged
+
+runs:
+  using: composite
+  steps:
+    - id: modules
+      uses: actions/cache@v6
+      with:
+        path: node_modules
+        key: node-modules-${{ runner.os }}-${{ runner.arch }}-node24-${{ hashFiles('package-lock.json') }}
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: ${{ steps.modules.outputs.cache-hit != 'true' && 'npm' || '' }}
+
+    - if: steps.modules.outputs.cache-hit != 'true'
+      shell: bash
+      run: npm ci

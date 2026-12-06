@@ -24,6 +24,17 @@ mkdir -p "$work"
 node doxygen/gen-header.mjs --nav "$nav" --out "$work/header.html" \
   --chrome-out "$work/kit-dox-chrome.js" --footer doxygen/footer.html --footer-out "$work/footer.html"
 
+# Doxygen only warns about an INPUT that does not exist, and would publish an empty reference: LeviLamina has moved its
+# headers before (src/ll/api → src/common/common/ll/api).
+missing=$(grep -oE '\.cache/doxygen/LeviLamina/[^ \\]+' doxygen/Doxyfile | sort -u | while read -r dir; do
+  [ -d "$dir" ] || echo "$dir"
+done)
+if [ -n "$missing" ]; then
+  echo "doxygen/Doxyfile names inputs LiteLDev/LeviLamina does not have (update INPUT):" >&2
+  echo "$missing" >&2
+  exit 1
+fi
+
 doxygen --version
 mkdir -p dist/LeviLamina/api
 doxygen doxygen/Doxyfile

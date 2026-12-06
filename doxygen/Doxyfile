@@ -966,12 +966,12 @@ WARN_LOGFILE           =
 # spaces. See also FILE_PATTERNS and EXTENSION_MAPPING
 # Note: If this tag is empty the current directory is searched.
 
-INPUT                  = .cache/doxygen/LeviLamina/src/ll/api \
-                         .cache/doxygen/LeviLamina/src/mc \
-                         .cache/doxygen/LeviLamina/src-server/ll/api \
-                         .cache/doxygen/LeviLamina/src-server/mc \
-                         .cache/doxygen/LeviLamina/src-client/ll/api \
-                         .cache/doxygen/LeviLamina/src-client/mc \
+INPUT                  = .cache/doxygen/LeviLamina/src/common/common/ll/api \
+                         .cache/doxygen/LeviLamina/src/common/common/mc \
+                         .cache/doxygen/LeviLamina/src/server/common/ll/api \
+                         .cache/doxygen/LeviLamina/src/server/common/mc \
+                         .cache/doxygen/LeviLamina/src/client/common/ll/api \
+                         .cache/doxygen/LeviLamina/src/client/common/mc \
                          doxygen/mainpage.md
 
 # This tag can be used to specify the character encoding of the source files
