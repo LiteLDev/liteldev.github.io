@@ -72,7 +72,7 @@ lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [-n | --dry
 
 #### 整合包
 
-依赖 `github.com/LiteLDev/bds` 的包就是**整合包**：它写明自己需要的游戏，也可以写明需要的 LeviLamina。一个既没有指名服务器、也没有指名加载器的参数，如果它首先选中的包是整合包，那么这个参数就是整合包。安装整合包时，`lip install` 同样会作为 `lip setup` 执行，并按整合包的要求选择游戏和加载器：
+`deps` 中有 `"@modpack" = "*"` 的包就是**整合包**（参见[整合包](../../concepts/lip_toml.md#整合包)）：它通过依赖 `github.com/LiteLDev/bds` 写明自己需要的游戏，也可以写明需要的 LeviLamina；没有依赖 `github.com/LiteLDev/bds` 的整合包会使命令失败。仅依赖 `github.com/LiteLDev/bds` 并不会让一个包成为整合包：这样的包会像其他包一样安装，不会更换游戏。一个既没有指名服务器、也没有指名加载器的参数，如果它首先选中的包是整合包，那么这个参数就是整合包。安装整合包时，`lip install` 同样会作为 `lip setup` 执行，并按整合包的要求选择游戏和加载器：
 
 | 设置项 | 取值 |
 | --- | --- |

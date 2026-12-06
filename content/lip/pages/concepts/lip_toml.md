@@ -151,6 +151,19 @@ For each dependency, lip looks at the repository's version tags and installs a v
 
 Version ranges follow the syntax and semantics of `SemVersionRange.Parse` from [Semver for .NET 3.0.0](https://github.com/WalkerCodeRanger/semver/tree/v3.0.0) with its default options, such as `^1.2.0`, `~1.2.0`, `>=1.0.0 <2.0.0`, `1.2.*`, or `>=1.0.0 || 0.9.0`. A bare version such as `1.2.3` matches only that exact version.
 
+#### Modpacks
+
+A key that starts with `@` is a **virtual dependency**: it names no package and installs nothing. The only one is `@modpack`, whose value must be `"*"`; it makes the package a **modpack**:
+
+```toml
+[variants."".deps]
+"@modpack" = "*"
+"github.com/LiteLDev/bds" = "1.21.*"
+"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+```
+
+Installing a modpack with [`lip install`](../reference/commands/install.md#packs) sets up the game it depends on, and the LeviLamina it depends on, if any. A modpack must depend on `github.com/LiteLDev/bds`. Any other key that starts with `@`, or `@modpack` with a value other than `"*"`, makes `lip.toml` invalid.
+
 #### Packages of CurseForge
 
 A dependency can also name a Bedrock add-on, pack or world of [CurseForge](https://www.curseforge.com/minecraft-bedrock) by its project ID, the number in "Project ID" on the project's page:
