@@ -225,11 +225,6 @@ const nav = (p: string, t: Labels): NavEntry[] => [
   },
 ];
 
-// The one old URL that is kept: LeviLauncher 1.1.0 (through docs.levimc.org) and LeviLauncher for Android 1.7.2 open
-// it from their Mods pages. Drop it once their latest releases link to the tutorial itself.
-const redirects = {
-  'guides/creating_packages': 'https://levimc.org/tutorials/develop/publish-a-package/',
-};
 
 export default defineDocsConfig({
   base: '/lip/',
@@ -274,5 +269,4 @@ export default defineDocsConfig({
   outline: 2,
   sidebar: 'tabs',
   nav: { root: nav('/', LABELS.root), zh: nav('/zh/', LABELS.zh), 'zh-Hant': nav('/zh-Hant/', LABELS['zh-Hant']) },
-  redirects,
 });

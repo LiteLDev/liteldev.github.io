@@ -1,11 +1,11 @@
 # The compatibility paths are gone (2026-12-06)
 
-What the site kept for old clients and old links is removed, except what the latest release of each program that
-reads the site needs (LeviLauncher 1.1.0, LeviLauncher for Android 1.7.2, lip 0.45.0). They read `/api/v4/mods/`,
-`/api/v4/mc/versions/`, `/lip/install.sh` and current pages, and the two launchers open
-`/lip/guides/creating_packages.html` (LeviLauncher 1.1.0 through `docs.levimc.org`): that one redirect stays (lip's
-`redirects`), and so does the Cloudflare rule that sends `docs.levimc.org` to levimc.org. Their next releases link to
-the tutorial itself (LiteLDev/LeviLauncher#340, LiteLDev/LeviLauncher-Android#494); then it can go too.
+What the site kept for old clients and old links is removed. The latest release of each program that reads the site
+(LeviLauncher 1.1.0, LeviLauncher for Android 1.7.2, lip 0.45.0) loads only `/api/v4/mods/`, `/api/v4/mc/versions/`,
+`/lip/install.sh` and current pages. The two launchers' "how to publish a mod" link
+(`/lip/guides/creating_packages.html`, LeviLauncher 1.1.0 through `docs.levimc.org`) now ends on the 404 page; their
+next releases link to the tutorial itself (LiteLDev/LeviLauncher#340, LiteLDev/LeviLauncher-Android#494). The
+Cloudflare rule that sends `docs.levimc.org` to levimc.org stays.
 
 Removed, each now answering 404:
 
@@ -15,7 +15,7 @@ Removed, each now answering 404:
 | `/mods/lipr/index.json`, `levilauncher.json`, `sources.json` | LiteLDev/lipr, which builds lipr.levimc.org for lip 0.33 to 0.34 and LeviLauncher up to 1.0.5. Its daily build now fails and Pages keeps its last deployment |
 | `/mods/<lang>/…` | the Mods pages' URLs before the language came first |
 | `/<Project>/<lang>/…` (`formerPrefixes`: `/LeviLamina/zh/…`, `/LeviLauncher/ja-JP/…` …) | the docs' URLs before the language came first |
-| the docs' `redirects` of moved pages (tutorials, FAQ, LeviLauncher's Android section …), but for lip's `guides/creating_packages` | links to pages that moved |
+| the docs' `redirects` of moved pages (tutorials, FAQ, LeviLauncher's Android section, lip's `guides/creating_packages` …) | links to pages that moved |
 | `/LeviLaunchroid/…`, `/preloader-android/…`, `/LiteXLoader/…` and the 404 page's forwarding (wrong case, old languages) | the retired docs sites (`src/legacy/`, deleted) |
 
 The kit's static pages (`src/kit/static/pages/`, the former docs.levimc.org root and its 404) and the files only they
