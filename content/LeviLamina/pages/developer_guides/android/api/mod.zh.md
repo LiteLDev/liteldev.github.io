@@ -2,7 +2,7 @@
 
 !!! note "Android，而不是 LeviLamina"
     本系列页面记录了适用于 **Android 上 Minecraft 基岩版原生模组**的 `pl::` API。这类模组由 Android 版 [LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/) 通过 Preloader SDK（[LiteLDev/preloader-android](https://github.com/LiteLDev/preloader-android)）加载，而非由 LeviLamina 加载。
-    初次接触？请先阅读教程[写你的第一个 Android 原生模组](https://levimc.org/zh-Hans/tutorials/develop/first-android-mod/)。
+    初次接触？请先阅读教程[你的第一个模组](https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=android)。
 
 ## 作用
 

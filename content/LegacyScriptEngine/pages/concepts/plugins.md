@@ -48,7 +48,6 @@ mods/
   plugin. If a plugin depends on another plugin, list it here too: the dependency loads first, so its event
   listeners are also registered and called first.
 
-[Your first script plugin](https://levimc.org/tutorials/develop/first-script-plugin/) walks through this layout.
 A Node.js plugin also has a `package.json`, and a Python plugin has a `pyproject.toml`; see
 [Language support](../apis/LanguageSupport.md).
 

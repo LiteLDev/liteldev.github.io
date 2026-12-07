@@ -26,7 +26,7 @@ LeviLauncher는 "기본 런처" 수준을 넘어 다양한 모드 작업 흐름�
     - 네이티브 모드(`.so` 라이브러리)를 게임에 로드
     - 격리된 버전에서 모드 환경 유지
 
-    네이티브 모드를 만들고 싶다면 [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/)(영어) 튜토리얼을 따라 하세요.
+    네이티브 모드를 만들고 싶다면 [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android)(영어) 튜토리얼을 따라 하세요.
 
 ## 권장 모드 작업 흐름
 
@@ -66,7 +66,7 @@ lip v0.40부터 `lip.toml`과 `.lip/state.json`의 각 엔트리는 실행 위�
 - 위험도가 높은 요소를 한 번에 여러 개 바꾸지 않기
 - "마지막으로 성공적으로 작동한" 버전 조합 기록해 두기
 
-클라이언트 버전에 LeviLamina를 추가하려면 [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/)(영어) 튜토리얼을 따라 하세요.
+클라이언트 버전에 LeviLamina를 추가하려면 [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows)(영어) 튜토리얼을 따라 하세요.
 
 ### 리소스 마켓 페이지
 
@@ -78,7 +78,7 @@ lip v0.40부터 `lip.toml`과 `.lip/state.json`의 각 엔트리는 실행 위�
 
 네이티브 모드는 게임 프로세스 안에서 네이티브 코드를 실행합니다. 신뢰할 수 있는 출처의 모드만 설치하고, 먼저 격리된 버전에서 테스트하세요.
 
-직접 만들려면 [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/)(영어) 튜토리얼을 따라 하세요.
+직접 만들려면 [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android)(영어) 튜토리얼을 따라 하세요.
 
 ## 모드를 추가한 후 오류가 발생하면
 

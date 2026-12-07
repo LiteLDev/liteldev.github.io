@@ -42,7 +42,7 @@ mods/
 - `type`：指定运行该插件的引擎。
 - `dependencies`：必须先加载的模组列表。在此处填入引擎，可确保引擎在插件之前加载。如果插件依赖其他插件，也应一并列入：被依赖的插件会先加载，其事件监听器也会先注册、先调用。
 
-[写你的第一个脚本插件](https://levimc.org/zh-Hans/tutorials/develop/first-script-plugin/)演示了如何一步步搭建这一结构。此外，Node.js 插件还包含 `package.json`，Python 插件还包含 `pyproject.toml`；详见[语言支持](../apis/LanguageSupport.md)。
+Node.js 插件还包含 `package.json`，Python 插件还包含 `pyproject.toml`；详见[语言支持](../apis/LanguageSupport.md)。
 
 ### `plugins` 与 `mods`
 

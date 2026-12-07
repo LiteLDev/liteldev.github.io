@@ -166,7 +166,7 @@ This allows the module to load properly.
 
 - After the plugin is finished, put `pyproject.toml`, all plugin source code and a `manifest.json` in a directory named
   after the plugin. In `manifest.json`, set `type` to `lse-python`, `entry` to `__init__.py` and `name` to the name of
-  the directory (see [Your first script plugin](https://levimc.org/tutorials/develop/first-script-plugin/) for the
+  the directory (see the plugin documentation for the
   format)
 - Do not include the `__pycache__`, `__pypackages__` and `site-packages` directories
 - Distribute this directory as a plugin (for example in a zip archive). When installing the plugin, place the directory

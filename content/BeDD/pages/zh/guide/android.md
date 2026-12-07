@@ -5,7 +5,7 @@
 ## 需要什么
 
 - Windows 电脑上的 `BeDD.exe` 0.5.0 或更高版本（见[安装](/zh/install)）。无需 Android Studio 或 Java：`BeDD.exe` 会自行下载 platform-tools、模拟器和 x86_64 系统镜像（到 `%LOCALAPPDATA%\BeDD\sdk`）。想让模拟器跑得快，请在“Windows 功能”中开启 **Windows 虚拟机监控程序平台**（Windows Hypervisor Platform）。
-- 模拟器或设备上：装有 Minecraft 的 Android 版 LeviLauncher（见[在 Android 上玩模组](https://levimc.org/zh-Hans/tutorials/play/play-with-mods-android/)）。模拟器需要登录 Google 账号，以通过 Minecraft 的正版验证；Be.D.D. 启动游戏前会检查这一点。
+- 模拟器或设备上：装有 Minecraft 的 Android 版 LeviLauncher（见[玩模组](https://levimc.org/zh-Hans/tutorials/play/install-mods/?platform=android)）。模拟器需要登录 Google 账号，以通过 Minecraft 的正版验证；Be.D.D. 启动游戏前会检查这一点。
 - Android 版 Be.D.D. 模组，即[发行版](https://github.com/LiteLDev/BeDD/releases/latest)中的 `bedd_android-<version>-arm64-v8a.levipack`。`BeDD.exe android mod install --download` 会自动下载它。
 
 ## 模拟器

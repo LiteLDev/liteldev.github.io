@@ -75,7 +75,7 @@ test("retired documentation hosts point at pages that exist on levimc.org", () =
     ["https://lamina.levimc.org/user_guides/install_on_client/#client", `${LL}install/#client`],
     [
       "https://lamina.levimc.org/developer_guides/tutorials/create_your_first_mod/",
-      "https://levimc.org/tutorials/develop/first-levilamina-mod/",
+      "https://levimc.org/tutorials/develop/first-mod/",
     ],
     // A page that is not known to exist goes to the docs home, not to a 404.
     ["https://lamina.levimc.org/no/such/page/#x", LL],

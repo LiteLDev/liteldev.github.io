@@ -6,7 +6,7 @@ It takes about half an hour, most of which is spent waiting for the release buil
 
 ## What you need
 
-- A mod in a public GitHub repository created from the mod template, which builds: [Your first LeviLamina mod](first-levilamina-mod.md). This tutorial calls the repository `github.com/<you>/my-mod`.
+- A mod in a public GitHub repository created from the mod template, which builds: [Your first mod](first-mod.md). This tutorial calls the repository `github.com/<you>/my-mod`.
 - `lip` and a server to test on: [Your first server](../server/first-server.md). This tutorial uses `D:\servers\survival`.
 - Git, signed in to GitHub so that you can push.
 
@@ -113,7 +113,7 @@ The tag must be `v` followed by a full [semantic version](https://semver.org/): 
 
 2. Start the server. You should see `Hello from my first mod!` again, now coming from the files `lip` downloaded.
 
-Once the mod is listed (step 7), players can install the client build of the same package with LeviLauncher: see [Play with mods on Windows](../play/play-with-mods.md).
+Once the mod is listed (step 7), players can install the client build of the same package with LeviLauncher: see [Play with mods](../play/install-mods.md).
 
 ## 7. Get listed on the Marketplace
 

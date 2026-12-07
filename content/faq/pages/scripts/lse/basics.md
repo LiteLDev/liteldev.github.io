@@ -80,7 +80,6 @@ You do not need to modify the LeviLamina source. Beginners should start with a L
 
 - Project: <https://github.com/LiteLDev/LegacyScriptEngine>
 - Documentation: <https://levimc.org/LegacyScriptEngine/>
-- Getting-started tutorial, "Write your first script plugin": <https://levimc.org/tutorials/develop/first-script-plugin/>
 
 Before writing code, set up the API type hints: run `npm install -D @levimc-lse/types` in your project and add `"@levimc-lse/types"` to `compilerOptions.types` in `tsconfig.json` (or add `/// <reference types="@levimc-lse/types" />` to the entry file). This also prevents absolute-path conflicts when collaborating with others.
 
@@ -121,7 +120,6 @@ No, and it is not recommended. LSE's NativeAPI was removed completely in 0.8.19,
 Yes. With LegacyScriptEngine (LSE), you can write plugins in JavaScript (QuickJS/Node.js), Lua, or Python. They are relatively easy to develop and run on both servers and the Windows client.
 
 - Documentation: <https://levimc.org/LegacyScriptEngine/>
-- Getting-started tutorial: <https://levimc.org/tutorials/develop/first-script-plugin/>
 - Type hints and scaffolding: <https://github.com/LiteLDev/legacy-script-engine-api>
 
 ## After `ll reload`, an LSE plugin's commands stop working or keep raising errors (such as command registration failures). What should I do?

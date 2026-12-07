@@ -1,6 +1,6 @@
 # Pictures of LeviLauncher for Windows
 
-The pictures of [Play with mods on Windows](../../../pages/play/play-with-mods.md)
+The pictures of [Play with mods](../../../pages/play/install-mods.md)
 (`content/tutorials/pages/play/images/<lang>/play-with-mods-*.svg`, without the `play-with-mods-android-*` ones) are
 made here, from the real interface of LeviLauncher **v1.2.0-beta.5** (the newest release, a prerelease) with fake data.
 They are pure vector drawings: no screenshot is in them. Read [SHOTS.md](../SHOTS.md) first.

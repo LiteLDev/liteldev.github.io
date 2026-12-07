@@ -26,7 +26,7 @@ LeviLauncher admite flujos de trabajo con Mods que van más allá de un "lanzado
     - Cargar Mods nativos (bibliotecas `.so`) en el juego
     - Mantener configuraciones con Mods en versiones aisladas
 
-    ¿Quieres crear Mods nativos? Sigue el tutorial [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (en inglés).
+    ¿Quieres crear Mods nativos? Sigue el tutorial [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (en inglés).
 
 ## Flujo de trabajo recomendado para Mods
 
@@ -66,7 +66,7 @@ Buenas prácticas:
 - No modifiques varios factores de alto riesgo a la vez
 - Anota la última combinación de versiones que te funcionó ("por última vez")
 
-Para añadir LeviLamina a una versión de cliente, sigue el tutorial [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) (en inglés).
+Para añadir LeviLamina a una versión de cliente, sigue el tutorial [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) (en inglés).
 
 ### Página Mercado de recursos
 
@@ -78,7 +78,7 @@ Cada mod muestra sus descargas, su popularidad como cifra (calculada a partir de
 
 Los mods nativos ejecutan código nativo en el proceso del juego. Instala solo mods de fuentes de confianza y pruébalos primero en una versión aislada.
 
-Para crear los tuyos, sigue el tutorial [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (en inglés).
+Para crear los tuyos, sigue el tutorial [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (en inglés).
 
 ## Si aparecen errores tras añadir Mods
 

@@ -26,7 +26,7 @@ LeviLauncher unterstützt Mod-Arbeitsabläufe, die über einen „Basis-Launcher
     - Native Mods (`.so`-Bibliotheken) ins Spiel laden
     - Gemoddete Setups in isolierten Versionen halten
 
-    Du entwickelst native Mods? Folge dem Tutorial [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (auf Englisch).
+    Du entwickelst native Mods? Folge dem Tutorial [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (auf Englisch).
 
 ## Empfohlener Mod-Arbeitsablauf
 
@@ -66,7 +66,7 @@ Empfehlungen:
 - Ändere nicht mehrere fehleranfällige Faktoren gleichzeitig
 - Notiere dir die „zuletzt funktionierende“ Versionskombination
 
-Wie du LeviLamina zu einer Client-Version hinzufügst, zeigt das Tutorial [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) (auf Englisch).
+Wie du LeviLamina zu einer Client-Version hinzufügst, zeigt das Tutorial [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) (auf Englisch).
 
 ### Seite „Ressourcenmarkt“
 
@@ -78,7 +78,7 @@ Jede Mod zeigt ihre Downloads, ihre Beliebtheit als Zahl (aus Sternen und Downlo
 
 Native Mods führen nativen Code im Spielprozess aus. Installiere nur Mods aus vertrauenswürdigen Quellen und teste sie zuerst in einer isolierten Version.
 
-Wie du eigene erstellst, zeigt das Tutorial [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (auf Englisch).
+Wie du eigene erstellst, zeigt das Tutorial [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (auf Englisch).
 
 ## Wenn nach dem Hinzufügen von Mods Fehler auftreten
 

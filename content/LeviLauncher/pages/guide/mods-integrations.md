@@ -26,7 +26,7 @@ LeviLauncher supports mod workflows that go beyond a basic launcher.
     - load native mods (`.so` libraries) into the game
     - keep modded setups in isolated versions
 
-    Building native mods? Follow the [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) tutorial.
+    Building native mods? Follow the [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) tutorial.
 
 ## Recommended mod workflow
 
@@ -66,7 +66,7 @@ Best practices:
 - avoid changing too many moving parts at once
 - note the exact version that worked in testing
 
-To add LeviLamina to a client version, follow the [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) tutorial.
+To add LeviLamina to a client version, follow the [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) tutorial.
 
 ### Marketplace page
 
@@ -78,7 +78,7 @@ Each mod shows its downloads, its heat (a figure of popularity made from its sta
 
 Native mods run native code in the game process. Install mods only from sources you trust, and test them in an isolated version first.
 
-To make your own, follow the [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) tutorial.
+To make your own, follow the [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) tutorial.
 
 ## If something breaks after adding mods
 

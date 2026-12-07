@@ -26,7 +26,7 @@ LeviLauncher 除了基础启动器功能外，还支持完整的模组工作流�
     - 向游戏加载原生模组（`.so` 库）
     - 在隔离版本中维护带模组的环境
 
-    想开发原生模组？请跟随教程[你的第一个 Android 原生模组](https://levimc.org/zh-Hans/tutorials/develop/first-android-mod/)。
+    想开发原生模组？请跟随教程[你的第一个模组](https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=android)。
 
 ## 推荐的模组工作流
 
@@ -66,7 +66,7 @@ LeviLauncher 内置了兼容 [lip](https://github.com/LiteLDev/lip) 的包管理
 - 避免一次改动多个高风险项
 - 记录下“最后一次正常运行”的版本组合
 
-要为客户端版本添加 LeviLamina，请跟随教程[在 Windows 上玩模组](https://levimc.org/zh-Hans/tutorials/play/play-with-mods/)。
+要为客户端版本添加 LeviLamina，请跟随教程[玩模组](https://levimc.org/zh-Hans/tutorials/play/install-mods/?platform=windows)。
 
 ### 资源市场页面
 
@@ -78,7 +78,7 @@ LeviLauncher 内置了兼容 [lip](https://github.com/LiteLDev/lip) 的包管理
 
 原生模组会在游戏进程中运行原生代码。请仅安装来自可信来源的模组，并先在隔离版本中测试。
 
-如需自行开发，请跟随教程[你的第一个 Android 原生模组](https://levimc.org/zh-Hans/tutorials/develop/first-android-mod/)。
+如需自行开发，请跟随教程[你的第一个模组](https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=android)。
 
 ## 如果加了模组后出错
 

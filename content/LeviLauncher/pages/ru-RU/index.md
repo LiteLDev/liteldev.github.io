@@ -9,7 +9,7 @@
 :::
 
 ::: tip Начните здесь
-Впервые пользуетесь LeviLauncher? Руководство [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) (на английском) проведёт вас от скачивания LeviLauncher до первой игры с модами.
+Впервые пользуетесь LeviLauncher? Руководство [Play with mods](https://levimc.org/tutorials/play/install-mods/) (на английском) проведёт вас от скачивания LeviLauncher до первой игры с модами.
 :::
 
 ## Что умеет LeviLauncher
@@ -42,7 +42,7 @@ LeviLauncher.exe play
 - **Концепции**: как устроен LeviLauncher — [инстансы и версии игры](./concepts/instances) (Release и Preview, GDK и UWP, Windows и Android), [изоляция инстансов](./concepts/isolation) и [как загружаются моды](./concepts/mod-loading).
 - **Справочник**: [командная строка](./reference/command-line), [все настройки](./reference/settings), используемые лаунчером [папки и файлы](./reference/files), [URI быстрого запуска](./reference/quick-launch-uri) для Android и [политика конфиденциальности](./privacy-policy) версии для Android.
 
-Рекомендуем начать с руководства [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/), а затем перейти к разделам [Управление версиями](./guide/version-management) и [Управление контентом](./guide/content-management).
+Рекомендуем начать с руководства [Play with mods](https://levimc.org/tutorials/play/install-mods/), а затем перейти к разделам [Управление версиями](./guide/version-management) и [Управление контентом](./guide/content-management).
 
 ## Сообщество и обратная связь
 

@@ -12,7 +12,7 @@
 
 - 一台 Windows 10 或 11 电脑（x64）。
 - 一个拥有 Minecraft（Windows 版）的 Microsoft 账号。
-- [LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/) 1.1 或更高版本。如果尚未安装，请先完成[在 Windows 上玩模组](../play/play-with-mods.md)的第 1、2 步。
+- [LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/) 1.1 或更高版本。如果尚未安装，请先完成[用 LeviLauncher 玩 Minecraft 基岩版](../play/get-started.md)的第 1、2 步。
 - [Node.js](https://nodejs.org/zh-cn) 24 或更高版本，用于运行脚本（可用 `node -v` 检查版本）。
 
 不需要安装 PowerShell 模块、`lip` 或 .NET 运行时。
@@ -44,7 +44,7 @@ LeviLauncher.exe instance list                  # 检查结果
 
 你应该会在列表中看到一个该游戏版本、加载器为 LeviLamina 的实例。
 
-如果你习惯用图形界面，也可以按照[在 Windows 上玩模组](../play/play-with-mods.md)的第 3 步，在 LeviLauncher 窗口中添加带 LeviLamina 的该游戏版本，效果相同。
+如果你习惯用图形界面，也可以按照[玩模组](../play/install-mods.md)的第 1 步，在 LeviLauncher 窗口中添加带 LeviLamina 的该游戏版本，效果相同。
 
 ## 3. 在后台启动游戏
 

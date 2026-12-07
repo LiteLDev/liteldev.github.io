@@ -26,7 +26,7 @@ LeviLauncher 支援超出「基礎啟動器」範圍的模組工作流程。
     - 向遊戲載入原生模組（`.so` 程式庫）
     - 在隔離版本中維護帶模組的環境
 
-    想開發原生模組？請跟隨教學[你的第一個 Android 原生模組](https://levimc.org/zh-Hant/tutorials/develop/first-android-mod/)。
+    想開發原生模組？請跟隨教學[你的第一個模組](https://levimc.org/zh-Hant/tutorials/develop/first-mod/?platform=android)。
 
 ## 建議的模組工作流程
 
@@ -66,7 +66,7 @@ LeviLauncher 內置相容 [lip](https://github.com/LiteLDev/lip) 的套件管理
 - 避免一次變動多個高風險因素
 - 記下「最後一次成功運作」的版本組合
 
-若要為用戶端版本加入 LeviLamina，請跟隨教學[在 Windows 上玩模組](https://levimc.org/zh-Hant/tutorials/play/play-with-mods/)。
+若要為用戶端版本加入 LeviLamina，請跟隨教學[用模組遊玩](https://levimc.org/zh-Hant/tutorials/play/install-mods/?platform=windows)。
 
 ### 資源市場頁面
 
@@ -78,7 +78,7 @@ LeviLauncher 內置相容 [lip](https://github.com/LiteLDev/lip) 的套件管理
 
 原生模組會在遊戲程序中執行原生程式碼。請只安裝來源可信的模組，並先在隔離版本中測試。
 
-如欲自行開發，請跟隨教學[你的第一個 Android 原生模組](https://levimc.org/zh-Hant/tutorials/develop/first-android-mod/)。
+如欲自行開發，請跟隨教學[你的第一個模組](https://levimc.org/zh-Hant/tutorials/develop/first-mod/?platform=android)。
 
 ## 如果加了模組後出錯
 

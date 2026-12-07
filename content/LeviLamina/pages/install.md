@@ -6,7 +6,7 @@ You never install LeviLamina by itself. Instead, the tool for your environment i
 
 - **On a server:** [lip](https://levimc.org/lip/install.html) on Windows, x64 Linux, or macOS. On Linux and macOS, lip sets up Wine automatically to run the Windows server.
 - **In the game:** [LeviLauncher](https://levimc.org/LeviLauncher/install) on Windows 10 or 11, or, with LeviLauncher 1.2.0 beta or later, on a Mac with Apple silicon and macOS 14.6 or later, and a licensed copy of Minecraft Bedrock Edition. On macOS, LeviLauncher runs the Windows game and LeviLamina through Wine; the MetalSharp Wine it installs needs macOS 15 or later and Rosetta 2. LeviLamina does not run on Android.
-- **For a mod:** the prerequisites listed in [Your first LeviLamina mod](https://levimc.org/tutorials/develop/first-levilamina-mod/): Windows, Visual Studio with the C++ tools, and xmake.
+- **For a mod:** the prerequisites listed in [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=windows): Windows, Visual Studio with the C++ tools, and xmake.
 
 Each LeviLamina version works with one game version: see [Supported versions](versions.md).
 
@@ -68,5 +68,5 @@ All releases are available on the [releases page](https://github.com/LiteLDev/Le
 ## Next steps
 
 - [Your first server](https://levimc.org/tutorials/server/first-server/): set up a server with LeviLamina, step by step.
-- [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/): run LeviLamina and a client mod with LeviLauncher.
-- [Your first LeviLamina mod](https://levimc.org/tutorials/develop/first-levilamina-mod/): create a mod from the template, build it, and load it.
+- [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows): run LeviLamina and a client mod with LeviLauncher.
+- [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=windows): create a mod from the template, build it, and load it.

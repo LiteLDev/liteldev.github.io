@@ -51,7 +51,7 @@ public:
 LL_REGISTER_MOD(MyMod, MyMod::getInstance());
 ```
 
-各函数的调用时机详见[模组生命周期](concepts/mod_lifecycle.md)；[写你的第一个 LeviLamina 模组](https://levimc.org/zh-Hans/tutorials/develop/first-levilamina-mod/)则会带你从模板出发，一步步完成这样一个模组。
+各函数的调用时机详见[模组生命周期](concepts/mod_lifecycle.md)；[你的第一个模组](https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=windows)则会带你从模板出发，一步步完成这样一个模组。
 
 ## 与其他项目的关系
 
@@ -66,8 +66,8 @@ LeviLamina 是 LeviMC 各项目的核心：
 刚接触 LeviLamina？以下教程会带你从零开始，一步步完成具体任务：
 
 - [开你的第一个服务器](https://levimc.org/zh-Hans/tutorials/server/first-server/)：安装 lip，搭建并启动带有 LeviLamina 的服务器。
-- [在 Windows 上玩模组](https://levimc.org/zh-Hans/tutorials/play/play-with-mods/)：使用 LeviLauncher 运行 LeviLamina 和客户端模组。
-- [写你的第一个 LeviLamina 模组](https://levimc.org/zh-Hans/tutorials/develop/first-levilamina-mod/)：基于模板创建模组，然后构建并加载它。
+- [玩模组](https://levimc.org/zh-Hans/tutorials/play/install-mods/?platform=windows)：使用 LeviLauncher 运行 LeviLamina 和客户端模组。
+- [你的第一个模组](https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=windows)：基于模板创建模组，然后构建并加载它。
 
 [全部教程](https://levimc.org/zh-Hans/tutorials/)
 

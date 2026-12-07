@@ -85,12 +85,12 @@ Une **bêta** est une version marquée **Pre-release** sur ces pages, par exempl
 
 === "Windows"
 
-    - [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) (en anglais) : d'un LeviLauncher tout juste installé à votre première partie avec un mod.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) (en anglais) : d'un LeviLauncher tout juste installé à votre première partie avec un mod.
     - [Gestion des versions](/fr-FR/guide/version-management?platform=windows)
 
 === "Android"
 
-    - [Play with mods on Android](https://levimc.org/tutorials/play/play-with-mods-android/) (en anglais) : d'un LeviLauncher tout juste installé à votre première partie avec un mod.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=android) (en anglais) : d'un LeviLauncher tout juste installé à votre première partie avec un mod.
     - [Gestion des versions](/fr-FR/guide/version-management?platform=android)
 
 === "macOS"

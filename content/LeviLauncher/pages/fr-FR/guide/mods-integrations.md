@@ -26,7 +26,7 @@ LeviLauncher prend en charge la gestion des Mods bien au-delà des fonctions d'u
     - Charger des Mods natifs (bibliothèques `.so`) dans le jeu
     - Conserver chaque configuration moddée dans une version isolée
 
-    Vous développez des Mods natifs ? Suivez le tutoriel [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (en anglais).
+    Vous développez des Mods natifs ? Suivez le tutoriel [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (en anglais).
 
 ## Workflow recommandé pour les Mods
 
@@ -66,7 +66,7 @@ Bonnes pratiques :
 - Évitez de modifier plusieurs paramètres risqués en même temps
 - Notez la combinaison de versions qui « fonctionnait correctement la dernière fois »
 
-Pour installer LeviLamina sur une version client, suivez le tutoriel [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) (en anglais).
+Pour installer LeviLamina sur une version client, suivez le tutoriel [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) (en anglais).
 
 ### Page Marché de ressources
 
@@ -78,7 +78,7 @@ Chaque mod affiche ses téléchargements, sa popularité sous forme de nombre (c
 
 Les Mods natifs exécutent du code natif dans le processus du jeu. N'installez que des Mods issus de sources fiables, et testez-les d'abord dans une version isolée.
 
-Pour créer les vôtres, suivez le tutoriel [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (en anglais).
+Pour créer les vôtres, suivez le tutoriel [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (en anglais).
 
 ## Si une erreur survient après avoir ajouté des Mods
 

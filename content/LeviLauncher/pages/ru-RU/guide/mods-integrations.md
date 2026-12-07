@@ -26,7 +26,7 @@ LeviLauncher поддерживает работу с модами за пред
     - загрузка в игру нативных модов (библиотек `.so`)
     - хранение сборок с модами в изолированных версиях
 
-    Создаёте нативные моды? Пройдите руководство [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (на английском).
+    Создаёте нативные моды? Пройдите руководство [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (на английском).
 
 ## Рекомендуемый рабочий процесс для модов
 
@@ -66,7 +66,7 @@ LeviLauncher поддерживает работу с модами за пред
 - не меняйте слишком много параметров одновременно
 - записывайте точный номер версии, на которой всё успешно заработало
 
-О том, как установить LeviLamina на клиент, см. руководство [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) (на английском).
+О том, как установить LeviLamina на клиент, см. руководство [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) (на английском).
 
 ### Страница «Рынок ресурсов»
 
@@ -78,7 +78,7 @@ LeviLauncher поддерживает работу с модами за пред
 
 Нативные моды выполняют нативный код в процессе игры. Устанавливайте моды только из надёжных источников и сначала проверяйте их в изолированной версии.
 
-О том, как создать свой мод, читайте в руководстве [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (на английском языке).
+О том, как создать свой мод, читайте в руководстве [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (на английском языке).
 
 ## Если что-то сломалось после добавления модов
 

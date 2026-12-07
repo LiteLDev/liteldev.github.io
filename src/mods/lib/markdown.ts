@@ -43,7 +43,7 @@ const RETIRED_DOCS: RetiredDocs[] = [
       "user_guides/install/": "install/",
       "user_guides/install_on_client/": "install/",
       "developer_guides/tutorials/create_your_first_mod/":
-        "https://levimc.org/tutorials/develop/first-levilamina-mod/",
+        "https://levimc.org/tutorials/develop/first-mod/",
       "logo.svg": "logo.svg",
     },
   },

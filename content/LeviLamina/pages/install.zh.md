@@ -6,7 +6,7 @@ LeviLamina 从不单独安装，而是由所在环境的工具连同对应的游
 
 - **服务器：** [lip](https://levimc.org/zh-Hans/lip/install.html)，运行在 Windows、x64 的 Linux 或 macOS 上。在 Linux 和 macOS 上，lip 会自行安装 Wine，并通过它运行 Windows 服务器。
 - **游戏：** Windows 10 或 11 上的 [LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install)，或者 Apple 芯片、macOS 14.6 及以上的 Mac 上的 LeviLauncher 1.2.0 测试版及以上，以及正版 Minecraft 基岩版。在 macOS 上，LeviLauncher 通过 Wine 运行 Windows 版游戏和 LeviLamina；它安装的 MetalSharp Wine 需要 macOS 15 及以上和 Rosetta 2。LeviLamina 不能在 Android 上运行。
-- **写模组：** [你的第一个 LeviLamina 模组](https://levimc.org/zh-Hans/tutorials/develop/first-levilamina-mod/)中列出的工具：Windows、带 C++ 工具的 Visual Studio 和 xmake。
+- **写模组：** [你的第一个模组](https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=windows)中列出的工具：Windows、带 C++ 工具的 Visual Studio 和 xmake。
 
 每个 LeviLamina 版本对应一个游戏版本：见[支持的版本](versions.md)。
 
@@ -68,5 +68,5 @@ add_requires("levilamina <version>", {configs = {target_type = get_config("targe
 ## 下一步
 
 - [开你的第一个服务器](https://levimc.org/zh-Hans/tutorials/server/first-server/)：一步步装好带 LeviLamina 的服务器。
-- [在 Windows 上玩模组](https://levimc.org/zh-Hans/tutorials/play/play-with-mods/)：用 LeviLauncher 安装 LeviLamina 和客户端模组。
-- [你的第一个 LeviLamina 模组](https://levimc.org/zh-Hans/tutorials/develop/first-levilamina-mod/)：从模板创建模组，然后构建并加载它。
+- [玩模组](https://levimc.org/zh-Hans/tutorials/play/install-mods/?platform=windows)：用 LeviLauncher 安装 LeviLamina 和客户端模组。
+- [你的第一个模组](https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=windows)：从模板创建模组，然后构建并加载它。

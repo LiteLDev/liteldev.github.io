@@ -9,7 +9,7 @@ LeviLauncher gibt es als **Windows-Version** für Minecraft Bedrock Edition (GDK
 :::
 
 ::: tip Hier anfangen
-Neu bei LeviLauncher? Das Tutorial [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) (auf Englisch) führt dich vom Herunterladen von LeviLauncher bis zum ersten Spiel mit Mods.
+Neu bei LeviLauncher? Das Tutorial [Play with mods](https://levimc.org/tutorials/play/install-mods/) (auf Englisch) führt dich vom Herunterladen von LeviLauncher bis zum ersten Spiel mit Mods.
 :::
 
 ## Was LeviLauncher kann
@@ -42,7 +42,7 @@ Diese Dokumentation richtet sich an **Endnutzer**, nicht an Entwickler oder Mitw
 - **Konzepte**: wie LeviLauncher funktioniert: [Instanzen und Spielversionen](./concepts/instances) (Release und Preview, GDK und UWP, Windows und Android), [Instanz-Isolierung](./concepts/isolation) und [wie Mods geladen werden](./concepts/mod-loading).
 - **Referenz**: die [Befehlszeile](./reference/command-line), [alle Einstellungen](./reference/settings), die von LeviLauncher verwendeten [Ordner und Dateien](./reference/files), die [Schnellstart-URIs](./reference/quick-launch-uri) für Android und die [Datenschutzerklärung](./privacy-policy) der Android-Version.
 
-Empfohlene Lesereihenfolge: das Tutorial [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/), dann [Versionsverwaltung](./guide/version-management) und [Inhaltsverwaltung](./guide/content-management).
+Empfohlene Lesereihenfolge: das Tutorial [Play with mods](https://levimc.org/tutorials/play/install-mods/), dann [Versionsverwaltung](./guide/version-management) und [Inhaltsverwaltung](./guide/content-management).
 
 ## Community & Feedback
 

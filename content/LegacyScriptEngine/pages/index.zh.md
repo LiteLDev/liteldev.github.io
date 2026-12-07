@@ -43,7 +43,7 @@ mc.listen("onJoin", (player) => {
 });
 ```
 
-启动服务器后，控制台会输出 `MyPlugin is running!`；输入 `greet Steve`，控制台会回复 `Hello, Steve!`。[写你的第一个脚本插件](https://levimc.org/zh-Hans/tutorials/develop/first-script-plugin/)一文将带你从安装引擎开始，一步步写出这个插件并在游戏中看到效果。
+启动服务器后，控制台会输出 `MyPlugin is running!`；输入 `greet Steve`，控制台会回复 `Hello, Steve!`。
 
 ## 引擎
 
@@ -63,7 +63,6 @@ mc.listen("onJoin", (player) => {
 ## 从这里开始
 
 - [给服务器安装模组](https://levimc.org/zh-Hans/tutorials/server/install-mods/)：使用 lip 在 LeviLamina 服务器上安装 LegacyScriptEngine 及其他模组。
-- [写你的第一个脚本插件](https://levimc.org/zh-Hans/tutorials/develop/first-script-plugin/)：编写、加载并运行你的第一个插件。
 
 已经有现成的 LLSE 插件？将它们放入 `plugins/` 并启动服务器，插件就会自动完成迁移并生成 LeviLamina 模组清单（`manifest.json`）。重启服务器即可加载。
 

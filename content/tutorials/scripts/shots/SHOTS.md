@@ -20,8 +20,8 @@ content/tutorials/scripts/shots/
   demo/               capture.mjs (an example capture script, on mock pages), shots.json, captures/, out/
   <app>/              the capture script of each app, with its specs (added with the tutorials of the app)
   levilauncher-android/   LeviLauncher for Android on an emulator (adb, uiautomator): see its README.md
-  levilauncher-windows/   LeviLauncher for Windows, for play/play-with-mods (its README.md says how to run it)
-  levilamina-mod-template/  the GitHub page of the mod template, for develop/first-levilamina-mod
+  levilauncher-windows/   LeviLauncher for Windows, for play/install-mods (its README.md says how to run it)
+  levilamina-mod-template/  the GitHub page of the mod template, for develop/first-mod
 content/tutorials/pages/<section>/images/<lang>/<name>.svg     the pictures: en, zh-Hans, zh-Hant
 ```
 
@@ -153,13 +153,13 @@ read on a light and on a dark interface, and on the light and the dark theme of 
 - A picture is named `<topic>-<nn>-<what>`: `play-with-mods-05-install`, `android-launcher-04-import`. The
   topic is the tutorial, `nn` the order within it from `01`. A name is used once in the tutorials.
 - The pictures of a page are in `content/tutorials/pages/<section>/images/<lang>/<name>.svg`, next to the English page.
-- A page refers to them relatively. From `pages/play/play-with-mods.md`:
+- A page refers to them relatively. From `pages/play/install-mods.md`:
 
   ```markdown
   ![The "Launch" page of LeviLauncher: the "Current Instance" is "Survival", with LeviLamina, and "Launch" starts it.](./images/en/play-with-mods-06-launch.svg)
   ```
 
-  and from `pages/zh-Hans/play/play-with-mods.md`:
+  and from `pages/zh-Hans/play/install-mods.md`:
 
   ```markdown
   ![LeviLauncher 的“启动”页面：“当前实例”为“Survival”，装有 LeviLamina，“启动”按钮启动它。](../../play/images/zh-Hans/play-with-mods-06-launch.svg)

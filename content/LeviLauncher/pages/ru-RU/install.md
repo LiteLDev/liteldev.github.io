@@ -85,12 +85,12 @@ LeviLauncher доступен для Windows, Android и macOS (в бета-те
 
 === "Windows"
 
-    - [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) (на английском): от только что установленного LeviLauncher до первого запуска игры с модом.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) (на английском): от только что установленного LeviLauncher до первого запуска игры с модом.
     - [Управление версиями](/ru-RU/guide/version-management?platform=windows)
 
 === "Android"
 
-    - [Play with mods on Android](https://levimc.org/tutorials/play/play-with-mods-android/) (на английском): от только что установленного LeviLauncher до первого запуска игры с модом.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=android) (на английском): от только что установленного LeviLauncher до первого запуска игры с модом.
     - [Управление версиями](/ru-RU/guide/version-management?platform=android)
 
 === "macOS"

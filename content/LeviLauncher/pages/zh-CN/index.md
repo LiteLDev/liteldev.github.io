@@ -9,7 +9,7 @@ LeviLauncher 提供面向 Minecraft 基岩版（GDK / UWP）的 **Windows 版**�
 :::
 
 ::: tip 从这里开始
-第一次使用 LeviLauncher？教程[在 Windows 上玩模组](https://levimc.org/zh-Hans/tutorials/play/play-with-mods/)将带你从下载 LeviLauncher 开始，一直到带模组进入游戏。
+第一次使用 LeviLauncher？教程[玩模组](https://levimc.org/zh-Hans/tutorials/play/install-mods/)将带你从下载 LeviLauncher 开始，一直到带模组进入游戏。
 :::
 
 ## LeviLauncher 能做什么
@@ -42,7 +42,7 @@ LeviLauncher.exe play
 - **概念**：介绍 LeviLauncher 的工作方式：[实例与游戏版本](./concepts/instances)（正式版与预览版、GDK 与 UWP、Windows 与 Android）、[实例隔离](./concepts/isolation)和[模组如何加载](./concepts/mod-loading)。
 - **参考**：涵盖[命令行](./reference/command-line)、[全部设置](./reference/settings)、LeviLauncher 使用的[文件夹与文件](./reference/files)、Android 的[快速启动 URI](./reference/quick-launch-uri)以及 Android 版的[隐私政策](./privacy-policy)。
 
-推荐阅读顺序：先看教程[在 Windows 上玩模组](https://levimc.org/zh-Hans/tutorials/play/play-with-mods/)，再看[版本管理](./guide/version-management)和[内容管理](./guide/content-management)。
+推荐阅读顺序：先看教程[玩模组](https://levimc.org/zh-Hans/tutorials/play/install-mods/)，再看[版本管理](./guide/version-management)和[内容管理](./guide/content-management)。
 
 ## 社区与反馈
 

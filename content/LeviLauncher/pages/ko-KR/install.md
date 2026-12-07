@@ -85,12 +85,12 @@ LeviLauncher를 실행합니다. 창이 열리며, 처음 실행할 때는 초�
 
 === "Windows"
 
-    - [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/)(영어): 방금 설치한 LeviLauncher에서 모드를 적용해 첫 게임을 실행하기까지.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows)(영어): 방금 설치한 LeviLauncher에서 모드를 적용해 첫 게임을 실행하기까지.
     - [버전 관리](/ko-KR/guide/version-management?platform=windows)
 
 === "Android"
 
-    - [Play with mods on Android](https://levimc.org/tutorials/play/play-with-mods-android/)(영어): 방금 설치한 LeviLauncher에서 모드를 적용해 첫 게임을 실행하기까지.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=android)(영어): 방금 설치한 LeviLauncher에서 모드를 적용해 첫 게임을 실행하기까지.
     - [버전 관리](/ko-KR/guide/version-management?platform=android)
 
 === "macOS"

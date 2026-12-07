@@ -43,7 +43,7 @@ LeviLauncher는 인스턴스를 설치하거나 준비할 때 자체 로더인 `
 
 ## Android <Badge platform="android" />
 
-Android 버전은 게임 프로세스에서 실행되는 `.so` 라이브러리 형태의 네이티브 모드를 로드합니다. `.so` 파일, `.zip` 모드 패키지, `.levipack` / `.mcmod` 패키지로 가져오거나 **LeviMC 모드** 및 **외부 모드** 페이지에서 설치할 수 있으며, LeviMC 패키지는 lip과 호환되는 내장 패키지 관리자가 설치합니다. 모드를 적용한 환경은 격리된 버전에 두고, 신뢰할 수 있는 출처의 모드만 설치하세요. 모드를 직접 제작하려면 [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/)(영어) 튜토리얼을 따라 하세요.
+Android 버전은 게임 프로세스에서 실행되는 `.so` 라이브러리 형태의 네이티브 모드를 로드합니다. `.so` 파일, `.zip` 모드 패키지, `.levipack` / `.mcmod` 패키지로 가져오거나 **LeviMC 모드** 및 **외부 모드** 페이지에서 설치할 수 있으며, LeviMC 패키지는 lip과 호환되는 내장 패키지 관리자가 설치합니다. 모드를 적용한 환경은 격리된 버전에 두고, 신뢰할 수 있는 출처의 모드만 설치하세요. 모드를 직접 제작하려면 [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android)(영어) 튜토리얼을 따라 하세요.
 
 ## macOS <Badge platform="macos" />
 

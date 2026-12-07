@@ -85,12 +85,12 @@ LeviLauncher 沒有 iOS 版，我們也沒有開發 iOS 版的計劃。
 
 === "Windows"
 
-    - [在 Windows 上玩模組](https://levimc.org/zh-Hant/tutorials/play/play-with-mods/)：從剛裝好的 LeviLauncher 到第一次帶模組進入遊戲。
+    - [用模組遊玩](https://levimc.org/zh-Hant/tutorials/play/install-mods/?platform=windows)：從剛裝好的 LeviLauncher 到第一次帶模組進入遊戲。
     - [版本管理](/zh-Hant/guide/version-management?platform=windows)
 
 === "Android"
 
-    - [在 Android 上玩模組](https://levimc.org/zh-Hant/tutorials/play/play-with-mods-android/)：從剛裝好的 LeviLauncher 到第一次帶模組進入遊戲。
+    - [用模組遊玩](https://levimc.org/zh-Hant/tutorials/play/install-mods/?platform=android)：從剛裝好的 LeviLauncher 到第一次帶模組進入遊戲。
     - [版本管理](/zh-Hant/guide/version-management?platform=android)
 
 === "macOS"

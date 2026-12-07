@@ -12,7 +12,7 @@ A game with Be.D.D. in its `mods\` folder ignores your real mouse and keyboard a
 
 - A Windows 10 or 11 PC (x64).
 - A Microsoft account that owns Minecraft for Windows.
-- [LeviLauncher](https://levimc.org/LeviLauncher/) 1.1 or newer. If you have not installed it yet, follow steps 1 and 2 of [Play with mods on Windows](../play/play-with-mods.md).
+- [LeviLauncher](https://levimc.org/LeviLauncher/) 1.1 or newer. If you have not installed it yet, follow steps 1 and 2 of [Play Minecraft Bedrock with LeviLauncher](../play/get-started.md).
 - [Node.js](https://nodejs.org/) 24 or newer, for the script. Check with `node -v`.
 
 You do not need any PowerShell modules, `lip`, or the .NET runtime.
@@ -44,7 +44,7 @@ LeviLauncher.exe instance list                      # check the result
 
 You should see an instance of that game version with LeviLamina as its loader in the list.
 
-If you prefer the LeviLauncher GUI, add that game version with LeviLamina there, as shown in step 3 of [Play with mods on Windows](../play/play-with-mods.md); the result is the same.
+If you prefer the LeviLauncher GUI, add that game version with LeviLamina there, as shown in step 1 of [Play with mods](../play/install-mods.md); the result is the same.
 
 ## 3. Start a game in the background
 

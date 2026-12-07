@@ -1,7 +1,7 @@
 # Mod API
 
 !!! note "Android, not LeviLamina"
-    These pages document the `pl::` API for **native mods for Minecraft Bedrock Edition on Android**. The Android version of [LeviLauncher](https://levimc.org/LeviLauncher/) loads these mods through the Preloader SDK ([LiteLDev/preloader-android](https://github.com/LiteLDev/preloader-android)), not LeviLamina. If you are new to Android native mods, start with the [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) tutorial.
+    These pages document the `pl::` API for **native mods for Minecraft Bedrock Edition on Android**. The Android version of [LeviLauncher](https://levimc.org/LeviLauncher/) loads these mods through the Preloader SDK ([LiteLDev/preloader-android](https://github.com/LiteLDev/preloader-android)), not LeviLamina. If you are new to Android native mods, start with the [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) tutorial.
 
 ## Purpose
 

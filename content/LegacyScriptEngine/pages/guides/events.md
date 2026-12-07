@@ -2,7 +2,7 @@
 
 A plugin reacts to the game through events: a player joins, sends a chat message, or breaks a block. This guide shows how to listen to an event, how to stop the game from processing it, and how to find the event you need.
 
-You need a plugin that loads: see [Your first script plugin](https://levimc.org/tutorials/develop/first-script-plugin/). The examples are in JavaScript; the API is the same in every language.
+You need a plugin that loads. The examples are in JavaScript; the API is the same in every language.
 
 ## 1. Listen to an event
 
