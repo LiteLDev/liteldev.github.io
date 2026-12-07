@@ -2,7 +2,7 @@
 
 本页列出 lip 读写的全部文件和目录，说明哪些可以删除、备份或编辑，以及这样做会丢失什么。
 
-lip 只向三个地方写入：它操作的工作区、它的用户级目录，以及更新自身时的安装目录；此外还会写入你在参数中给出的路径，例如 [`lip pkg export`](commands/pkg_export.md) 的归档。它从不向系统临时目录写入。它启动的程序（服务器、钩子命令、安装程序和 Wine）写到哪里则不受此限。
+lip 只向三个地方写入：它操作的工作区、它的用户级目录，以及更新自身时的安装目录。它从不向系统临时目录写入。它启动的程序（服务器、钩子命令、安装程序和 Wine）写到哪里则不受此限。
 
 ## 工作区
 
@@ -18,7 +18,6 @@ lip 只向三个地方写入：它操作的工作区、它的用户级目录，�
 | 世界中的 `world_behavior_packs.json`、`world_resource_packs.json` | 在该世界中启用的基岩版包。lip 会在 `server.properties` 的 `level-name` 所指的世界以及它所安装的世界中，添加所安装的包的基岩版包，并移除所卸载的包的基岩版包。它们不归任何包所有。 | lip 和你 |
 | 其余所有文件 | 游戏和文件包的文件，以及服务器运行时生成的内容。 | lip 和服务器 |
 | `lip.toml`、`tooth.json` | 在你开发的包目录中：包的[包文件](../concepts/lip_toml.md)，以及 lip v0.x 的包文件。 | [`lip pkg init`](commands/pkg_init.md)、[`lip pkg migrate`](commands/pkg_migrate.md)（会删除 `tooth.json`），以及[开发工具](../interface/tools.md)页 |
-| `<name>-<version>.zip` | 默认情况下，工作区的整合包归档。 | [`lip pkg export`](commands/pkg_export.md) |
 | `tooth_lock.json` | lip v0.x 工作区的状态。参见[状态文件](../concepts/state_file.md#lip-v0-x-的工作区)。 | lip v0.x |
 
 在修改工作区之前，lip 会先创建 `mods/`。`mods` 必须是真正的目录；如果它是链接，操作会失败。

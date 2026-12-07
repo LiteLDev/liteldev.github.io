@@ -55,7 +55,6 @@ lip <command> [<argument>...]
 | --- | --- |
 | [`lip pkg init`](commands/pkg_init.md) | 为新包创建 `lip.toml`。 |
 | [`lip pkg migrate`](commands/pkg_migrate.md) | 将当前目录中的 `tooth.json` 迁移为 `lip.toml`。 |
-| [`lip pkg export`](commands/pkg_export.md) | 将工作区导出为整合包。 |
 
 用于 lip 自身的命令：
 
@@ -198,8 +197,6 @@ URL 和本地路径末尾可附加 `#<variant>`。远程仓库的引用形式如
 - 不创建、替换或删除任何文件和目录，但有两个例外：下载的内容会存入[缓存](files.md#缓存目录)；失败时可能会写入一份失败报告。
 
 试运行仍会通过网络解析和下载包。下载的内容已经存入缓存，之后执行正式命令时不会再次下载。
-
-[`lip pkg export`](commands/pkg_export.md) 也接受 `-n` 或 `--dry-run`：此时它只输出消息，不写入归档。
 
 ## Ctrl+C
 

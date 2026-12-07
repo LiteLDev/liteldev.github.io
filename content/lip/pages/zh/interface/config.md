@@ -188,14 +188,12 @@
 
 每个模组在服务器里都有自己的文件夹 `mods/<mod>/`，其中 `<mod>` 是模组的名称。对每个已安装的模组，**模组**分组会列出：
 
-- `mods/<mod>/config/` 及其子文件夹里的 `.json` 和 `.toml` 文件；
-- `mods/<mod>/config.json` 和 `mods/<mod>/config.toml`。
-
-模组文件夹里其他位置的文件，以及其他格式的文件，都不会列出，请用文本编辑器修改。
+- `mods/<mod>/config/` 及其子文件夹里的所有文件；
+- 如果一个都没有，则列出直接放在 `mods/<mod>/` 里的 `.json`、`.ini`、`.toml`、`.yml`、`.yaml` 文件（`manifest.json` 除外），以及 `mods/<mod>/data/config.json`。
 
 大多数模组会在随服务器首次启动时生成自己的配置文件。lip 不会创建配置文件。
 
-![列出模组文件的“配置”页：“模组”标题下有三个没有文件、显示为灰色的模组和两个文件；右边打开的是 GMLIB 的文件，里面有三个值。](/screenshots/zh-Hans/mod-config-03-files.svg)
+![列出模组文件的“配置”页：“模组”标题下有三个没有文件、显示为灰色的模组和四个文件；右边打开的是 GMLIB 的文件，里面有三个值。](/screenshots/zh-Hans/mod-config-03-files.svg)
 
 1. 单个文件：显示模组文件夹的名称，后面跟着文件在该文件夹里的路径。有多个文件的模组会占多行。
 2. 没有配置文件的模组显示为灰色。
@@ -209,9 +207,9 @@
 
 1. lip 在查找位置没有找到该模组的配置文件。下次启动服务器时，模组可能会自动生成一个。
 
-## 编辑 JSON 或 TOML 文件
+## 编辑 JSON 文件
 
-选中一个文件，按 `Enter` 或 `→` 进入编辑。页面每次显示文件的一层：每行一个名称，后面跟着它的值。TOML 文件也以同样的方式显示：表是一组，数组是一列。
+选中一个文件，按 `Enter` 或 `→` 进入编辑。页面每次显示文件的一层：每行一个名称，后面跟着它的值。
 
 ![LeviOptimize 的文件，位于“features”这一组里：有 3 项的 optPushEntity 组，以及五个为 true 的值。](/screenshots/zh-Hans/mod-config-01-tree.svg)
 
@@ -226,7 +224,7 @@
 | `[x] true`、`[ ] false` | 真或假。 | 切换；按 `Space` 也可以。 |
 | `3`、`0.05` | 数字。 | 输入新的数字。 |
 | `"en"` | 文本。 | 输入新的文本。 |
-| `null` | 空值。只出现在 JSON 文件里：TOML 没有空值。 | 输入任意类型的值。 |
+| `null` | 空值。 | 输入任意类型的值。 |
 
 列表下方有一行文字，说明当前选中行的值属于哪种类型。
 
@@ -249,7 +247,7 @@
 
 值的类型不会改变。数字只接受数字；文本则原样保留你输入的内容（包括空格），所以在文本里输入 `5`，得到的仍是文本 `"5"`。
 
-![maxPushTimes 的输入框，标签是“数字”，里面是“a lot”，下面显示“请输入数字。”](/screenshots/zh-Hans/mod-config-10-number.svg)
+![def_money 的输入框，标签是“数字”，里面是“a lot”，下面显示“请输入数字。”](/screenshots/zh-Hans/mod-config-10-number.svg)
 
 1. 当前行的值类型。
 2. 不接受该值的原因。改正后再按 `Enter`。
@@ -265,7 +263,7 @@
 1. 列表中的一个值。
 2. 用于添加新值的行。
 
-要添加值，在**添加值…**上按 `Enter`，然后输入内容。输入的内容按 JSON 解析：`42` 是数字，`true` 是真，`{"a": 1}` 是一个组。不符合 JSON 格式的内容一律当作文本，因此普通单词不用加引号。TOML 文件不能保存 `null`，所以在 TOML 文件里不接受这个值。
+要添加值，在**添加值…**上按 `Enter`，然后输入内容。输入的内容按 JSON 解析：`42` 是数字，`true` 是真，`{"a": 1}` 是一个组。不符合 JSON 格式的内容一律当作文本，因此普通单词不用加引号。
 
 ![“添加值”对话框只有“值”一个输入框，里面是单词 nether。](/screenshots/zh-Hans/mod-config-08-add-value.svg)
 
@@ -287,32 +285,15 @@
 
 1. 在这一行按 `Enter` 没有反应的原因。
 
-## Schema
-
-模组可以用 [JSON Schema](https://json-schema.org/) 描述自己的配置文件。文件有 schema 时，页面会这样使用它：
-
-- 列表下方那一行会显示 schema 为选中的值给出的 `title` 和 `description`。不符合 schema 的值显示为红色，列表下方那一行会说明哪里不对。
-- schema 不允许的更改不会生效。输入框会说明原因并保持打开；在列表里添加或移除值时如果 schema 不允许，会弹出提示。文件里原本就不符合的值不影响保存。
-
-lip 按以下方式查找文件的 schema：
-
-| 文件 | schema |
-| --- | --- |
-| `.json` | 顶层的 `"$schema"` 值，例如 `"$schema": "config.schema.json"`。 |
-| `.toml` | 文件开头的 `#:schema config.schema.json` 注释，与 [Taplo](https://taplo.tamasfe.dev/)（Even Better TOML）相同。没有时，使用顶层的 `"$schema"` 键。 |
-| 以上都没有 | 同一文件夹里的 `<文件名>.schema.json`，例如与 `config.json` 放在一起的 `config.schema.json`。 |
-
-schema 可以写文件名或相对路径，从配置文件所在的文件夹算起，且必须位于模组文件夹内；也可以写 `https://` 网址：lip 每次打开文件时都会下载它，并在缓存里保留一份，下载失败时使用缓存。其他地址（例如 `http://` 或 `file:`）不会使用。
-
-lip 支持 draft-07、2019-09 和 2020-12 的 schema。无法读取的 schema 不会使用：会有提示说明原因，文件照常编辑。`"$schema"` 这个值本身显示为灰色，不能修改。
-
 ## 只能查看的模组文件
 
-格式无效的 `.json` 文件以纯文本显示，上方会提示**只读：不是有效的 JSON。**，并附带 JSON 解析器给出的错误说明。请在 lip 之外用文本编辑器修改这类文件。不过，注释（`//` 和 `/* */`）以及最后一个值后面的尾随逗号不会导致文件无效，lip 可以正常读取。
+非 JSON 格式的模组文件以纯文本显示，上方会提示**只读，请用文本编辑器修改。** 请在 lip 之外用文本编辑器修改这类文件。
 
-格式无效的 `.toml` 文件也以同样的方式显示，上方会提示**只读：不是有效的 TOML。** 含有日期、时间，或者数字 `inf`、`nan` 的 TOML 文件也会这样显示，因为 lip 不读取这些值。
+![LegacyMoney 的 ranking.yml 显示为文本，上面一行是“只读，请用文本编辑器修改。”](/screenshots/zh-Hans/mod-config-14-read-only.svg)
 
-![GMLIB 的 config.json 显示为文本。上面一行以“只读：不是有效的 JSON。”开头，后面用英文说明哪里有错。](/screenshots/zh-Hans/mod-config-15-invalid-json.svg)
+格式无效的 `.json` 文件同样以纯文本显示，上方会提示**只读：不是有效的 JSON。**，并附带 JSON 解析器给出的错误说明。不过，注释（`//` 和 `/* */`）以及最后一个值后面的尾随逗号不会导致文件无效，lip 可以正常读取。
+
+![LegacyMoney 的 money.json 显示为文本。上面一行以“只读：不是有效的 JSON。”开头，后面用英文说明哪里有错。](/screenshots/zh-Hans/mod-config-15-invalid-json.svg)
 
 1. 文件无法显示为树状结构的原因。无论界面使用哪种语言，JSON 解析器的错误说明均为英文。
 2. 出错的位置，这里是漏掉了一个冒号。用文本编辑器改正后，重新打开此页面即可。
@@ -351,7 +332,7 @@ lip 写入的内容：
 
 模组的文件一次只能编辑一个。文件有未保存的更改时，页面会在三处标出：
 
-![LeviOptimize 的 config.json，其中有值已被修改。右上角有“未保存”，列表里该文件后面有一个圆点，“保存”和“放弃”按钮变亮。](/screenshots/zh-Hans/mod-config-11-unsaved.svg)
+![LegacyMoney 的 money.json，其中一个值已被修改。右上角有“未保存”，列表里该文件后面有一个圆点，“保存”和“放弃”按钮变亮。](/screenshots/zh-Hans/mod-config-11-unsaved.svg)
 
 1. 第一行右端的**未保存**。
 2. 列表里该文件后面的圆点 `●`。

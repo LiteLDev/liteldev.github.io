@@ -2,7 +2,7 @@
 
 This page lists every file and directory that lip reads or writes, so you know what you can safely delete, back up, or edit, and what you lose when you do.
 
-lip writes to only three places: the workspace it operates on, its per-user directories, and its installation directory when it updates itself; and to a path you give it, such as the archive of [`lip pkg export`](commands/pkg_export.md). It never writes to the system temporary directory. The programs it runs (the server, hook commands, installers, and Wine) write wherever they like.
+lip writes to only three places: the workspace it operates on, its per-user directories, and its installation directory when it updates itself. It never writes to the system temporary directory. The programs it runs (the server, hook commands, installers, and Wine) write wherever they like.
 
 ## The workspace
 
@@ -18,7 +18,6 @@ A **workspace** is the directory for a single server. It is either the current d
 | `world_behavior_packs.json`, `world_resource_packs.json` in a world | The packs that are active in the world. lip adds the packs of the packages it installs, and removes those of the packages it uninstalls, in the world named by `level-name` in `server.properties` and in the worlds it installs. No package owns them. | lip and you |
 | Everything else | Files from the game and file packages, plus files created by the running server. | lip and the server |
 | `lip.toml`, `tooth.json` | In the directory of a package you are developing: its [package file](../concepts/lip_toml.md), and the package file from lip v0.x. | [`lip pkg init`](commands/pkg_init.md), [`lip pkg migrate`](commands/pkg_migrate.md) (which deletes `tooth.json`), and the [Develop Tools](../interface/tools.md) page |
-| `<name>-<version>.zip` | By default, the modpack archive of the workspace. | [`lip pkg export`](commands/pkg_export.md) |
 | `tooth_lock.json` | The workspace state from lip v0.x. See [State file](../concepts/state_file.md#workspaces-of-lip-v0-x). | lip v0.x |
 
 lip creates `mods/` before an operation modifies the workspace. `mods` must be a real directory; if it is a link, the operation fails.
