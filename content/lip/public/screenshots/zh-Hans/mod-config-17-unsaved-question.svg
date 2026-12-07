@@ -65,9 +65,8 @@
 <text x="319" y="262.5" textLength="108" lengthAdjust="spacingAndGlyphs" font-weight="700">LeviOptimize</text>
 <text x="440.5" y="262.5" text-anchor="middle" font-weight="700">·</text>
 <text x="454" y="262.5" textLength="162" lengthAdjust="spacingAndGlyphs" font-weight="700">config/config.json</text>
-<text x="193" y="282.5" textLength="99" lengthAdjust="spacingAndGlyphs">LegacyMoney</text>
+<text x="193" y="282.5" textLength="99" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">LegacyMoney</text>
 <text x="328 346 364 382 400 418 436" y="282.5" text-anchor="middle">要保存更改吗？</text>
-<text x="193" y="302.5" textLength="99" lengthAdjust="spacingAndGlyphs">LegacyMoney</text>
 <text x="319" y="322.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#ffffff">[</text>
 <text x="346 364" y="322.5" text-anchor="middle" fill="#ffffff">保存</text>
 <text x="382" y="322.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#ffffff">]</text>

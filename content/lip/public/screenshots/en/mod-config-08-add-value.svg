@@ -50,9 +50,7 @@
 <text x="359.5" y="262.5" text-anchor="middle" fill="#ffffff">·</text>
 <text x="377.5" y="262.5" text-anchor="middle" fill="#ffffff">…</text>
 <text x="382" y="262.5" textLength="99" lengthAdjust="spacingAndGlyphs" fill="#ffffff">config.json</text>
-<text x="238" y="282.5" textLength="99" lengthAdjust="spacingAndGlyphs">LegacyMoney</text>
-<text x="350.5" y="282.5" text-anchor="middle">·</text>
-<text x="364" y="282.5" textLength="90" lengthAdjust="spacingAndGlyphs">money.json</text>
+<text x="238" y="282.5" textLength="99" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">LegacyMoney</text>
 <text x="157" y="302.5" textLength="81" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">Add value</text>
 <text x="148" y="322.5" textLength="45" lengthAdjust="spacingAndGlyphs" font-weight="700">Value</text>
 <text x="148" y="342.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">&gt;</text>

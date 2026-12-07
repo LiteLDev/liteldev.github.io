@@ -92,14 +92,14 @@ lip
 | `server.properties` | 打开“配置”页的游戏部分时。 | **保存**时：只写入修改过的属性值，不改动其他任何字符。文件不存在时不会创建。 |
 | `allowlist.json`、`permissions.json` | 同上。不存在的文件视为空列表。 | **保存**时：写入整个文件，不含注释。文件不存在时会创建。 |
 | 模组的 `.json` 文件 | 在“配置”页选中该文件时。 | **保存**时：写入整个文件，不含注释，各个键名保持原位。文件已不存在时不会创建。 |
-| 模组的其他文件 | 同上。 | 从不写入。 |
+| 模组的 `.toml` 文件 | 同上。 | **保存**时：只改写修改过的值，保留注释和其他所有字符；做不到时写入整个文件，不含注释。文件已不存在时不会创建。 |
 
 - lip 无法解析的文件仅作显示，从不写入。
 - 如果文件在 lip 读取后又在磁盘上被改动过，则只有经你确认后才会覆盖。
 - 带着未保存的更改离开页面时，会询问是否保存。
 - 保存的更改在服务器下次启动时生效。
 
-模组的文件是指 `mods/<mod>/config/` 中的文件；如果该目录下没有任何文件，则指直接放在 `mods/<mod>/` 下的 `.json`、`.ini`、`.toml`、`.yml`、`.yaml` 文件（`manifest.json` 除外），以及 `mods/<mod>/data/config.json`。
+给出或找到 schema 的文件会按它校验，见 [Schema](../interface/config.md#schema)。模组的配置文件是指 `mods/<mod>/config/` 及其子文件夹里的 `.json` 和 `.toml` 文件，以及 `mods/<mod>/config.json` 和 `mods/<mod>/config.toml`。
 
 ## 语言
 
@@ -136,9 +136,11 @@ lip
 | 配置目录里的 `config.toml` | 读取 `language` 和 `github_proxy`；在“设置”页和 GitHub 检查时写入。 |
 | 工作区里的 `.lip/config.toml` | 读写 `restart`（自动重启）。 |
 | 工作区里的 `server.properties`、`allowlist.json`、`permissions.json` | 读取；**保存**时写入。 |
-| `mods/` 下模组的配置文件 | 读取；**保存**时写入其中的 `.json` 文件。 |
+| `mods/` 下模组的配置文件 | 读取；**保存**时写入。 |
 | 工作区里的 `lip.toml` | 在“开发工具”页读取；保存表单并确认后写入。 |
 | 工作区里的 `.lip/logs/` | 命令失败时写入失败报告。 |
+| 缓存目录里的 `http-<hash>` | 保存模组配置文件中以 `https://` 网址给出的 schema（[Schema](../interface/config.md#schema)）。 |
+| 模组配置文件的 `https://` schema | 每次打开文件时下载，不经过 `github_proxy`。 |
 | `https://levimc.org/api/v4/mods/` | 读取资源市场的资源，供“资源市场”页和 `lip.toml` 表单中的依赖项使用。内容不写入磁盘，也不经过 `github_proxy`。 |
 
 界面执行的命令会读写各自页面所说明的文件。lip 的所有文件和目录见[文件](files.md)。
