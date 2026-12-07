@@ -55,7 +55,6 @@ Commands for developing packages:
 | --- | --- |
 | [`lip pkg init`](commands/pkg_init.md) | Creates a `lip.toml` for a new package. |
 | [`lip pkg migrate`](commands/pkg_migrate.md) | Migrates the `tooth.json` in the current directory to `lip.toml`. |
-| [`lip pkg export`](commands/pkg_export.md) | Writes the workspace as a modpack. |
 
 A command for lip itself:
 
@@ -198,8 +197,6 @@ When run without `--dry-run`, `setup`, `install`, `uninstall`, and `update` each
 - creates, replaces, or deletes no files or directories, with two exceptions: it stores what it downloads in the [cache](files.md#cache-directory), and if it fails, it may write a failure report.
 
 A dry run still uses the network to resolve and download packages. Because the downloads are cached, the real command that follows does not download them again.
-
-[`lip pkg export`](commands/pkg_export.md) also accepts `-n` or `--dry-run`: it then writes its messages, but not the archive.
 
 ## Ctrl+C
 
