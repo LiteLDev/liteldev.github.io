@@ -9,7 +9,7 @@ LeviLauncher 提供支援 Minecraft Bedrock Edition (GDK / UWP) 的 **Windows �
 :::
 
 ::: tip 從這裏開始
-第一次使用 LeviLauncher？[在 Windows 上玩模組](https://levimc.org/zh-Hant/tutorials/play/play-with-mods/)教學會帶你從下載 LeviLauncher 開始，一步步完成模組安裝並進入遊戲。
+第一次使用 LeviLauncher？[用模組遊玩](https://levimc.org/zh-Hant/tutorials/play/install-mods/)教學會帶你從下載 LeviLauncher 開始，一步步完成模組安裝並進入遊戲。
 :::
 
 ## LeviLauncher 能做什麼
@@ -42,7 +42,7 @@ LeviLauncher.exe play
 - **概念**：說明 LeviLauncher 的運作機制，包括[實例與遊戲版本](./concepts/instances)（正式版與預覽版、GDK 與 UWP、Windows 與 Android）、[實例隔離](./concepts/isolation)以及[模組如何載入](./concepts/mod-loading)。
 - **參考**：提供[命令列](./reference/command-line)、[全部設定](./reference/settings)、LeviLauncher 使用的[資料夾與檔案](./reference/files)、Android 的[快速啟動 URI](./reference/quick-launch-uri)，以及 Android 版的[私隱政策](./privacy-policy)。
 
-建議閱讀順序：先閱讀[在 Windows 上玩模組](https://levimc.org/zh-Hant/tutorials/play/play-with-mods/)教學，再參閱[版本管理](./guide/version-management)與[內容管理](./guide/content-management)。
+建議閱讀順序：先閱讀[用模組遊玩](https://levimc.org/zh-Hant/tutorials/play/install-mods/)教學，再參閱[版本管理](./guide/version-management)與[內容管理](./guide/content-management)。
 
 ## 社群與回饋
 

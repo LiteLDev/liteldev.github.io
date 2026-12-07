@@ -43,7 +43,7 @@ Un paquet indique son environnement d'exécution à l'aide des champs `side` (`c
 
 ## Android <Badge platform="android" />
 
-La version Android charge des mods natifs : des bibliothèques `.so` qui s'exécutent dans le processus du jeu. Vous pouvez les importer sous forme de fichiers `.so`, de paquets de mods `.zip` ou de paquets `.levipack` / `.mcmod`, ou les installer depuis les pages **Mods LeviMC** et **Mods externes** ; les paquets LeviMC sont installés par le gestionnaire de paquets intégré, compatible avec lip. Conservez vos configurations moddées dans des versions isolées et n'installez que des mods provenant de sources fiables. Pour créer un mod, suivez le tutoriel [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (en anglais).
+La version Android charge des mods natifs : des bibliothèques `.so` qui s'exécutent dans le processus du jeu. Vous pouvez les importer sous forme de fichiers `.so`, de paquets de mods `.zip` ou de paquets `.levipack` / `.mcmod`, ou les installer depuis les pages **Mods LeviMC** et **Mods externes** ; les paquets LeviMC sont installés par le gestionnaire de paquets intégré, compatible avec lip. Conservez vos configurations moddées dans des versions isolées et n'installez que des mods provenant de sources fiables. Pour créer un mod, suivez le tutoriel [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (en anglais).
 
 ## macOS <Badge platform="macos" />
 

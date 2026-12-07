@@ -9,7 +9,7 @@ LeviLauncher comes in a **Windows version** for Minecraft Bedrock Edition (GDK /
 :::
 
 ::: tip Start here
-New to LeviLauncher? The [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) tutorial walks you through downloading LeviLauncher and launching your first modded game.
+New to LeviLauncher? The [Play with mods](https://levimc.org/tutorials/play/install-mods/) tutorial walks you through downloading LeviLauncher and launching your first modded game.
 :::
 
 ## What LeviLauncher does
@@ -42,7 +42,7 @@ This documentation is written for **players and end users**, not maintainers.
 - **Concepts**: How LeviLauncher works, including [instances and game versions](./concepts/instances) (Release and Preview, GDK and UWP, Windows and Android), [instance isolation](./concepts/isolation), and [how mods are loaded](./concepts/mod-loading).
 - **Reference**: Details on the [command line](./reference/command-line), [all settings](./reference/settings), the [folders and files](./reference/files) LeviLauncher uses, Android [Quick Launch URIs](./reference/quick-launch-uri), and the Android [privacy policy](./privacy-policy).
 
-If you are new to LeviLauncher, start with the [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) tutorial, followed by [Version Management](./guide/version-management) and [Content Management](./guide/content-management).
+If you are new to LeviLauncher, start with the [Play with mods](https://levimc.org/tutorials/play/install-mods/) tutorial, followed by [Version Management](./guide/version-management) and [Content Management](./guide/content-management).
 
 ## Community and feedback
 

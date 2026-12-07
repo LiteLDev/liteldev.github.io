@@ -52,7 +52,7 @@ public:
 LL_REGISTER_MOD(MyMod, MyMod::getInstance());
 ```
 
-[Mod lifecycle](concepts/mod_lifecycle.md) explains when each of these methods runs, and [Your first LeviLamina mod](https://levimc.org/tutorials/develop/first-levilamina-mod/) walks you through building a similar mod from the template, step by step.
+[Mod lifecycle](concepts/mod_lifecycle.md) explains when each of these methods runs, and [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=windows) walks you through building a similar mod from the template, step by step.
 
 ## Where it fits
 
@@ -67,8 +67,8 @@ LeviLamina is the core of the LeviMC projects:
 New to LeviLamina? Each tutorial walks you through a single task from start to finish, step by step:
 
 - [Your first server](https://levimc.org/tutorials/server/first-server/): install lip, set up a server with LeviLamina, and start it.
-- [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/): run LeviLamina and client mods with LeviLauncher.
-- [Your first LeviLamina mod](https://levimc.org/tutorials/develop/first-levilamina-mod/): create a mod from the template, build it, and load it.
+- [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows): run LeviLamina and client mods with LeviLauncher.
+- [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=windows): create a mod from the template, build it, and load it.
 
 [All tutorials](https://levimc.org/tutorials/)
 

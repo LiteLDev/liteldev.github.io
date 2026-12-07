@@ -88,4 +88,4 @@ DLL 的静态对象会在加载 DLL 时、`load()` 调用前创建，用 `LL_AUT
 
 - [Mod（模组系统）](../api_reference/mod.md) — `Mod`、`Manifest`、`LL_REGISTER_MOD` 和模组的文件夹
 - [事件与钩子](events_and_hooks.md) — 模组启用、禁用或卸载时，监听器和钩子的行为
-- [写你的第一个 LeviLamina 模组](https://levimc.org/zh-Hans/tutorials/develop/first-levilamina-mod/) — 从模板开始一步步编写模组
+- [你的第一个模组](https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=windows) — 从模板开始一步步编写模组

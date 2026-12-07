@@ -9,7 +9,7 @@ LeviLauncher には Minecraft Bedrock Edition (GDK / UWP) 向けの **Windows �
 :::
 
 ::: tip ここから始める
-LeviLauncher が初めての方は、チュートリアル[Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/)（英語）で、LeviLauncher のダウンロードから Mod を入れた最初のプレイまで進められます。
+LeviLauncher が初めての方は、チュートリアル[Play with mods](https://levimc.org/tutorials/play/install-mods/)（英語）で、LeviLauncher のダウンロードから Mod を入れた最初のプレイまで進められます。
 :::
 
 ## LeviLauncher でできること
@@ -42,7 +42,7 @@ GDK 版をインストールするには、Minecraft を所有する Microsoft �
 - **概念**：LeviLauncher の仕組みを解説します。[インスタンスとゲームバージョン](./concepts/instances)（正式版とプレビュー版、GDK と UWP、Windows と Android）、[インスタンスの隔離](./concepts/isolation)、[Mod の読み込み](./concepts/mod-loading)。
 - **リファレンス**：[コマンドライン](./reference/command-line)、[すべての設定](./reference/settings)、LeviLauncher が使う[フォルダーとファイル](./reference/files)、Android の[クイック起動 URI](./reference/quick-launch-uri)、Android 版の[プライバシーポリシー](./privacy-policy)。
 
-おすすめの読み順：まずはチュートリアル[Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/)から始め、次に[バージョン管理](./guide/version-management)と[コンテンツ管理](./guide/content-management)へ進んでください。
+おすすめの読み順：まずはチュートリアル[Play with mods](https://levimc.org/tutorials/play/install-mods/)から始め、次に[バージョン管理](./guide/version-management)と[コンテンツ管理](./guide/content-management)へ進んでください。
 
 ## コミュニティとフィードバック
 

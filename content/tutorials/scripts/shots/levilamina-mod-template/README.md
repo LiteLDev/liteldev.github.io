@@ -1,6 +1,6 @@
 # The picture of the mod template on GitHub
 
-The picture of [Your first LeviLamina mod](../../../pages/develop/first-levilamina-mod.md), step 2
+The picture of [Your first mod](../../../pages/develop/first-mod.md), step 2
 (`content/tutorials/pages/develop/images/<lang>/first-levilamina-mod-01-template.svg`), is made here: the top of the
 GitHub page of [LiteLDev/levilamina-mod-template](https://github.com/LiteLDev/levilamina-mod-template) as anybody sees
 it, signed out, in the light theme, 1280 pixels wide, drawn as a vector SVG from the live page with

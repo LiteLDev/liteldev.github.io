@@ -71,7 +71,7 @@ export function RoleList({ role, onChange }: { role: Role; onChange: (role: Role
       platforms: r.playPlatforms,
       go: { href: docs('LeviLauncher', locale, 'install'), label: r.installLauncher },
       more: [
-        { href: tutorial(locale, 'play/play-with-mods/'), label: r.playTutorial },
+        { href: tutorial(locale, 'play/install-mods/'), label: r.playTutorial },
         { href: href(LINKS.mods), label: r.browseMods, internal: true },
       ],
     },
@@ -83,12 +83,12 @@ export function RoleList({ role, onChange }: { role: Role; onChange: (role: Role
     },
     develop: {
       desc: r.developDesc,
-      go: { href: tutorial(locale, 'develop/first-levilamina-mod/'), label: r.firstMod },
+      go: { href: tutorial(locale, 'develop/first-mod/'), label: r.firstMod },
       more: [
         { href: docs('LegacyScriptEngine', locale), label: r.scripting },
         // the Doxygen reference is in English only
         { href: `${docs('LeviLamina', 'en')}api/`, label: r.apiReference },
-        { href: tutorial(locale, 'develop/first-android-mod/'), label: r.androidMods },
+        { href: tutorial(locale, 'develop/first-mod/?platform=android'), label: r.androidMods },
       ],
     },
   };

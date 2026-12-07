@@ -90,7 +90,7 @@ end
 
 ## 想做安卓原生 mod，在 Termux/arm64 Linux 上克隆 LeviLamina 后执行 `xmake f -p linux -a arm64` 报错 `` `arm64` is not a valid complation arch for this project, please use one of x86_64 ``，怎么办？
 
-LeviLamina 仅支持 x86_64 架构（服务端和客户端都仅支持 `windows|x64`；26.60.12 及以前服务端还支持 `linux|x86_64`），无法用于编译安卓 mod。安卓端原生 mod 采用另一套独立体系，由 Android 版 LeviLauncher 通过 Preloader SDK（`LiteLDev/preloader-android`，提供 `pl::` API）加载。请参考教程“写你的第一个 Android 原生模组”（<https://levimc.org/zh-Hans/tutorials/develop/first-android-mod/>）以及 LeviLamina 文档 `developer_guides/android` 目录下的 API 说明，不要使用 LeviLamina 本体。
+LeviLamina 仅支持 x86_64 架构（服务端和客户端都仅支持 `windows|x64`；26.60.12 及以前服务端还支持 `linux|x86_64`），无法用于编译安卓 mod。安卓端原生 mod 采用另一套独立体系，由 Android 版 LeviLauncher 通过 Preloader SDK（`LiteLDev/preloader-android`，提供 `pl::` API）加载。请参考教程“你的第一个模组”（<https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=android>）以及 LeviLamina 文档 `developer_guides/android` 目录下的 API 说明，不要使用 LeviLamina 本体。
 
 ## 打包 LeviLamina mod 时，包描述文件里依赖的 LeviLamina 版本不改会怎样？是否默认为最新版？
 

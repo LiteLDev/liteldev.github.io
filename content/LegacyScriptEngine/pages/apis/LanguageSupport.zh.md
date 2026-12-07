@@ -135,7 +135,7 @@ import { initCommand } from "./plugins/your_plugin/command/command.js"
 
 #### ⭐ **Python 多文件插件打包 & 部署方法**
 
-- 插件编写完成后，将 `pyproject.toml`、所有插件源码以及 `manifest.json` 放入以插件名命名的目录中。在 `manifest.json` 中，将 `type` 设为 `lse-python`，`entry` 设为 `__init__.py`，`name` 设为与目录名相同（具体格式参见[你的第一个脚本插件](https://levimc.org/zh-Hans/tutorials/develop/first-script-plugin/)）。
+- 插件编写完成后，将 `pyproject.toml`、所有插件源码以及 `manifest.json` 放入以插件名命名的目录中。在 `manifest.json` 中，将 `type` 设为 `lse-python`，`entry` 设为 `__init__.py`，`name` 设为与目录名相同。
 - 请勿将 `__pycache__`、`__pypackages__` 和 `site-packages` 等目录放入其中。
 - 直接分发该目录（例如打包为 zip 压缩包）；安装插件时，将该目录放入 plugins 目录即可。
 - 加载插件时，如果插件目录下尚无 `site-packages` 目录，脚本引擎会自动执行 `pip install`，将 `pyproject.toml` 和 `requirements.txt` 中列出的依赖包安装到 `site-packages`，全程无需人工干预。

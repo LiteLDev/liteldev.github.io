@@ -90,7 +90,7 @@ You need XMake 3.0.0+, LLVM/Clang (`clang-cl` must be in PATH), Visual Studio 20
 
 ## I want to build a native Android mod. After cloning LeviLamina on Termux/arm64 Linux, `xmake f -p linux -a arm64` fails with `` `arm64` is not a valid complation arch for this project, please use one of x86_64 ``. What should I do?
 
-LeviLamina supports only x86_64: both the server and the client target `windows|x64` only (26.60.12 and earlier also built the server for `linux|x86_64`), so you cannot use it to build Android mods. Native mods on Android use a separate system: the Android version of LeviLauncher loads them through the Preloader SDK (`LiteLDev/preloader-android`, the `pl::` API). Instead of using LeviLamina, follow the tutorial "Write Your First Android Native Mod" (<https://levimc.org/tutorials/develop/first-android-mod/>) and the API pages under `developer_guides/android` in the LeviLamina documentation.
+LeviLamina supports only x86_64: both the server and the client target `windows|x64` only (26.60.12 and earlier also built the server for `linux|x86_64`), so you cannot use it to build Android mods. Native mods on Android use a separate system: the Android version of LeviLauncher loads them through the Preloader SDK (`LiteLDev/preloader-android`, the `pl::` API). Instead of using LeviLamina, follow the tutorial "Your first mod" (<https://levimc.org/tutorials/develop/first-mod/?platform=android>) and the API pages under `developer_guides/android` in the LeviLamina documentation.
 
 ## When packaging a LeviLamina mod, what happens if I do not change the LeviLamina version that the package description file depends on? Is it the latest version by default?
 

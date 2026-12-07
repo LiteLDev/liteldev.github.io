@@ -6,7 +6,7 @@
 
 ## 你需要准备
 
-- 一个放在公开 GitHub 仓库中、由模组模板创建且能够正常构建的模组：参见[你的第一个 LeviLamina 模组](first-levilamina-mod.md)。本教程将该仓库称为 `github.com/<you>/my-mod`。
+- 一个放在公开 GitHub 仓库中、由模组模板创建且能够正常构建的模组：参见[你的第一个模组](first-mod.md)。本教程将该仓库称为 `github.com/<you>/my-mod`。
 - `lip` 以及一个用于测试的服务器：参见[开你的第一个服务器](../server/first-server.md)。本教程使用 `D:\servers\survival`。
 - 已登录 GitHub、可以推送代码的 Git。
 
@@ -113,7 +113,7 @@ git push
 
 2. 启动服务器。控制台应当会再次输出 `Hello from my first mod!`，这一次加载的是 `lip` 下载的文件。
 
-模组上架后（见第 7 步），玩家还可以使用 LeviLauncher 安装同一个包的客户端构建：参见[在 Windows 上玩模组](../play/play-with-mods.md)。
+模组上架后（见第 7 步），玩家还可以使用 LeviLauncher 安装同一个包的客户端构建：参见[玩模组](../play/install-mods.md)。
 
 ## 7. 上架资源市场
 

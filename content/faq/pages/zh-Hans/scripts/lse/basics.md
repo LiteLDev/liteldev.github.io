@@ -80,7 +80,6 @@ LSE 的脚本语言支持由底层的 ScriptX 提供。新增语言需要 Script
 
 - 项目：<https://github.com/LiteLDev/LegacyScriptEngine>
 - 文档：<https://levimc.org/LegacyScriptEngine/>
-- 入门教程「写你的第一个脚本插件」：<https://levimc.org/zh-Hans/tutorials/develop/first-script-plugin/>
 
 写代码前先引入 API 类型提示：在项目中执行 `npm install -D @levimc-lse/types`，并在 `tsconfig.json` 的 `compilerOptions.types` 中加入 `"@levimc-lse/types"`（或在入口文件中写 `/// <reference types="@levimc-lse/types" />`），这样多人协作时也不会出现绝对路径冲突。
 
@@ -121,7 +120,6 @@ LSE 的脚本语言支持由底层的 ScriptX 提供。新增语言需要 Script
 可以使用 LegacyScriptEngine（LSE），用 JavaScript（QuickJS/Node.js）、Lua 或 Python 开发插件。这种方式相对简单，服务端和 Windows 客户端均可运行。
 
 - 文档：<https://levimc.org/zh-Hans/LegacyScriptEngine/>
-- 入门教程：<https://levimc.org/zh-Hans/tutorials/develop/first-script-plugin/>
 - 类型提示与脚手架：<https://github.com/LiteLDev/legacy-script-engine-api>
 
 ## LSE 插件 `ll reload` 后命令失效或反复报错（如命令注册失败），该怎么办？

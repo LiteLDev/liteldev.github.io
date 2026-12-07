@@ -57,5 +57,4 @@ lip update LegacyScriptEngine#quickjs
 ## 下一步
 
 - [给服务器安装模组](https://levimc.org/zh-Hans/tutorials/server/install-mods/)：通过 lip 界面和命令行在服务器上安装 LSE 及其他模组。
-- [你的第一个脚本插件](https://levimc.org/zh-Hans/tutorials/develop/first-script-plugin/)：编写、加载并运行一个插件。
 - 已有 LLSE 插件？将它们放入 `plugins/` 目录后启动服务器即可，详见[插件与引擎](concepts/plugins.md)。

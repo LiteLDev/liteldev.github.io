@@ -9,7 +9,7 @@ LeviLauncher에는 Minecraft Bedrock Edition(GDK / UWP)용 **Windows 버전**과
 :::
 
 ::: tip 여기서 시작하세요
-LeviLauncher가 처음이라면 [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/)(영어) 튜토리얼에서 LeviLauncher 다운로드부터 모드를 적용한 첫 플레이까지 안내합니다.
+LeviLauncher가 처음이라면 [Play with mods](https://levimc.org/tutorials/play/install-mods/)(영어) 튜토리얼에서 LeviLauncher 다운로드부터 모드를 적용한 첫 플레이까지 안내합니다.
 :::
 
 ## LeviLauncher가 하는 일
@@ -42,7 +42,7 @@ GDK 빌드를 설치하려면 Minecraft를 소유한 Microsoft 계정으로 로�
 - **개념**: LeviLauncher가 동작하는 방식입니다. [인스턴스와 게임 버전](./concepts/instances)(정식판과 프리뷰, GDK와 UWP, Windows와 Android), [인스턴스 격리](./concepts/isolation), [모드 로드 방식](./concepts/mod-loading)을 설명합니다.
 - **참조**: [명령줄](./reference/command-line), [모든 설정](./reference/settings), LeviLauncher가 사용하는 [폴더 및 파일](./reference/files), Android의 [빠른 실행 URI](./reference/quick-launch-uri), Android 버전의 [개인정보 처리방침](./privacy-policy)을 다룹니다.
 
-권장 읽기 순서: [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) 튜토리얼을 먼저 읽고, 이어서 [버전 관리](./guide/version-management)와 [콘텐츠 관리](./guide/content-management)를 확인하세요.
+권장 읽기 순서: [Play with mods](https://levimc.org/tutorials/play/install-mods/) 튜토리얼을 먼저 읽고, 이어서 [버전 관리](./guide/version-management)와 [콘텐츠 관리](./guide/content-management)를 확인하세요.
 
 ## 커뮤니티 및 피드백
 

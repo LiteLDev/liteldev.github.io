@@ -85,12 +85,12 @@ LeviLauncher 没有 iOS 版，我们也没有开发 iOS 版的计划。
 
 === "Windows"
 
-    - [在 Windows 上玩模组](https://levimc.org/zh-Hans/tutorials/play/play-with-mods/)：从刚装好的 LeviLauncher 开始，带你第一次加载模组进入游戏。
+    - [玩模组](https://levimc.org/zh-Hans/tutorials/play/install-mods/?platform=windows)：从刚装好的 LeviLauncher 开始，带你第一次加载模组进入游戏。
     - [版本管理](/zh-Hans/guide/version-management?platform=windows)
 
 === "Android"
 
-    - [在 Android 上玩模组](https://levimc.org/zh-Hans/tutorials/play/play-with-mods-android/)：从刚装好的 LeviLauncher 开始，带你第一次加载模组进入游戏。
+    - [玩模组](https://levimc.org/zh-Hans/tutorials/play/install-mods/?platform=android)：从刚装好的 LeviLauncher 开始，带你第一次加载模组进入游戏。
     - [版本管理](/zh-Hans/guide/version-management?platform=android)
 
 === "macOS"

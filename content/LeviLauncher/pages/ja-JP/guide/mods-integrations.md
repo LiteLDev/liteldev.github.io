@@ -26,7 +26,7 @@ LeviLauncher は、単なる「基本ランチャー」にとどまらない Mod
     - ネイティブ Mod（`.so` ライブラリ）をゲームに読み込む
     - 分離したバージョンで Mod 環境を管理する
 
-    ネイティブ Mod を作りたい場合は、チュートリアル [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/)（英語）に沿って進めてください。
+    ネイティブ Mod を作りたい場合は、チュートリアル [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android)（英語）に沿って進めてください。
 
 ## 推奨される Mod ワークフロー
 
@@ -66,7 +66,7 @@ lip v0.40 以降、`lip.toml` と `.lip/state.json` の各エントリは、実�
 - リスクの高い要素を一度に複数変更しない
 - 「最後に正常に動作した」バージョンの組み合わせを記録しておく
 
-クライアントのバージョンに LeviLamina を追加するには、チュートリアル [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/)（英語）に沿って進めてください。
+クライアントのバージョンに LeviLamina を追加するには、チュートリアル [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows)（英語）に沿って進めてください。
 
 ### リソースマーケットページ
 
@@ -78,7 +78,7 @@ lip v0.40 以降、`lip.toml` と `.lip/state.json` の各エントリは、実�
 
 ネイティブ Mod はゲームのプロセス内でネイティブコードを実行します。信頼できる配布元の Mod のみをインストールし、まずは分離したバージョンで試してください。
 
-自作する場合は、チュートリアル [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/)（英語）に沿って進めてください。
+自作する場合は、チュートリアル [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android)（英語）に沿って進めてください。
 
 ## Mod 追加後にエラーが発生した場合
 

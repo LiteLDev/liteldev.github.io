@@ -43,7 +43,7 @@ mc.listen("onJoin", (player) => {
 });
 ```
 
-Start the server and the console shows `MyPlugin is running!`; type `greet Steve` and it answers `Hello, Steve!`. [Your first script plugin](https://levimc.org/tutorials/develop/first-script-plugin/) builds this plugin step by step, from installing the engine to seeing it in the game.
+Start the server and the console shows `MyPlugin is running!`; type `greet Steve` and it answers `Hello, Steve!`.
 
 ## Engines
 
@@ -63,7 +63,6 @@ Since 0.23.2 the client uses the same variants as the server. On the client, rel
 ## Start here
 
 - [Install mods on your server](https://levimc.org/tutorials/server/install-mods/): install LegacyScriptEngine (and other mods) on a LeviLamina server with lip.
-- [Your first script plugin](https://levimc.org/tutorials/develop/first-script-plugin/): write a plugin, load it, and see it run.
 
 Already have LLSE plugins? Put them in `plugins/` and start the server: they are migrated automatically and given a LeviLamina mod manifest (`manifest.json`). Restart the server to load them.
 

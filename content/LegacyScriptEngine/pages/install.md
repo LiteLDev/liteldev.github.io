@@ -57,5 +57,4 @@ Every release is listed on the [releases page](https://github.com/LiteLDev/Legac
 ## Next steps
 
 - [Install mods on your server](https://levimc.org/tutorials/server/install-mods/): install LSE and other mods on a server using the lip interface and with commands.
-- [Your first script plugin](https://levimc.org/tutorials/develop/first-script-plugin/): write a plugin, load it, and see it run.
 - Already have LLSE plugins? Put them in `plugins/` and start the server. See [Plugins and engines](concepts/plugins.md).

@@ -43,7 +43,7 @@ A package records its target environment using `side` (`client` or `server`) and
 
 ## Android <Badge platform="android" />
 
-The Android version loads native mods—`.so` libraries that run inside the game process. You can import them as `.so` files, `.zip` mod packages, or `.levipack` / `.mcmod` packages, or install them from the **Marketplace** and **External Mods** pages; LeviMC packages are installed by the built-in, lip-compatible package manager. Keep modded setups in isolated versions, and only install mods from sources you trust. To build one, follow the [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) tutorial.
+The Android version loads native mods—`.so` libraries that run inside the game process. You can import them as `.so` files, `.zip` mod packages, or `.levipack` / `.mcmod` packages, or install them from the **Marketplace** and **External Mods** pages; LeviMC packages are installed by the built-in, lip-compatible package manager. Keep modded setups in isolated versions, and only install mods from sources you trust. To build one, follow the [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) tutorial.
 
 ## macOS <Badge platform="macos" />
 

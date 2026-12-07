@@ -43,7 +43,7 @@ Mod は 1 つのインスタンスに属します。[隔離](./isolation)はゲ�
 
 ## Android <Badge platform="android" />
 
-Android 版はネイティブ Mod、つまりゲームのプロセス内で動作する `.so` ライブラリを読み込みます。`.so` ファイル、`.zip` の Mod パッケージ、`.levipack` / `.mcmod` パッケージとしてインポートするか、**LeviMC モッド** と **外部 Mod** のページからインストールできます。LeviMC パッケージは lip 互換の内蔵パッケージマネージャーがインストールします。Mod を導入した環境は隔離したバージョンにまとめ、信頼できる入手元の Mod のみをインストールしてください。自作する場合は、チュートリアル [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/)（英語）に沿って進めてください。
+Android 版はネイティブ Mod、つまりゲームのプロセス内で動作する `.so` ライブラリを読み込みます。`.so` ファイル、`.zip` の Mod パッケージ、`.levipack` / `.mcmod` パッケージとしてインポートするか、**LeviMC モッド** と **外部 Mod** のページからインストールできます。LeviMC パッケージは lip 互換の内蔵パッケージマネージャーがインストールします。Mod を導入した環境は隔離したバージョンにまとめ、信頼できる入手元の Mod のみをインストールしてください。自作する場合は、チュートリアル [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android)（英語）に沿って進めてください。
 
 ## macOS <Badge platform="macos" />
 

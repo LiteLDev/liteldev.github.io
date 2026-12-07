@@ -5,7 +5,7 @@ Since 0.5.0, `BeDD.exe` also drives Minecraft on Android: emulators it manages (
 ## What you need
 
 - `BeDD.exe` 0.5.0 or newer on the Windows PC ([Install](/install)). You do not need Android Studio or Java: `BeDD.exe` downloads platform-tools, the emulator, and an x86_64 system image itself (into `%LOCALAPPDATA%\BeDD\sdk`). For a fast emulator, turn on **Windows Hypervisor Platform** in Windows Features.
-- On the emulator or device: LeviLauncher for Android with Minecraft ([Play with mods on Android](https://levimc.org/tutorials/play/play-with-mods-android/)). An emulator needs a Google account signed in for Minecraft's license check; Be.D.D. checks this before it launches the game.
+- On the emulator or device: LeviLauncher for Android with Minecraft ([Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=android)). An emulator needs a Google account signed in for Minecraft's license check; Be.D.D. checks this before it launches the game.
 - The Be.D.D. mod for Android, `bedd_android-<version>-arm64-v8a.levipack` from the [release](https://github.com/LiteLDev/BeDD/releases/latest). `BeDD.exe android mod install --download` fetches it for you.
 
 ## An emulator

@@ -85,12 +85,12 @@ Una **beta** es una versión marcada allí como **Pre-release**, por ejemplo `v1
 
 === "Windows"
 
-    - [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) (en inglés): de un LeviLauncher recién instalado a tu primera partida con un mod.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) (en inglés): de un LeviLauncher recién instalado a tu primera partida con un mod.
     - [Gestión de versiones](/es-ES/guide/version-management?platform=windows)
 
 === "Android"
 
-    - [Play with mods on Android](https://levimc.org/tutorials/play/play-with-mods-android/) (en inglés): de un LeviLauncher recién instalado a tu primera partida con un mod.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=android) (en inglés): de un LeviLauncher recién instalado a tu primera partida con un mod.
     - [Gestión de versiones](/es-ES/guide/version-management?platform=android)
 
 === "macOS"

@@ -85,12 +85,12 @@ LeviLauncher を起動します。ウィンドウが開き、初回は初期設�
 
 === "Windows"
 
-    - [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/)（英語）：インストールしたばかりの LeviLauncher で、Mod を入れて最初にプレイするまでの手順。
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows)（英語）：インストールしたばかりの LeviLauncher で、Mod を入れて最初にプレイするまでの手順。
     - [バージョン管理](/ja-JP/guide/version-management?platform=windows)
 
 === "Android"
 
-    - [Play with mods on Android](https://levimc.org/tutorials/play/play-with-mods-android/)（英語）：インストールしたばかりの LeviLauncher で、Mod を入れて最初にプレイするまでの手順。
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=android)（英語）：インストールしたばかりの LeviLauncher で、Mod を入れて最初にプレイするまでの手順。
     - [バージョン管理](/ja-JP/guide/version-management?platform=android)
 
 === "macOS"

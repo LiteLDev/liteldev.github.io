@@ -120,10 +120,9 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
 
 ## 下一步
 
-- 为刚装好的引擎写一个插件：[你的第一个脚本插件](../develop/first-script-plugin.md)。
 - 让其他玩家连进来：[让朋友连上你的服务器](let-friends-join.md)。
 - 修改模组的设置：[配置](https://levimc.org/zh-Hans/lip/interface/config.html)。
 - 在 `lip` 里搜索、排序和筛选资源：[资源市场](https://levimc.org/zh-Hans/lip/interface/get_mods.html)。管理已安装的模组：[模组](https://levimc.org/zh-Hans/lip/interface/mods.html)。
 - 指定包的各种写法（版本、分支、ZIP 文件、文件夹、包文件、CurseForge 项目）：[管理包](https://levimc.org/zh-Hans/lip/guides/managing_packages.html)。
 - 脚本引擎及其支持的语言：[LegacyScriptEngine](https://levimc.org/zh-Hans/LegacyScriptEngine/)。
-- 给游戏客户端而不是服务器装模组：[在 Windows 上玩模组](../play/play-with-mods.md)。
+- 给游戏客户端而不是服务器装模组：[玩模组](../play/install-mods.md)。

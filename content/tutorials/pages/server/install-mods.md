@@ -120,10 +120,9 @@ Stop the server first. Then:
 
 ## Next steps
 
-- Write a plugin for the engine you just installed: [Your first script plugin](../develop/first-script-plugin.md).
 - Let other players join: [Let friends join your server](let-friends-join.md).
 - Change a mod's settings: [Config](https://levimc.org/lip/interface/config.html).
 - Search, sort, and filter the catalog in `lip`: [Marketplace](https://levimc.org/lip/interface/get_mods.html). Manage installed mods: [Mods](https://levimc.org/lip/interface/mods.html).
 - See every way to specify a package (versions, branches, ZIP files, folders, package files, CurseForge projects): [Managing packages](https://levimc.org/lip/guides/managing_packages.html).
 - Learn about the script engines and their languages: [LegacyScriptEngine](https://levimc.org/LegacyScriptEngine/).
-- Install mods for the game client rather than the server: [Play with mods on Windows](../play/play-with-mods.md).
+- Install mods for the game client rather than the server: [Play with mods](../play/install-mods.md).

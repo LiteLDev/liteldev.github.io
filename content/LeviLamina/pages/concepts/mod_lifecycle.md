@@ -88,4 +88,4 @@ On the server, the command is `/levilamina` (`/ll` for short) and requires the `
 
 - [Mod](../api_reference/mod.md) — `Mod`, `Manifest`, `LL_REGISTER_MOD`, and the mod's folders
 - [Events and Hooks](events_and_hooks.md) — what happens to listeners and hooks when a mod is enabled, disabled, or unloaded
-- [Your first LeviLamina mod](https://levimc.org/tutorials/develop/first-levilamina-mod/) — building a mod from the template, step by step
+- [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=windows) — building a mod from the template, step by step

@@ -85,12 +85,12 @@ A **beta** is a release marked **Pre-release**, such as `v1.2.0-beta.1`. It prev
 
 === "Windows"
 
-    - [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/): from a fresh LeviLauncher to your first game with a mod.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows): from a fresh LeviLauncher to your first game with a mod.
     - [Version Management](/guide/version-management?platform=windows)
 
 === "Android"
 
-    - [Play with mods on Android](https://levimc.org/tutorials/play/play-with-mods-android/): from a fresh LeviLauncher to your first game with a mod.
+    - [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=android): from a fresh LeviLauncher to your first game with a mod.
     - [Version Management](/guide/version-management?platform=android)
 
 === "macOS"
