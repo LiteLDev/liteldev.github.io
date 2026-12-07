@@ -1,2 +1,6 @@
 # The vector screens drawn from the live interface: the pictures (pages/play/images) include them, so they are not kept twice.
 screens/
+# Pictures of third-party projects (CurseForge thumbnails, Arke's logo): inputs of the capture, fetched again by
+# refresh-data.mjs (curseforge, mods), never committed.
+data/media.forgecdn.net/
+data/raw.githubusercontent.com/

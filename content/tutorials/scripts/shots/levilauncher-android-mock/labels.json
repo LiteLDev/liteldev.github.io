@@ -1,0 +1,127 @@
+[
+ {
+  "name": "add-ons-android-01-import",
+  "title": {
+   "en": "The \"Content Management\" page of the instance \"Minecraft\" in LeviLauncher for Android, with the \"Import\" menu open at the top right showing \"Import here\" and \"Launch & import\".",
+   "zh-Hans": "Android 版 LeviLauncher 中实例“Minecraft”的“内容管理”页面，右上角的“导入”菜单已打开，显示“直接导入”和“启动并导入”。",
+   "zh-Hant": "Android 版 LeviLauncher 中實例「Minecraft」的「內容管理」頁面，右上角的「導入」選單已開啟，顯示「直接導入」和「啟動並導入」。"
+  },
+  "labels": {
+   "here": {
+    "en": "Choose \"Import here\" and pick the .mcpack or .mcaddon file",
+    "zh-Hans": "选“直接导入”，再选 .mcpack 或 .mcaddon 文件",
+    "zh-Hant": "選「直接導入」，再選取 .mcpack 或 .mcaddon 檔案"
+   }
+  }
+ },
+ {
+  "name": "add-ons-android-02-packs",
+  "title": {
+   "en": "The \"Content Management\" page of LeviLauncher for Android after importing a .mcaddon: the cards show \"Resource Packs 1\" and \"Behavior Packs 1\".",
+   "zh-Hans": "导入 .mcaddon 后 Android 版 LeviLauncher 的“内容管理”页面：卡片显示“资源包 1”和“行为包 1”。",
+   "zh-Hant": "匯入 .mcaddon 後 Android 版 LeviLauncher 的「內容管理」頁面：卡片顯示「資源包 1」和「行為包 1」。"
+  },
+  "labels": {
+   "packs": {
+    "en": "The imported pack is counted here; tap to list the packs",
+    "zh-Hans": "导入的包会算在这里，点卡片查看列表",
+    "zh-Hant": "匯入的套件會算在這裡，點卡片檢視清單"
+   }
+  }
+ },
+ {
+  "name": "worlds-android-01-import",
+  "title": {
+   "en": "The \"Content Management\" page of the instance \"Minecraft\" in LeviLauncher for Android, showing \"Worlds 0\" and the open \"Import\" menu with \"Import here\" and \"Launch & import\".",
+   "zh-Hans": "Android 版 LeviLauncher 中实例“Minecraft”的“内容管理”页面，显示“世界 0”，且“导入”菜单已打开，列出“直接导入”和“启动并导入”。",
+   "zh-Hant": "Android 版 LeviLauncher 中實例「Minecraft」的「內容管理」頁面，顯示「世界 0」，且「導入」選單已開啟，列出「直接導入」和「啟動並導入」。"
+  },
+  "labels": {
+   "here": {
+    "en": "Choose \"Import here\" and pick the .mcworld file",
+    "zh-Hans": "选“直接导入”，再选 .mcworld 文件",
+    "zh-Hant": "選「直接導入」，再選取 .mcworld 檔案"
+   }
+  }
+ },
+ {
+  "name": "worlds-android-02-worlds",
+  "title": {
+   "en": "The \"Content Management\" page of LeviLauncher for Android after importing a .mcworld: the card shows \"Worlds 1\".",
+   "zh-Hans": "导入 .mcworld 后 Android 版 LeviLauncher 的“内容管理”页面：卡片显示“世界 1”。",
+   "zh-Hant": "匯入 .mcworld 後 Android 版 LeviLauncher 的「內容管理」頁面：卡片顯示「世界 1」。"
+  },
+  "labels": {
+   "worlds": {
+    "en": "The imported world is here; tap to see the worlds list",
+    "zh-Hans": "导入的世界在这里，点按查看世界列表",
+    "zh-Hant": "匯入的世界在這裡，點一下檢視世界清單"
+   }
+  }
+ },
+ {
+  "name": "modpacks-android-01-category",
+  "title": {
+   "en": "The \"Filters\" sheet over the \"Marketplace\" in LeviLauncher for Android: under \"Category\", \"Modpacks (3)\" is selected, with \"Show 3 results\" at the bottom.",
+   "zh-Hans": "Android 版 LeviLauncher“资源市场”上的“筛选”面板：“类别”下选中了“整合包（3）”，底部是“显示 3 个结果”按钮。",
+   "zh-Hant": "Android 版 LeviLauncher「資源市場」上的「篩選」面板：「類別」下選取了「整合包（3）」，底部是「顯示 3 個結果」按鈕。"
+  },
+  "labels": {
+   "modpacks": {
+    "en": "Select \"Modpacks\" to list only modpacks",
+    "zh-Hans": "选“整合包”，只列出整合包",
+    "zh-Hant": "選「整合包」，只列出整合包"
+   }
+  }
+ },
+ {
+  "name": "modpacks-android-02-new-instance",
+  "title": {
+   "en": "The dialog \"Select Target Instance\" in LeviLauncher for Android for modpack version 1.2.0: the selected \"Minecraft (1.26.60.5)\" is not compatible, and the primary button is \"New instance for Minecraft 1.26.50.2\".",
+   "zh-Hans": "Android 版 LeviLauncher 中整合包 1.2.0 版本的“选择目标实例”对话框：所选的“Minecraft (1.26.60.5)”不兼容，主按钮为“新建 Minecraft 1.26.50.2 实例”。",
+   "zh-Hant": "Android 版 LeviLauncher 中整合包 1.2.0 版本的「選擇目標實例」對話框：所選的「Minecraft (1.26.60.5)」不相容，主按鈕為「新建 Minecraft 1.26.50.2 實例」。"
+  },
+  "labels": {
+   "new": {
+    "en": "Makes a new instance with the right game for the modpack",
+    "zh-Hans": "用该整合包所需的游戏版本新建实例",
+    "zh-Hant": "以該整合包所需的遊戲版本建立新實例"
+   }
+  }
+ },
+ {
+  "name": "export-modpack-android-01-management",
+  "title": {
+   "en": "The \"Management\" tab of the \"Instance Settings\" of \"Minecraft\" in LeviLauncher for Android, showing \"Export as modpack\" and its \"Export\" button.",
+   "zh-Hans": "Android 版 LeviLauncher 中“Minecraft”的“实例设置”中的“管理”标签页：显示“导出为整合包”及其“导出”按钮。",
+   "zh-Hant": "Android 版 LeviLauncher 中「Minecraft」的「實例設置」中的「管理」分頁：顯示「導出為整合包」及其「導出」按鈕。"
+  },
+  "labels": {
+   "export": {
+    "en": "Opens the export preview",
+    "zh-Hans": "打开导出预览",
+    "zh-Hant": "開啟匯出預覽"
+   }
+  }
+ },
+ {
+  "name": "export-modpack-android-02-preview",
+  "title": {
+   "en": "The dialog \"Export as modpack\" in LeviLauncher for Android, scrolled down: the preview list showing \"Dependencies (downloaded when imported)\" with LeviLamina 26.60.13 (\"required\") and \"Mod configuration\" with AppleSkin, \"Shared files: 8.9 MB\", and the buttons \"Cancel\" and \"Export\".",
+   "zh-Hans": "Android 版 LeviLauncher 的“导出为整合包”对话框，已向下滚动：预览列表显示“依赖（导入时下载）”中的 LeviLamina 26.60.13（“必需”）和“模组配置”中的 AppleSkin，下方是“共享文件：8.9 MB”以及“取消”和“导出”按钮。",
+   "zh-Hant": "Android 版 LeviLauncher 的「導出為整合包」對話框，已向下捲動：預覽清單顯示「依賴（導入時下載）」中的 LeviLamina 26.60.13（「必需」）和「模組配置」中的 AppleSkin，下方是「共享文件：8.9 MB」以及「取消」和「導出」按鈕。"
+  },
+  "labels": {
+   "items": {
+    "en": "Uncheck anything you want to leave out; every item shows its size.",
+    "zh-Hans": "取消勾选不想包含的内容；每一项都显示大小。",
+    "zh-Hant": "取消勾選不想包含的內容；每個項目都顯示大小。"
+   },
+   "export": {
+    "en": "Then pick where to save the .zip",
+    "zh-Hans": "然后选择 .zip 的保存位置",
+    "zh-Hant": "然後選擇 .zip 的儲存位置"
+   }
+  }
+ }
+]

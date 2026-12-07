@@ -1315,7 +1315,8 @@ export async function domToSvg(page, options) {
       .replace(/^<svg\b/, `<svg x="${fmt(item.x)}" y="${fmt(item.y)}" width="${fmt(item.w)}" height="${fmt(item.h)}"`)
       .replace(/\s(xmlns(:\w+)?)="[^"]*"/g, '')
       .replace(/\sid="([^"]+)"/g, (m, v) => ` id="${prefix}i${v}"`)
-      .replace(/url\(#([^)]+)\)/g, (m, v) => `url(#${prefix}i${v})`)
+      // url(#id), and url("#id") as the page computes it (a gradient of HeroUI's spinner), quoted as &quot;.
+      .replace(/url\((?:&quot;|["'])?#([^)"'&]+)(?:&quot;|["'])?\)/g, (m, v) => `url(#${prefix}i${v})`)
       .replace(/href="#([^"]+)"/g, (m, v) => `href="#${prefix}i${v}"`);
     if (/<(image|foreignObject)\b/.test(markup)) throw new Error('An inline <svg> of the page holds a raster image or HTML.');
     if (item.opacity < 1) markup = `<g opacity="${fmt3(item.opacity)}">${markup}</g>`;

@@ -65,8 +65,8 @@ platform = "win-x64"
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.21.*"
-"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
 "curseforge.com/1564118" = "*"
 "curseforge.com/<another project id>" = "=<file id>.0.0"
@@ -83,6 +83,9 @@ Check that `lip` can read your file:
 
 1. Start `lip` in the `my-modpack` folder.
 2. Open **Develop Tools** in the sidebar, select **Edit lip.toml**, and press `Enter`.
+
+   ![The "Develop Tools" page of lip for D:\servers\survival: "Edit lip.toml" is selected above "Migrate tooth.json", with details showing lip.toml as "Found" and tooth.json as "None".](https://levimc.org/lip/screenshots/en/tools-01-list.svg)
+
 3. You should see **✓ Every value is valid.** at the top.
 
 If any field shows **✗**, read the message beside it and fix the value (press `Ctrl+S` to save). If `lip` displays **lip.toml cannot be edited here. Fix it by hand first:**, fix the TOML syntax or type error in your text editor and open the form again.
@@ -104,6 +107,8 @@ You should see lines starting with `Dry run:` listing:
 - `github.com/LiteLDev/bds` and `github.com/LiteLDev/LeviLamina` at compatible versions
 - Your LeviMC mods and their dependencies
 - Your `curseforge.com/<project id>` packages (with their resolved `<file id>.0.0` versions) and any required CurseForge dependencies
+
+  ![A terminal after "lip install ../my-modpack/lip.toml --dry-run": lip lists bds 1.26.60, curseforge.com/1564118 9757437.0.0, LeviLamina, LeviOptimize 0.18.0 and the modpack github.com/steve-example/my-mixed-modpack 0.1.0, ending with "Dry run: nothing was changed."](./images/en/mixed-modpack-01-dry-run.svg)
 
 If the dry run fails:
 
@@ -140,7 +145,10 @@ If installation fails partway through, `lip` undoes all file changes automatical
 Instead of writing `lip.toml` by hand, you can assemble a mixed client modpack directly in LeviLauncher 1.2.0 or later and export it:
 
 1. In an isolated GDK instance, install LeviMC mods from the **Marketplace** and add-ons, packs, worlds, or **Shaders (Arke)** from **CurseForge** (or with `curseforge install`). LeviLauncher tracks both kinds as packages—you can inspect them under **Resource Management** → **Packages**.
-2. Open the instance's settings and select **Share as modpack** (or run `instance export` from the CLI; use `--dry-run` to preview what will be shared or `--exclude` to leave items out).
+
+   ![The "All Packages" page of the instance "Survival" in LeviLauncher: "Complementary Shaders - Reimagined" and "Faithful 32x: Bedrock" with the "CurseForge" chip, and "LeviOptimize" 0.18.0 with the "LeviMC" chip, each with "Uninstall package".](./images/en/mix-curseforge-01-packages.svg)
+
+2. Open the instance's settings and click **Export modpack** in the **Share as modpack** section (or run `instance export` from the CLI; use `--dry-run` to preview what will be shared or `--exclude` to leave items out).
 3. Review the preview and save the exported `.zip` file.
 
 LeviLauncher writes a modpack `.zip` with `lip.toml` at its root automatically:

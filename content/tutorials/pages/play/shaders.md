@@ -26,10 +26,14 @@ Arke is built for Windows (x64, Direct3D 12), so this tutorial is for Windows an
 
 You should see a list of shader packs, with each row showing downloads, heat, and how long ago it was updated. If **Shaders (Arke)** does not appear, update to LeviLauncher 1.2.0 or later.
 
+![The "CurseForge" page of LeviLauncher with "Class" set to "Shaders (Arke)": Java Edition shader packs, starting with "Complementary Shaders - Reimagined" by EminGT.](./images/en/shaders-01-class.svg)
+
 ## 2. Install the shader pack
 
 1. On the shader pack's CurseForge page, install the version you want into your instance.
 2. Wait for the installation to finish.
+
+   ![The "Files" tab of "Complementary Shaders - Reimagined" in LeviLauncher under "All Files": "Complementary Reimagined r5.10.1" at the top, with an install icon on each row.](./images/en/shaders-02-install.svg)
 
 If your instance does not have Arke yet, LeviLauncher installs Arke (`github.com/LiteLDev/Arke`) first—along with LeviLamina for the instance's game version if the instance has none. The shader pack installs as the package `curseforge.com/<project id>`, depending on Arke, with its files extracted into `mods/arke/shaderpacks/<file name>/`. When installation finishes, Arke appears on the **Mods** card on the **Launch** page, and both Arke and the shader pack appear under **Resource Management** → **All Packages**.
 
@@ -50,6 +54,8 @@ You should see Arke's settings button in the upper-left corner of the game scree
 
 1. To switch to another version of the same shader pack, open that project in **CurseForge** and install the other file. LeviLauncher replaces the previously installed file in the same `curseforge.com/<project id>` package.
 2. To remove a shader pack, open **All Packages** under **Resource Management** on the **Launch** page, find the `curseforge.com/<project id>` package, and click **Uninstall package**.
+
+   ![The "All Packages" page of the instance "Survival": "Complementary Shaders - Reimagined" ("CurseForge") with its "Uninstall package" button, and Arke 0.1.9 below marked "Dependency" and "LeviMC".](./images/en/shaders-03-packages.svg)
 
 You should see the shader pack disappear from **All Packages**. If you need to inspect or clean up files manually, open the instance's underlying folder and check `mods/arke/shaderpacks/` (see [Content Management](https://levimc.org/LeviLauncher/guide/content-management)).
 

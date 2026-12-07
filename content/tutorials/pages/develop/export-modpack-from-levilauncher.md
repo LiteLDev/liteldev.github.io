@@ -46,13 +46,22 @@ Launch the instance once and load your world to confirm everything works togethe
 == Windows
 1. On the **Launch** page, select the instance you want to export in the instance picker.
 2. Click the gear button (quick actions) next to the instance picker and select **Instance Settings**.
-3. Click **Share as modpack**.
+3. Click **Export modpack** in the **Share as modpack** section.
+
+   ![The "Management" tab of the "Instance Settings" of "Survival": the "Share as modpack" section with the button "Export modpack".](./images/en/export-modpack-01-share.svg)
+
 4. Fill in the metadata form:
    - **ID** (defaults to `modpack.local/<slug>`)
    - **Version** (defaults to `1.0.0`)
    - **Title**
    - **Description**
+
+     ![The dialog "Export modpack" for the instance "Survival": "Name" is Survival, "Version" is 1.0.0, "Package ID" is modpack.local/survival, and "Description" is empty.](./images/en/export-modpack-02-form.svg)
+
 5. Review the grouped checkable preview, which shows each item and its size. Uncheck anything you want to leave out. Unchecking a mod also leaves out its configuration files.
+
+   ![The dialog "Export modpack" scrolled to its contents: checked items under "Dependencies", "Mod configuration" and "Worlds" ("Survival World" and "Skyblock"), with the button "Export…".](./images/en/export-modpack-03-preview.svg)
+
 6. Choose a folder and file name in the save dialog to write the `.zip` file.
 
 When the export finishes, you should see the `.zip` file at the location you chose. If an instance cannot be exported, confirm that it is a GDK instance rather than a UWP instance.
@@ -91,10 +100,16 @@ Run `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher help instance ex
 
 == Android
 1. Open **Instance settings** → **Management** → **Export as modpack**.
+
+   ![The "Management" tab of the "Instance Settings" of "Minecraft" in LeviLauncher for Android, showing "Export as modpack" and its "Export" button.](./images/en/export-modpack-android-01-management.svg)
+
 2. Edit the package ID (defaults to `modpack.local/<slug>`), name (defaults to the instance name), and version (defaults to `1.0.0`).
 3. Review the preview list. Every item has a checkbox and displays its size. Uncheck anything you want to leave out:
    - LeviLamina cannot be unchecked when it is installed in the instance.
    - Unchecking a dependency, mod, or local package also leaves out its configuration files.
+
+     ![The dialog "Export as modpack" in LeviLauncher for Android, scrolled down: the preview list showing "Dependencies (downloaded when imported)" with LeviLamina 26.60.13 ("required") and "Mod configuration" with AppleSkin, "Shared files: 8.9 MB", and the buttons "Cancel" and "Export".](./images/en/export-modpack-android-02-preview.svg)
+
 4. Tap **Export** and pick where to save the `.zip` file in the document picker. The instance is locked while the ZIP is being written, and you can cancel if needed.
 
 When the export finishes, the `.zip` file is saved where you chose, and you can share it directly using the Android share sheet. If **Export** is disabled, read the validation message next to the ID or version field and fix the invalid package ID or version.

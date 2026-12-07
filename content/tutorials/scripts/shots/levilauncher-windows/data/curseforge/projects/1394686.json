@@ -1,0 +1,75 @@
+{
+  "id": 1394686,
+  "title": "Waystone's!",
+  "summary": "Ever wanted to teleport to a location without having to travel thousands of blocks? Well with this addon, you can CRAFT Waystone's for which you can teleport to and from, this works with every dimension and any location!",
+  "game": "minecraft-bedrock",
+  "type": "Addons",
+  "urls": {
+    "curseforge": "https://www.curseforge.com/minecraft-bedrock/addons/waystones",
+    "project": "https://www.curseforge.com/minecraft-bedrock/addons/waystones"
+  },
+  "thumbnail": "https://media.forgecdn.net/avatars/thumbnails/1541/171/256/256/639000494318737778.png",
+  "created_at": "2025-11-30T07:53:52.757Z",
+  "downloads": {
+    "monthly": 0,
+    "total": 53969
+  },
+  "categories": [
+    "Data Packs",
+    "Players",
+    "Multiplayer",
+    "Fantasy",
+    "Magic"
+  ],
+  "members": [
+    {
+      "title": "Owner",
+      "username": "OsueaMC",
+      "id": 124376374
+    }
+  ],
+  "files": [
+    {
+      "id": 7282191,
+      "url": "https://www.curseforge.com/minecraft-bedrock/addons/waystones/files/7282191",
+      "display": "Waystones V2",
+      "name": "Waystone Add-on.mcaddon",
+      "type": "release",
+      "version": "1.21.122",
+      "filesize": 523893,
+      "versions": [
+        "1.21.122"
+      ],
+      "downloads": 29831,
+      "uploaded_at": "2025-12-01T14:45:16.637Z"
+    },
+    {
+      "id": 7278751,
+      "url": "https://www.curseforge.com/minecraft-bedrock/addons/waystones/files/7278751",
+      "display": "Waystone Add-on V1.1",
+      "name": "Waystone Add-on.mcaddon",
+      "type": "release",
+      "version": "1.21.122",
+      "filesize": 521515,
+      "versions": [
+        "1.21.122"
+      ],
+      "downloads": 3518,
+      "uploaded_at": "2025-11-30T16:48:32.617Z"
+    },
+    {
+      "id": 7275742,
+      "url": "https://www.curseforge.com/minecraft-bedrock/addons/waystones/files/7275742",
+      "display": "Waystone Add-on",
+      "name": "Waystone Add-on.mcaddon",
+      "type": "release",
+      "version": "1.21.122",
+      "filesize": 521519,
+      "versions": [
+        "1.21.122"
+      ],
+      "downloads": 1045,
+      "uploaded_at": "2025-11-29T21:44:39.483Z"
+    }
+  ]
+}

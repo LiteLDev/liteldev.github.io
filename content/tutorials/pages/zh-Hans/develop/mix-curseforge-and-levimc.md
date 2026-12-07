@@ -65,8 +65,8 @@ platform = "win-x64"
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.21.*"
-"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
 "curseforge.com/1564118" = "*"
 "curseforge.com/<another project id>" = "=<file id>.0.0"
@@ -83,6 +83,9 @@ platform = "win-x64"
 
 1. 在 `my-modpack` 文件夹中启动 `lip`。
 2. 在侧边栏中打开「开发工具」，选中**编辑 lip.toml** 并按 `Enter`。
+
+   ![lip 中 D:\servers\survival 的“开发工具”页面：“编辑 lip.toml”已选中，下方是“迁移 tooth.json”，详情显示 lip.toml 为“已存在”，tooth.json 为“不存在”。](https://levimc.org/lip/screenshots/zh-Hans/tools-01-list.svg)
+
 3. 顶部应当显示 **✓ 所有内容均有效。**
 
 如果有任意条目显示 **✗**，请查看旁边的错误提示并修正其值（按 `Ctrl+S` 保存）。如果 `lip` 提示**无法在这里编辑 lip.toml。请先手动修正：**，请在文本编辑器中修复 TOML 语法或类型错误，然后重新打开该表单。
@@ -104,6 +107,8 @@ lip install ../my-modpack/lip.toml --dry-run
 - 相互兼容版本的 `github.com/LiteLDev/bds` 和 `github.com/LiteLDev/LeviLamina`
 - 你的 LeviMC 模组及其依赖
 - 你的 `curseforge.com/<project id>` 包（及其解析出的 `<file id>.0.0` 版本）和所有必需的 CurseForge 依赖
+
+  ![运行“lip install ../my-modpack/lip.toml --dry-run”后的终端：lip 列出了 bds 1.26.60、curseforge.com/1564118 9757437.0.0、LeviLamina、LeviOptimize 0.18.0 以及整合包 github.com/steve-example/my-mixed-modpack 0.1.0，最后显示“Dry run: nothing was changed.”。](../../develop/images/zh-Hans/mixed-modpack-01-dry-run.svg)
 
 如果试运行失败：
 
@@ -140,7 +145,10 @@ lip install ../my-modpack/lip.toml
 除了手动编写 `lip.toml`，你也可以直接在 LeviLauncher 1.2.0 或更高版本中组装客户端混合整合包并导出：
 
 1. 在一个启用了实例隔离的 GDK 实例中，从**资源市场**安装 LeviMC 模组，并从 **CurseForge**（或使用 `curseforge install`）安装附加包、资源/行为包、世界或**光影（Arke）**。LeviLauncher 会将这两类内容都作为包进行管理——你可以在**资源管理** → **包**中查看它们。
-2. 打开该实例的**实例设置**，选择**分享为整合包**（或在命令行中运行 `instance export`；可使用 `--dry-run` 预览要分享的内容，或使用 `--exclude` 排除指定项）。
+
+   ![LeviLauncher 中实例“Survival”的“全部包”页面：“Complementary Shaders - Reimagined”和“Faithful 32x: Bedrock”带有“CurseForge”标签，“LeviOptimize”（0.18.0）带有“LeviMC”标签，每项都有“卸载包”。](../../develop/images/zh-Hans/mix-curseforge-01-packages.svg)
+
+2. 打开该实例的**实例设置**，在**分享为整合包**部分点击**导出整合包**（或在命令行中运行 `instance export`；可使用 `--dry-run` 预览要分享的内容，或使用 `--exclude` 排除指定项）。
 3. 确认预览信息后，保存导出的 `.zip` 文件。
 
 LeviLauncher 会自动生成一个根目录包含 `lip.toml` 的整合包 `.zip`：

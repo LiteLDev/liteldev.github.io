@@ -28,6 +28,8 @@
 
    终端应输出 Be.D.D. 的版本、它驱动的游戏和 LeviLamina 版本，以及它支持的 Minecraft 版本。记下它驱动的游戏版本，下一步要安装的就是这个版本。
 
+   ![Windows 终端中的 Windows PowerShell，在 C:\Users\you 下运行 BeDD.exe version 后的输出：显示 Be.D.D. 0.5.0、“game 1.26.60, LeviLamina 26.60.7, protocol 2”、主目录和受支持的游戏版本。](../../automate/images/zh-Hans/bedd-01-version.svg)
+
 如需免安装压缩包或供 CI 使用的静默安装方式，请参见[安装 Be.D.D.](https://levimc.org/zh-Hans/BeDD/install)。
 
 ## 2. 安装基础实例

@@ -56,10 +56,10 @@ platform = "win-x64"
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.21.*"
-"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
-"github.com/LiteLDev/LegacyScriptEngine#lua" = "^0.9.0"
+"github.com/LiteLDev/LegacyScriptEngine#lua" = "*"
 ```
 
 各部分的作用如下：
@@ -101,10 +101,10 @@ preserve = ["mods/LeviOptimize/config/config.json"]
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.21.*"
-"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
-"github.com/LiteLDev/LegacyScriptEngine#lua" = "^0.9.0"
+"github.com/LiteLDev/LegacyScriptEngine#lua" = "*"
 
 [[variants."".assets]]
 type = "mcpack"
@@ -142,6 +142,9 @@ lip
 ```
 
 2. 在侧边栏中打开「开发工具」，选中**编辑 lip.toml** 并按 `Enter`。
+
+   ![lip 中 D:\servers\survival 的“开发工具”页面：“编辑 lip.toml”已选中，下方是“迁移 tooth.json”，详情显示 lip.toml 为“已存在”，tooth.json 为“不存在”。](https://levimc.org/lip/screenshots/zh-Hans/tools-01-list.svg)
+
 3. `lip` 会校验每个字段，并联网检查你的依赖项。顶部应该会显示 **✓ 所有内容均有效。**
 4. 按 `Esc` 关闭表单，然后退出 `lip`。
 
@@ -160,6 +163,8 @@ lip install ../my-modpack --dry-run
 ```
 
    输出中应当会出现以 `Dry run:` 开头的几行，列出 `github.com/LiteLDev/bds`、`github.com/LiteLDev/LeviLamina`、`deps` 中的每个模组（及其依赖项）以及你的整合包。
+
+   ![运行“lip install ../my-modpack --dry-run”后的终端：lip 列出了 bds 1.26.60、LeviLamina 26.60.13、LeviOptimize 0.18.0、LegacyScriptEngine#lua 0.23.2 及其依赖，以及整合包 github.com/steve-example/my-modpack 0.1.0，最后显示“Dry run: nothing was changed.”。](../../develop/images/zh-Hans/make-a-modpack-01-dry-run.svg)
 
    如果 `lip` 提示找不到匹配你版本范围的游戏和 LeviLamina 版本，或者某个模组无法满足依赖，请调整 `my-modpack/lip.toml` 中的版本范围，然后重新运行 `--dry-run`。
 

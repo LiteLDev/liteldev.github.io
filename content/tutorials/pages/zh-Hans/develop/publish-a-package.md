@@ -46,12 +46,18 @@ logo = "https://avatars.githubusercontent.com/u/<your user id>"
 
 ::: details 没有 lip.toml 或只有 tooth.json 的仓库
 如果仓库不是由模板创建的，请在其根目录下运行 `lip pkg init`：该命令会询问包 ID，并生成一个最简的 `lip.toml`，随后按上述说明填写即可。你也可以在仓库根目录下启动 `lip`，在「开发工具」页面选择**创建 lip.toml**：这会打开与第 2 步相同的表单，保存时直接写入文件。lip v0.x 的 `tooth.json` 可用 `lip pkg migrate` 转换，详见[迁移包](https://levimc.org/zh-Hans/lip/authors/migrating_packages.html)。
+
+![lip 中 D:\projects\WelcomeMod\lip.toml 的“创建 lip.toml”表单：顶部显示“✓ 所有内容均有效。”，包 ID 为 github.com/steve-example/WelcomeMod，版本为 0.1.0，信息字段为空，下方有保存和取消按钮。](https://levimc.org/lip/screenshots/zh-Hans/tools-07-init-form.svg)
+
 :::
 
 ## 2. 确认 lip 能读取它
 
 1. 在仓库文件夹中启动 `lip`。该文件夹会成为 `lip` 的工作区，并显示在顶栏中。
 2. 在侧边栏中打开「开发工具」，选中**编辑 lip.toml** 并按 `Enter`。
+
+   ![lip 中 D:\projects\WelcomeMod 的“开发工具”页面：“编辑 lip.toml”已选中，lip.toml 显示“已存在”，tooth.json 显示“不存在”，状态栏显示“已保存 lip.toml。”。](https://levimc.org/lip/screenshots/zh-Hans/tools-09-edit.svg)
+
 3. `lip` 会以表单形式展示 `lip.toml`：它会在你输入时逐项检查，并在填充模板后按 `lip` 的实际读取方式校验整个文件，同时联网查找 LeviLamina 等依赖项。校验通过后，顶部会显示 **✓ 所有内容均有效。** 标有 **✗** 的条目会注明错误原因：你可以在表单中修正并按 `Ctrl+S` 保存，也可以直接编辑文件。如果文件不是合法的 TOML，或某个键的值类型有误，`lip` 会提示**无法在这里编辑 lip.toml。请先手动修正：**并指出具体问题。
 4. 检查每个**网址**中的名称是否与你的仓库名以及发布工作流上传的 ZIP 文件名（见第 1 步）一致。
 5. 按 `Esc` 关闭表单。

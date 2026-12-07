@@ -30,14 +30,22 @@ You can import a pack file you already downloaded, or get one from CurseForge in
 
 1. On the **Launch** page, open **Resource Management** and select the behavior packs or resource packs entry to open the content page.
 2. Click **Import** and select your `.mcpack`, `.mcaddon`, or `.zip` file. The file picker lists **Importable files**, which already include `.zip`. To import an unpacked folder, open the menu on **Import** and choose **Choose folders…**. You can also drop files directly onto the content page (or the Mods page), or open a pack file with LeviLauncher.
+
+   ![The "Resource Management" page of LeviLauncher for the instance "Survival" and player "Steve": the "Import" button, and the cards "Behavior Packs" (1) and "Resource Packs" (2) below.](./images/en/add-ons-01-import.svg)
+
 3. Wait for the import to finish. You should see the pack listed under behavior packs or resource packs in **Resource Management**, and the item count on the **Launch** page updates.
 
 **Install from CurseForge:**
 
 1. On the **Launch** page, click **CurseForge** on the **Marketplace** card (called **Resource Market** in earlier 1.2.0 beta builds).
 2. Find the add-on, behavior pack, or resource pack you want and install the file for your game version from its CurseForge page.
+
+   ![The "CurseForge" page of LeviLauncher with "Class" set to "Addons": Minecraft Bedrock projects, starting with "Better on Bedrock v1.2.1" by xxpoggyislitxx.](./images/en/add-ons-02-curseforge.svg)
+
 3. On an isolated GDK instance, LeviLauncher installs it as the tracked package `curseforge.com/<project id>`, along with any files it requires. If a CurseForge project releases a behavior pack and a resource pack together as two files, both install together as one package whichever file you choose. On UWP instances and instances without isolation, the file is downloaded and imported without package tracking.
 4. You should see the pack under behavior packs or resource packs in **Resource Management** (and under **All Packages** on an isolated GDK instance).
+
+   ![The "Resource Packs" page of the instance "Survival": "Faithful 32x: Bedrock" by Faithful_Resource_Pack and "Waystone's!" by OsueaMC, both marked "CurseForge".](./images/en/add-ons-03-resource-packs.svg)
 
 **If the pack does not appear:** LeviLauncher checks a `.zip` or folder in order for a LeviMC package (`lip.toml` at its root), a mod (`manifest.json`), a world (`level.dat`), and finally packs. Make sure your archive is a valid Bedrock pack and not a mod, world, or extra nested folder. For download or import errors, see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting).
 
@@ -54,6 +62,10 @@ Same as on Windows, except:
 1. Download the `.mcpack` or `.mcaddon` file to your device.
 2. Open your instance's content page in LeviLauncher. From there you can import worlds, resource packs, behavior packs, and skin packs (`.mcworld`, `.mcpack`, and `.mcaddon` files).
 3. Select the `.mcpack` or `.mcaddon` file to import it. You should see the pack listed under behavior packs or resource packs on the content page.
+
+   ![The "Content Management" page of the instance "Minecraft" in LeviLauncher for Android, with the "Import" menu open at the top right showing "Import here" and "Launch & import".](./images/en/add-ons-android-01-import.svg)
+
+   ![The "Content Management" page of LeviLauncher for Android after importing a .mcaddon: the cards show "Resource Packs 1" and "Behavior Packs 1".](./images/en/add-ons-android-02-packs.svg)
 
 **Browse CurseForge:**
 

@@ -65,6 +65,8 @@ lip install ./my-server-1.0.0.zip --dry-run
 
 你应该会看到预演信息，列出将要安装的包——包括 `github.com/LiteLDev/bds`、`github.com/LiteLDev/LeviLamina`（如果整合包依赖它）、整合包本身及其依赖——同时不会改动文件夹中的任何文件。
 
+![运行“lip install ./my-server-1.0.0.zip --dry-run”后的终端：lip 为整合包选定游戏 1.26.60（windows）和 LeviLamina 26.60.13，列出了 bds 1.26.60、LeviLamina 26.60.13、各个模组和整合包 github.com/steve-example/my-server 1.0.0，最后显示“Dry run: nothing was changed.”。](../../server/images/zh-Hans/use-a-modpack-01-dry-run.svg)
+
 如果预演失败，不会对文件夹做任何更改。常见原因包括：
 
 - **没有适用于 `server` 和 `win-x64` 的条目**：该包不支持服务端（例如它是一个仅限客户端的整合包）。

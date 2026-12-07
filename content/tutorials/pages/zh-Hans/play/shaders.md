@@ -26,10 +26,14 @@ Arke 是为 Windows（x64、Direct3D 12）构建的，因此本教程仅适用�
 
 你应该会看到一个光影包列表，每一行都会显示下载量、热度和上次更新距今的时间。如果没有出现**光影（Arke）**，请更新到 LeviLauncher 1.2.0 及更高版本。
 
+![LeviLauncher 的“CurseForge”页面，“类型”设为“光影（Arke）”：列表中是 Java 版光影包，第一项为 EminGT 的“Complementary Shaders - Reimagined”。](../../play/images/zh-Hans/shaders-01-class.svg)
+
 ## 2. 安装光影包
 
 1. 在光影包的 CurseForge 页面上，将你想要的版本安装到当前实例。
 2. 等待安装完成。
+
+   ![LeviLauncher 中“Complementary Shaders - Reimagined”的“文件”标签页，“全部文件”下：最上方是“Complementary Reimagined r5.10.1”，每行都有安装图标。](../../play/images/zh-Hans/shaders-02-install.svg)
 
 如果实例里还没有 Arke，LeviLauncher 会先安装 Arke（`github.com/LiteLDev/Arke`）——如果实例还没有 LeviLamina，也会一并安装适配该游戏版本的 LeviLamina。光影包会作为依赖 Arke 的 `curseforge.com/<project id>` 包安装，文件解压到 `mods/arke/shaderpacks/<file name>/`。安装完成后，**启动**页面的**模组**卡片里会出现 Arke，**资源管理** → **所有包**里则会同时列出 Arke 和这个光影包。
 
@@ -50,6 +54,8 @@ Arke 是为 Windows（x64、Direct3D 12）构建的，因此本教程仅适用�
 
 1. 要切换到同一个光影包的其他版本，在 **CurseForge** 中打开该项目并安装另一个文件。LeviLauncher 会在同一个 `curseforge.com/<project id>` 包里替换先前安装的文件。
 2. 要移除光影包，在**启动**页面的**资源管理**下打开**所有包**，找到对应的 `curseforge.com/<project id>` 包，点击**卸载包**。
+
+   ![实例“Survival”的“全部包”页面：“Complementary Shaders - Reimagined”（“CurseForge”）及其“卸载包”按钮，下方是带有“依赖”和“LeviMC”标签的 Arke 0.1.9。](../../play/images/zh-Hans/shaders-03-packages.svg)
 
 你应该会看到该光影包从**所有包**中消失。如果需要手动检查或清理文件，可以打开实例所在的文件夹并查看 `mods/arke/shaderpacks/`（见[内容管理](https://levimc.org/zh-Hans/LeviLauncher/guide/content-management)）。
 

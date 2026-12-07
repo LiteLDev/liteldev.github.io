@@ -21,6 +21,8 @@
 
 修改 `server.properties` 前请先停止服务器，然后用文本编辑器修改，或在 `lip` 的「配置」页面上修改。
 
+![lip 中 D:\servers\survival 的“配置”页面（“游戏”>“属性”）：显示包括 server-port（19132）和 server-portv6（19133）在内的服务器属性，下方有“保存”和“放弃”按钮。](https://levimc.org/lip/screenshots/zh-Hans/game-config-01-properties.svg)
+
 ## 1. 找到服务器的地址
 
 在运行服务器的电脑上打开终端：
@@ -66,6 +68,9 @@ New-NetFirewallRule -DisplayName "Minecraft server (TCP)" -Direction Inbound -Pr
 
 ::: tip 白名单
 如果 `server.properties` 里的 `allow-list` 为 `true`，只有白名单上的玩家能加入。用服务器命令 `allowlist add <玩家名>` 添加朋友，或者在 `lip` 的「配置」页面的**白名单**一节里添加。
+
+![lip 中 D:\servers\survival 的“配置”页面（“游戏”>“白名单”）：已选中“添加玩家…”，下方列有 Steve（“无视人数上限”）、Alex、Noor 和 Kai。](https://levimc.org/lip/screenshots/zh-Hans/game-config-03-allowlist.svg)
+
 :::
 
 ## 4. 通过互联网加入：有公网 IP 的路由器

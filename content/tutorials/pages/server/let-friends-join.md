@@ -21,6 +21,8 @@ With the defaults, the rule is simple: **open port 19132, for both TCP and UDP.*
 
 To change `server.properties`, stop the server first, then edit the file in a text editor or on the **Config** page in `lip`.
 
+![The "Config" page of lip for D:\servers\survival, under "Game" > "Properties": it shows server properties including server-port (19132) and server-portv6 (19133), with the buttons "Save" and "Discard".](https://levimc.org/lip/screenshots/en/game-config-01-properties.svg)
+
 ## 1. Find the address of the server
 
 On the PC running the server, open a terminal:
@@ -66,6 +68,9 @@ On the same network, the server may also appear under **Friends** as a LAN game.
 
 ::: tip The allowlist
 If `allow-list` is set to `true` in `server.properties`, only players on the allowlist can join. Add your friends with the server command `allowlist add <gamertag>`, or in the **Allowlist** section of the **Config** page in `lip`.
+
+![The "Config" page of lip for D:\servers\survival, under "Game" > "Allowlist": "+ Add player…" is selected above Steve ("ignores player limit"), Alex, Noor, and Kai.](https://levimc.org/lip/screenshots/en/game-config-03-allowlist.svg)
+
 :::
 
 ## 4. Join over the internet: a router with a public IP

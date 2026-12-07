@@ -11,6 +11,12 @@
 //   downloaded     the newest version with LeviLamina is downloaded, not installed
 //   installed      the instance "Survival" is installed with LeviLamina
 //   mod            ... and LeviOptimize is installed in it
+//   content        ... with LeviOptimize, packs and worlds, and packages from the Marketplace and CurseForge
+//                  (data.content: the pictures of add-ons, worlds, shaders, modpacks; LeviLauncher's main branch)
+//   shaders        ... the same, with only the packages of a shader pack: the shader pack and Arke
+//
+// The CurseForge market answers from data.curseforge in every scene: its classes and categories, and the projects of
+// data/curseforge/ (CurseForge's search needs a key, so a search lists those projects of the class asked for).
 (() => {
   const params = new URLSearchParams(location.search);
   const scene = params.get('scene') || 'installed';
@@ -20,7 +26,7 @@
   if (!data) throw new Error('levimc-shots: no window.__levimcShotsData; run capture.mjs.');
   const ROOT = 'D:\\LeviLauncher';
   const INSTANCE = data.instance; // { name, gameVersion, leviLamina }
-  const installedScenes = ['prerequisite', 'installed', 'mod'];
+  const installedScenes = ['prerequisite', 'installed', 'mod', 'content', 'shaders'];
   const installed = installedScenes.includes(scene);
   // The name the Download page gives the file: "<type> <version>.msixvc", in the folder of the installers.
   const downloadedName = `Release ${INSTANCE.gameVersion}.msixvc`;
@@ -43,11 +49,13 @@
     createdAt: '2026-11-12T10:00:00Z', registered: false,
   });
   const leviLamina = () => (installed ? INSTANCE.leviLamina : '');
-  const mods = () => (scene === 'mod' ? [{
+  const content = ['content', 'shaders'].includes(scene) ? data.content : null; // what the instance holds in them
+  const mods = () => (content ? content.mods : scene === 'mod' ? [{
     name: 'LeviOptimize', entry: 'LeviOptimize.dll', version: data.mod.version, type: 'native', author: 'LiteLDev',
     folder: 'LeviOptimize', description: data.mod.description,
   }] : []);
   const contentRoot = `${ROOT}\\versions\\${INSTANCE.name}\\Minecraft Bedrock`;
+  const usersRoot = `${contentRoot}\\users`;
 
   // A finished download, as LeviLauncher keeps it in its downloads list.
   if (scene === 'downloaded') {
@@ -110,13 +118,24 @@
     GetVersionLogoDataUrl: () => '',
     ValidateVersionFolderName: () => '',
     GetContentRoots: () => ({
-      base: contentRoot, comMojangRoot: `${contentRoot}\\games\\com.mojang`, usersRoot: `${contentRoot}\\users`,
+      base: contentRoot, comMojangRoot: `${contentRoot}\\games\\com.mojang`, usersRoot,
       isIsolation: true, isPreview: false, packageType: 'gdk',
       worlds: `${contentRoot}\\games\\com.mojang\\minecraftWorlds`, resourcePacks: `${contentRoot}\\resource_packs`,
       behaviorPacks: `${contentRoot}\\behavior_packs`, skinPacks: `${contentRoot}\\skin_packs`, screenshots: `${contentRoot}\\Screenshots`,
     }),
-    GetContentCounts: () => ({ worlds: 0, resourcePacks: 0, behaviorPacks: 0, skinPacks: 0, screenshots: 0 }),
-    ListDir: () => [],
+    GetContentCounts: () => ({
+      worlds: content ? content.worlds.length : 0, resourcePacks: content ? content.resourcePacks.length : 0,
+      behaviorPacks: content ? content.behaviorPacks.length : 0, skinPacks: 0, screenshots: 0,
+    }),
+    // The folders of the instance: in the scene "content", one player (the folder of an Xbox user id, shown as
+    // "Steve") and its worlds.
+    ListDir: (dir) => {
+      if (!content) return [];
+      const path = String(dir || '');
+      if (path === usersRoot) return [{ name: content.player.folder, path: `${usersRoot}\\${content.player.folder}`, isDir: true }];
+      if (path === worldsDir()) return content.worlds.map((w) => ({ name: w.folder, path: `${path}\\${w.folder}`, isDir: true }));
+      return [];
+    },
     ListServers: () => [],
     GetAllVersionsStatus: (items) => (items || []).map((item) => ({
       version: item.short, type: item.type, packageType: item.packageType,
@@ -142,6 +161,65 @@
     },
     GetGithubProxy: () => '',
   };
+
+  // The CurseForge market, in every scene.
+  const cf = data.curseforge;
+  if (cf) {
+    Object.assign(handlers, {
+      GetCurseForgeGameVersions: () => [],
+      GetCurseForgeCategories: (gameId) => cf.categories[String(gameId)] || [],
+      // The projects of the class asked for, by downloads (CurseForge's "Popularity" and "Total Downloads" alike).
+      SearchCurseForgeMods: (gameId, _version, classId) => {
+        const list = cf.mods
+          .filter((m) => String(m.gameId) === String(gameId) && (!classId || m.classId === classId))
+          .sort((a, b) => b.downloadCount - a.downloadCount);
+        return { data: list, pagination: { index: 0, pageSize: 20, resultCount: list.length, totalCount: list.length } };
+      },
+      GetCurseForgeModsByIDs: (ids) => ({ data: cf.mods.filter((m) => (ids || []).map(Number).includes(m.id)) }),
+      GetCurseForgeModDescription: (id) => ({ data: `<p>${(cf.mods.find((m) => m.id === Number(id)) || {}).summary || ''}</p>` }),
+      GetCurseForgeModFiles: (id) => ({ data: cf.files[String(id)] || [] }),
+      GetCurseForgeFileGroups: () => ({}),
+      CurseForgeInstallsAsPackage: () => true,
+    });
+  }
+
+  // The scene "content": the packs, worlds and packages of the instance, and the modpack of the pictures.
+  const worldsDir = () => (content ? `${usersRoot}\\${content.player.folder}\\games\\com.mojang\\minecraftWorlds` : '');
+  if (content) {
+    const world = (path) => content.worlds.find((w) => String(path).endsWith(`\\${w.folder}`));
+    const pack = (path) => [...content.behaviorPacks, ...content.resourcePacks].find((p) => p.path === path);
+    const packages = scene === 'shaders' ? content.packages.filter((p) => content.shaderPackages.includes(p.identifierKey)) : content.packages;
+    const packs = (kind) => (kind === 4 ? content.behaviorPacks : kind === 6 ? content.resourcePacks : []);
+    Object.assign(handlers, {
+      GetUserGamertagMap: () => ({ [content.player.folder]: content.player.gamertag }),
+      GetWorldLevelName: (path) => world(path)?.name || '',
+      GetWorldIconDataUrl: () => '',
+      GetPathSize: (path) => world(path)?.size || pack(path)?.size || 0,
+      GetPathModTime: (path) => world(path)?.modTime || 0,
+      ListPacksForVersion: () => [...content.behaviorPacks.map((p) => [p, 4]), ...content.resourcePacks.map((p) => [p, 6])].map(([p, kind]) => ({
+        path: p.path,
+        manifest: { name: p.name, description: p.description, pack_type: kind, identity: { uuid: p.path, version: { major: 1, minor: 0, patch: 0 }, pack_type: kind } },
+      })),
+      ListPackDetailsForVersion: (_name, _player, kind) => packs(kind).map((p) => ({ ...p, minEngineVersion: '', iconDataUrl: '' })),
+      // After a moment, as the package manager answers: an answer right away leaves the count of "All Packages" on
+      // the Resource Management page loading for ever (its spinner and its count swap in an AnimatePresence).
+      GetInstalledPackageStates: () => new Promise((resolve) => setTimeout(() => resolve(packages), 80)),
+      GetResourceMetas: (ids) => content.metas.filter((m) => (ids || []).includes(m.id)),
+      PlanModpackExport: () => content.modpackExport,
+      // "Import" picks the modpack ZIP of the pictures, which LeviLauncher reads as a LeviMC modpack.
+      OpenImportFiles: () => [content.modpackImport.path],
+      ClassifyImportPaths: (paths) => (paths || []).map((path) => ({
+        path, name: String(path).split('\\').pop(), kind: 'levimc', skin: false, modpack: true, err: '',
+      })),
+      PrepareModpackImport: () => content.modpackImport,
+    });
+    const packageState = handlers.GetPackageInstallState;
+    handlers.GetPackageInstallState = (target, identifierKey) => {
+      const key = String(identifierKey || '').replace(/#.*$/, '').toLowerCase();
+      const found = packages.find((p) => p.identifierKey.toLowerCase() === key);
+      return found ? { installed: true, explicitInstalled: found.state.explicitInstalled, installedVersion: found.state.installedVersion, error: '' } : packageState(target, identifierKey);
+    };
+  }
 
   audit.call = async (name, ...args) => {
     if (Object.hasOwn(handlers, name)) {
