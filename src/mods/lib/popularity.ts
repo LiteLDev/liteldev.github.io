@@ -6,10 +6,10 @@
 // of times with a dozen stars, and a mod installed some other way has no
 // release files to count.
 //
-// The rule is lip's, shared by every Marketplace client (the site, lip,
-// LeviLauncher, LeviLauncher-Android) so they agree to the integer; the
-// fixture `testdata/heat.json` pins it. Over the whole listing (`index.json`,
-// not a search's or a filter's result), with N mods:
+// The rule is lip's, shared by the site, lip and LeviLauncher so they agree
+// to the integer (LeviLauncher-Android v1.7.2 has no popularity: it sorts by
+// stars); the fixture `testdata/heat.json` pins it. Over the whole listing
+// (`index.json`, not a search's or a filter's result), with N mods:
 //
 //   aboveS = how many mods have more stars, aboveD = more downloads (missing = 0)
 //   k = max(aboveS, aboveD)          a mod is as popular as its weaker count

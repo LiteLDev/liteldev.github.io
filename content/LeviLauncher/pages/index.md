@@ -1,11 +1,11 @@
 # LeviLauncher
 
-A Minecraft Bedrock launcher for Windows and Android: install, manage, isolate, mod, and launch Minecraft Bedrock Edition on your Windows PC or Android device.
+A Minecraft Bedrock launcher for Windows, macOS, and Android: install, manage, isolate, mod, and launch Minecraft Bedrock Edition on your Windows PC, Mac, or Android device.
 
 **Install:** The [Install](./install) page covers system requirements for each version, where to download the launcher, how to update it, and how to try a beta.
 
-::: info Windows and Android
-LeviLauncher comes in a **Windows version** for Minecraft Bedrock Edition (GDK / UWP) and an **Android version** for the official Google Play release of Minecraft. Both require a legitimate licensed copy of the game. There is no iOS version, and none is planned.
+::: info Windows, macOS, and Android
+LeviLauncher comes in a **Windows version** for Minecraft Bedrock Edition (GDK / UWP) and an **Android version** for the official Google Play release of Minecraft. A **macOS version** for Macs with Apple silicon is in beta: it runs the Windows (GDK) game through Wine. All of them require a legitimate licensed copy of the game. There is no iOS version, and none is planned.
 :::
 
 ::: tip Start here
@@ -16,8 +16,8 @@ New to LeviLauncher? The [Play with mods on Windows](https://levimc.org/tutorial
 
 - **Version-first workflow.** Install, rename, launch, and remove Minecraft Release or Preview builds while keeping each setup separate. Each installed copy is an *instance*: see [Version Management](./guide/version-management) and [Instances & Game Versions](./concepts/instances).
 - **Clean isolation.** Separate worlds, packs, and game files from your default AppData installation for a safer workspace: see [Instance Isolation](./concepts/isolation).
-- **Content toolkit.** Manage worlds, resource packs, behavior packs, skin packs, screenshots, and server lists from one place: see [Content Management](./guide/content-management).
-- **Mod-ready.** Import `.mcmod` mod packages, browse CurseForge, and install LeviLamina and LIP packages with the built-in package manager for advanced setups: see [Mods & Integrations](./guide/mods-integrations) and [How Mods Are Loaded](./concepts/mod-loading).
+- **Content toolkit.** Manage worlds, resource packs, behavior packs, skin packs, installed packages, screenshots, and server lists from one place: see [Content Management](./guide/content-management).
+- **Mod-ready.** Import mods (`.mcmod`, `.zip`, or `.dll`), browse CurseForge, and install LeviLamina and LeviMC packages (the format [lip](https://github.com/LiteLDev/lip) uses) with the built-in package manager for advanced setups: see [Mods & Integrations](./guide/mods-integrations) and [How Mods Are Loaded](./concepts/mod-loading).
 - **World utilities.** Export backups, inspect world data, and edit selected `level.dat` fields without leaving the launcher: see [World Tools](./guide/world-tools).
 - **User-focused settings.** Configure language, appearance, download behavior, privacy choices, update channels, and package management: see [Settings & Personalization](./guide/settings-personalization) and [All Settings](./reference/settings).
 - **Android extras.** Use Xbox account switching and Quick Launch URI actions directly in the launcher: see [Accounts & Quick Launch](./guide/accounts-quick-launch).

@@ -4,7 +4,7 @@
 
 不是。LeviLamina 是非官方的 Minecraft 基岩版模组加载器，既可用于基岩版专用服务器（BDS），也可用于 Windows 上的 Minecraft 客户端。客户端可通过 LeviLauncher 启动器安装游戏版本、LeviLamina 和客户端模组，随后即可在单人存档中使用这些模组（详见官方教程“在 Windows 上玩模组”）。其中 LeviLauncher 只是启动器，真正的模组加载器是 LeviLamina。
 
-*适用版本：LeviLamina 当前版本（26.60.x），LeviLauncher 1.x*
+*适用版本：LeviLamina 当前版本，LeviLauncher 1.x*
 
 ## 如何查看当前服务器安装的 LeviLamina 版本？
 

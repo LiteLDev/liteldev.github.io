@@ -1,11 +1,11 @@
 # LeviLauncher
 
-Minecraft Bedrock-Launcher für Windows und Android: Minecraft Bedrock Edition auf deinem Windows-PC oder Android-Gerät installieren, verwalten, isolieren, modden und starten.
+Minecraft Bedrock-Launcher für Windows, macOS und Android: Minecraft Bedrock Edition auf deinem Windows-PC, Mac oder Android-Gerät installieren, verwalten, isolieren, modden und starten.
 
 **Installieren:** Auf der Seite [Installation](./install) erfährst du, was jede Version voraussetzt, wo du sie bekommst, wie du sie aktualisierst und wie du eine Beta ausprobierst.
 
-::: info Windows und Android
-LeviLauncher gibt es als **Windows-Version** für Minecraft Bedrock Edition (GDK / UWP) und als **Android-Version** für das offizielle Minecraft aus Google Play. Für beide brauchst du eine rechtmäßig lizenzierte Kopie des Spiels. Eine iOS-Version gibt es nicht, und sie ist auch nicht geplant.
+::: info Windows, macOS und Android
+LeviLauncher gibt es als **Windows-Version** für Minecraft Bedrock Edition (GDK / UWP) und als **Android-Version** für das offizielle Minecraft aus Google Play. Eine **macOS-Version** für Macs mit Apple silicon ist in der Beta: Sie führt das Windows-Spiel (GDK) über Wine aus. Für jede Version brauchst du eine rechtmäßig lizenzierte Kopie des Spiels. Eine iOS-Version gibt es nicht, und sie ist auch nicht geplant.
 :::
 
 ::: tip Hier anfangen
@@ -16,8 +16,8 @@ Neu bei LeviLauncher? Das Tutorial [Play with mods on Windows](https://levimc.or
 
 - **Versionszentriert.** Installiere, starte und entferne Minecraft-Release- oder Vorschau-Builds, benenne sie um und behalte dabei jede Umgebung im Griff. Jede installierte Kopie ist eine *Instanz*: siehe [Versionsverwaltung](./guide/version-management) und [Instanzen & Spielversionen](./concepts/instances).
 - **Saubere Isolierung.** Halte Welten, Pakete und Spieldateien von deiner Standardinstallation in AppData getrennt, wenn du eine sicherere Arbeitsumgebung möchtest: siehe [Instanz-Isolierung](./concepts/isolation).
-- **Inhaltsverwaltung.** Verwalte Welten, Ressourcenpakete, Verhaltenspakete, Skin-Pakete, Screenshots und Serverlisten zentral an einer Stelle: siehe [Inhaltsverwaltung](./guide/content-management).
-- **Mod-Unterstützung.** Importiere Mod-Pakete (`.mcmod`), durchsuche CurseForge und installiere LeviLamina sowie LIP-Pakete für fortgeschrittene Setups über den integrierten Paketmanager: siehe [Mods & Integrationen](./guide/mods-integrations) und [Wie Mods geladen werden](./concepts/mod-loading).
+- **Inhaltsverwaltung.** Verwalte Welten, Ressourcenpakete, Verhaltenspakete, Skin-Pakete, installierte Pakete, Screenshots und Serverlisten zentral an einer Stelle: siehe [Inhaltsverwaltung](./guide/content-management).
+- **Mod-Unterstützung.** Importiere Mods (`.mcmod`, `.zip` oder `.dll`), durchsuche CurseForge und installiere LeviLamina sowie LeviMC-Pakete (das Format, das [lip](https://github.com/LiteLDev/lip) verwendet) für fortgeschrittene Setups über den integrierten Paketmanager: siehe [Mods & Integrationen](./guide/mods-integrations) und [Wie Mods geladen werden](./concepts/mod-loading).
 - **Welt-Tools.** Exportiere Backups, sieh dir Weltdaten an und bearbeite ausgewählte `level.dat`-Felder, ohne den Launcher zu verlassen: siehe [Welt-Tools](./guide/world-tools).
 - **Benutzereinstellungen.** Passe Sprache, Erscheinungsbild, Download-Verhalten, Datenschutzoptionen, Update-Kanäle und Paketverwaltung an: siehe [Einstellungen & Personalisierung](./guide/settings-personalization) und [Alle Einstellungen](./reference/settings).
 - **Android-Extras.** Xbox-Kontowechsel und Schnellstart per URI-Aktionen im selben Launcher: siehe [Konten & Schnellstart](./guide/accounts-quick-launch).

@@ -169,6 +169,8 @@ URL 和本地路径末尾可附加 `#<variant>`。远程仓库的引用形式如
 | `@tag:<name>` | 该标签指向的提交。 |
 | `@rev:<commit>` | 该 ID 对应的提交（完整的 40 位十六进制数）。 |
 
+有两种远程仓库并不是 git 仓库。`github.com/LiteLDev/bds` 指游戏；见 [`lip setup`](commands/setup.md#游戏版本与构建)。`curseforge.com/<项目 ID>`（例如 `curseforge.com/1564118`）指 CurseForge 上某个基岩版附加包、基岩版包或世界的文件：不带引用时，是它的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，最新的在前；带 `@<version>`（例如 `@9757437.0.0`）时，是该 ID 的文件；其他引用不指向任何文件。见 [CurseForge 的包](../concepts/lip_toml.md#curseforge-的包)。
+
 若包参数无效，命令会在做出任何更改前直接失败。每种形式的示例见 [`lip install`](commands/install.md)。
 
 ## 环境

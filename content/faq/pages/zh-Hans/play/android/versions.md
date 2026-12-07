@@ -4,7 +4,7 @@
 
 `.dll` 是 Windows 平台的 mod（供 PC 上的 LeviLamina / Windows 版 LeviLauncher 使用），与安卓不通用。安卓版 LeviLauncher 只支持为 Android 编译的原生模组（`.so` 文件，或 `.levipack` / `.mcmod` / `.zip` 模组包），并由内置的 Preloader（`preloader-android`）而非 LeviLamina 加载。要使用 `.dll` mod，需在电脑上使用 PC 版 LeviLauncher + LeviLamina；在安卓设备上则需要使用专门的 Android 版 mod。
 
-*适用版本：LeviLauncher-Android 当前所有版本（最新 v1.7.1）*
+*适用版本：LeviLauncher-Android 当前所有版本*
 
 ## 安卓版 LeviLauncher 导入某个 MC 版本（如 26.10）后崩溃，或提示要求 64 位，是什么原因？
 

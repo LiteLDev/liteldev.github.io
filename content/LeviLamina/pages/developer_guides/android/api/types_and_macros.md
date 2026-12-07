@@ -2,7 +2,7 @@
 
 ## Public Headers
 
-The SDK installs only these headers:
+The SDK installs every header under `include/pl`:
 
 ```cpp
 #include <pl/Config.hpp>
@@ -11,10 +11,16 @@ The SDK installs only these headers:
 #include <pl/Logger.hpp>
 #include <pl/Mod.hpp>
 #include <pl/ModMenu.hpp>
-#include <pl/ModMenuConfig.hpp>
-#include <pl/Platform.hpp>
+#include <pl/ModMenuConfig.hpp> // not in a release yet
+#include <pl/Platform.hpp>      // not in a release yet
 #include <pl/memory/Hook.hpp>
+#include <pl/memory/Patch.hpp>
+#include <pl/memory/Signature.hpp>
+#include <pl/memory/Vtable.hpp>
 ```
+
+!!! warning "Not in a release yet"
+    The [latest preloader-android release](https://github.com/LiteLDev/preloader-android/releases/latest) does not have `<pl/ModMenuConfig.hpp>` or `<pl/Platform.hpp>`. They are only on its `main` branch. The Preloader that LeviLauncher-Android bundles is built from `main`, so mods that use them run in that launcher, but they do not compile against the SDK of that release.
 
 `<pl/Platform.hpp>` provides small Android helpers in `pl::platform`: `setClipboardText(text)` sets the clipboard text, and `httpGet(url, timeoutMs = 5000)` performs an HTTP GET request and returns an `HttpResponse` (`status`, `body`, `retryAfter`, `ok()`).
 

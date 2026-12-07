@@ -63,8 +63,8 @@
   }
 
   const handlers = {
-    GetAppVersion: () => '1.1.0',
-    GetIsBeta: () => false,
+    GetAppVersion: () => '1.2.0-beta.5',
+    GetIsBeta: () => true, // a prerelease: build/config.yml has beta: "true"
     GetBaseRoot: () => audit.baseRoot,
     SetBaseRoot: (root) => { audit.baseRoot = root; return ''; },
     ResetBaseRoot: () => { audit.baseRoot = ROOT; return ''; },
@@ -75,6 +75,7 @@
     GetLanguageNames: () => data.languages.map(([code, language]) => ({ code, language })),
     GetDriveStats: () => ({ total: 512 * 2 ** 30, free: 300 * 2 ** 30 }),
     // No Microsoft account is signed in.
+    GetLocalUserStatus: () => ({ xuid: '', unreachable: false }),
     GetLocalUserId: () => '',
     GetLocalUserGamertag: () => '',
     GetLocalUserGamerPicture: () => '',
@@ -92,7 +93,10 @@
     TakeSponsorPrompt: () => 0,
     ListMinecraftProcesses: () => [],
     // The catalogues: Minecraft's GDK releases and the LeviLamina versions of each game version.
-    FetchHistoricalVersions: () => ({ releaseVersions: data.releaseVersions, previewVersions: [] }),
+    FetchHistoricalVersions: () => ({
+      releaseVersions: data.releaseVersions, previewVersions: [],
+      _source: 'https://raw.githubusercontent.com/LiteLDev/minecraft-windows-gdk-version-db/refs/heads/main/historical_versions.json',
+    }),
     FetchLeviLaminaVersionDB: () => data.leviLaminaVersionDB,
     // Made-up latencies, the same every time: the first mirror is the fastest.
     TestMirrorLatencies: (urls) => (urls || []).map((url, i) => ({ url, latencyMs: 38 + i * 23, ok: true })),
@@ -128,15 +132,15 @@
     // Mods and LeviLamina in the instance.
     GetMods: () => mods(),
     IsModEnabled: () => true,
-    GetLIPPackageInstallStates: (target, keys) =>
-      (keys || []).map((identifierKey) => ({ identifierKey, state: handlers.GetLIPPackageInstallState(target, identifierKey) })),
-    GetLIPPackageInstallState: (_target, identifierKey) => {
+    GetPackageInstallStates: (target, keys) =>
+      (keys || []).map((identifierKey) => ({ identifierKey, state: handlers.GetPackageInstallState(target, identifierKey) })),
+    GetPackageInstallState: (_target, identifierKey) => {
       const isLL = /levilamina/i.test(identifierKey || '');
       const isMod = /levioptimize/i.test(identifierKey || '') && scene === 'mod';
       const on = (isLL && installed) || isMod;
       return { installed: on, explicitInstalled: on, installedVersion: on ? (isLL ? leviLamina() : data.mod.version) : '', error: '' };
     },
-    GetLipGithubProxy: () => '',
+    GetGithubProxy: () => '',
   };
 
   audit.call = async (name, ...args) => {

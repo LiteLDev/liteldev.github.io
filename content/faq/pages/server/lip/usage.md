@@ -18,6 +18,7 @@ No. In `lip.toml`, add an asset with `type = "mcmod"` (a LeviLamina mod ZIP) or 
 
 - A `zip` asset also needs `place` to specify where each file in the ZIP goes, for example `place = [{ src = "my-mod/", dest = "mods/my-mod/" }]`.
 - An `mcmod` asset requires a `manifest.json` at the root of the ZIP and is extracted as a whole into `mods/<mod-name>/`.
+- For a Bedrock add-on, pack, or world, use `type = "mcpack"`, `"mcaddon"`, or `"mcworld"` (lip 0.45 and later): lip installs the pack(s) or the world in the archive at `urls` and turns the packs on. These types take no `place`.
 - LeviLamina, LSE, and levilamina-mod-template all use `zip` with Release attachments; the template's release workflow automatically builds and uploads ZIPs such as `<repository-name>-server-windows-x64.zip`.
 
 If GitHub is slow in mainland China, set a GitHub proxy with `lip config set github_proxy <URL>`, or use a system proxy environment variable such as `HTTPS_PROXY`.
@@ -75,7 +76,7 @@ or something like `">=26.60.0 <26.70.0"` (the syntax follows `SemVersionRange` f
 
 Also, `id` must match the actual repository address. Set the mod icon in `logo` under `[info]` (the URL must start with `https://`), for example `logo = "https://raw.githubusercontent.com/<owner>/<repo>/refs/heads/main/.../pack_icon.png"`. In the old `tooth.json` format, the equivalents are `dependencies` and `info.avatar_url`; when migrating, `avatar_url` becomes `info.logo`.
 
-Note that a client entry (`side = "client"`) also depends on LeviLamina without `#client`; the official template uses `">26.60.6 <26.61.0"` (because in `tooth.json` versions up to 26.60.6, the default variant is the server build).
+Note that a client entry (`side = "client"`) also depends on LeviLamina without `#client`; the official template's client range starts above 26.60.6 (because in `tooth.json` versions up to 26.60.6, the default variant is the server build).
 
 *Applies to: lip.toml format 4 (current); built-in package manager of LeviLauncher 1.1.0+; old tooth.json packages use `dependencies`/`avatar_url`*
 
@@ -89,9 +90,9 @@ In lip, a package ID is the repository path (such as `github.com/user/repo`), an
 
 ### Can lip keep a dependency list in the current directory like npm, write to it on `lip install`, and so let people share a list as a "server pack"?
 
-No. `lip install` only installs packages into the server folder and records them in `.lip/state.json`; it never writes to `lip.toml`, and lip has no workspace manifest like `package.json`. To install a set of packages at once (a server pack), you can create a package of your own and list all the required packages under `deps` in its `lip.toml` (similar to the default variant of LegacyScriptEngine, which depends on the quickjs and lua engine variants). Once you publish it, others can install everything with `lip install <your package>`. For the publishing tutorial, see <https://levimc.org/tutorials/develop/publish-a-package/>. Note that lip only manages the server; entries in `lip.toml` distinguish the two sides with `side = "server"`/`"client"`, and client mods are installed by launchers such as LeviLauncher reading the same packages.
+No. `lip install` only installs packages into the server folder and records them in `.lip/state.json`; it never writes to `lip.toml`, and lip has no workspace manifest like `package.json`. To share a server pack, publish a modpack: a package of your own whose `lip.toml` lists all the required packages under `deps`, together with the virtual dependency `"@modpack" = "*"` and a dependency on `github.com/LiteLDev/bds` (and on `github.com/LiteLDev/LeviLamina` if the server needs the loader). Others then run `lip install <your modpack>`: like `lip setup`, it sets up the game version and the LeviLamina that the modpack asks for, and installs everything else, so no separate `lip setup` is needed. A modpack can also replace files of the packages it depends on; lip keeps the replaced files under `.lip/overrides/` and puts them back when the modpack is uninstalled. Since lip 0.46.0, only `@modpack` makes a package a modpack. See [Modpacks](https://levimc.org/lip/concepts/lip_toml.html#modpacks). For the publishing tutorial, see <https://levimc.org/tutorials/develop/publish-a-package/>. Note that lip only manages the server; entries in `lip.toml` distinguish the two sides with `side = "server"`/`"client"`, and client mods are installed by launchers such as LeviLauncher reading the same packages.
 
-*Applies to: current lip (the lip.toml era)*
+*Applies to: lip 0.46 and later (modpacks since 0.45; only `@modpack` makes a modpack since 0.46.0)*
 
 ### Can lip be used to download BDS?
 
@@ -127,10 +128,10 @@ In `lip.toml`, you can reference the version with `{{version}}` (for example, in
 
 ### Can lip install a local package? Can I test my own package locally during development without publishing it?
 
-Yes. Pass `lip install` the path to a ZIP file or a folder with a `lip.toml` at its root, such as `lip install ./my-mod.zip` or `lip install ../MyTool` (a ZIP at an `https://` URL also works). Because lip detects ZIP files by content rather than file extension, you no longer need to rename them to `.tth`. To build the ZIP, compress the folder so that `lip.toml` is at the archive root; run `lip install <folder> --dry-run` to verify that lip can read it.
+Yes. Pass `lip install` the path to a ZIP file or a folder with a `lip.toml` at its root, such as `lip install ./my-mod.zip` or `lip install ../MyTool` (a ZIP at an `https://` URL also works). Since lip 0.45, you can also pass the package file on its own, if its name ends with `.toml` and all the files of the package are downloaded from `urls` (no `self` asset): `lip install ./my-mod.toml`. Because lip detects ZIP files by content rather than file extension, you no longer need to rename them to `.tth`. To build the ZIP, compress the folder so that `lip.toml` is at the archive root; run `lip install <folder> --dry-run` to verify that lip can read it.
 
 You can also test a package before pushing a tag by running `lip install github.com/user/repo@branch:main` or `@rev:<40-char-commit>`.
 
 Manage all packages with lip, including LeviLamina itself. Files you add manually are not recorded in lip's state, so lip cannot use them to resolve dependencies.
 
-*Applies to: lip 0.40 and later (the `lip pkg` commands require lip 0.41+)*
+*Applies to: lip 0.40 and later (a `.toml` package file since lip 0.45)*

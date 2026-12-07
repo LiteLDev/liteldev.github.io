@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # 명령줄
 
@@ -9,7 +9,7 @@ platforms: [windows]
 LeviLauncher.exe <command> [arguments] [flags]
 ```
 
-이 페이지는 LeviLauncher 1.1.0의 모든 명령을 다룹니다. `LeviLauncher.exe help <command>`는 각 명령의 플래그와 예제를, `LeviLauncher.exe help`는 전체 개요를 출력합니다. 명령줄 출력은 영어로 표시됩니다.
+이 페이지는 LeviLauncher [최신 릴리스](https://github.com/LiteLDev/LeviLauncher/releases)의 모든 명령을 다룹니다. `LeviLauncher.exe help <command>`는 각 명령의 플래그와 예제를, `LeviLauncher.exe help`는 전체 개요를 출력합니다. 명령줄 출력은 영어로 표시됩니다.
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -27,6 +27,8 @@ LeviLauncher.exe instance list --json
 - PowerShell에서는 출력을 파이프로 넘기거나(`LeviLauncher.exe instance list | Out-String`) `Start-Process -Wait -NoNewWindow`를 사용합니다.
 
 명령줄은 창을 열지 않으며, 런처 창이 열려 있는 동안에도 실행할 수 있습니다.
+
+macOS에서는 `LeviLauncher.exe` 대신 `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher`를 실행합니다. 명령은 같습니다.
 
 ## 명령
 
@@ -54,12 +56,13 @@ LeviLauncher.exe instance list --json
 | `instance unregister [<instance>]` | 인스턴스의 Windows 등록 해제(게임 데이터는 유지) |
 | `instance shortcut [<instance>]` | 인스턴스를 시작하는 바탕 화면 바로 가기를 만들거나 제거 |
 | `instance path [<instance>] [<kind>]` | 인스턴스 폴더 경로 출력(원하면 열기) |
+| `import <file\|folder>...` | 월드, 팩, 애드온, 모드, LeviMC 패키지 가져오기(`.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod`, `.zip`, `.toml`, `.dll` 또는 폴더) |
 | `mod list [<filter>]` | 인스턴스의 모드 목록 |
 | `mod show <package>` | 카탈로그의 모드 정보 표시 |
 | `mod search [<words>]` | LeviLamina 모드 카탈로그 검색 |
 | `mod install <package[@version]>...` | 카탈로그에서 모드를 설치, 업그레이드 또는 다운그레이드 |
 | `mod update [<mod>...]` | 카탈로그 모드를 최신 버전으로 업데이트 |
-| `mod import <file>...` | `.mcmod`, `.zip`, `.dll` 파일에서 모드 추가 |
+| `mod import <file>...` | `.mcmod`, `.zip`, `.dll` 또는 패키지 파일에서 모드 추가 |
 | `mod set <mod>` | 모드의 매니페스트 변경 |
 | `mod remove <mod>...` | 인스턴스에서 모드 제거 |
 | `mod enable <mod>... \| --all` | 모드 켜기 |
@@ -100,7 +103,7 @@ LeviLauncher.exe instance list --json
 | `curseforge search [<words>]` | CurseForge에서 월드, 애드온, 팩, 스킨 검색(명사 별칭: `cf`) |
 | `curseforge show <id>` | CurseForge 프로젝트 표시 |
 | `curseforge categories` | 필터에 사용할 CurseForge 클래스와 카테고리 목록 |
-| `curseforge install <id>` | CurseForge 파일을 다운로드해 인스턴스로 가져오기 |
+| `curseforge install <id>` | CurseForge 파일을 인스턴스에 설치. 격리된 GDK 인스턴스에서는 필요한 파일과 함께 추적되는 패키지 `curseforge.com/<id>`로, 그 밖에는 다운로드해 가져오기 |
 
 ### 이 PC와 런처
 
@@ -116,7 +119,7 @@ LeviLauncher.exe instance list --json
 | `config set <key> <value>` | 설정 변경 |
 | `config unset <key>` | 설정을 기본값으로 되돌림 |
 | `cache clean [packages\|downloads\|partial]...` | 캐시를 정리해 디스크 공간 확보 |
-| `doctor [--fix [<fix>...]]` | 이 PC에서 Minecraft와 모드 실행에 필요한 요소를 점검하고 `--fix`로 복구(`vcruntime`, `gameinput`, `loader-migration`, `developer-mode`) |
+| `doctor [--fix [<fix>...]]` | 이 PC에서 Minecraft와 모드 실행에 필요한 요소를 점검하고 `--fix`로 복구(`vcruntime`, `gameinput`, `loader-migration`, `developer-mode`; macOS에서는 `wine`, `loader-migration`) |
 | `self-update` | LeviLauncher 자체를 최신 릴리스로 업데이트 |
 | `version` | 버전 정보 출력 |
 | `help [<command>...]` | 모든 명령의 도움말과 예제 |
@@ -127,6 +130,7 @@ LeviLauncher.exe instance list --json
 
 - `install`과 `installer`의 `<version>`에는 `installer search`의 빌드를 지정합니다. 정확한 버전(`1.21.50.07`), 점으로 구분된 접두사(`1.21.50`은 최신 `1.21.50.x`와 일치하지만 `1.21.5`는 일치하지 않음), 또는 `latest`를 쓸 수 있습니다. `<file>`은 로컬 `.msixvc`, `.appx`, `.msix`, `.appxbundle`, `.msixbundle` 파일입니다.
 - `mod install`의 `<package>`는 `owner/repo`, `github.com/owner/repo`, 또는 URL이며, 뒤에 `#variant`와 `@version`을 붙일 수 있습니다.
+- `import`는 `.zip`이나 폴더를 LeviMC 패키지(루트에 `lip.toml`), 모드(모드 `manifest.json`), 월드(`level.dat`), 팩 순서로 판별합니다. `--name`, `--type`, `--mod-version`, `--author`는 단일 `.dll`의 매니페스트를 채웁니다(기본값: 파일 이름, `preload-native`, `0.0.0`). `--overwrite`는 이미 설치된 것을 교체하고, `--skip-existing`은 유지합니다.
 
 ## 전역 플래그
 
@@ -179,3 +183,4 @@ LeviLauncher.exe instance list --json
 | --- | --- |
 | `--launch=<instance>` | 런처를 열고 인스턴스를 시작합니다(바탕 화면 바로 가기에서 사용). 런처가 이미 실행 중이면 기존 런처에서 인스턴스를 시작합니다. |
 | `--debug` | 런처 로그를 콘솔 창에도 표시합니다(`debug`, `-debug`, `/debug`도 동작). |
+| `.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod` 파일 또는 `levilauncher://install/…` 링크 | 그 파일의 가져오기 화면이나, 링크가 가리키는 모드를 설치할 준비가 된 상태로 런처를 엽니다. 설치 프로그램이 이 파일 형식과 `levilauncher://` 스킴을 등록합니다. |

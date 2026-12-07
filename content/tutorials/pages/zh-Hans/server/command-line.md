@@ -28,10 +28,10 @@ cd ~/servers/survival
 
 ## 2. 安装服务器
 
-1. 选一个 LeviLamina 支持的游戏版本（例如 `1.26.60`），先看看 `lip` 会做什么：
+1. 选一个 LeviLamina 支持的游戏版本（`lip` 界面中**服务器**页面的**安装服务器…**会列出它们，并标有 **LeviLamina ✓**）。把下面的 `<游戏版本>` 换成它，先看看 `lip` 会做什么：
 
    ```shell
-   lip setup --game 1.26.60 --dry-run
+   lip setup --game <游戏版本> --dry-run
    ```
 
    你应该会看到几行以 `Dry run:` 开头的输出，列出游戏（`github.com/LiteLDev/bds`）和 LeviLamina，最后一行是 `Dry run: nothing was changed.`。如果 `lip` 提示没有与该版本匹配的 LeviLamina，就换一个版本。
@@ -39,14 +39,14 @@ cd ~/servers/survival
 2. 去掉 `--dry-run`，运行同一条命令：
 
    ```shell
-   lip setup --game 1.26.60
+   lip setup --game <游戏版本>
    ```
 
    这会安装游戏（基岩版专用服务器）、支持该版本的最新 LeviLamina，以及 LeviLamina 所需的依赖项。
 
 3. `lip` 会列出《Minecraft 最终用户许可协议》和《Microsoft 隐私政策》，请你接受。阅读后，输入 `yes` 并按 `Enter`。输入其他任何内容都会中止命令，不会做任何更改。
 
-4. 等待下载。首次使用时，`lip` 可能还会安装 Microsoft Visual C++ 可再发行程序包（Windows 会弹窗请求授权），在 Linux 和 macOS 上则会安装 Wine。完成后你应该会看到：
+4. 等待下载。首次使用时，`lip` 在 Windows 上可能还会下载 Visual C++ 运行库（只为当前用户安装，不会弹出管理员授权），在 Linux 和 macOS 上则会下载它自带的 Wine。完成后你应该会看到：
 
    ```text
    ✓ The server is set up. Run it with 'lip run', or install mods with 'lip install'.
@@ -60,7 +60,13 @@ cd ~/servers/survival
 在这些环境中 `lip` 无法交互提问，安装会直接失败。如果你接受 EULA，请在命令行中显式声明：
 
 ```shell
-lip setup --game 1.26.60 --accept-eula
+lip setup --game <游戏版本> --accept-eula
+```
+
+在尚未安装 Rosetta 2 的 Apple 芯片 Mac 上，`lip` 还需要安装 Rosetta 2，这意味着接受它的许可协议。如果你也接受该协议，请再加上 `--accept-rosetta-license`，否则命令会失败：
+
+```shell
+lip setup --game <游戏版本> --accept-eula --accept-rosetta-license
 ```
 :::
 
@@ -82,7 +88,7 @@ lip setup --game 1.26.60 --accept-eula
 
    你应该会看到 `There are 0/10 players online:`。
 
-3. 按 `Ctrl+C`。`lip` 会向服务器发送 `stop`，等服务器保存世界并退出后，`lip` 再退出。再按一次 `Ctrl+C` 也不会强行终止服务器：`lip` 总是会等它自行退出。
+3. 按 `Ctrl+C`。`lip` 会向服务器发送 `stop`，等服务器保存世界并退出后，`lip` 再退出。如果服务器迟迟不退出，在第一次按下至少 10 秒后再按一次 `Ctrl+C`，`lip` 会立即结束服务器（不会保存世界）；10 秒内再按只会提示它正在等待。
 
 用普通的 `lip run` 启动的服务器，在关闭终端窗口时也会随之停止。
 

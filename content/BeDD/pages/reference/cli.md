@@ -36,7 +36,9 @@ Guide: [Starting a game](/guide/usage#starting-a-game).
 | Flag | Default | |
 |---|---|---|
 | `--slot <n>` | `1` | uses the base instance clone for this slot when no instance is named |
-| `--dir <folder>` | | starts the instance in this folder instead (any folder containing `Minecraft.Windows.exe`) |
+| `--mc-version <ver>` | | the game line to launch, e.g. `1.26.40` or `26.40` ([Other game versions](/guide/installs#other-game-versions)) |
+| `--base <name>` | `BEDD_INSTANCE` | the LeviLauncher base instance to clone when no instance is named ([Which instance](/guide/installs#which-instance)) |
+| `--dir <folder>` | | starts the instance in this folder instead (any folder containing `Minecraft.Windows.exe`); not with `--mc-version` or `--base` |
 | `--label <text>` | `BEDD_LABEL`, else the calling repository | the game's name in the manager window |
 | `--exclusive-signaling` | | claims the PC for itself: waits for all other games to close and keeps new ones waiting |
 | `--no-manager` | | does not start the manager window |
@@ -64,7 +66,7 @@ endpoint (`run\<pid>.json`). `--json` prints each endpoint with its token, which
 
 `BeDD.exe process stop [<instance>]` (alias `stop`): kills the games of an instance (a folder name under the instances
 folder, or its path). Minecraft processes outside the instances folder are never touched unless `--pid` names one
-that announced a BeDD endpoint.
+that announced a BeDD endpoint. An [Android](/guide/android) endpoint first receives `{op:"close"}` and is killed only if it is still running after 8 s.
 
 | Flag | |
 |---|---|
@@ -80,13 +82,13 @@ BeDD.exe stop --all --yes
 ## Instances
 
 Clones and folders: [Installs and clones](/guide/installs#clones). Any command that takes `[<name>]` also accepts
-`--slot <n>` (the clone for that slot).
+`--slot <n>` (the clone for that slot) and, with it, `--mc-version <ver>` (the slot's clone of that game line).
 
 | Command | |
 |---|---|
-| `instance list` (`ls`) | lists BeDD's game instances (clones under `%LOCALAPPDATA%\BeDD\instances`) and what each still lacks. `--bases`: lists the LeviLauncher instances a clone can be made from; `--bases --all`: also includes those that cannot be cloned, and why |
+| `instance list` (`ls`) | lists BeDD's game instances (clones under `%LOCALAPPDATA%\BeDD\instances`) and what each still lacks. `--bases`: lists the LeviLauncher instances a clone can be made from; `--bases --all`: also includes those that cannot be cloned, and why; `--mc-version <ver>`: only that game line |
 | `instance show [<name>]` | shows an instance and what it still lacks |
-| `instance clone` | creates `<gameVersion>-<slot>` from a LeviLauncher instance (hardlinks game files, links assets through junctions, and copies game data and LeviLamina; the LeviLauncher instance is only read), or refreshes an existing clone. `--slot <n>` (`1`); `--base <name>` (else `BEDD_INSTANCE`, else LeviLauncher's default instance, else the first that fits); `-f`, `--force`: removes the clone and makes it again, including its game data |
+| `instance clone` | creates `<gameVersion>-<slot>` from a LeviLauncher instance (hardlinks game files, links assets through junctions, and copies game data and LeviLamina; the LeviLauncher instance is only read), or refreshes an existing clone. `--slot <n>` (`1`); `--base <name>` (else `BEDD_INSTANCE`, else LeviLauncher's default instance, else the first that fits: [Which instance](/guide/installs#which-instance)); `--mc-version <ver>`: the game line to clone; `-f`, `--force`: removes the clone and makes it again, including its game data |
 | `instance refresh [<name>]` | brings clones up to date with their LeviLauncher instance. `--all`: refreshes every instance (skipping those with a running game) |
 | `instance remove [<name>]` (`rm`) | deletes an instance while leaving the LeviLauncher instance untouched. `-y`, `--yes`: does not ask |
 | `instance path <name> [dir\|mods\|logs\|data\|worlds]` | prints a folder of an instance: `dir` (the instance), `mods`, `logs`, `data` (its game data, `Minecraft Bedrock`), or `worlds` (`minecraftWorlds` of its first player) |
@@ -97,7 +99,7 @@ Keys and values: [Configuration](/guide/configuration#keys).
 
 | Command | |
 |---|---|
-| `mod install <instance>` | copy `BeDD.dll` and `manifest.json` into `<instance>\mods\BeDD`, write its `config\config.json` with only the specified settings, and switch LeviLamina to its built-in crash logger. Replaces any earlier installation, including its config. `--from <dir>`: the build to install, pinned for later `launch`es until the next install without `--from` (otherwise `BEDD_MOD_DIR`, or `mod\BeDD` next to `BeDD.exe`, or `bin\BeDD` of the checkout containing the current folder) |
+| `mod install <instance>` | copy `BeDD.dll` and `manifest.json` into `<instance>\mods\BeDD`, write its `config\config.json` with only the specified settings, and switch LeviLamina to its built-in crash logger. Replaces any earlier installation, including its config. `--from <dir>`: the build to install, pinned for later `launch`es until the next install without `--from` (otherwise, for the instance's game line `<line>`: `BEDD_MOD_DIR` (its `versions\<line>\BeDD` or `<line>\BeDD` first), or `mod\versions\<line>\BeDD` or `mod\BeDD` (default line only) next to `BeDD.exe`, or `bin\versions\<line>\BeDD` or `bin\BeDD` (default line only) of the checkout containing the current folder: [Upgrading](/guide/installs#upgrading)) |
 | `mod uninstall <instance>` | remove the mod from an instance |
 | `mod config <instance>` | print `mods\BeDD\config\config.json` after applying `--set`, `--unset`, and `--world-mode`; the game reads it on startup. `--unset <key>` (repeatable): reset to the mod's default |
 
@@ -124,7 +126,7 @@ Dedicated servers for [client + server mode](/guide/modes#client-server), stored
 
 | Command | |
 |---|---|
-| `server init <name>` | set up a server: BDS and LeviLamina via lip, BeDD's server mod, and `server.properties`. Fast when nothing is missing; run it again to update the mod or change settings. `--port <N>`: IPv4 port, with IPv6 at N+1 (default: the server's existing port, or the first free pair starting at 19140); `--from <dir>`: the server mod (otherwise `BEDD_SERVER_MOD_DIR`, `mod\BeDD-server` next to `BeDD.exe`, or the nearest `bin\BeDD-server`); `--set <key=value>`: a `server.properties` key, repeatable ([Setting up a server](/guide/modes#setting-up-a-server)) |
+| `server init <name>` | set up a server: BDS and LeviLamina via lip, BeDD's server mod, and `server.properties`. Fast when nothing is missing; run it again to update the mod or change settings. `--port <N>`: IPv4 port, with IPv6 at N+1 (default: the server's existing port, or the first free pair starting at 19140); `--mc-version <ver>`: the game line (default: the line of `--ll-version`, else of the LeviLamina already in the server, else the default line); `--ll-version <ver>`: the LeviLamina package version, e.g. `26.60.9` (default: the line's, from [Other game versions](/guide/installs#other-game-versions)); `--from <dir>`: the server mod (otherwise the same order as `mod install`, with `BEDD_SERVER_MOD_DIR` and `BeDD-server`: `mod\versions\<line>\BeDD-server` or `mod\BeDD-server` next to `BeDD.exe`, or the nearest `bin\versions\<line>\BeDD-server` or `bin\BeDD-server`); `--set <key=value>`: a `server.properties` key, repeatable ([Setting up a server](/guide/modes#setting-up-a-server)) |
 | `server start <name>` | start the server without a window (logging its console to `logs\console.log`), wait until it is up and BeDD announces its endpoint, and print `name`, `pid`, `port`, `portV6`, `url`, and `token`. If the server is already running, prints its current state. `--detach`: do not wait for the endpoint (`url` and `token` may be `null`); `--timeout <seconds>` (`180`); `--allow-firewall-prompt`: start a server without BeDD's loopback binding |
 | `server stop <name>` | stop a server (saving its world). `--all`: every server; `--timeout <seconds>` (`30`): kill it after this timeout |
 | `server list` (`ls`) | list the servers, their ports, and whether they are running |
@@ -135,12 +137,38 @@ Dedicated servers for [client + server mode](/guide/modes#client-server), stored
 
 | Command | |
 |---|---|
+| `manager open` | open the manager window, or bring it to the front. `--preview-fps <float>` (default `BEDD_PREVIEW_FPS`) and `--preview-width <int>` (default `BEDD_PREVIEW_WIDTH`): frame-streamed previews ([Android](/guide/android)), applied when it starts a new manager; `--foreground`: run it in this process; `--timeout <seconds>` (`15`) |
 | `manager status` | whether the manager window is running, and its process ID; exits with code `0` either way |
 | `manager stop` | close the manager window and every game it shows (each receives `{op:"close"}` and is killed after 10 s), then wait for it to exit. `-y`, `--yes`: do not prompt; `--timeout <seconds>` (`60`) |
+
+## Android
+
+Emulators (VMs) and physical devices over ADB. Guide: [Android](/guide/android). Commands that pick a target take
+`-s`, `--serial <id>` (default: the only online one) and `--mode auto|vm|device` (`auto`).
+
+| Command | |
+|---|---|
+| `android devices` (`android ls`) | lists emulators and devices connected over ADB. `--probe`: also their Android version, ABI, Minecraft and LeviLauncher packages, and the mod's endpoint |
+| `android pair <host:port> <code>` | pairs with a wireless debugging device (Android 11+) |
+| `android connect <host:port>` | connects to a wireless device over ADB TCP/IP |
+| `android disconnect [<host:port>]` | disconnects one wireless device, or all |
+| `android vm setup` | downloads platform-tools, the emulator, and a system image into `<BEDD_HOME>\sdk` (`--sdk-dir`). `--api <int>` (latest stable ≤ 36); `--playstore` (default) / `--no-playstore`; `--skip-image`; `--force` |
+| `android vm images` | lists the installed system images |
+| `android vm list` (`ls`) | lists the AVDs and which run |
+| `android vm create <name>` | creates an AVD. `--api`, `--playstore` / `--no-playstore`, `--width` (`1280`), `--height` (`720`), `--ram` (`3072` MB), `--disk` (`8192` MB), `--cores` (`3`), `--auto-setup` |
+| `android vm config <name>` | changes a stopped AVD: `--ram`, `--cores`, `--width`, `--height`, `--gpu` |
+| `android vm start <name>` | starts an AVD and waits for it to boot (off-screen window by default). `--headless`, `--window`, `--port`, `--gpu` (`host`), `--memory`, `--cores`, `--wipe-data`, `--timeout` (`120` s), `--proxy <url\|auto\|none>` |
+| `android vm stop <serial-or-avd>` | shuts an emulator down |
+| `android vm remove <name>` (`rm`) | deletes a stopped AVD |
+| `android vm auth [<name>]` | checks the Google sign-in and shows the window to sign in if needed. `--check-only`, `--auto-window`, `--timeout` (`300` s) |
+| `android mod install` | puts the Android mod into LeviLauncher's mods (`--from` a folder or `.levipack`, else `BEDD_ANDROID_MOD_DIR`, else `mod\android` next to `BeDD.exe`, else a build of the checkout). `--download`: from the latest release of `--repo` (`LiteLDev/BeDD`) when no build is found; `--version <ver>`: only this Minecraft version; `--force`; `--levipack`: push the `.levipack` to `/sdcard/Download` instead (`--dest <path>`; `--open-installer`: open it in LeviLauncher) |
+| `android launch` | starts or reuses the target, launches the app `--app` names (with LeviLauncher, after updating the mod), and prints its endpoint like `launch`. `--avd <name>`, `--headless`, `--window`, and `vm start`'s `--port`, `--gpu`, `--memory`, `--cores`, `--proxy`; `--app auto\|levilauncher\|minecraft\|none` (`none`), `--version <ver>` (a LeviLauncher version folder; implies `--app levilauncher` and `--auto-discover`), `--no-mod-sync`, `--mc-version <ver>` (only this version's mod), `--auto-auth` (`--auth-timeout`, `300` s), `--auto-setup`, `--auto-discover` (`--discover-timeout`), `--remote-port`/`--remote-token`, `--render-distance <chunks>`, `--stop-vm-on-close`, `--stop-app-on-close`, `--no-manager`, `--label` |
+| `android attach` | starts a proxy for a target that already runs and prints its endpoint. `--auto-discover` or `--remote-port`/`--remote-token`: forward to the mod in the game |
+| `android proxy` | runs the proxy in the foreground (`--serial` required) |
 
 ## Other commands
 
 | Command | |
 |---|---|
-| `version` | version information |
+| `version` | the version, the game and LeviLamina versions of the default mod, the protocol, the home folder, and the supported game lines (`--json`: `supportedVersions` of `{gameVersion, leviLaminaVersion}`) |
 | `dev` | the mod developer's loop: clone the base for `--slot` (`9`), install the mod built in `--from` (default `bin\BeDD` of the checkout), launch it (`--label`, default `dev`), and keep running, logging every change to the foreground window and cursor clip to `--watch-log` (default `tools\out\desktop-watch.log` of the checkout; a line ending in `MINECRAFT HAS THE FOREGROUND` means a game took focus). Pressing Ctrl+C or creating `<log dir>\dev.stop` closes the game (unless `--keep` is set) and exits; creating `<log dir>\dev.restart` closes it, reinstalls the mod, and launches it again. `--watch-only`: only watch the desktop |

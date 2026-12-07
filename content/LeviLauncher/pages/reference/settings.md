@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # All Settings
 
-Every setting on the **Settings** page of the Windows version as of LeviLauncher 1.1.0, tab by tab, with the `config` key that changes it from the [command line](./command-line) where there is one. The search field at the top of the page finds a setting by name. For advice on what to change, see [Settings & Personalization](../guide/settings-personalization).
+Every setting on the **Settings** page of the Windows version in the [latest release](https://github.com/LiteLDev/LeviLauncher/releases), tab by tab (with the **Wine** tab that only the macOS version has), with the `config` key that changes it from the [command line](./command-line) where there is one. The search field at the top of the page finds a setting by name. For advice on what to change, see [Settings & Personalization](../guide/settings-personalization).
 
 ## Basic Settings
 
@@ -63,12 +63,23 @@ This tab has four parts. Personalization settings (colors, opacity, and so on) a
 | **Use mirror sources** | Downloads launcher updates, packages, and version lists from mirrors hosted in mainland China. On by default for users in mainland China. | `mirror` |
 | **GitHub proxy** | The GitHub proxy for package downloads, shown while **Use mirror sources** is on: choose a preset, or select **Custom** to type a URL. Leaving it empty restores the default (`https://gh-proxy.org/https://github.com`). | `github-proxy` |
 
+## Wine <Badge platform="macos" />
+
+The macOS version only. LeviLauncher runs the Windows game through Wine; this tab sets up and tunes it.
+
+| Setting | What it does |
+| --- | --- |
+| **Wine runtime** | Installs MetalSharp Wine (**Install MetalSharp Wine**), updates it (**Update to …**), or switches between installed versions (**Switch version**). Setting it up asks to **Install Rosetta** first when the Mac does not have it. On a Mac that still uses Sikarugir, **Upgrade to MetalSharp Wine** creates a separate Wine prefix, and **Remove old runtime** frees the space afterwards without affecting worlds or mods. The download source of the runtime is set here too. |
+| **Graphics & display** | The graphics backend (D3DMetal, Mullion, or VKD3D-Proton) and the D3DMetal version, a frame rate limit, VSync forced on or off, MetalFX upscaling from 1.33× to 4×, Retina resolution, the Metal performance HUD, ray tracing (RTX / DXR) with MetalFX Temporal upscaling, and mapping Left Command to Ctrl. |
+| **Advanced & maintenance** | Metal 3 compatibility mode, synchronization, CPU thread scheduling, Rosetta AVX/AVX2 acceleration, compatibility debug logging, the shader cache (**Clear cache**), and stopping background Wine processes. |
+
 ## Others
 
 | Setting | What it does |
 | --- | --- |
 | **Process Manager → Scan Processes** | Lists running Minecraft processes; **End Task** ends one, and **End All Processes** ends all of them. Unsaved game progress may be lost. |
 | **Experimental Features → Instance backup (Experimental)** | Adds backup and restore actions to **Instance Settings**. Turning it on shows a warning first. |
+| **Troubleshooting → Run diagnostics** | Checks what the launcher depends on, without changing anything, and lists the problems found with buttons that fix them: on Windows the runtimes, Windows settings, network, proxy, and account licences; on macOS Wine, Rosetta, the game runtimes, network access, and account licences. On the command line, `LeviLauncher.exe doctor` checks what Minecraft and mods need. |
 
 ## Privacy
 
@@ -89,7 +100,7 @@ Shows the launcher's credits and links to LiteLDev on GitHub and to the Discord 
 
 ## Command-line keys {#command-line-keys}
 
-`LeviLauncher.exe config list` shows every key, its value, and where that value comes from: `set` (saved), `default`, `auto` (detected), or `lip` (lip's own `config.toml`). `config set <key> <value>` changes a key; `config unset <key>` resets it to its default.
+`LeviLauncher.exe config list` shows every key, its value, and where that value comes from: `set` (saved), `default`, `auto` (detected), or `path` (one of the launcher's read-only folders and files below). The launcher does not read lip's own `config.toml`. `config set <key> <value>` changes a key; `config unset <key>` resets it to its default.
 
 | Key | Values | Meaning |
 | --- | --- | --- |

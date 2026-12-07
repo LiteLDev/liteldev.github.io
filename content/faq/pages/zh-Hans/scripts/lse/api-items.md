@@ -6,7 +6,7 @@
 
 新版 LSE 在这种情况下会直接抛出异常（如 `ll::service::getLevel() returns nullptr` 或 `Item not found`），可据此排查。
 
-*适用版本：LSE 0.23.x*
+*适用版本：LSE 当前版本*
 
 ## LSE 插件中如何在玩家死亡的位置生成一个掉落物？
 
@@ -19,7 +19,7 @@ mc.listen("onPlayerDie", (pl, src) => {
 });
 ```
 
-*适用版本：LSE 当前所有版本（含 v0.23.1）*
+*适用版本：LSE 当前所有版本*
 
 ## LSE 新增的修改玩家物品的 API，修改完之后需要手动刷新玩家背包吗？
 

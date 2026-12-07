@@ -16,7 +16,7 @@ LeviLauncher tiene versiones para Windows y Android, además de una para macOS e
 
 === "macOS"
 
-    - macOS 14.6 o posterior en un Mac con Apple silicon.
+    - macOS 15 o posterior en un Mac con Apple silicon, con Rosetta 2. LeviLauncher se abre ya en macOS 14.6, pero el entorno de Wine que instala para ejecutar el juego necesita macOS 15 y Rosetta 2.
     - Una copia con licencia de Minecraft Bedrock Edition. LeviLauncher ejecuta el juego de Windows (GDK) mediante Wine.
 
 ::: info iOS
@@ -48,6 +48,9 @@ No existe una versión de LeviLauncher para iOS, y no tenemos planes de hacerla.
 
     1. Abre las [versiones de LeviLauncher](https://github.com/LiteLDev/LeviLauncher/releases) y busca la más reciente que incluya `LeviLauncher-macos-arm64-installer.dmg`.
     2. Descarga ese archivo, ábrelo y arrastra **LeviLauncher** a **Aplicaciones**.
+    3. Abre LeviLauncher y configura Wine cuando te lo pida: en la primera instalación, o en **Ajustes → Wine**, elige **Install MetalSharp Wine**. Si tu Mac aún no tiene Rosetta, el lanzador ofrece primero **Install Rosetta**. Un Mac que ya usa el entorno Sikarugir sigue funcionando, y **Upgrade to MetalSharp Wine** lo pasa al nuevo entorno. (Estos textos de Wine aparecen en inglés en el lanzador).
+
+    El juego, LeviLamina y los mods se ejecutan mediante Wine. Al instalar una versión del juego con LeviLamina, el interruptor **Instalar LeviWineBridge** (**Recomendado**) instala también LeviWineBridge, que mejora Minecraft en macOS: inicio de sesión de Xbox desde el lanzador, correcciones de entrada y de los atajos con Cmd, una consola de terminal nativa y fuentes CJK de respaldo. Puedes instalarlo, activarlo o actualizarlo más tarde en **Configuración de instancia → Cargador**. Cuando el juego te pide iniciar sesión en Xbox, LeviLauncher muestra **Minecraft sign-in** con un código de inicio de sesión de Microsoft: confirma tu cuenta en la página de verificación de Microsoft que se abre en el navegador.
 
     Las instancias UWP son solo para Windows.
 
@@ -67,7 +70,7 @@ Inicia LeviLauncher. Se abrirá su ventana; la primera vez mostrará la configur
 
 === "macOS"
 
-    Al iniciarse, LeviLauncher busca si hay una versión más reciente y ofrece instalarla.
+    Al iniciarse, LeviLauncher busca si hay una versión más reciente y ofrece instalarla. Descarga la imagen de disco de esa versión y la abre en el Finder: cierra LeviLauncher y arrastra la nueva aplicación a **Aplicaciones** para terminar la actualización.
 
 ## Versiones beta y anteriores
 

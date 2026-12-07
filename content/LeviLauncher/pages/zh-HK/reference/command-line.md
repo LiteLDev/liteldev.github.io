@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # 命令列
 
@@ -9,7 +9,7 @@ platforms: [windows]
 LeviLauncher.exe <command> [arguments] [flags]
 ```
 
-本頁列出 LeviLauncher 1.1.0 的所有指令。執行 `LeviLauncher.exe help <command>` 可列印指定指令的參數與範例，執行 `LeviLauncher.exe help` 則列印總覽。命令列輸出為英文。
+本頁列出 LeviLauncher [最新發行版](https://github.com/LiteLDev/LeviLauncher/releases)的所有指令。執行 `LeviLauncher.exe help <command>` 可列印指定指令的參數與範例，執行 `LeviLauncher.exe help` 則列印總覽。命令列輸出為英文。
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -27,6 +27,8 @@ LeviLauncher.exe instance list --json
 - 在 PowerShell 中將輸出導向管線（`LeviLauncher.exe instance list | Out-String`），或使用 `Start-Process -Wait -NoNewWindow`。
 
 命令列不會開啟視窗，即使啟動器視窗已開啟也能執行。
+
+在 macOS 上，以 `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher` 取代 `LeviLauncher.exe`，指令相同。
 
 ## 指令
 
@@ -54,12 +56,13 @@ LeviLauncher.exe instance list --json
 | `instance unregister [<instance>]` | 解除實例在 Windows 中的註冊（保留遊戲資料） |
 | `instance shortcut [<instance>]` | 建立或刪除啟動該實例的桌面捷徑 |
 | `instance path [<instance>] [<kind>]` | 列印實例的指定資料夾路徑（並可將其開啟） |
+| `import <file\|folder>...` | 匯入世界、資源包、附加元件、模組與 LeviMC 套件（`.mcworld`、`.mcpack`、`.mcaddon`、`.mcmod`、`.zip`、`.toml`、`.dll` 或資料夾） |
 | `mod list [<filter>]` | 列出實例的模組 |
 | `mod show <package>` | 顯示模組目錄中的指定模組 |
 | `mod search [<words>]` | 搜尋 LeviLamina 模組目錄 |
 | `mod install <package[@version]>...` | 從模組目錄安裝、升級或降級模組 |
 | `mod update [<mod>...]` | 將目錄中的模組更新至最新版本 |
-| `mod import <file>...` | 從 `.mcmod`、`.zip` 或 `.dll` 檔案加入模組 |
+| `mod import <file>...` | 從 `.mcmod`、`.zip`、`.dll` 或套件檔案加入模組 |
 | `mod set <mod>` | 修改模組的清單（manifest） |
 | `mod remove <mod>...` | 從實例中移除模組 |
 | `mod enable <mod>... \| --all` | 啟用模組 |
@@ -100,7 +103,7 @@ LeviLauncher.exe instance list --json
 | `curseforge search [<words>]` | 在 CurseForge 上搜尋世界、附加元件、資源包與皮膚（名詞別名：`cf`） |
 | `curseforge show <id>` | 顯示指定的 CurseForge 專案 |
 | `curseforge categories` | 列出可用於篩選的 CurseForge 類別與分類 |
-| `curseforge install <id>` | 下載 CurseForge 檔案並匯入至實例 |
+| `curseforge install <id>` | 將 CurseForge 檔案安裝到實例：在隔離的 GDK 實例上，連同所需的檔案安裝為受追蹤的套件 `curseforge.com/<id>`；否則下載後匯入 |
 
 ### 這部電腦與啟動器
 
@@ -116,7 +119,7 @@ LeviLauncher.exe instance list --json
 | `config set <key> <value>` | 修改指定設定 |
 | `config unset <key>` | 將指定設定還原為預設值 |
 | `cache clean [packages\|downloads\|partial]...` | 清除快取以釋放磁碟空間 |
-| `doctor [--fix [<fix>...]]` | 檢查這部電腦上 Minecraft 與模組所需的環境；加上 `--fix` 可修復問題（`vcruntime`、`gameinput`、`loader-migration`、`developer-mode`） |
+| `doctor [--fix [<fix>...]]` | 檢查這部電腦上 Minecraft 與模組所需的環境；加上 `--fix` 可修復問題（`vcruntime`、`gameinput`、`loader-migration`、`developer-mode`；macOS 上為 `wine`、`loader-migration`） |
 | `self-update` | 將 LeviLauncher 更新至最新版本 |
 | `version` | 列印版本資訊 |
 | `help [<command>...]` | 顯示任意指令的說明與範例 |
@@ -127,6 +130,7 @@ LeviLauncher.exe instance list --json
 
 - `install` 與 `installer` 的 `<version>` 對應 `installer search` 列出的建置版本：可填寫完整版本號（`1.21.50.07`）、以點分隔的前綴（`1.21.50` 代表最新的 `1.21.50.x`，`1.21.5` 則不會匹配）或 `latest`。`<file>` 為本機的 `.msixvc`、`.appx`、`.msix`、`.appxbundle` 或 `.msixbundle` 檔案。
 - `mod install` 的 `<package>` 可為 `owner/repo`、`github.com/owner/repo` 或 URL，後面可加上 `#variant` 與 `@version`。
+- `import` 會依序把 `.zip` 或資料夾識別為 LeviMC 套件（根目錄有 `lip.toml`）、模組（有模組的 `manifest.json`）、世界（有 `level.dat`）或資源包。`--name`、`--type`、`--mod-version` 與 `--author` 用來填寫單個 `.dll` 的清單（預設值：檔案名稱、`preload-native` 與 `0.0.0`）；`--overwrite` 取代已安裝的內容，`--skip-existing` 保留已安裝的內容。
 
 ## 全域參數
 
@@ -179,3 +183,4 @@ LeviLauncher.exe instance list --json
 | --- | --- |
 | `--launch=<instance>` | 開啟啟動器並啟動指定實例（桌面捷徑即使用此參數）。若啟動器已在執行，則直接在該啟動器中啟動實例。 |
 | `--debug` | 同時在主控台視窗中顯示啟動器記錄（亦可寫作 `debug`、`-debug` 或 `/debug`）。 |
+| `.mcworld`、`.mcpack`、`.mcaddon` 或 `.mcmod` 檔案，或 `levilauncher://install/…` 連結 | 開啟啟動器並進入該檔案的匯入，或進入連結指定的模組並準備安裝。安裝程式會註冊這些檔案類型與 `levilauncher://` 協定。 |

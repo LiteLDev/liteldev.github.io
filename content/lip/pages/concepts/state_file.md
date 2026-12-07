@@ -50,7 +50,7 @@ The state file is a JSON file defined by the JSON Schema [`state.schema.json`](h
 
 ### Package Entry
 
-Each package is recorded with these exact members:
+Each package is recorded with these members, `overrides` only when it has any:
 
 *   **`manifest`**: The full package file that the package was installed with. For a `tooth.json` in an [earlier format](lip_toml.md#earlier-formats), this is the package file that lip derived from it for the workspace environment. Its `id` is the package ID and its `version` is the installed version.
 *   **`variant`**: The variant of the source the package was installed from, or `""` for the default variant. Combined with the `id` in `manifest`, this forms the package's [identity](lip_toml.md#identity).
@@ -60,6 +60,7 @@ Each package is recorded with these exact members:
 *   **`ref`**: What the package was installed from: the argument passed to `lip install` or `lip update` (for example, `github.com/user/repo`, `github.com/user/repo#lua@branch:main`, or an `https://` URL; a local path is recorded as the `file:` URI of its absolute path), the source from which [`lip setup`](../reference/commands/setup.md) installed the game or loader (for example, `github.com/LiteLDev/bds@1.21.0`), or, for a dependency, the dependency key. [`lip update`](../reference/commands/update.md) requests this source again.
 *   **`commit`**: Present only for packages from a git repository: the commit of its archive, in lowercase hexadecimal. Packages from a URL or local path have no `commit`, and neither do the game, `github.com/LiteLDev/bds`, and the packages of CurseForge, `curseforge.com/<project ID>`, which do not come from a repository.
 *   **`files`**: The files owned by the package, relative to the workspace root and separated by `/`.
+*   **`overrides`**: Optional. The files of other installed packages that this package [overrode](lip_toml.md#overriding-the-files-of-a-dependency), each an object with `path` (relative to the workspace root), `owner` (the identity of the package it overrode), `backup` (64 lowercase hexadecimal digits, the SHA-256 of the saved copy of the old file, `.lip/overrides/<backup>`), and the optional `executable` (`true` when the saved copy was executable, off Windows; `false` by default). Uninstalling the package puts each copy back and returns the file to its `owner`.
 
 The installed entry is the entry in `manifest.variants[variant]` whose `side` and `platform` match the workspace.
 

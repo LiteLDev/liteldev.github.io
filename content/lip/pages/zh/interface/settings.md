@@ -179,31 +179,31 @@ lip 支持自我更新。
 
 如果没有新版本，这一行会提示已是最新：
 
-![“检查更新”一行在版本 0.41.0 后面显示“已是最新”，最下面一行的末尾也是“已是最新”。](/screenshots/zh-Hans/settings-16-up-to-date.svg)
+![“检查更新”一行在当前运行的版本后面显示“已是最新”，最下面一行的末尾也是“已是最新”。](/screenshots/zh-Hans/settings-16-up-to-date.svg)
 
 如果有新版本，lip 会询问是否安装：
 
-![“安装更新”对话框写着“有新版本 lip 0.42.0。”，有“安装”和“以后再说”两个按钮。](/screenshots/zh-Hans/settings-04-update-available.svg)
+![“安装更新”对话框提示有新版本的 lip，有“安装”和“以后再说”两个按钮。](/screenshots/zh-Hans/settings-04-update-available.svg)
 
 选择**安装**会立即开始安装。选择**以后再说**会关闭对话框，但在页面上保留新版本信息，并在**检查更新**下方新增一行**安装更新**：
 
-![“检查更新”一行显示“0.41.0 → 0.42.0”，下面新出现的“安装更新”一行显示 0.42.0。](/screenshots/zh-Hans/settings-05-update-row.svg)
+![“检查更新”一行显示当前版本、箭头和新版本，下面新出现的“安装更新”一行显示新版本。](/screenshots/zh-Hans/settings-05-update-row.svg)
 
 ### 安装更新
 
 1. 在**安装更新**上按 `Enter`，再在**安装**上按 `Enter`。
 
-   ![“安装更新”对话框询问“要安装 lip 0.42.0 吗？”，有“安装”和“取消”两个按钮。](/screenshots/zh-Hans/settings-19-install-question.svg)
+   ![“安装更新”对话框询问是否安装新版本的 lip，有“安装”和“取消”两个按钮。](/screenshots/zh-Hans/settings-19-install-question.svg)
 
 2. lip 会下载、校验并安装发行版。后续步骤取决于 lip 当初的安装方式。
 
    如果 lip 是用便携版压缩包安装的，它的文件会被立即替换：
 
-   ![“安装更新”对话框写着“lip 0.42.0 已安装。请退出 lip，然后再次运行 lip 以使用新版本。”，有“退出 lip”和“以后再说”两个按钮。](/screenshots/zh-Hans/settings-20-installed.svg)
+   ![“安装更新”对话框提示新版本的 lip 已安装：“请退出 lip，然后再次运行 lip 以使用新版本。”，有“退出 lip”和“以后再说”两个按钮。](/screenshots/zh-Hans/settings-20-installed.svg)
 
    如果 lip 是用 Windows 安装程序安装的，lip 会启动新版本的安装程序。由于安装程序需要修改程序文件，Windows 会请求你的许可：
 
-   ![“安装更新”对话框写着“lip 0.42.0 的安装程序正在运行。请退出 lip 以完成安装，然后再次运行 lip 以使用新版本。”，有“退出 lip”和“以后再说”两个按钮。](/screenshots/zh-Hans/settings-22-installer.svg)
+   ![“安装更新”对话框提示新版本 lip 的安装程序正在运行：“请退出 lip 以完成安装，然后再次运行 lip 以使用新版本。”，有“退出 lip”和“以后再说”两个按钮。](/screenshots/zh-Hans/settings-22-installer.svg)
 
 3. 选择**退出 lip** 会立即退出；仅当有服务器正在运行时，lip 才会先向你确认。选择**以后再说**会关闭对话框，lip 继续运行。
 
@@ -211,14 +211,14 @@ lip 支持自我更新。
 
 在重新运行之前，当前打开的 lip 仍是旧版本。这一行会提醒你：
 
-![“检查更新”一行显示“0.42.0 · 请重启 lip”。“安装更新”一行已经消失。](/screenshots/zh-Hans/settings-21-restart-lip.svg)
+![“检查更新”一行显示新版本和“请重启 lip”。“安装更新”一行已经消失。](/screenshots/zh-Hans/settings-21-restart-lip.svg)
 
 - **请重启 lip**：退出并重新运行 lip，此时启动的就是新版本。
 - **安装程序运行中**：退出 lip，让安装程序完成替换，然后再重新运行 lip。
 
 在此之前，在**检查更新**上按 `Enter` 只会再次显示同一条消息，而不会重新检查。
 
-界面退出时，lip 还会在终端里提示接下来的操作，例如“lip 已更新到 0.42.0。请再次运行 lip 以启动新版本。”无论界面如何结束都会输出这条提示——无论是你主动退出，还是 Windows 安装程序为了替换文件而关闭了 lip。
+界面退出时，lip 还会在终端里提示接下来的操作，例如 `lip 已更新到 <version>。请再次运行 lip 以启动新版本。` 无论界面如何结束都会输出这条提示——无论是你主动退出，还是 Windows 安装程序为了替换文件而关闭了 lip。
 
 对应的命令是 `lip self-update --check` 和 `lip self-update`。更新的完整说明见 [`lip self-update`](../reference/commands/self_update.md)。
 
@@ -228,7 +228,7 @@ lip 支持自我更新。
 
 这一行显示守护进程是否在运行。选中这一行时，列表下方会显示更多信息：
 
-![“守护进程”一行显示“运行中 · 0.41.0 · PID 4120”，列表下面的内容以“进行中的命令：1 · 运行中的服务器：0”结尾。](/screenshots/zh-Hans/settings-17-daemon.svg)
+![“守护进程”一行显示“运行中”、守护进程的版本和 PID，列表下面的内容以“进行中的命令：1 · 运行中的服务器：0”结尾。](/screenshots/zh-Hans/settings-17-daemon.svg)
 
 1. **运行中**，以及守护进程的 lip 版本。
 2. **PID**：守护进程的进程 ID，系统的任务管理器用它来标识进程。
@@ -245,6 +245,6 @@ lip 支持自我更新。
 
 最后一行显示当前运行的 lip 版本。在此处按 `Enter` 没有反应。
 
-![选中了“关于”一行，显示“lip 0.41.0”。下面一行写着“当前运行的 lip 版本。”](/screenshots/zh-Hans/settings-18-about.svg)
+![选中了“关于”一行，显示“lip”和它的版本。下面一行写着“当前运行的 lip 版本。”](/screenshots/zh-Hans/settings-18-about.svg)
 
 报告问题时请提供此版本号。对应的命令是 `lip --version`。

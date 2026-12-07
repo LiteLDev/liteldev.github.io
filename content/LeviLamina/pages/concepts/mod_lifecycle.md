@@ -19,7 +19,7 @@ With `LL_REGISTER_MOD(Class, instance)` (see [Registering the Mod Entry](../api_
 
 ## Finding the Mods
 
-At startup, LeviLamina checks every folder in the mods root: `plugins/` on the server and `mods/` on the client (see [Directory Structure](../api_reference/mod.md#directory-structure)).
+At startup, LeviLamina checks every folder in the mods root, `mods/` (see [Directory Structure](../api_reference/mod.md#directory-structure)).
 
 - Any folder with a missing or empty `manifest.json` is skipped.
 - The manifest's `name` must match its folder name; otherwise, the mod is not loaded ("Mod name … do not match folder …").

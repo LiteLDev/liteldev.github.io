@@ -14,7 +14,7 @@ If the keys or the parts of the screen are new to you, read [A tour of the inter
 
 Pressing `↑` on the first resource moves up to Filters, Sort, and Search. Pressing `↓` from there, or `Enter` in the search box, returns to the list. `Tab` cycles through these parts too.
 
-Because lip manages servers, the list contains only resources that can run on a server. lip fetches the list from levimc.org each time you open it and saves none of it to disk.
+Because lip manages servers, the list contains only resources that can run on a server. lip reads the list from levimc.org the first time it is needed and keeps it in memory for ten minutes, shared by every page that shows it; after that, it reads the list again. It saves none of it to disk.
 
 ### CurseForge
 
@@ -55,6 +55,7 @@ The details update as you move through the list. They show the resource's descri
 | Latest | The newest version that is not a prerelease, and its variant after `#` when the resource has variants. |
 | Platform | The systems the resource is built for. |
 | Game | The game versions it supports. |
+| Category | **Modpack** for a modpack, a resource whose latest version depends on `@modpack`. Left out for any other resource. |
 | Tags | What kind of resource it is. |
 | License | The license of the resource. A project from CurseForge has none that lip knows of, so the row is left out. |
 | Depends | What the resource needs, along with the versions it accepts. lip installs these for you. |
@@ -154,10 +155,10 @@ The Source section always has one source chosen, marked `(•)`: `Space` on the 
 
 The number to the right of a value shows how many resources have it. A value that you chose stays chosen when no listed resource has it any more, with the number 0: for example, after you switch the source.
 
-![The sections License and Depends on are open. "LegacyRemoteCall" is included, and two mods are left.](/screenshots/en/get-mods-15-filter-depends.svg)
+![The sections License and Depends on are open. "iListenAttentively" is included, and two mods are left.](/screenshots/en/get-mods-15-filter-depends.svg)
 
 1. License lists license categories rather than individual licenses.
-2. Only resources that require LegacyRemoteCall are listed.
+2. Only resources that require iListenAttentively are listed.
 3. Two resources remain.
 
 Filters stay active until you clear them or quit lip, and they work together with search.
@@ -195,16 +196,16 @@ Installing a mod always involves choosing a version. lip shows only the versions
 1. Highlight the mod, press `Enter`, and choose **Install…**.
 2. Choose a version. The newest compatible version that is not a prerelease is highlighted by default, so pressing `Enter` is usually all you need.
 
-   ![The versions of LegacyMoney: 0.16.1 and 0.16.0, then "Custom…". The last line shows the mod and version that would be installed.](/screenshots/en/get-mods-25-versions-simple.svg)
+   ![The versions of PLand, with its variants as tabs at the top: "[default]" and "headless". Below them, the versions, newest first, then "Custom…". The last line shows the mod and version that would be installed: github.com/IceBlcokMC/PLand@0.26.1.](/screenshots/en/get-mods-25-versions-simple.svg)
 
    1. The compatible versions, newest first, each with its date. A version with a `-` in it, such as `1.0.0-rc.1`, is a prerelease and is marked "prerelease"; it is highlighted only when every compatible version is one.
    2. What lip installs when you press `Enter`.
 
 3. Review the plan. It lists the mod and every other mod it requires.
 
-   ![The plan: "would install LegacyRemoteCall 0.13.0" and "would install LegacyMoney 0.16.1".](/screenshots/en/get-mods-26-install-plan.svg)
+   ![The plan: "would install iListenAttentively" and "would install github.com/IceBlcokMC/PLand", each with its version.](/screenshots/en/get-mods-26-install-plan.svg)
 
-   1. A mod that LegacyMoney requires. lip installs it too.
+   1. A mod that PLand requires. lip installs it too.
    2. **Apply** installs both. **Cancel** installs nothing.
 
 4. Choose **Apply**. When finished, lip shows what it did.
@@ -213,7 +214,7 @@ Installing a mod always involves choosing a version. lip shows only the versions
 
 5. Press `Enter`. The mod and anything installed alongside it now have a `✓` in the list.
 
-   ![The list after the install. LegacyMoney and LegacyRemoteCall have a check mark.](/screenshots/en/get-mods-28-installed.svg)
+   ![The list after the install. PLand and iListenAttentively have a check mark.](/screenshots/en/get-mods-28-installed.svg)
 
 The mod loads the next time the server starts. [Preview, then Apply](./tour.md#preview-then-apply) describes the plan, the progress, and what happens when something fails.
 
@@ -245,7 +246,7 @@ The list shows only the versions that work with the game and LeviLamina in your 
 
 If no version of the selected variant is compatible, a message explains what rules them out:
 
-![The version dialog of LeviOptimize in a server with LeviLamina 26.40.1. A line says "No version fits LeviLamina 26.40.1.", and the only row is "Custom…".](/screenshots/en/get-mods-21-none-fits.svg)
+![The version dialog of LeviOptimize in a server with an older LeviLamina. A line says that no version fits that LeviLamina, and the only row is "Custom…".](/screenshots/en/get-mods-21-none-fits.svg)
 
 1. The LeviLamina or game version that no version supports.
 2. **Custom…** is still available.
@@ -258,7 +259,7 @@ The last row, **Custom…**, lets you specify what to install yourself. Use it t
 
 ![The dialog "Custom version". The label is the mod followed by "@", and the gray text "branch:main" is an example.](/screenshots/en/get-mods-22-custom.svg)
 
-Type what goes after the `@`: a version such as `1.8.0`, `branch:main`, `tag:` followed by a tag, or `rev:` followed by a commit. Press `Enter` to view the plan, or `Esc` to return to the version list.
+Type what goes after the `@`: a version such as `0.17.1`, `branch:main`, `tag:` followed by a tag, or `rev:` followed by a commit. Press `Enter` to view the plan, or `Esc` to return to the version list.
 
 lip does not check in advance whether the version you enter is compatible with your server. If it is not, the plan fails, explains why, and leaves everything unchanged.
 

@@ -153,7 +153,7 @@ const LIP_ICONS: PixelIconName[] = ['grass', 'chest', 'torch', 'monitor'];
 
 function LauncherCard() {
   const { t } = useI18n();
-  return <ProductCard project="LeviLauncher" platforms="Windows · Android" features={t.roles.launcherFeatures} icons={LAUNCHER_ICONS} />;
+  return <ProductCard project="LeviLauncher" platforms={t.roles.playPlatforms} features={t.roles.launcherFeatures} icons={LAUNCHER_ICONS} />;
 }
 
 function LipCard() {

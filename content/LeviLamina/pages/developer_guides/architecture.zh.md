@@ -8,24 +8,27 @@
 
 ```
 LeviLamina/
-├── src/              # 通用 + 服务端代码
-├── src-client/       # 客户端专用代码
-├── src-server/       # 服务端专用代码
-├── src-test/         # 测试代码
-├── docs/             # 文档
-├── scripts/          # 构建和工具脚本
-├── builder/          # 头文件生成脚本
-└── bin/              # 构建输出
+├── src/              # 源文件和头文件，按端和平台划分
+│   ├── common/common/   # 服务端和客户端通用
+│   ├── server/common/   # 仅服务端
+│   └── client/common/   # 仅客户端
+├── test/             # 测试，按端和平台划分（test/<端>/common）
+├── docs/contributing/  # 贡献者指南（构建、C++ 风格）
+├── scripts/          # 发布和工具脚本
+├── xmake.lua         # 构建脚本
+└── lip.toml          # 包清单
 ```
+
+`src/` 下的每个目录都是 `src/<端>/<平台>`，各含一个 `ll/` 树和一个 `mc/` 树。构建时编译 `src/common/common` 和本端的目录（`xmake.lua` 中的 `source_roots()`）；`ll/api/...`、`mc/...` 这样的包含路径在两端都相同。
 
 ### 源代码目录组织
 
-#### `src/` — 通用 + 服务端
+#### `src/common/common/` — 通用
 
-包含服务端和客户端共享的代码，以及服务端独有的实现：
+服务端和客户端共享的代码：
 
 ```
-src/
+src/common/common/
 ├── ll/
 │   ├── api/          # 公共 API（174 个头文件）
 │   │   ├── base/     # 基础类型
@@ -47,41 +50,41 @@ src/
     └── ...
 ```
 
-#### `src-client/` — 仅客户端
+#### `src/client/common/` — 仅客户端
 
-客户端专用的扩展和重写（42 个文件）：
+客户端专用的扩展和重写（`ll/` 中共 42 个文件）：
 
 ```
-src-client/
+src/client/common/
 ├── ll/
 │   ├── api/
 │   │   ├── input/
 │   │   │   ├── KeyRegistry.h  # 输入绑定
 │   │   │   └── KeyHandle.h
-│   │   └── event/
-│   │       ├── input/         # 输入事件
-│   │       ├── render/        # 渲染事件
-│   │       └── client/        # 客户端生命周期
+│   │   ├── event/
+│   │   │   ├── input/         # 输入事件
+│   │   │   ├── render/        # 渲染事件
+│   │   │   └── client/        # 客户端生命周期
+│   │   ├── service/
+│   │   └── thread/            # 客户端线程执行器
 │   └── core/
 │       └── (6 个文件)          # 客户端实现
-└── mc/
-    └── client/                # 客户端专用头文件
+└── mc/                        # 客户端专用 Bedrock 头文件
 ```
 
-#### `src-server/` — 仅服务端
+#### `src/server/common/` — 仅服务端
 
-服务端专用的扩展（18 个文件）：
+服务端专用的扩展（`ll/` 中共 18 个文件）：
 
 ```
-src-server/
+src/server/common/
 ├── ll/
 │   ├── api/
-│   │   ├── event/server/      # 服务端事件
+│   │   ├── event/             # 服务端事件
 │   │   └── service/           # 服务端服务
 │   └── core/
 │       └── (13 个文件)         # 服务端实现
-└── mc/
-    └── server/                # 服务端专用头文件
+└── mc/                        # 服务端专用 Bedrock 头文件
 ```
 
 ## 分层架构
@@ -179,7 +182,7 @@ option("target_type")
 
 | 方面         | 服务端构建                 | 客户端构建                 |
 | ------------ | -------------------------- | -------------------------- |
-| **源文件**   | `src/` + `src-server/`     | `src/` + `src-client/`     |
+| **源文件**   | `src/common/common` + `src/server/common` | `src/common/common` + `src/client/common` |
 | **头文件**   | `bedrockdata:server`       | `bedrockdata:client`       |
 | **入口点**   | `DllMain`（服务端）        | `DllMain`（客户端）        |
 | **API 表面** | 通用 + 服务端              | 通用 + 客户端              |

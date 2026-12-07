@@ -17,7 +17,7 @@ LeviLauncher 把每一份 Minecraft 安裝為一個**實例**——即一個獨�
 
 === "Android"
 
-    實例是你匯入 LeviLauncher 的官方 Minecraft APK，直接在啟動器內執行，無需安裝到系統中。不過，裝置上仍須安裝 Google Play 上的 Minecraft（1.21.80 或更高版本）；LeviLauncher 會將它與匯入的版本一同列出。
+    實例是 LeviLauncher 從 Google Play 下載的 Minecraft 版本（須登入擁有該遊戲的 Google 帳號），或你匯入的官方 Minecraft APK，直接在啟動器內執行，無需安裝到系統中。不過，裝置上仍須安裝 Google Play 上的 Minecraft（1.21.80 或更高版本）；LeviLauncher 會將它與匯入的版本一同列出。
 
     版本隔離能將匯入版本的世界、資源包和設定，與已安裝的 Google Play 版本分開。匯入的版本通常需要開啟隔離才能啟動。
 
@@ -46,6 +46,7 @@ Windows 版 Minecraft 先後以兩種套件格式發佈，LeviLauncher 兩種都
 | 隔離 | 所有版本 | 1.19.70.2 及更高版本的 x64 版本 |
 | LeviLamina | 在支援的版本上由 LeviLauncher 安裝 | LeviLauncher 不安裝 |
 | 啟動參數與環境變數 | 支援 | 不支援 |
+| 就地更換版本 | 不支援：請把新版本安裝為新實例 | 支援（**實例設定 → 管理** 中的 **更換版本**） |
 
 匯入的本機安裝包（`.msixvc`、`.appx`、`.msix`、`.appxbundle` 或 `.msixbundle`）會按副檔名安裝為 GDK 或 UWP。
 

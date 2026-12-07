@@ -37,7 +37,7 @@ bedboo 通过 [bedrock-protocol](https://github.com/PrismarineJS/bedrock-protoco
 
 ## 版本与游戏数据 {#data}
 
-基岩版的版本按**协议族**分组：同一协议族下的所有 BDS 版本使用相同的网络协议，共享同一套游戏数据。bedboo 支持 4 个协议族：`1.26.40`、`1.26.45`、`1.26.51`（默认）和 `1.26.60`；`bot.version` 的值即为协议族（详见[支持的版本](../reference/versions/index.md)）。bedboo 不会探测服务器版本，面向其他协议族的机器人需要在 `createBot({ version })` 中显式指明。
+基岩版的版本按**协议族**分组：同一协议族下的所有 BDS 版本使用相同的网络协议，共享同一套游戏数据。bedboo 支持多个协议族，其中一个为默认（列表见[支持的版本](../reference/versions/index.md)）；`bot.version` 的值即为协议族。bedboo 不会探测服务器版本，面向其他协议族的机器人需要在 `createBot({ version })` 中显式指明。
 
 游戏数据（方块、方块状态、物品、实体、效果、生物群系、碰撞箱、食物……）来自 [minecraft-data](https://github.com/PrismarineJS/minecraft-data)，并由 `@bedboo/bedrock-data` 补充：每个协议族对应一个 `data/<协议族>/` 目录，其中的数据集会替换 minecraft-data 中 `bedrock_<协议族>` 的对应数据集。加载这一补充层是 `require('bedboo')` 执行的第一步，早于 bedrock-protocol 或任何 prismarine 库读取基岩版数据。bedboo 还遵循 mineflayer 文档的约定，让 `require('minecraft-data')(bot.version)` 返回基岩版数据，从而保证 prismarine-physics 的 `PlayerState` 等代码能够正常工作。
 

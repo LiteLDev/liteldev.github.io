@@ -82,7 +82,7 @@ const zhHant: typeof en = {
     badgeWhy: "緣由",
     members: {
       "OEOTYAN": { role: "團隊負責人", bio: "領導 LeviMC 專案，把握專案方向。LeviLamina 維護者。" },
-      "dreamguxiang": { role: "啟動器作者", bio: "LeviLauncher（Windows 版與 Android 版）的作者，LeviLamina 開發者。" },
+      "dreamguxiang": { role: "啟動器作者", bio: "LeviLauncher（Windows 版、Android 版與 macOS 版）的作者，LeviLamina 開發者。" },
       "KawaiiNahida": { role: "標頭檔產生器維護者", bio: "維護標頭檔產生系統，確保標頭檔高效準確。LeviAntiCheat 作者。" },
       "RimuruChan": { role: "標頭檔產生器維護者", bio: "維護標頭檔產生系統，確保標頭檔高效準確。" },
       "Dofes": { role: "LeviOptimize 作者", bio: "開發並維護 LeviOptimize——為 LeviLamina 伺服器與用戶端最佳化效能的模組。LeviLamina 與 LegacyScriptEngine 開發者。" },
@@ -120,9 +120,9 @@ const zhHant: typeof en = {
     description:
       "玩家、服主與模組開發者共用同一套開源工具、同一個模組目錄與同一個社群。",
     // Feature items
-    platforms: "Windows 與 Android",
+    platforms: "Windows、Android 與 macOS",
     platformsDesc:
-      "LeviLauncher 支援電腦與手機遊玩；LeviLamina 則在 Windows 伺服器與用戶端上載入模組。",
+      "LeviLauncher 支援電腦、手機與 Mac（測試版）遊玩；LeviLamina 則在 Windows 伺服器與用戶端上載入模組。",
     oneCommand: "一條指令安裝",
     oneCommandDesc:
       "lip 會連同相依套件一併安裝模組，資源市場則收錄了所有模組與安裝指令。",
@@ -190,7 +190,7 @@ const zhHant: typeof en = {
     LegacyScriptEngine: "腳本引擎",
     LeviStone: "外掛執行環境",
     lip: "伺服器管理",
-    LeviLauncher: "Windows · Android",
+    LeviLauncher: "Windows · Android · macOS",
     BeDD: "測試",
     LeviOptimize: "效能",
     LeviAntiCheat: "安全",
@@ -201,12 +201,12 @@ const zhHant: typeof en = {
     levilamina: "輕量、模組化、多功能的 Minecraft 基岩版模組載入器。",
     legacyscriptengine: "在 LeviLamina 上執行以 JavaScript、Node.js、Lua 或 Python 編寫的 LLSE 外掛。",
     lip: "執行 LeviLamina 伺服器並管理套件：架設伺服器、安裝與更新模組、啟動伺服器。",
-    levilauncher: "適用於 Windows（GDK / UWP）與 Android 的 Minecraft 基岩版啟動器。",
+    levilauncher: "適用於 Windows（GDK / UWP）、Android 與 macOS（Apple 晶片，測試版）的 Minecraft 基岩版啟動器。",
     levioptimize: "為 LeviLamina 伺服器與用戶端提供效能最佳化的模組。",
     levianticheat: "為 LeviLamina 伺服器提供反作弊解決方案。",
-    moredimensions: "供 LeviLamina 模組為基岩版專用伺服器新增自訂維度的 API。",
+    moredimensions: "供 LeviLamina 模組為 Minecraft 基岩版新增自訂維度的 API，支援基岩版專用伺服器與用戶端（Windows 版 Minecraft）。",
     levistone: "在 LeviLamina 上執行 Endstone 外掛的執行時。",
-    bedd: "讓 LeviLamina 用戶端模組的端對端測試在背景執行：由腳本或 AI 智慧體同時操作多個遊戲，你的滑鼠和鍵盤照常歸你用。",
+    bedd: "讓用戶端模組的端對端測試在背景執行，包括 Windows 上的 LeviLamina 模組與 Android 模擬器和實機上的模組：由腳本或 AI 智慧體同時操作多個遊戲，你的滑鼠和鍵盤照常歸你用。",
     bedboo: "相容 mineflayer API 的 Minecraft 基岩版機器人程式庫：讓機器人和 mineflayer 外掛直接連上基岩版專用伺服器（BDS）。",
   },
   // 網誌

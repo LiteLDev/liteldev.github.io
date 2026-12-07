@@ -141,6 +141,10 @@ Windows 服务器需要这个运行库。lip 会免管理员权限为你安装�
 
 Apple 芯片的 Mac 需要 Rosetta 2 才能运行 lip 的 Wine，而 lip 没有安装它：可能是你回答了“否”，可能是终端前没人导致 lip 无法询问，也可能是安装失败了。请在终端里重新运行命令并回答“是”，或者给命令加上 `--accept-rosetta-license`，或者自行运行 `softwareupdate --install-rosetta --agree-to-license` 安装 Rosetta 2。见 [Apple 芯片的 macOS](linux_macos.md#apple-芯片的-macos)。
 
+**`lip runs the server with Wine, which needs libraries that this system does not have.`**
+
+在 Linux 上，lip 的 Wine 需要 GnuTLS（`libgnutls.so.30`）；如果系统装有 FreeType，还需要 Fontconfig（`libfontconfig.so.1`）。消息会说出缺少哪个库，在大多数发行版上还会给出安装命令（通常需要 root 权限）。装好后重新运行命令。`lip setup`，以及会运行包自带程序的安装，也可能因此失败，失败时不会做任何更改。见 [Linux 上需要的库](linux_macos.md#linux-上需要的库)。
+
 **`lip run --managed needs the daemon of lip`**
 
 见 [lip 自己执行了命令](#lip-自己执行了命令)。
@@ -154,6 +158,16 @@ Apple 芯片的 Mac 需要 Rosetta 2 才能运行 lip 的 Wine，而 lip 没有�
 ```text
 ⚠ The server exited with code 1. lip restarted it 5 times within 10 minutes, so it does not restart it again. Look at what the server wrote above for why it fails.
 ```
+
+## 服务器停不下来
+
+你在 `lip run` 里按了 Ctrl+C，或在服务器页面选择了**停止**，服务器却还在运行。lip 已经向服务器写入 `stop`，正在等它保存并退出；世界较大时，这可能需要一些时间。如果它一直不退出（例如某个模组让它读不到命令），请再次要求 lip 停止：再按一次 Ctrl+C，或再选一次**停止**。从服务器读到 `stop` 起满 10 秒后，lip 会立即结束它（在 Windows 上终止该进程，在其他系统上发送 `SIGKILL`），并输出：
+
+```text
+lip ended the server, which did not exit within 10 seconds of reading the line 'stop'. What it had not saved is lost.
+```
+
+如果在这之前就再次要求，lip 不会结束任何进程，只会说明它正在等待，满 10 秒后再要求一次即可结束服务器。见 `lip run` 的[停止](../reference/commands/run.md#停止)。
 
 ## 守护进程是另一个版本
 

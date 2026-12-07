@@ -58,7 +58,7 @@ Each language has its own engine, installed as a variant of the `LegacyScriptEng
 
 [Install](install.md) explains how to install a variant and which Python version the Python engine requires.
 
-On the client, releases up to 0.23.1 name the variants `#client_lua`, `#client_quickjs`, `#client_nodejs`, and `#client_python`; LeviLauncher picks the right build for you.
+Since 0.23.2 the client uses the same variants as the server. On the client, releases up to 0.23.1 name the variants `#client` (QuickJS and Lua), `#client_lua`, `#client_quickjs`, `#client_nodejs`, and `#client_python`. LeviLauncher picks the right build for you.
 
 ## Start here
 

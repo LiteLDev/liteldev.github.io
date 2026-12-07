@@ -16,6 +16,7 @@ interface Labels {
   help: string;
   usage: string;
   installs: string;
+  android: string;
   severalGames: string;
   operationModes: string;
   modes: string;
@@ -39,6 +40,7 @@ const LABELS: Record<string, Labels> = {
     help: 'Help',
     usage: 'Driving the game',
     installs: 'Installs and clones',
+    android: 'Android',
     severalGames: 'Several games at once',
     operationModes: 'Operation modes',
     modes: 'Where the world runs',
@@ -60,6 +62,7 @@ const LABELS: Record<string, Labels> = {
     help: '帮助',
     usage: '驱动游戏',
     installs: '安装与克隆',
+    android: 'Android',
     severalGames: '多开',
     operationModes: '操作模式',
     modes: '世界在哪里运行',
@@ -92,6 +95,7 @@ const nav = (p: string, t: Labels): NavEntry[] => [
       { text: t.severalGames, link: `${p}guide/several-games` },
       { text: t.integrating, link: `${p}guide/integrating` },
       { text: t.installs, link: `${p}guide/installs` },
+      { text: t.android, link: `${p}guide/android` },
       { text: t.help, items: [{ text: t.troubleshooting, link: `${p}guide/troubleshooting` }] },
     ],
   },

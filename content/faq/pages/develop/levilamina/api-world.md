@@ -10,7 +10,7 @@ Mojang renamed `BlockLegacy` to `BlockType`; use `BlockType` in your code (heade
 
 Call `std::shared_ptr<LevelChunk> getAvailableChunk(ChunkPos const& cp)` on `ChunkSource` (implemented by LeviLamina as an LLAPI). It returns `nullptr` if the chunk is not loaded or has not finished loading (its state has not reached `ChunkState::Loaded`). `ChunkSource` has no `getAvailableChunkAt`; to query by block position, convert it first: `region.getChunkSource().getAvailableChunk(ChunkPos{blockPos})`. You can also use `BlockSource::hasChunk(ChunkPos const&, bool serverSideOnly)` or `BlockSource::getChunkAt(BlockPos const&)` (which returns `LevelChunk*`).
 
-*Applies to: LeviLamina 26.60.x*
+*Applies to: LeviLamina current version*
 
 ## How do I get all loaded entities in a LeviLamina C++ mod? What is the entity class called in the MC API, and what is its inheritance hierarchy?
 

@@ -14,10 +14,11 @@
 
 1. 打开[资源市场](https://levimc.org/zh-Hans/mods/)，搜索 `LeviOptimize`。
 2. 打开它的页面。看**运行端**：给服务器用的模组必须包含服务端。再看游戏版本：其中必须有你的服务器版本。
-3. 点**安装**。对话框里可以选择**变体**和**版本**，并在“在服务端目录中用 lip 运行：”下面给出命令，例如：
+3. 页面默认选中标有**最新**的版本。要换一个，在**版本**标签页里点一行。有多个变体的模组，名称旁边还有**变体**菜单。
+4. 点**安装**。菜单在**将安装**后面写出所选的版本。**服务端**下的**用 lip 安装**会打开 `lip` 的界面，它会先询问再安装；这需要用 Windows 安装程序安装的 `lip` 0.44.0 或更高版本。菜单里还会在“或在服务端目录中运行：”下面给出命令，例如：
 
    ```shell
-   lip install github.com/LiteLDev/LeviOptimize@0.18.0
+   lip install github.com/LiteLDev/LeviOptimize@<版本>
    ```
 
    去掉末尾的 `@<版本>`，`lip` 会自动选出与你的服务器相配的最新版本。
@@ -32,7 +33,7 @@
 2. 按 `↑` 直到进入**搜索**，输入 `optim`，按 `Enter`。此时 LeviOptimize 已被选中。
 3. 按 `Enter`，再在**安装…**上按一次 `Enter`。
 4. `lip` 只列出与你的游戏和 LeviLamina 相配的版本。保持选中最新版本，按 `Enter`。
-5. `lip` 会给出计划，例如 `Dry run: would install LeviOptimize 0.18.0`。如果这个模组还需要别的模组，也会一并列出。在**应用**上按 `Enter`。
+5. `lip` 会给出计划，例如 `Dry run: would install LeviOptimize <版本>`。如果这个模组还需要别的模组，也会一并列出。在**应用**上按 `Enter`。
 6. 你应该看到 **✓ 完成。**；回到列表后，LeviOptimize 前面多了一个 **✓**。
 
 ![安装之后的资源市场页面：LeviOptimize 这一行以对勾开头。](https://levimc.org/lip/screenshots/zh-Hans/first-server-19-mod-installed.svg)
@@ -94,7 +95,7 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
 ## 4. 确认模组已加载
 
 1. 启动服务器：在「服务器」页面的**启动**上按 `Enter`，或者运行 `lip run`。
-2. 在输出里找带 `[LeviLamina]` 的几行。每个模组应该各有一行 `Loading` 和一行 `loaded`（例如 `Loading LeviOptimize v0.18.0` 和 `LeviOptimize loaded`），外加一行总数（例如 `5 mod(s) loaded`，依赖也算作模组）。
+2. 在输出里找带 `[LeviLamina]` 的几行。每个模组应该各有一行 `Loading` 和一行 `loaded`（例如 `Loading LeviOptimize v<版本>` 和 `LeviOptimize loaded`），外加一行总数（例如 `5 mod(s) loaded`，依赖也算作模组）。
 3. 按 `Ctrl+C` 停止服务器。
 
 如果某个模组不在其中，输出里会说明原因。126、127 等错误码的含义见 [LeviLamina 问题排除](https://levimc.org/zh-Hans/faq/server/levilamina/errors/)。
@@ -110,7 +111,7 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
 | 移除一个模组 | `lip uninstall LeviOptimize` | 「模组」页面：在模组上按 `Enter`，选**卸载** |
 | 看看命令会做什么 | 加上 `--dry-run` | 每次改动都会先给出计划 |
 
-不再需要的依赖，`lip` 会自动移除。`lip update` 从不改动游戏和 LeviLamina；要把服务器换到新的游戏版本，请用[服务器](https://levimc.org/zh-Hans/lip/interface/server.html)页面上的**更改版本…**，或运行 [`lip setup`](https://levimc.org/zh-Hans/lip/reference/commands/setup.html)。
+不再需要的依赖，`lip` 会自动移除。`lip update` 更新模组时不会改动游戏和 LeviLamina（只有更新整合包时才可能）；要把服务器换到新的游戏版本，请用[服务器](https://levimc.org/zh-Hans/lip/interface/server.html)页面上的**更改版本…**，或运行 [`lip setup`](https://levimc.org/zh-Hans/lip/reference/commands/setup.html)。
 
 ## 你现在有了什么
 
@@ -123,6 +124,6 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
 - 让其他玩家连进来：[让朋友连上你的服务器](let-friends-join.md)。
 - 修改模组的设置：[配置](https://levimc.org/zh-Hans/lip/interface/config.html)。
 - 在 `lip` 里搜索、排序和筛选资源：[资源市场](https://levimc.org/zh-Hans/lip/interface/get_mods.html)。管理已安装的模组：[模组](https://levimc.org/zh-Hans/lip/interface/mods.html)。
-- 指定包的各种写法（版本、分支、ZIP 文件、文件夹）：[管理包](https://levimc.org/zh-Hans/lip/guides/managing_packages.html)。
+- 指定包的各种写法（版本、分支、ZIP 文件、文件夹、包文件、CurseForge 项目）：[管理包](https://levimc.org/zh-Hans/lip/guides/managing_packages.html)。
 - 脚本引擎及其支持的语言：[LegacyScriptEngine](https://levimc.org/zh-Hans/LegacyScriptEngine/)。
 - 给游戏客户端而不是服务器装模组：[在 Windows 上玩模组](../play/play-with-mods.md)。

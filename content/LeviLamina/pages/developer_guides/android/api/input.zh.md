@@ -49,10 +49,14 @@ void registerMouseCallback(pl::input::MouseCallback callback);
 void showKeyboard();
 void hideKeyboard();
 
-bool openDocument(std::string mimeType, pl::input::DocumentCallback callback);
+bool openDocument(std::string mimeType, pl::input::DocumentCallback callback); // 尚未发布
 ```
 
 `registerTextInputCallback()` 用于接收软键盘提交的文本。
+
+!!! warning "尚未发布"
+    preloader-android 的[最新发行版](https://github.com/LiteLDev/preloader-android/releases/latest)中还没有 `openDocument()` 和 `DocumentResult`，它们目前只在其 `main` 分支上。LeviLauncher-Android 内置的 Preloader 是由 `main` 构建的，因此用到它们的模组可以在该启动器中运行，但无法使用该发行版的 SDK 编译。
+
 `openDocument()` 按指定的 `mimeType`（留空则为 `*/*`）打开 Android 文档选择器，并传入 `DocumentResult`（包含 `success`、`path`、`displayName`、`error`）调用一次 callback；若已有未完成的请求或无法打开选择器，则返回 `false`。
 
 ## 示例

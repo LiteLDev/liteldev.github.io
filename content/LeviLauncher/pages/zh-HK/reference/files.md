@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # 資料夾與檔案
 
-以下列出 Windows 版 LeviLauncher 讀寫的所有檔案與資料夾（以 LeviLauncher 1.1.0 為準）。啟動器不會向系統暫存資料夾（`%TEMP%`）寫入任何內容。
+以下列出 Windows 版 LeviLauncher 讀寫的所有檔案與資料夾（以[最新發行版](https://github.com/LiteLDev/LeviLauncher/releases)為準）。啟動器不會向系統暫存資料夾（`%TEMP%`）寫入任何內容。
 
 ## 概覽
 
@@ -31,6 +31,8 @@ platforms: [windows]
     Updates\                       啟動器更新包，安裝後刪除
     Downloads\                     為匯入而下載的檔案，超過 1 天後在啟動時清理
     Imports\                       交給匯入處理的檔案，超過 1 天後在啟動時清理
+    Upgrades\                      UWP 實例更換版本時暫放新版本與換下的遊戲檔案，完成後刪除
+    Packages\                      套件管理器的下載快取（封存檔與 git 物件），按「清理快取」即可清空
     gdk-pending-versions.json
     gamertags.json                 啟動器見過的玩家檔案的玩家代號
 ```
@@ -48,6 +50,7 @@ Instances\<實例>\
     icon.ico                       實例圖示，由遊戲的 LargeLogo.png 產生
     xbox-auth-key-v1               UWP 實例用於 Xbox 登入的標記
   .lip\                            實例中已安裝套件的狀態（lip 的格式）
+    overrides\                     被該套件覆蓋的其他套件的檔案，解除安裝該套件時還原
   mods\                            模組（見「模組如何載入」）
   Minecraft Bedrock\               開啟隔離時的遊戲資料（預覽版：Minecraft Bedrock Preview）
 ```
@@ -59,10 +62,18 @@ Instances\<實例>\
 | 路徑 | 說明 |
 | --- | --- |
 | 桌面上的 `Minecraft - <實例>.lnk` | 實例的桌面捷徑（透過 **建立桌面捷徑** 或 `instance shortcut` 建立）。它會以 `--launch=<實例>` 參數開啟啟動器，且只會寫入你個人的桌面，不會寫入公用桌面。 |
-| `%APPDATA%\lip\` | lip 的設定檔 `config.toml`（例如其中的 `github_proxy`），內置套件管理器也會讀取此設定。 |
-| `%LOCALAPPDATA%\lip\Cache\` | 內置套件管理器的套件快取，與 lip 共用。按一下 **設定 → 套件管理** 中的 **清理快取** 即可清空。 |
 | `%APPDATA%\Minecraft Bedrock\`、`%APPDATA%\Minecraft Bedrock Preview\` | 未開啟隔離的 GDK 實例共用的遊戲資料。 |
 | `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\`（預覽版：`Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`） | 未開啟隔離的 UWP 實例共用的遊戲資料。 |
+
+## macOS <Badge platform="macos" />
+
+macOS 版使用相同的結構，放在 macOS 為應用程式提供的資料夾中：
+
+| 資料夾 | 位置 |
+| --- | --- |
+| 設定資料夾與本機資料夾（也是預設的資料根目錄） | `~/Library/Application Support/LeviLauncher/` |
+| 記錄 | `~/Library/Logs/LeviLauncher/` |
+| 快取 | `~/Library/Caches/LeviLauncher/` |
 
 ## 檔案如何寫入
 

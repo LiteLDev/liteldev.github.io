@@ -175,7 +175,7 @@ A dependency can also name a Bedrock add-on, pack or world of [CurseForge](https
 "curseforge.com/1564118" = "*"
 ```
 
-`curseforge.com/<project ID>` is not a repository: lip makes one package of each `.mcaddon`, `.mcpack` and `.mcworld` file of the project that CurseForge lets other programs download. The version of the file with the ID 9757437 is `9757437.0.0`, so a newer file has a higher version; a beta file is `9757437.0.0-beta` and an alpha file `9757437.0.0-alpha`, which a range selects only when it names prereleases. `"*"` installs the newest release file, and `"=9757437.0.0"` that one file. The package installs the file as an asset of the type of its extension, and the required dependencies the file lists on CurseForge as its dependencies. It also depends on the game for the game versions the file lists on CurseForge, each with its hotfixes: `26.60` and `26.62` both allow `1.26.60` to `1.26.69`, and `1.21.130` allows `1.21.130` to `1.21.139`. So `"*"` installs the newest file for the game of the workspace, like a mod; a project with no file for that game cannot be installed until you set up a game it supports. Installing a package of CurseForge never changes the game, even with `lip install`. `lip install curseforge.com/1564118` and `lip install curseforge.com/1564118@9757437.0.0` work the same way. A project whose files CurseForge does not let other programs download has no package: download the file from its page and install it as a local file instead.
+`curseforge.com/<project ID>` is not a repository: lip makes one package of each `.mcaddon`, `.mcpack` and `.mcworld` file of the project that CurseForge lets other programs download. The version of the file with the ID 9757437 is `9757437.0.0`, so a newer file has a higher version; a beta file is `9757437.0.0-beta` and an alpha file `9757437.0.0-alpha`, which a range selects only when it names prereleases. `"*"` installs the newest release file, and `"=9757437.0.0"` that one file. The package installs the file as an asset of the type of its extension (see [Bedrock content](#bedrock-content)), together with the other files of its **release**: many projects upload the behavior pack and the resource pack of one release as two `.mcpack` files, such as `Frontline_BP_v1.2.mcpack` and `Frontline_RP_v1.2.mcpack`. Two `.mcpack` files belong to one release when they have the same release type and the same game versions, were uploaded at most 30 minutes apart, and have the same name once the words `b`, `r`, `bp`, `rp`, `beh`, `res`, `behavior`, `behaviour`, `behaviors`, `resource`, `resources`, `pack` and version numbers such as `v1` are left out; a release is every file linked to the file through such pairs. So installing either of the two installs both packs. The package has one asset for each file of the release, ordered by file ID, and depends on the required dependencies that the files of the release list on CurseForge. It also depends on the game for the game versions the file lists on CurseForge, each with its hotfixes: `26.60` and `26.62` both allow `1.26.60` to `1.26.69`, and `1.21.130` allows `1.21.130` to `1.21.139`. So `"*"` installs the newest file for the game of the workspace, like a mod; a project with no file for that game cannot be installed until you set up a game it supports. Installing a package of CurseForge never changes the game, even with `lip install`. `lip install curseforge.com/1564118` and `lip install curseforge.com/1564118@9757437.0.0` work the same way. A project whose files CurseForge does not let other programs download has no package. lip cannot install a `.mcpack`, `.mcaddon` or `.mcworld` file on its own, so to install such a file, put it where it can be downloaded over HTTPS and install a package whose entry has an asset of its type.
 
 ### Assets
 
@@ -190,7 +190,7 @@ A dependency can also name a Bedrock add-on, pack or world of [CurseForge](https
 | `mcaddon` | `urls` or `src` | A ZIP archive holding Bedrock packs, as `.mcpack` files or as directories, each written as an `mcpack` asset is. |
 | `mcworld` | `urls` or `src` | A ZIP archive holding a Bedrock world, written into `worlds/` unless a world of its name is there. |
 
-`urls` is a non-empty array of HTTPS URLs pointing to the same file, tried in order. An entry may have at most one `mcmod` asset. Assets are extracted in order; if two assets or placements write to the same path, the later one overwrites the earlier one.
+`urls` is a non-empty array of HTTPS URLs pointing to the same file, tried in order. An entry may have at most one `mcmod` asset, and any number of `mcpack`, `mcaddon` and `mcworld` assets. Assets are extracted in order; if two assets or placements write to the same path, the later one overwrites the earlier one.
 
 An `mcmod`, `mcpack`, `mcaddon` or `mcworld` asset takes no `place`, and exactly one of `urls` and `src`. With `urls`, its ZIP archive is downloaded; with `src`, it is an **embedded asset**: its ZIP archive is the file `src` in the archive of the package itself, so a package can carry its packs and worlds without hosting them elsewhere:
 
@@ -232,8 +232,12 @@ place = [
 The package's root `lip.toml` is never written.
 
 lip refuses to write some paths: `.lip` and everything below it, a file owned by another installed
-package, and a path with a segment that contains `:` or ends in `.` or a space (see
+package (unless the package overrides it, see below), and a path with a segment that contains `:` or ends in `.` or a space (see
 [File names](../reference/files.md#file-names)). The installation then fails.
+
+#### Overriding the files of a dependency
+
+A package may write a file owned by a package it depends on, directly or through other packages, as long as that package does not depend on it in turn. For example, a modpack can bring its own configuration file for a mod it depends on. The package then **overrides** the file: lip saves a copy of the existing file (and, off Windows, whether it is executable) in `.lip/overrides/`, records the override in the [state file](state_file.md), and writes the new file even if its path matches the package's own `preserve`. The package becomes the owner of the file. Uninstalling it puts the saved copy back and gives the file back to the package it overrode. When an operation replaces the overridden package, for example to update it, lip also uninstalls the overriding package before it and installs it again after it, so that it overrides the files of the new version. Writing a file owned by any other package still fails.
 
 ### Globs
 
@@ -291,7 +295,7 @@ The [state file](state_file.md) records the package file with its templates rend
 
 ## Mods
 
-An entry is a **mod** if it has an `mcmod` asset; otherwise, the package is a **file package**, which only places files.
+An entry is a **mod** if it has an `mcmod` asset; otherwise, the package is a **file package**, which only places files, such as [Bedrock content](#bedrock-content).
 
 The `mcmod` asset archive must contain the mod's LeviLamina `manifest.json` at its root—a JSON object whose `name` matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`. That `name` is the **mod
 name**. lip extracts the entire archive into `mods/<mod name>/`, preserving its paths.
@@ -301,6 +305,19 @@ lip reads only the `name` field in `manifest.json` to name the mod directory. It
 Two mods with the same mod name (ignoring ASCII case) cannot be installed in one workspace.
 
 An entry can include other assets alongside its `mcmod` asset, such as a `zip` asset that places files outside `mods/`.
+
+## Bedrock content
+
+The asset types `mcpack`, `mcaddon` and `mcworld` install the add-ons, packs and worlds of Minecraft Bedrock, such as those that [packages of CurseForge](#packages-of-curseforge) install. They take `urls` and no `place`.
+
+- A **pack** is a directory with a `manifest.json` whose `header.uuid` is a UUID, its **pack ID** (in lowercase), and that has a `header.version`. lip writes the pack to `behavior_packs/<pack ID>/` when its `modules` have a module of type `data`, `script` or `javascript`, and to `resource_packs/<pack ID>/` when they have one of type `resources`. The package owns these files.
+- `mcpack`: the pack is the directory with a `manifest.json` nearest the root of the archive.
+- `mcaddon`: every `.mcpack` file in the archive, and every pack directory in it, is written as an `mcpack` is.
+- `mcworld`: the world is the directory with a `level.dat` nearest the root of the archive. lip writes it to `worlds/<world name>/`, the name being the first line of its `levelname.txt` (or, without one, the name of the file in its first URL without the extension), only when that directory does not exist yet. No package owns these files, so uninstalling the package never deletes the world.
+
+An archive that does not hold what its type needs fails the installation before anything changes.
+
+After an operation has uninstalled and installed its packages, lip **activates** the packs it installed in the world named by `level-name` in `server.properties` (`Bedrock level` when that is not set) and in each world that the operation installed from an `mcworld` asset. In each world's `world_behavior_packs.json` and `world_resource_packs.json`, it adds `{"pack_id": "<pack ID>", "version": <header.version>}` for each pack of each package it installed, or updates the `version` of the pack already listed, and removes the packs of the packages it uninstalled and did not install again. It creates the world directory when needed. No package owns these two files. If one of them is not a JSON array, the operation fails and is undone.
 
 ## Identity
 

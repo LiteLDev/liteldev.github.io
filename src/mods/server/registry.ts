@@ -44,8 +44,13 @@ import { mapLimit } from "./map-limit.ts";
 // content/mods/repos.txt: scripts/mods/run.mjs names it (it runs this app in .build/mods/)
 const REPOS_FILE = process.env.MODS_REPOS_FILE ?? "repos.txt";
 const CACHE_FILE = process.env.MODS_REGISTRY_CACHE ?? ".cache/registry.json";
-/** 3: lip.toml (`v4`) beside tooth.json (`v3`); a version 2 cache is migrated (see readRepos). */
-const CACHE_VERSION = 3;
+/**
+ * 4: a lip.toml is read as lip v0.46 reads it (assets of type mcpack, mcaddon
+ * and mcworld); a version 3 cache is kept but for the lip.toml tags it could
+ * not read, which are read again. 3: lip.toml (`v4`) beside tooth.json (`v3`);
+ * a version 2 cache is migrated (see readRepos).
+ */
+const CACHE_VERSION = 4;
 /** lipr's: a tag is `v` and a semantic version. */
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const GITHUB = "github.com/";
@@ -59,7 +64,7 @@ export interface CachedTag {
   kind?: "lip" | "tooth";
   /** The tag's `tooth.json`, as lip before v0.40 reads it (absent: none it can read); names the tooth it claims. */
   v3?: RegistryManifest;
-  /** The package at the tag, as lip v0.40 reads it (`null`: none it can read). */
+  /** The package at the tag, as lip reads it (`lib/lipfile.ts`; `null`: none it can read). */
   v4: LipDoc | null;
   /** When the build first saw the tag (the date of a version without GitHub data). */
   seen: string;
@@ -112,6 +117,16 @@ function readCache(): RegistryCache {
   try {
     const cache = JSON.parse(readFileSync(CACHE_FILE, "utf8")) as RegistryCache & { repos: Record<string, Record<string, unknown>> };
     if (cache.version === CACHE_VERSION && cache.repos && cache.aliases) return cache;
+    // version 3: what an older lipfile.ts rejected may be read now
+    if (cache.version === 3 && cache.repos && cache.aliases) {
+      const repos = Object.fromEntries(
+        Object.entries(cache.repos as Record<string, Record<string, CachedTag>>).map(([repo, tags]) => [
+          repo,
+          Object.fromEntries(Object.entries(tags).filter(([, hit]) => !(hit.kind === "lip" && hit.v4 === null))),
+        ]),
+      );
+      return { version: CACHE_VERSION, repos, aliases: cache.aliases };
+    }
     // version 2: every tag's tooth.json is kept; each is migrated by looking for a lip.toml only
     if (cache.version === 2 && cache.repos && cache.aliases) {
       return { version: CACHE_VERSION, repos: {}, aliases: cache.aliases, legacy: cache.repos as Record<string, Record<string, LegacyTag>> };

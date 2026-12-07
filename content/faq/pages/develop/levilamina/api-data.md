@@ -34,7 +34,7 @@ To build an item from NBT, use the static function `ItemStack::fromTag(CompoundT
 
 BDS already provides a complete NBT read/write interface, so LL2's layered NBT wrapper API is no longer needed. The above applies from the BDS version in which `save` requires a `SaveContext`.
 
-## What is `src/ll/api/reflection/Dispatcher.h` in the LeviLamina source for?
+## What is `src/common/common/ll/api/reflection/Dispatcher.h` in the LeviLamina source for?
 
 `ll::reflection::Dispatcher<Storage, Listener, CallInit>` is a wrapper for the observer pattern, used mainly for config files. When a config field is wrapped in a `Dispatcher`, every assignment to it (including when a config is read through deserialization) calls `listener.call(storage)`, so logic runs automatically whenever the config changes. With `CallInit=true`, it is also called once on construction. Reflection serialization and deserialization have dedicated support for `Dispatcher`. LeviLamina's own config has an example:
 
@@ -70,7 +70,7 @@ Remember to increment `version` after changing the config structure. To store cu
 
 Braces in `std::format` and `fmt::format` act as placeholders, so you must escape literal `{` and `}` as `{{` and `}}`. Otherwise, the resulting SNBT is invalid, causing `fromSnbt` to fail and return empty (`fromSnbt` returns an optional/Expected, so check the result).
 
-Instead of assembling SNBT with format, write it directly as a raw string literal `R"(...)"`, or build the NBT key by key using the `CompoundTag` API. For NBT usage examples, see `src-test/server/TestNbt.cpp` in the LeviLamina repository. `toSnbt` also supports several `SnbtFormat` output options, such as `PrettyFilePrint` and `Jsonify`.
+Instead of assembling SNBT with format, write it directly as a raw string literal `R"(...)"`, or build the NBT key by key using the `CompoundTag` API. For NBT usage examples, see `test/server/common/TestNbt.cpp` in the LeviLamina repository. `toSnbt` also supports several `SnbtFormat` output options, such as `PrettyFilePrint` and `Jsonify`.
 
 *Applies to: all LeviLamina versions*
 

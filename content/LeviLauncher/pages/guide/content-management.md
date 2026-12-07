@@ -7,16 +7,20 @@ LeviLauncher manages the content for each version, which is especially useful fo
 === "Windows"
 
     - worlds
-    - resource packs
     - behavior packs
+    - resource packs
     - skin packs
-    - screenshots
+    - packages (**All Packages**)
     - servers
+    - screenshots
 
 === "Android"
 
     - worlds
     - resource packs
+    - behavior packs
+    - skin packs
+    - world tools: back up and export a world, edit it, create a custom flat world, and view and export its map
     - launcher data and backups
 
 ## Why content management matters
@@ -33,11 +37,15 @@ Examples:
 
 ### Open the content hub
 
-Open **Content Management** from the **Launch** page to view item counts and shortcuts for the main content categories.
+Open **Resource Management** on the **Launch** page to see item counts and shortcuts for worlds, behavior packs, resource packs, skin packs, all packages, servers, and screenshots. You can drag its entries into another order (or move one with Alt and the arrow keys); the content page uses the same order.
 
 ### Import content
 
-You can import supported content types into LeviLauncher—for example, by dragging and dropping files.
+Use the **Import** button (**Choose files…** or **Choose folders…**), drop files on the page, or open a file with LeviLauncher. It takes `.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod`, `.zip`, `.toml`, `.dll`, or a folder; see [Import mods and packages](./mods-integrations#import-mods-and-packages) for how a `.zip` or folder is recognized.
+
+### Installed packages
+
+**All Packages**, an entry of **Resource Management**, lists the packages installed in the instance (LeviMC mods, and CurseForge add-ons, packs, and worlds) with the mods, packs, and worlds each one installed. **Uninstall package** removes a package together with the mods and packs it installed; the worlds it installed are kept, and you can delete them from the world list.
 
 ### Open the underlying folder
 
@@ -49,7 +57,7 @@ When a version is isolated, its content stays inside that version's workspace, w
 
 ## Import, export and back up <Badge platform="android" />
 
-On Android, you can import and export worlds and resource packs, and create backups before making risky changes.
+On Android, you can import worlds, resource packs, behavior packs, and skin packs (`.mcworld`, `.mcpack`, and `.mcaddon` files), export worlds, and create backups before making risky changes.
 
 - Backups are saved to the launcher-managed backup location.
 - For important worlds, keep an extra copy outside app storage as well.

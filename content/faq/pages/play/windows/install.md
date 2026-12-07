@@ -22,7 +22,7 @@ Taking it over directly is not recommended. LeviLauncher manages its own install
 
 You can copy existing game data (worlds and settings) during installation, or merge the system's vanilla game data from the same channel (release/preview) into the instance later by running `LeviLauncher.exe instance copy-data <instance> --from system` (files with the same name are overwritten; no files are deleted). This applies to GDK edition instances with independent data (isolation) enabled. Back up all your worlds first.
 
-*Applies to: LeviLauncher (Windows) 1.1.0*
+*Applies to: LeviLauncher (Windows) 1.1.0 and later*
 
 ## A Windows administrator (UAC) prompt appears when installing LeviLauncher. Should I allow it?
 

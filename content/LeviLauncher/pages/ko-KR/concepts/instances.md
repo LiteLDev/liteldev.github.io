@@ -17,7 +17,7 @@ LeviLauncher는 각 Minecraft 사본을 **인스턴스**로 설치합니다. 인
 
 === "Android"
 
-    인스턴스는 LeviLauncher로 가져온 공식 Minecraft APK입니다. 기기 시스템에 직접 설치하지 않고 런처 안에서 실행합니다. 단, 기기에는 Google Play 버전의 Minecraft(1.21.80 이상)가 설치되어 있어야 하며, LeviLauncher는 이 버전을 가져온 버전들과 함께 표시합니다.
+    인스턴스는 LeviLauncher가 Google Play에서 다운로드한 Minecraft 버전(게임을 소유한 Google 계정으로 로그인)이거나, 직접 가져온 공식 Minecraft APK입니다. 기기 시스템에 직접 설치하지 않고 런처 안에서 실행합니다. 단, 기기에는 Google Play 버전의 Minecraft(1.21.80 이상)가 설치되어 있어야 하며, LeviLauncher는 이 버전을 가져온 버전들과 함께 표시합니다.
 
     버전 격리는 가져온 버전의 월드, 팩, 설정을 기기에 설치된 Google Play 버전과 분리합니다. 가져온 버전은 격리를 켜야 실행되는 경우가 많습니다.
 
@@ -46,6 +46,7 @@ Windows용 Minecraft는 두 가지 패키지 형식으로 배포되어 왔으며
 | 격리 | 모든 버전 | 1.19.70.2 이상의 x64 버전 |
 | LeviLamina | 지원되는 버전에서 LeviLauncher가 설치 | LeviLauncher가 설치하지 않음 |
 | 실행 인수와 환경 변수 | 지원 | 미지원 |
+| 그 자리에서 버전 바꾸기 | 미지원: 새 버전을 새 인스턴스로 설치 | 지원(**인스턴스 설정 → 관리**의 **Change version**) |
 
 가져온 로컬 설치 패키지(`.msixvc`, `.appx`, `.msix`, `.appxbundle`, `.msixbundle`)는 확장자에 따라 GDK 또는 UWP로 설치됩니다.
 

@@ -6,4 +6,4 @@
 
 启动器自身的日志位于 `%LOCALAPPDATA%\LeviLauncher\Logs`（若启动器在显示界面前就退出，请查看其中的 `startup.log`）。此外，报错对话框中也提供了直接打开日志文件夹的按钮。
 
-*适用版本：LeviLauncher 1.1.0*
+*适用版本：LeviLauncher 1.1.0 及以上*

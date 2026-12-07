@@ -2,7 +2,7 @@
 
 ## 公开头文件
 
-SDK 仅安装以下头文件：
+SDK 会安装 `include/pl` 下的所有头文件：
 
 ```cpp
 #include <pl/Config.hpp>
@@ -11,10 +11,16 @@ SDK 仅安装以下头文件：
 #include <pl/Logger.hpp>
 #include <pl/Mod.hpp>
 #include <pl/ModMenu.hpp>
-#include <pl/ModMenuConfig.hpp>
-#include <pl/Platform.hpp>
+#include <pl/ModMenuConfig.hpp> // 尚未发布
+#include <pl/Platform.hpp>      // 尚未发布
 #include <pl/memory/Hook.hpp>
+#include <pl/memory/Patch.hpp>
+#include <pl/memory/Signature.hpp>
+#include <pl/memory/Vtable.hpp>
 ```
+
+!!! warning "尚未发布"
+    preloader-android 的[最新发行版](https://github.com/LiteLDev/preloader-android/releases/latest)中还没有 `<pl/ModMenuConfig.hpp>` 和 `<pl/Platform.hpp>`，它们目前只在其 `main` 分支上。LeviLauncher-Android 内置的 Preloader 是由 `main` 构建的，因此用到它们的模组可以在该启动器中运行，但无法使用该发行版的 SDK 编译。
 
 `<pl/Platform.hpp>` 在 `pl::platform` 中提供了少量 Android 辅助函数：`setClipboardText(text)` 用于设置剪贴板文本；`httpGet(url, timeoutMs = 5000)` 用于发起 HTTP GET 请求并返回 `HttpResponse`（包含 `status`、`body`、`retryAfter` 和 `ok()`）。
 

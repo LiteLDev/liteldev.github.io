@@ -4,7 +4,7 @@
 
 No. LeviLamina is an unofficial mod loader for Minecraft Bedrock Edition. It loads into both the Bedrock Dedicated Server (BDS) and the Minecraft client on Windows. On the client, use LeviLauncher to install a game version, LeviLamina, and client mods, which you can then use in single-player worlds (see the official tutorial "Playing with mods on Windows"). LeviLauncher is only a launcher; the loader is LeviLamina.
 
-*Applies to: LeviLamina current version (26.60.x), LeviLauncher 1.x*
+*Applies to: LeviLamina current version, LeviLauncher 1.x*
 
 ## How do I check which LeviLamina version a server has installed?
 

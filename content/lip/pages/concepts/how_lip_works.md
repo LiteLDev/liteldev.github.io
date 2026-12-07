@@ -20,6 +20,7 @@ A workspace holds two kinds of things:
 | `journal` | The notes of a change in progress. It exists only during a change, or after one was interrupted. |
 | `logs/` | Failure reports. |
 | `wine/` | On Linux and macOS, the server's Wine prefix. |
+| `overrides/` | Copies of the files that installed packages override, so that lip can put them back. |
 
 Everything lip knows about a server is in its folder. Move or copy the folder, and the server goes with it. Nothing links a workspace to a registry or a central list, except the list of folders that the interface shows for convenience.
 
@@ -27,22 +28,23 @@ Every file is described in [Files and directories](../reference/files.md).
 
 ## Game, loader, mods and dependencies
 
-Everything lip installs is a **package**: a set of files with a description, [`lip.toml`](lip_toml.md), that says which files go where and what else the package needs. Packages play four roles in a workspace:
+Everything lip installs is a **package**: a set of files with a description, [`lip.toml`](lip_toml.md), that says which files go where and what else the package needs. Packages play five roles in a workspace:
 
 | Role | What it is | How many |
 | --- | --- | --- |
 | **Game** | The Minecraft Bedrock Dedicated Server, in one version, for Windows or Linux. lip downloads it from Minecraft's own site. | At most one |
 | **Loader** | LeviLamina, which changes the game so that it loads mods. Only for the Windows server. | At most one |
 | **Mod** | A package that LeviLamina loads. It is installed to `mods/<name>/`. | Any number |
+| **Bedrock content** | An add-on, pack or world of Minecraft Bedrock, such as one from CurseForge. Packs are installed to `behavior_packs/` and `resource_packs/` and turned on in the world; a world is installed to `worlds/`. See [Bedrock content](lip_toml.md#bedrock-content). | Any number |
 | **Dependency** | A package that another package needs. | As many as needed |
 
 Two rules follow from this.
 
-**The game and the loader are the ground the mods stand on.** Each loader version names the game versions it works with, and each mod names what it needs. Because of this, `lip install` and `lip update` leave the game and the loader alone and find mod versions that fit them. Only a setup changes the ground, and then moves every mod to a version that fits the new one. A setup is `lip setup`, or a `lip install` that names LeviLamina or the game itself.
+**The game and the loader are the ground the mods stand on.** Each loader version names the game versions it works with, and each mod names what it needs. Because of this, `lip install` and `lip update` leave the game and the loader alone and find mod versions that fit them. Only a setup changes the ground, and then moves every mod to a version that fits the new one. A setup is `lip setup`, a `lip install` that names LeviLamina or the game itself or installs a [modpack](lip_toml.md#modpacks), or a `lip update` of a modpack whose new version needs another game or loader.
 
 **lip remembers what you asked for.** A package you named is yours: it stays until you uninstall it. A dependency is there only because something needs it, and lip removes it when nothing does.
 
-Each package owns the files it installed. No two packages may own the same file, and lip never deletes a file that no package owns, with one exception: a package may name leftovers of its own to clear away when it is removed. The game does this for some of its folders. See [What survives a game change](../reference/files.md#what-survives-a-game-change).
+Each package owns the files it installed. No two packages may own the same file, except that a package may [override](lip_toml.md#overriding-the-files-of-a-dependency) a file of a package it depends on: lip keeps the old file in `.lip/overrides/` and puts it back when the overriding package goes. lip never deletes a file that no package owns, with one exception: a package may name leftovers of its own to clear away when it is removed. The game does this for some of its folders. See [What survives a game change](../reference/files.md#what-survives-a-game-change).
 
 ## Operations
 
@@ -54,11 +56,11 @@ It goes through these steps:
 2. **Recover.** If an earlier operation was interrupted, lip puts that right first.
 3. **Decide.** lip reads what is installed, asks the network which versions exist, chooses a set of packages that fit together, downloads them, and checks that every file can be placed. Nothing in the workspace has changed yet. Most failures happen here and leave the workspace untouched.
 4. **Prepare the system.** If Windows programs will run, lip makes sure the system can run them.
-5. **Change.** lip removes and writes files, and runs the programs that packages ask for. Before each change, it records it in `.lip/journal`. Any file being replaced or deleted is first set aside under a hidden name beside it.
+5. **Change.** lip removes and writes files, runs the programs that packages ask for, and turns on in the world the Bedrock packs it installed. Before each change, it records it in `.lip/journal`. Any file being replaced or deleted is first set aside under a hidden name beside it.
 6. **Commit.** lip writes the new `state.json`, marks the journal as done, and then deletes the files it set aside and the journal.
 7. **Unlock.**
 
-![The Mods page with a dialog titled "Uninstall github.com/LiteLDev/LegacyMoney". It lists what would happen: uninstall LegacyMoney 0.16.1 and LegacyRemoteCall 0.13.0. Note 1 marks the plan, note 2 the Apply and Cancel buttons.](/screenshots/en/plan-01-changes.svg)
+![The Mods page with a dialog titled "Uninstall github.com/LiteLDev/LegacyScriptEngine#lua". It lists what would happen: uninstall iListenAttentively, LegacyRemoteCall and LegacyScriptEngine#lua, each with its version. Note 1 marks the plan, note 2 the Apply and Cancel buttons.](/screenshots/en/plan-01-changes.svg)
 
 In the interface, the plan you see before Apply is the result of step 3, produced without changing anything.
 
@@ -80,7 +82,7 @@ A **dry run** is an operation that stops before step 5. You can run one with `--
 
 A dry run is a promise:
 
-- It changes no files: not in the workspace, not in the cache, and not in your settings.
+- It changes no files in the workspace or in your settings. It does keep what it downloads in the cache, so that the real operation does not download it again, and it can write a failure report.
 - It runs no programs and installs nothing on the system.
 - It asks no questions. Where the operation would ask a question, the dry run says so.
 - It takes no lock, so it never waits for or blocks another lip process.

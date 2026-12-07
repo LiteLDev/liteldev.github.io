@@ -48,11 +48,11 @@ lip install LegacyScriptEngine#quickjs
 lip update LegacyScriptEngine#quickjs
 ```
 
-请指定你所安装的变体。不带包名直接运行 `lip update` 会更新所有已显式安装的包。如需切换到指定版本或回退到旧版本，请在命令中指明版本号：`lip update LegacyScriptEngine#quickjs@0.23.1`。
+请指定你所安装的变体。不带包名直接运行 `lip update` 会更新所有已显式安装的包。如需切换到指定版本或回退到旧版本，请在命令中指明版本号：`lip update LegacyScriptEngine#quickjs@<version>`。
 
 ## 其他版本
 
-所有发行版均可在[发行版列表](https://github.com/LiteLDev/LegacyScriptEngine/releases)中查看。每个 LSE 版本对应一个 LeviLamina 版本，lip 只会提供适配当前服务器的版本。如需安装特定版本，请在 `@` 后加上版本号：`lip install LegacyScriptEngine#quickjs@0.23.1`。
+所有发行版均可在[发行版列表](https://github.com/LiteLDev/LegacyScriptEngine/releases)中查看。每个 LSE 版本对应一个 LeviLamina 版本，lip 只会提供适配当前服务器的版本。如需安装特定版本，请在 `@` 后加上版本号：`lip install LegacyScriptEngine#quickjs@<version>`。
 
 ## 下一步
 

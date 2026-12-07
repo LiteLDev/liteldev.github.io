@@ -10,7 +10,7 @@ lip 用于在一个文件夹中安装和运行 Minecraft 基岩版服务器，�
 
 ### 它只能用于 LeviLamina 吗？
 
-不是，不过它确实是专为 LeviLamina 设计的。lip 安装的模组都是 LeviLamina 模组，LeviLamina 也是 lip 唯一会安装的加载器。你也可以运行不带加载器的原版服务器：Windows 版用 `lip setup --game <version> --no-loader`，Linux 版加上 `--build linux`。见[游戏版本与构建](https://levimc.org/zh-Hans/lip/reference/commands/setup.html#游戏版本与构建)。
+不是，不过它确实是专为 LeviLamina 设计的。lip 安装的模组都是 LeviLamina 模组，LeviLamina 也是 lip 唯一会安装的加载器。自 lip 0.45 起，它还能安装基岩版的附加包、资源包和世界（`.mcaddon`、`.mcpack`、`.mcworld`），例如 CurseForge 上的，并启用其中的包。你也可以运行不带加载器的原版服务器：Windows 版用 `lip setup --game <version> --no-loader`，Linux 版加上 `--build linux`。见[游戏版本与构建](https://levimc.org/zh-Hans/lip/reference/commands/setup.html#游戏版本与构建)。
 
 ### lip 能安装客户端模组吗？
 
@@ -115,11 +115,11 @@ Windows、x64 的 Linux 以及 macOS。在 Linux 和 macOS 上，lip 会自行�
 
 ### 包从哪里来？
 
-来自公开的 git 仓库，大多托管在 GitHub 上。lip 没有中央仓库，而是通过仓库地址来指定包，例如 `github.com/LiteLDev/LegacyScriptEngine`。界面的**资源市场**页面列出的是收录在 [levimc.org](https://levimc.org) 上的模组。见[指定一个包](https://levimc.org/zh-Hans/lip/guides/managing_packages.html#指定一个包)。
+来自公开的 git 仓库，大多托管在 GitHub 上。lip 没有中央仓库，而是通过仓库地址来指定包，例如 `github.com/LiteLDev/LegacyScriptEngine`。自 lip 0.45 起，`curseforge.com/<项目 ID>` 也可以指定 [CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的基岩版附加包、资源包或世界项目，例如 `curseforge.com/1564118`。界面的**资源市场**页面列出的是收录在 [levimc.org](https://levimc.org) 上的模组或 CurseForge 上的项目，一次显示一个来源。见[指定一个包](https://levimc.org/zh-Hans/lip/guides/managing_packages.html#指定一个包)。
 
 ### 怎么安装磁盘上的包？
 
-只要 ZIP 文件或文件夹的根目录下有 `lip.toml`，把它的路径传给 `lip install` 即可，例如 `lip install ./my-mod.zip`。见[磁盘上的 ZIP 文件或文件夹](https://levimc.org/zh-Hans/lip/guides/managing_packages.html#磁盘上的-zip-文件或文件夹)。
+只要 ZIP 文件或文件夹的根目录下有 `lip.toml`，把它的路径传给 `lip install` 即可，例如 `lip install ./my-mod.zip`。自 lip 0.45 起，路径也可以是单独的包文件（文件名以 `.toml` 结尾），例如 `lip install ./my-mod.toml`，前提是包的所有文件都从 `urls` 下载（没有 `self` 资产）。见[磁盘上的 ZIP 文件或文件夹](https://levimc.org/zh-Hans/lip/guides/managing_packages.html#磁盘上的-zip-文件或文件夹)。
 
 ### lip 支持私有仓库吗？
 

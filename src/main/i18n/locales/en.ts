@@ -83,7 +83,7 @@ const en = {
     badgeWhy: "Why",
     members: {
       "OEOTYAN": { role: "Team Lead", bio: "Leads the LeviMC project and keeps it on course. Maintainer of LeviLamina." },
-      "dreamguxiang": { role: "Author of Launcher", bio: "Author of LeviLauncher (Windows and Android). Developer of LeviLamina." },
+      "dreamguxiang": { role: "Author of Launcher", bio: "Author of LeviLauncher (Windows, Android, and macOS). Developer of LeviLamina." },
       "KawaiiNahida": { role: "Maintainer of Header Generator", bio: "Maintains the header generation system, ensuring efficient and accurate header files. Author of LeviAntiCheat." },
       "RimuruChan": { role: "Maintainer of Header Generator", bio: "Maintains the header generation system, ensuring efficient and accurate header files." },
       "Dofes": { role: "Author of LeviOptimize", bio: "Creator and maintainer of LeviOptimize, a performance optimization mod for LeviLamina servers and clients. Developer of LeviLamina and LegacyScriptEngine." },
@@ -121,9 +121,9 @@ const en = {
     description:
       "Players, server owners, and mod developers share the same open-source tools, the same catalog of mods, and the same community.",
     // Feature items
-    platforms: "Windows and Android",
+    platforms: "Windows, Android, and macOS",
     platformsDesc:
-      "LeviLauncher runs on PCs and phones; LeviLamina runs mods on Windows servers and clients.",
+      "LeviLauncher runs on PCs, phones, and Macs (beta); LeviLamina runs mods on Windows servers and clients.",
     oneCommand: "One-command installs",
     oneCommandDesc:
       "lip installs a mod with its dependencies, and the Marketplace lists every mod with its install command.",
@@ -197,7 +197,7 @@ const en = {
     LegacyScriptEngine: "Script Engine",
     LeviStone: "Plugin Runtime",
     lip: "Server Manager",
-    LeviLauncher: "Windows · Android",
+    LeviLauncher: "Windows · Android · macOS",
     BeDD: "Testing",
     LeviOptimize: "Performance",
     LeviAntiCheat: "Security",
@@ -210,14 +210,14 @@ const en = {
     legacyscriptengine:
       "Run LLSE plugins written in JavaScript, Node.js, Lua, or Python on LeviLamina.",
     lip: "Run a LeviLamina server and manage its packages: set it up, install and update its mods, and start it.",
-    levilauncher: "A launcher for Minecraft Bedrock Edition on Windows (GDK / UWP) and Android.",
+    levilauncher: "A launcher for Minecraft Bedrock Edition on Windows (GDK / UWP), Android, and macOS (Apple silicon, beta).",
     levioptimize: "A performance optimization mod for LeviLamina servers and clients.",
     levianticheat: "Anti-cheating solution for LeviLamina servers.",
     moredimensions:
-      "An API for LeviLamina mods to add custom dimensions to Bedrock Dedicated Server.",
+      "An API for LeviLamina mods to add custom dimensions to Minecraft Bedrock Edition, on Bedrock Dedicated Server and on the client (Minecraft for Windows).",
     levistone: "A runtime for running Endstone plugins on LeviLamina.",
     bedd:
-      "End-to-end testing for LeviLamina client mods in the background: scripts or agents play several games at once while your mouse and keyboard stay yours.",
+      "End-to-end testing for client mods in the background (LeviLamina mods on Windows, mods on Android emulators and devices): scripts or agents play several games at once while your mouse and keyboard stay yours.",
     bedboo:
       "A Minecraft Bedrock Edition bot library with a mineflayer-compatible API: run bots and mineflayer plugins against a Bedrock Dedicated Server.",
   },

@@ -339,7 +339,7 @@ void setupMulti() {
 ## 平台说明
 
 - **服务器事件**（`ServerStartedEvent`、`ServerStoppingEvent`）：在服务端和客户端构建中均可用，但仅在服务端触发。
-- **客户端事件**（`ClientJoinLevelEvent`、`KeyInputEvent`、`MouseInputEvent`、渲染事件）：仅在客户端构建中可用（`src-client/ll/api/event/`）。
+- **客户端事件**（`ClientJoinLevelEvent`、`KeyInputEvent`、`MouseInputEvent`、渲染事件）：仅在客户端构建中可用（`src/client/common/ll/api/event/`）。
 
 ## 相关模块
 

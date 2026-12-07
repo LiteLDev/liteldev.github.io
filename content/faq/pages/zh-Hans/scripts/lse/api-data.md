@@ -4,7 +4,7 @@
 
 这是 LSE 的实现问题：`NbtByteArray` 构造函数（以及 `set`）会将传入的缓冲区当作字符串（`describeUtf8`）逐字符写入，导致数组 `[15,7,8]` 被视为文本 `"15,7,8"` 并转为 ASCII 码。可改用 SNBT 在 C++ 层解析：通过 `NBT.parseSNBT("{FireworkFade:[B;15b,7b,8b]}")` 解析出 compound，再取出其中的字节数组写回。当前版本的 `parseSNBT` 基于 `CompoundTagVariant::parse`，也可直接解析 `"[B;15b,7b,8b]"` 并返回 `NbtByteArray`（旧版本仅支持 compound，需在外层包裹一层）。处理已有数据时，同样可以先用 `toSNBT()` 转为文本，修改后再用 `parseSNBT` 写回。
 
-*适用版本：当前 LSE 版本（NbtByteArray 构造问题在 0.23.1 源码中仍存在）*
+*适用版本：当前 LSE 版本（NbtByteArray 构造问题在当前源码中仍存在）*
 
 ## LSE 中 `new JsonConfigFile("/plugins/xxx/config.json")` 这种以 `/` 开头的路径为什么找不到/写错位置？
 
@@ -42,4 +42,4 @@ LSE 中通常使用 `new JsonConfigFile(path[,default])`，其中 `path` 由开�
 
 这是 LSE NBT 绑定的生命周期问题：`getTag` 返回的子 NBT 对象仅持有指向父 NBT 内部数据的裸指针，而不持有父（根）NBT 的引用。一旦父对象 `a` 被垃圾回收，子对象 `b` 指向的数据也会随之销毁。规避方法：在脚本中持久持有根 NBT 对象（如存入全局变量），或先用 `toSNBT()` / `toObject()` 转为其他形式保存，需要时再用 `NBT.parseSNBT` 等方法转回。
 
-*适用版本：当前所有版本（截至 LSE 0.23.1）*
+*适用版本：当前所有版本*

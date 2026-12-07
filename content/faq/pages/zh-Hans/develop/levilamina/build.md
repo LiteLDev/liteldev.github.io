@@ -78,23 +78,23 @@ end
 
 ## 如何编译并启用 LeviLamina 自带的测试（如 EventTest）？
 
-构建 LeviLamina 时开启 tests 选项：先执行 `xmake f --tests=y`（可附加 `--target_type=server/client`），再执行 `xmake`。这会引入 gtest 并编译 `src-test` 目录（服务端事件测试位于 `src-test/server/EventTest.cpp`）。由于 xmake 会保留上次的配置，切换配置后若出现异常，请删除项目下的 `.xmake` 目录，或执行 `xmake f -c` 重新配置。
+构建 LeviLamina 时开启 tests 选项：先执行 `xmake f --tests=y`（可附加 `--target_type=server/client`），再执行 `xmake`。这会引入 gtest 并编译 `test` 目录（服务端事件测试位于 `test/server/common/EventTest.cpp`）。由于 xmake 会保留上次的配置，切换配置后若出现异常，请删除项目下的 `.xmake` 目录，或执行 `xmake f -c` 重新配置。
 
 *适用版本：LeviLamina 26.x 当前版本*
 
 ## 如何自己编译 LeviLamina 本体？
 
-请先安装以下工具：XMake 3.0.0+、LLVM/Clang（需将 `clang-cl` 加入 PATH）、Visual Studio 2022 或其生成工具（勾选“使用 C++ 的桌面开发”工作负载，为 `clang-cl` 提供 Windows SDK 与标准库）以及 Git。在仓库根目录直接执行 `xmake` 即可构建服务端（默认目标）；如需构建客户端，先执行 `xmake f --target_type=client` 再运行 `xmake`；附加 `--tests=y` 可启用测试。服务端还支持通过 `-p linux`（使用 clang 工具链）构建 Linux x86_64 版本，客户端则仅支持在 Windows 下构建。若遇到缓存问题，请执行 `xmake c -a` 和 `xmake f -c`。
+请先安装以下工具：XMake 3.0.0+、LLVM/Clang（需将 `clang-cl` 加入 PATH）、Visual Studio 2022 或其生成工具（勾选“使用 C++ 的桌面开发”工作负载，为 `clang-cl` 提供 Windows SDK 与标准库）以及 Git。在仓库根目录直接执行 `xmake` 即可构建服务端（默认目标）；如需构建客户端，先执行 `xmake f --target_type=client` 再运行 `xmake`；附加 `--tests=y` 可启用测试。服务端和客户端都只能在 Windows 下构建（`windows|x64`）；自 26.60.13 起已没有 Linux 构建配置。若遇到缓存问题，请执行 `xmake c -a` 和 `xmake f -c`。
 
 *适用版本：LeviLamina 26.20 及以后*
 
 ## 想做安卓原生 mod，在 Termux/arm64 Linux 上克隆 LeviLamina 后执行 `xmake f -p linux -a arm64` 报错 `` `arm64` is not a valid complation arch for this project, please use one of x86_64 ``，怎么办？
 
-LeviLamina 仅支持 x86_64 架构（客户端仅支持 `windows|x64`，服务端支持 `windows|x64` 和 `linux|x86_64`），无法用于编译安卓 mod。安卓端原生 mod 采用另一套独立体系，由 Android 版 LeviLauncher 通过 Preloader SDK（`LiteLDev/preloader-android`，提供 `pl::` API）加载。请参考教程“写你的第一个 Android 原生模组”（<https://levimc.org/zh-Hans/tutorials/develop/first-android-mod/>）以及 LeviLamina 文档 `developer_guides/android` 目录下的 API 说明，不要使用 LeviLamina 本体。
+LeviLamina 仅支持 x86_64 架构（服务端和客户端都仅支持 `windows|x64`；26.60.12 及以前服务端还支持 `linux|x86_64`），无法用于编译安卓 mod。安卓端原生 mod 采用另一套独立体系，由 Android 版 LeviLauncher 通过 Preloader SDK（`LiteLDev/preloader-android`，提供 `pl::` API）加载。请参考教程“写你的第一个 Android 原生模组”（<https://levimc.org/zh-Hans/tutorials/develop/first-android-mod/>）以及 LeviLamina 文档 `developer_guides/android` 目录下的 API 说明，不要使用 LeviLamina 本体。
 
 ## 打包 LeviLamina mod 时，包描述文件里依赖的 LeviLamina 版本不改会怎样？是否默认为最新版？
 
-不会默认使用最新版，必须手动将依赖修改为目标版本。当前模板已用 `lip.toml` 替代 `tooth.json`：需要在 `[variants."".deps]` 下设置 `"github.com/LiteLDev/LeviLamina"` 的版本范围（模板中服务端为 `"26.60.*"`，客户端为 `">26.60.6 <26.61.0"`，注意客户端依赖使用裸 id 而非 `"#client"`），同时将 `xmake.lua` 中的 `add_requires("levilamina x.x.x")` 改为对应的目标版本，否则拉取的 LL 版本将不匹配。
+不会默认使用最新版，必须手动将依赖修改为目标版本。当前模板已用 `lip.toml` 替代 `tooth.json`：需要在 `[variants."".deps]` 下设置 `"github.com/LiteLDev/LeviLamina"` 的版本范围（模板中服务端使用对应一个游戏版本的 `"X.Y.*"` 形式的范围，客户端使用相应的范围，注意客户端依赖使用裸 id 而非 `"#client"`），同时将 `xmake.lua` 中的 `add_requires("levilamina x.x.x")` 改为对应的目标版本，否则拉取的 LL 版本将不匹配。
 
 *适用版本：lip.toml 格式（LeviLamina 26.60.6 之后的模板）；旧 tooth.json 同理*
 

@@ -10,8 +10,8 @@ It takes about half an hour, most of which is spent waiting for the release buil
 - `lip` and a server to test on: [Your first server](../server/first-server.md). This tutorial uses `D:\servers\survival`.
 - Git, signed in to GitHub so that you can push.
 
-::: warning The latest lip needed
-The **Edit lip.toml** form on the **Develop Tools** page, which this tutorial uses, is available starting with the first release of lip after 0.41.1. Check your version with `lip -v`, and install the [latest release of lip](https://github.com/LiteLDev/lip/releases/latest) if needed.
+::: warning lip 0.42.0 or later needed
+The **Edit lip.toml** form on the **Develop Tools** page, which this tutorial uses, is available starting with lip 0.42.0. Check your version with `lip -v`, and install the [latest release of lip](https://github.com/LiteLDev/lip/releases/latest) if needed.
 :::
 
 A **package** is anything `lip` can install. Its **package id** is its repository address without `https://`: `github.com/<you>/my-mod`. A **version** is a Git tag consisting of `v` plus the version number, such as `v0.1.0`, at which `lip.toml` specifies that same version. There is no upload step: publishing simply means pushing that tag.

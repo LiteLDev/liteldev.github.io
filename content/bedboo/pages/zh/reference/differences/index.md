@@ -22,7 +22,7 @@ bedboo 的行为与 mineflayer 一致，唯一的区别源于 Java 版与基岩�
 以下是机器人开发者可能会注意到的差异。未列出的行为均与 Java 版上的 mineflayer 一致。
 
 **连接与版本**
-- 基岩版版本按协议族划分：`bot.version` 为 `'1.26.40'`、`'1.26.45'`、`'1.26.51'`（默认）或 `'1.26.60'`，对应 BDS 1.26.42.1 至 1.26.63.1（[支持的版本](../versions/index.md)、[版本](connection.md#versions)）。默认使用 RakNet，也可按需使用 NetherNet（[传输层](connection.md#transport)）。
+- 基岩版版本按协议族划分：`bot.version` 为协议族，例如 `'1.26.51'`（[支持的版本](../versions/index.md)、[版本](connection.md#versions)）。默认使用 RakNet，也可按需使用 NetherNet（[传输层](connection.md#transport)）。
 - 登录前不会触发 `connect`，该事件在发送登录数据包时才触发（[客户端](connection.md#client)）；`kicked` 的原因是基岩版的断开消息或原因代码（[踢出原因](connection.md#kick-reason)）。
 - `bot.game.serverBrand` 固定为 `'vanilla'`（[服务器品牌](connection.md#server-brand)）；`bot.game.maxPlayers` 为 undefined（[最大玩家数](connection.md#max-players)）；`bot.settings` 中只有视距会发往服务器（[设置](connection.md#settings)）。
 

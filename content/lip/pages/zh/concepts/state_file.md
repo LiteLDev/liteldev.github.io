@@ -50,7 +50,7 @@ lip 总是整体替换状态文件：先写入 `.lip/state.json.tmp`，再将其
 
 ### 包条目
 
-每个包恰好包含以下字段：
+每个包包含以下字段，其中 `overrides` 只在有内容时出现：
 
 *   **`manifest`**：安装该包时所用的完整包文件。对于[早期格式](lip_toml.md#早期格式)的 `tooth.json`，它是 lip 针对工作区环境从中派生的包文件。其 `id` 是包 ID，`version` 是已安装的版本。
 *   **`variant`**：安装来源的变体，默认变体为 `""`。它与 `manifest` 的 `id` 一起构成包的[身份](lip_toml.md#身份)。
@@ -60,6 +60,7 @@ lip 总是整体替换状态文件：先写入 `.lip/state.json.tmp`，再将其
 *   **`ref`**：包的安装来源：传给 `lip install` 或 `lip update` 的参数（例如 `github.com/user/repo`、`github.com/user/repo#lua@branch:main` 或 `https://` URL；本地路径记录为其绝对路径的 `file:` URI），[`lip setup`](../reference/commands/setup.md) 安装游戏或加载器所用的来源（例如 `github.com/LiteLDev/bds@1.21.0`），对于依赖则是该依赖的键。[`lip update`](../reference/commands/update.md) 会再次请求该来源。
 *   **`commit`**：仅用于来自 git 仓库的包：其归档所在的提交，以小写十六进制表示。来自 URL 或本地路径的包没有 `commit`；游戏 `github.com/LiteLDev/bds` 和 CurseForge 的包 `curseforge.com/<项目 ID>` 不来自任何仓库，也没有该字段。
 *   **`files`**：包拥有的文件，相对于工作区根目录，以 `/` 分隔。
+*   **`overrides`**：可选。该包所[覆盖](lip_toml.md#覆盖依赖的文件)的其他已安装包的文件，每项是一个对象，包含 `path`（相对于工作区根目录）、`owner`（被覆盖的包的身份）、`backup`（64 位小写十六进制数字，即旧文件保存副本的 SHA-256，副本位于 `.lip/overrides/<backup>`），以及可选的 `executable`（在 Windows 以外的系统上，保存的副本可执行时为 `true`；默认 `false`）。卸载该包时，lip 会放回每个副本，并把文件交还给其 `owner`。
 
 已安装的条目是 `manifest.variants[variant]` 中 `side` 和 `platform` 与工作区一致的那个条目。
 

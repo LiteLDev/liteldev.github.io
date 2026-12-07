@@ -22,7 +22,7 @@ case "bar"_h: ...; break;
 
 ## LL2（LiteLoaderBDS）中的 LLAPI（如 `Block` 相关接口、各类事件、NBT）在 LeviLamina 中还有吗？怎么找对应接口？
 
-LeviLamina 并未一一保留 LL2 的 API，而是进行了重写或直接使用 BDS 原生类（LSE 正是基于 LeviLamina 移植而来）。其命名方式与 LL2 不同，可查阅 API 文档 <https://levimc.org/LeviLamina/api/>（例如 `Block` 类）；方块可通过 BDS 自身的方块注册表获取。LeviLamina 仅提供基础事件（见 `src/ll/api/event`），若需要 LL2 中的完整事件，可参考 LegacyScriptEngine 中整理好的 Hook 实现（`src/lse/events/*Hooks.cpp`）。不建议直接照搬 LL2 代码，参考 LSE 的实现更佳。
+LeviLamina 并未一一保留 LL2 的 API，而是进行了重写或直接使用 BDS 原生类（LSE 正是基于 LeviLamina 移植而来）。其命名方式与 LL2 不同，可查阅 API 文档 <https://levimc.org/LeviLamina/api/>（例如 `Block` 类）；方块可通过 BDS 自身的方块注册表获取。LeviLamina 仅提供基础事件（见 `src/common/common/ll/api/event`），若需要 LL2 中的完整事件，可参考 LegacyScriptEngine 中整理好的 Hook 实现（`src/lse/events/*Hooks.cpp`）。不建议直接照搬 LL2 代码，参考 LSE 的实现更佳。
 
 ## LeviLamina 有没有封装好的获取系统时间的函数？
 

@@ -22,7 +22,8 @@ lip uninstall <PACKAGES>... [--accept-rosetta-license] [-n | --dry-run] [-h | --
 执行过程如下：
 
 - 指定的包不再标记为显式安装。
-- 其余显式安装的包不再需要的包都会被卸载：运行其 `pre_uninstall` 钩子，删除其拥有的文件（`preserve` 保留的除外），删除 `purge` 指定的路径，再运行其 `post_uninstall` 钩子。
+- 其余显式安装的包不再需要的包都会被卸载：运行其 `pre_uninstall` 钩子，删除其拥有的文件（`preserve` 保留的除外），删除 `purge` 指定的路径，再运行其 `post_uninstall` 钩子。该包[覆盖](../../concepts/lip_toml.md#覆盖依赖的文件)过的文件不会被删除：lip 会放回保存在 `.lip/overrides/` 中的副本，并把文件交还给原来的包。该包安装的世界（`mcworld` 资源）从不删除。
+- 被卸载的包中的基岩版包会从 `level-name` 所指世界的 `world_behavior_packs.json` 和 `world_resource_packs.json` 中移除，除非这次操作又重新安装了它们。见[基岩版内容](../../concepts/lip_toml.md#基岩版内容)。
 - 如果指定的包仍被其他显式安装的包需要，则会作为依赖包保留下来。
 
 遇到以下情况时，命令会在做任何更改前直接拒绝执行：

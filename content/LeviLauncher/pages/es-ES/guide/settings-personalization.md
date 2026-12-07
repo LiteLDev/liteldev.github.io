@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, android, macos]
 ---
 # Ajustes y personalización
 
@@ -12,10 +12,13 @@ Actualmente, la aplicación divide la configuración en varias áreas, por ejemp
 - Configuración básica
 - Personalización
 - Gestión de paquetes
+- Wine (solo macOS)
 - Otros
 - Privacidad
 - Actualizaciones
 - Acerca de
+
+La versión para Android tiene las mismas pestañas salvo **Wine**. Su pestaña **Gestión de paquetes** incluye **Limpiar caché** y valores predefinidos para los servidores espejo y el proxy de GitHub (el predeterminado es `gh-proxy.org`), y el ajuste **Servicio en primer plano** mantiene Minecraft en marcha cuando cambias de aplicación (puede hacer que el teléfono se caliente antes y gaste más batería).
 
 ## Qué puedes ajustar
 
@@ -55,6 +58,18 @@ Usa **Siguiente imagen** cuando la carpeta contenga varias imágenes. El orden *
 - Gestor de paquetes integrado (compatible con [lip](https://github.com/LiteLDev/lip); no hay nada que instalar ni actualizar): usa **Limpiar caché** para eliminar los archivos descargados si fallan las descargas de paquetes
 - **Usar servidores espejo**: descarga las actualizaciones del lanzador, los paquetes y las listas de versiones desde servidores espejo alojados en China continental (activado por defecto para usuarios de China continental)
 - **Proxy de GitHub** para descargar paquetes (visible al activar **Usar servidores espejo**): elige un valor predefinido o selecciona **Personalizado** para introducir tu propia URL; déjalo vacío para restaurar el valor predeterminado
+
+### Wine <Badge platform="macos" />
+
+- Instalar, actualizar o cambiar el entorno MetalSharp Wine (necesita macOS 15 y Rosetta 2), o actualizar desde Sikarugir
+- Gráficos: el backend (D3DMetal, Mullion o VKD3D-Proton), un límite de fotogramas, VSync, escalado MetalFX, resolución Retina y el HUD de rendimiento de Metal
+- Mantenimiento: la caché de sombreadores y los procesos de Wine en segundo plano
+
+[Todos los ajustes](../reference/settings#wine) enumera cada ajuste de Wine.
+
+### Solución de problemas
+
+- **Otros → Troubleshooting → Run diagnostics** comprueba, sin cambiar nada, aquello de lo que depende el lanzador (runtimes, ajustes del sistema, red, proxy y licencias de la cuenta; en macOS también Wine y Rosetta) y ofrece soluciones para los problemas que encuentra. Consulta [Actualizaciones y solución de problemas](./update-troubleshooting).
 
 ### Privacidad
 

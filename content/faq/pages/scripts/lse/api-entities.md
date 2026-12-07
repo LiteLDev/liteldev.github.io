@@ -2,7 +2,7 @@
 
 ## `entity.hurt()` in LSE needs an integer damage type. How do I get the enum values? Can the `cause` from the `onMobHurt` event be passed straight to `hurt()`?
 
-LSE registers a global damage-cause enum object, `DamageCause`, and keeps `ActorDamageCause` with the same contents for compatibility. Its keys are the enum names and its values are ints, so you can use them directly—for example, `pl.hurt(1.0, ActorDamageCause.Fire)` or `pl.hurt(1.0, DamageCause.Fire)`. The signature of `hurt` is `hurt(damage, type?, source?)`. The `cause` parameter of the `onMobHurt` callback is the integer value of this enum and can be passed directly to `hurt()`. For the authoritative enum definition, see `src/mc/deps/shared_types/legacy/actor/ActorDamageCause.h` in the LeviLamina source (the enum table in the docs may be incomplete).
+LSE registers a global damage-cause enum object, `DamageCause`, and keeps `ActorDamageCause` with the same contents for compatibility. Its keys are the enum names and its values are ints, so you can use them directly—for example, `pl.hurt(1.0, ActorDamageCause.Fire)` or `pl.hurt(1.0, DamageCause.Fire)`. The signature of `hurt` is `hurt(damage, type?, source?)`. The `cause` parameter of the `onMobHurt` callback is the integer value of this enum and can be passed directly to `hurt()`. For the authoritative enum definition, see `src/common/common/mc/deps/shared_types/legacy/actor/ActorDamageCause.h` in the LeviLamina source (the enum table in the docs may be incomplete).
 
 *Applies to: current LSE version*
 

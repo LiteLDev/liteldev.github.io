@@ -644,7 +644,7 @@ Mods (LeviMC Mods, id `mods`) `https://levimc.org/mods/`, Blog `https://levimc.o
 `https://github.com/LiteLDev`,
 Docs `https://levimc.org/{LeviLamina,LegacyScriptEngine,lip,LeviLauncher,BeDD,bedboo}/`,
 Discord `https://discord.gg/v5R5P4vRZk`, Telegram `https://t.me/LiteLoader`, X `https://x.com/levimc_org`,
-YouTube `https://www.youtube.com/@LeviLamina`, `mailto:contact@levimc.org`. lip's repository is
+YouTube `https://www.youtube.com/@LeviMC_Org`, `mailto:contact@levimc.org`. lip's repository is
 `https://github.com/LiteLDev/lip` (`futrime/lip` redirects).
 
 ## Static chrome & Doxygen

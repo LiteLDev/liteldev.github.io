@@ -78,23 +78,23 @@ Update the mod's `xmake.lua` to match the latest `levilamina-mod-template`: add 
 
 ## How do I build and enable LeviLamina's own tests (such as EventTest)?
 
-Enable the tests option when building LeviLamina: `xmake f --tests=y` (optionally with `--target_type=server/client`), then run `xmake`. This pulls in gtest and builds the `src-test` directory (the server event test is in `src-test/server/EventTest.cpp`). Because xmake configuration is sticky, if behavior is odd after switching configurations, delete the project's `.xmake` directory or reconfigure with `xmake f -c`.
+Enable the tests option when building LeviLamina: `xmake f --tests=y` (optionally with `--target_type=server/client`), then run `xmake`. This pulls in gtest and builds the `test` directory (the server event test is in `test/server/common/EventTest.cpp`). Because xmake configuration is sticky, if behavior is odd after switching configurations, delete the project's `.xmake` directory or reconfigure with `xmake f -c`.
 
 *Applies to: LeviLamina 26.x*
 
 ## How do I build LeviLamina itself?
 
-You need XMake 3.0.0+, LLVM/Clang (`clang-cl` must be in PATH), Visual Studio 2022 or its Build Tools (with the C++ desktop development workload, which provides the Windows SDK and standard library that `clang-cl` depends on), and Git. Run `xmake` in the repository root to build the server (the default). To build the client, run `xmake f --target_type=client` and then `xmake`; add `--tests=y` to enable tests. The server can also be built for Linux x86_64 with `-p linux` (clang toolchain), whereas the client can only be built on Windows. If the cache misbehaves, run `xmake c -a` and `xmake f -c`.
+You need XMake 3.0.0+, LLVM/Clang (`clang-cl` must be in PATH), Visual Studio 2022 or its Build Tools (with the C++ desktop development workload, which provides the Windows SDK and standard library that `clang-cl` depends on), and Git. Run `xmake` in the repository root to build the server (the default). To build the client, run `xmake f --target_type=client` and then `xmake`; add `--tests=y` to enable tests. Both the server and the client build only on Windows (`windows|x64`); since 26.60.13 there is no Linux build configuration. If the cache misbehaves, run `xmake c -a` and `xmake f -c`.
 
 *Applies to: LeviLamina 26.20 and later*
 
 ## I want to build a native Android mod. After cloning LeviLamina on Termux/arm64 Linux, `xmake f -p linux -a arm64` fails with `` `arm64` is not a valid complation arch for this project, please use one of x86_64 ``. What should I do?
 
-LeviLamina supports only x86_64: the client targets `windows|x64` only, and the server targets `windows|x64` and `linux|x86_64`, so you cannot use it to build Android mods. Native mods on Android use a separate system: the Android version of LeviLauncher loads them through the Preloader SDK (`LiteLDev/preloader-android`, the `pl::` API). Instead of using LeviLamina, follow the tutorial "Write Your First Android Native Mod" (<https://levimc.org/tutorials/develop/first-android-mod/>) and the API pages under `developer_guides/android` in the LeviLamina documentation.
+LeviLamina supports only x86_64: both the server and the client target `windows|x64` only (26.60.12 and earlier also built the server for `linux|x86_64`), so you cannot use it to build Android mods. Native mods on Android use a separate system: the Android version of LeviLauncher loads them through the Preloader SDK (`LiteLDev/preloader-android`, the `pl::` API). Instead of using LeviLamina, follow the tutorial "Write Your First Android Native Mod" (<https://levimc.org/tutorials/develop/first-android-mod/>) and the API pages under `developer_guides/android` in the LeviLamina documentation.
 
 ## When packaging a LeviLamina mod, what happens if I do not change the LeviLamina version that the package description file depends on? Is it the latest version by default?
 
-No, it does not pick the latest version automatically; you must update the dependency to the target version yourself. The current template uses `lip.toml` instead of `tooth.json`: under `[variants."".deps]`, set the version range for `"github.com/LiteLDev/LeviLamina"` (the template uses `"26.60.*"` for the server and `">26.60.6 <26.61.0"` for the client; the client dependency uses the bare ID, not `"#client"`). Also update `add_requires("levilamina x.x.x")` in `xmake.lua` to the target version; otherwise, your mod will depend on the wrong LL version.
+No, it does not pick the latest version automatically; you must update the dependency to the target version yourself. The current template uses `lip.toml` instead of `tooth.json`: under `[variants."".deps]`, set the version range for `"github.com/LiteLDev/LeviLamina"` (the template uses a range for one game version, of the form `"X.Y.*"`, for the server and a matching range for the client; the client dependency uses the bare ID, not `"#client"`). Also update `add_requires("levilamina x.x.x")` in `xmake.lua` to the target version; otherwise, your mod will depend on the wrong LL version.
 
 *Applies to: lip.toml format (templates after LeviLamina 26.60.6); the old tooth.json works the same way*
 

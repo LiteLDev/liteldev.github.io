@@ -10,7 +10,7 @@ Mojang 已将 `BlockLegacy` 更名为 `BlockType`，在代码中改用 `BlockTyp
 
 调用 `ChunkSource` 的 `std::shared_ptr<LevelChunk> getAvailableChunk(ChunkPos const& cp)`（由 LeviLamina 以 LLAPI 导出），若返回 `nullptr`，则说明该区块未加载或尚未加载完成（状态未达到 `ChunkState::Loaded`）。`ChunkSource` 没有提供 `getAvailableChunkAt`，按方块坐标查询时需先转换坐标：`region.getChunkSource().getAvailableChunk(ChunkPos{blockPos})`。此外，也可以用 `BlockSource::hasChunk(ChunkPos const&, bool serverSideOnly)` 或 `BlockSource::getChunkAt(BlockPos const&)`（返回 `LevelChunk*`）来判断。
 
-*适用版本：LeviLamina 26.60.x*
+*适用版本：LeviLamina 当前版本*
 
 ## LeviLamina C++ 模组中如何获取所有已加载实体？MC API 里实体类叫什么，继承关系是怎样的？
 

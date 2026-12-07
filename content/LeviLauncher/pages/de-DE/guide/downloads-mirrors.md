@@ -21,6 +21,10 @@ LeviLauncher sorgt mit Spiegelserver-Auswahl, Fortschrittsanzeige und dem Import
 4. Starte die Installationsaufgabe.  
 5. Wechsle für detailliertere Informationen zur Aufgaben- oder Download-Verwaltungsansicht.
 
+## Die Download-Warteschlange
+
+Downloads laufen in einer Warteschlange, höchstens zwei gleichzeitig. In der Aufgabenzentrale kannst du sie pausieren und fortsetzen, und ihr Fortschritt erscheint auf jeder Seite in der Titelleiste.
+
 ## Wann du den Spiegelserver wechseln solltest
 
 Wechsle den Server in folgenden Fällen:

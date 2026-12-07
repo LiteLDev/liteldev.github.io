@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # 모든 설정
 
-LeviLauncher 1.1.0(Windows 버전) **설정** 페이지의 모든 설정을 탭별로 정리하고, [명령줄](./command-line)에서 바꿀 수 있는 설정에는 해당 `config` 키를 함께 적었습니다. 페이지 위쪽의 검색 필드로 설정 이름을 찾을 수 있습니다. 어떤 설정을 바꿀지에 대한 조언은 [설정 및 개인화](../guide/settings-personalization)를 참조하세요.
+[최신 릴리스](https://github.com/LiteLDev/LeviLauncher/releases) 기준 Windows 버전 **설정** 페이지의 모든 설정과 macOS 버전에만 있는 **Wine** 탭을 탭별로 정리하고, [명령줄](./command-line)에서 바꿀 수 있는 설정에는 해당 `config` 키를 함께 적었습니다. 페이지 위쪽의 검색 필드로 설정 이름을 찾을 수 있습니다. 어떤 설정을 바꿀지에 대한 조언은 [설정 및 개인화](../guide/settings-personalization)를 참조하세요.
 
 ## 일반 설정
 
@@ -63,12 +63,23 @@ LeviLauncher 1.1.0(Windows 버전) **설정** 페이지의 모든 설정을 탭�
 | **미러 소스 사용** | 런처 업데이트, 패키지, 버전 목록을 중국 본토의 미러에서 다운로드합니다. 중국 본토 사용자는 기본값이 켜짐입니다. | `mirror` |
 | **GitHub 프록시** | 패키지 다운로드에 쓰는 GitHub 프록시로, **미러 소스 사용**이 켜져 있을 때 표시됩니다. 프리셋을 고르거나 **사용자 지정**에서 URL을 직접 입력합니다. 비워 두면 기본값(`https://gh-proxy.org/https://github.com`)으로 돌아갑니다. | `github-proxy` |
 
+## Wine <Badge platform="macos" />
+
+macOS 버전 전용입니다. LeviLauncher는 Windows 게임을 Wine으로 실행하며, 이 탭에서 Wine을 설정하고 조정합니다(런처에서는 영어로 표시됩니다).
+
+| 설정 | 역할 |
+| --- | --- |
+| **Wine runtime** | MetalSharp Wine을 설치(**Install MetalSharp Wine**)하거나 업데이트하거나, 설치된 버전 사이를 전환합니다. Mac에 Rosetta가 없으면 먼저 **Install Rosetta**를 제안합니다. 아직 Sikarugir를 쓰는 Mac에서는 **Upgrade to MetalSharp Wine**이 별도의 Wine 접두사를 만들며, 이후 이전 런타임을 제거해 월드나 모드에 영향 없이 공간을 확보할 수 있습니다. 런타임의 다운로드 소스도 여기서 설정합니다. |
+| **Graphics & display** | 그래픽 백엔드(D3DMetal, Mullion, VKD3D-Proton)와 D3DMetal 버전, 프레임 속도 제한, VSync 강제 켜기/끄기, 1.33×~4× MetalFX 업스케일링, Retina 해상도, Metal 성능 HUD, MetalFX 시간적 업스케일링을 사용하는 레이 트레이싱(RTX / DXR), 왼쪽 Command 키를 Ctrl로 매핑. |
+| **Advanced & maintenance** | Metal 3 호환 모드, 동기화, CPU 스레드 스케줄링, Rosetta AVX/AVX2 가속, 호환성 디버그 로그, 셰이더 캐시, 백그라운드 Wine 프로세스 종료. |
+
 ## 기타
 
 | 설정 | 역할 |
 | --- | --- |
 | **프로세스 관리자 → 프로세스 스캔** | 실행 중인 Minecraft 프로세스를 나열합니다. **작업 종료**는 선택한 프로세스 하나를, **모든 프로세스 종료**는 전체를 종료합니다. 저장하지 않은 게임 진행 상황이 사라질 수 있습니다. |
 | **실험적 기능 → 인스턴스 백업 (실험적)** | **인스턴스 설정**에 백업 및 복원 작업을 추가합니다. 켤 때 먼저 경고가 표시됩니다. |
+| **Troubleshooting → Run diagnostics** | 아무것도 바꾸지 않고 런처가 의존하는 환경을 확인하며, 발견된 문제를 해결 버튼과 함께 표시합니다. Windows에서는 런타임, Windows 설정, 네트워크, 프록시, 계정 라이선스를, macOS에서는 Wine, Rosetta, 게임 런타임, 네트워크 접근, 계정 라이선스를 확인합니다. 명령줄에서는 `LeviLauncher.exe doctor`가 Minecraft와 모드에 필요한 것을 확인합니다(런처에서는 영어로 표시됩니다). |
 
 ## 개인정보
 
@@ -89,7 +100,7 @@ LeviLauncher 1.1.0(Windows 버전) **설정** 페이지의 모든 설정을 탭�
 
 ## 명령줄 키 {#command-line-keys}
 
-`LeviLauncher.exe config list`를 실행하면 각 키의 값과 출처가 표시됩니다. 출처는 `set`(저장됨), `default`(기본값), `auto`(자동 감지됨), `lip`(lip 자체의 `config.toml`) 중 하나입니다. `config set <key> <value>`로 키 값을 바꾸고, `config unset <key>`로 기본값으로 되돌립니다.
+`LeviLauncher.exe config list`를 실행하면 각 키의 값과 출처가 표시됩니다. 출처는 `set`(저장됨), `default`(기본값), `auto`(자동 감지됨), `path`(아래에 있는 런처의 읽기 전용 폴더와 파일) 중 하나입니다. 런처는 lip 자체의 `config.toml`을 읽지 않습니다. `config set <key> <value>`로 키 값을 바꾸고, `config unset <key>`로 기본값으로 되돌립니다.
 
 | 키 | 값 | 의미 |
 | --- | --- | --- |

@@ -10,7 +10,7 @@ Community: [Discord](https://discord.gg/v5R5P4vRZk) · [Telegram](https://t.me/L
 LeviLamina is an unofficial mod loader for Minecraft Bedrock Edition and the successor to LiteLoaderBDS. It loads into Bedrock Dedicated Server (BDS) or the Minecraft client on Windows, loads your installed mods, and provides the API they are written against.
 
 - **For server owners**, LeviLamina is the foundation for every server mod: [install](install.md) it on a server and add mods to it.
-- **For players**, LeviLamina runs client mods in a Minecraft installation on Windows.
+- **For players**, LeviLamina runs client mods in a Minecraft installation on Windows, or on a Mac, where LeviLauncher 1.2.0 beta or later runs the Windows game through Wine.
 - **For mod developers**, LeviLamina provides the C++ API (`ll::` and the game's classes) that you build your mod against, documented on this site and in the [C++ Reference](https://levimc.org/LeviLamina/api/).
 
 What it gives a mod:
@@ -21,7 +21,7 @@ What it gives a mod:
 
 ## A mod in a few lines
 
-A LeviLamina mod is a DLL paired with a `manifest.json` in its own folder under `plugins/` (`mods/` on the client). Its entry point is a class registered with `LL_REGISTER_MOD`: LeviLamina calls `load()` when it loads the DLL and `enable()` once the game has started. This mod greets every player who joins:
+A LeviLamina mod is a DLL paired with a `manifest.json` in its own folder under `mods/`. Its entry point is a class registered with `LL_REGISTER_MOD`: LeviLamina calls `load()` when it loads the DLL and `enable()` once the game has started. This mod greets every player who joins:
 
 ```cpp
 #include "ll/api/event/EventBus.h"

@@ -22,7 +22,7 @@ LeviLauncher 需要正版 Minecraft 基岩版授权。在启动器中登录的�
 
 要保留存档和设置，可以在安装时选择复制现有游戏数据，或在安装后运行 `LeviLauncher.exe instance copy-data <实例> --from system`，将系统中同一通道（正式版/预览版）的原版游戏数据合并到该实例中（同名文件会被覆盖，但不会删除已有文件）。该方法适用于启用了独立数据（版本隔离）的 GDK 版实例。操作前仍建议先备份全部存档。
 
-*适用版本：LeviLauncher（Windows）1.1.0*
+*适用版本：LeviLauncher（Windows）1.1.0 及以上*
 
 ## 安装 LeviLauncher 时弹出 Windows 管理员权限（UAC）提示，要允许吗？
 

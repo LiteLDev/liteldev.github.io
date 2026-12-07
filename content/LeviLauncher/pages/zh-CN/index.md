@@ -1,11 +1,11 @@
 # LeviLauncher
 
-面向 Windows 与 Android 的 Minecraft 基岩版启动器：在 Windows 电脑或 Android 设备上安装、管理、隔离、配置模组并启动 Minecraft 基岩版。
+面向 Windows、macOS 与 Android 的 Minecraft 基岩版启动器：在 Windows 电脑、Mac 或 Android 设备上安装、管理、隔离、配置模组并启动 Minecraft 基岩版。
 
 **安装：** [安装](./install)页面说明了每个版本需要什么、从哪里获取、如何更新，以及如何试用测试版。
 
-::: info Windows 版与 Android 版
-LeviLauncher 提供面向 Minecraft 基岩版（GDK / UWP）的 **Windows 版**，以及面向 Google Play 官方 Minecraft 的 **Android 版**，两者都需要你拥有**正版授权**。我们没有开发 iOS 版的计划。
+::: info Windows 版、macOS 版与 Android 版
+LeviLauncher 提供面向 Minecraft 基岩版（GDK / UWP）的 **Windows 版**，以及面向 Google Play 官方 Minecraft 的 **Android 版**。面向 Apple 芯片 Mac 的 **macOS 版**处于测试阶段，它通过 Wine 运行 Windows（GDK）版游戏。各版本都需要你拥有**正版授权**。我们没有开发 iOS 版的计划。
 :::
 
 ::: tip 从这里开始
@@ -16,8 +16,8 @@ LeviLauncher 提供面向 Minecraft 基岩版（GDK / UWP）的 **Windows 版**�
 
 - **以版本为中心。** 管理 Minecraft 正式版与预览版，支持安装、重命名、删除、快速启动与按版本整理。每个已安装的副本都是一个“实例”：参见[版本管理](./guide/version-management)和[实例与游戏版本](./concepts/instances)。
 - **干净隔离。** 将版本数据与默认 AppData 环境分开，适合测试、分环境游玩，避免互相污染：参见[实例隔离](./concepts/isolation)。
-- **内容管理。** 从统一入口管理世界、资源包、行为包、皮肤包、截图与服务器列表：参见[内容管理](./guide/content-management)。
-- **模组就绪。** 导入 `.mcmod` 模组包、浏览 CurseForge，并通过内置包管理器安装 LeviLamina 与 LIP 软件包：参见[模组与集成](./guide/mods-integrations)和[模组如何加载](./concepts/mod-loading)。
+- **内容管理。** 从统一入口管理世界、资源包、行为包、皮肤包、已安装的包、截图与服务器列表：参见[内容管理](./guide/content-management)。
+- **模组就绪。** 导入模组（`.mcmod`、`.zip` 或 `.dll`）、浏览 CurseForge，并通过内置包管理器安装 LeviLamina 与 LeviMC 包（[lip](https://github.com/LiteLDev/lip) 使用的格式）：参见[模组与集成](./guide/mods-integrations)和[模组如何加载](./concepts/mod-loading)。
 - **世界工具。** 备份为 `.mcworld`、查看世界信息，并编辑部分 `level.dat` 字段：参见[世界工具](./guide/world-tools)。
 - **用户设置。** 调整语言、外观、下载行为、隐私偏好、更新通道和包管理：参见[设置与个性化](./guide/settings-personalization)和[全部设置](./reference/settings)。
 - **Android 专属功能。** 在同一个启动器内切换 Xbox 账号，并通过 URI 快速启动：参见[账号与快速启动](./guide/accounts-quick-launch)。

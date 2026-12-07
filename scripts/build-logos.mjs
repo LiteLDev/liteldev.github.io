@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Project logos for the Projects menu and levimc.org's project cards → public/logos/.
 //
-// A project that has its own logo keeps it (fetched from its repository, see UPSTREAM). The others get one in the
-// kit's "Impression, Craft" style — the same recipe as the Marketplace logos (BarelyEnoughItems, Bedstones, …):
-// a Monet scene from the kit's painter behind (src/kit/components/paint.ts), a crisp 32×32 pixel object in front,
+// A project that has its own logo keeps it (read from its docs in this repository, or fetched from its repository:
+// see UPSTREAM). The others get one in the kit's "Impression, Craft" style — the same recipe as the Marketplace
+// logos (BarelyEnoughItems, Bedstones, …): a Monet scene from the kit's painter behind (src/kit/components/paint.ts), a crisp 32×32 pixel object in front,
 // with its shadow, its reflection in the water and a few floating pixels. Every logo is seeded: re-running the
 // script gives the same pixels.
 //
@@ -14,7 +14,7 @@
 // LEVIMC_PW_DIR (as scripts/smoke.mjs) and CHROME_PATH (default: Chrome's Windows install path).
 
 import { createRequire } from 'node:module';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lilyPond, harborSunrise, sceneToSvg, mulberry32 } from '../src/kit/components/paint.ts';
@@ -22,18 +22,23 @@ import { lilyPond, harborSunrise, sceneToSvg, mulberry32 } from '../src/kit/comp
 const require = createRequire(process.env.LEVIMC_PW_DIR ? process.env.LEVIMC_PW_DIR + '/' : import.meta.url);
 const { chromium } = require('playwright-core');
 
-const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'logos');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = join(ROOT, 'public', 'logos');
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const SIZE = 512;
 const N = 32; // pixel grid
 const CELL = SIZE / N;
 const THUMB = 128;
 
-/** Projects with a logo of their own (`owner/repo/ref/path`): used as they are (transparent margins trimmed, so they fill the slot). */
+/**
+ * Projects with a logo of their own: used as they are (transparent margins trimmed, so they fill the slot). A path
+ * starting with `content/` is a file of this repository (the project's docs live here); the others are
+ * `owner/repo/ref/path` on GitHub.
+ */
 const UPSTREAM = {
-  LeviLamina: 'LiteLDev/LeviLamina/HEAD/docs/main/contents/logo.svg',
-  LegacyScriptEngine: 'LiteLDev/LegacyScriptEngine/HEAD/docs/img/logo.png',
-  LeviLauncher: 'LiteLDev/LeviLauncher/HEAD/docs/public/appicon.png',
+  LeviLamina: 'content/LeviLamina/pages/logo.svg',
+  LegacyScriptEngine: 'content/LegacyScriptEngine/pages/img/logo.png',
+  LeviLauncher: 'content/LeviLauncher/pages/public/appicon.png',
   BarelyEnoughItems: 'MiracleForest/BarelyEnoughItems/HEAD/docs/logo.png',
   AlleviatedBackpacks: 'MiracleForest/AlleviatedBackpacks/HEAD/docs/logo.png',
   Bedstones: 'MiracleForest/Bedstones/HEAD/docs/logo.png',
@@ -489,7 +494,9 @@ for (const [id, d] of Object.entries(DESIGNS)) {
 }
 for (const [id, path] of Object.entries(UPSTREAM)) {
   if (!want(id)) continue;
-  const buf = await download(`https://raw.githubusercontent.com/${path}`);
+  const buf = path.startsWith('content/')
+    ? readFileSync(join(ROOT, path))
+    : await download(`https://raw.githubusercontent.com/${path}`);
   const mime = path.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
   writeFileSync(join(OUT, `${id}.webp`), await thumb(`data:${mime};base64,${buf.toString('base64')}`, { trim: true, crisp: CRISP.has(id) }));
   console.log(`upstream ${id}`);

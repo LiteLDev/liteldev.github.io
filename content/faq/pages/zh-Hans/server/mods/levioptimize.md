@@ -8,7 +8,7 @@
 
 ## LeviLamina 服务器人多卡顿，如何安装和配置优化插件 LeviOptimize？
 
-可通过 lip 安装：`lip install github.com/LiteLDev/LeviOptimize`（当前版本为 0.18.0，需搭配 LeviLamina 26.60.x）。首次启动后会生成配置文件 `mods/LeviOptimize/config/config.json`，各项优化默认均已开启。你可以在 `features` 中按需关闭或调整（如 `push_entity_opt` 的子选项），修改后执行 `/lo reload` 即可免重启生效；也可以直接用 `/lo enable <feature>` 或 `/lo disable <feature>` 开关功能并保存配置。
+可通过 lip 安装：`lip install github.com/LiteLDev/LeviOptimize`（每个版本都需要搭配特定的 LeviLamina 版本，见 <https://github.com/LiteLDev/LeviOptimize/releases>）。首次启动后会生成配置文件 `mods/LeviOptimize/config/config.json`，各项优化默认均已开启。你可以在 `features` 中按需关闭或调整（如 `push_entity_opt` 的子选项），修改后执行 `/lo reload` 即可免重启生效；也可以直接用 `/lo enable <feature>` 或 `/lo disable <feature>` 开关功能并保存配置。
 
 *适用版本：LeviOptimize 0.17.1 及以上*
 
@@ -20,4 +20,4 @@
 
 安装 LeviOptimize（`lip install github.com/LiteLDev/LeviOptimize`）后，执行 `/lo profile`，即可输出由 `full_frame_timing` 统计的最近 20 个采样的当前与平均整帧 MSPT 及对应 TPS。该命令需要 GameDirectors（OP）权限，也可在服务端控制台直接执行。使用前请确保 `config.json` 中的 `diagnostics.full_frame_timing` 与 `commands.server_feature_manage_command` 均设为 `true`（默认开启）。
 
-*适用版本：LeviOptimize 0.17.1 及以上；LeviLamina 26.60.x*
+*适用版本：LeviOptimize 0.17.1 及以上*

@@ -7,52 +7,54 @@
 
 ## GitHub 上已经发布了 LeviLauncher 新版本，为什么启动器内“检查更新”检测不到？
 
-GitHub 上标记为 Pre-release（测试版）的版本（如 `1.1.0-beta.x`），需要在启动器“设置 → 软件更新”中开启“接收测试版更新”后才会推送。正式版（当前最新为 v1.1.0）则会直接推送。你也可以前往 <https://github.com/LiteLDev/LeviLauncher/releases> 手动下载。
+GitHub 上标记为 Pre-release（测试版）的版本（如 `1.2.0-beta.x`），需要在启动器 **设置 → 软件更新** 中开启 **接收测试版更新** 后才会推送。正式版则会直接推送。最新的正式版和测试版可在 <https://github.com/LiteLDev/LeviLauncher/releases> 查看，你也可以在那里手动下载任意版本。
 
 *适用版本：LeviLauncher 1.x（Windows 版）*
 
 ## LeviLauncher 下载游戏版本时看不到进度、长时间没反应，是卡死了吗？
 
-点击“下载”页面右上角的云形下载图标即可打开“下载管理”页，查看和管理当前的下载任务。下载进行时，该图标会高亮并带有红点。只要没有报错，一般说明仍在下载，只是速度较慢。如果下载过慢或反复失败，可以在下载时测速并切换镜像源，或在设置中开启“使用镜像源”；也可以稍后重试，或改用本地安装包导入。
+自 1.2.0-beta.3 起，下载任务会排队进行，最多同时下载两个。有下载正在进行、排队或暂停时，标题栏会显示一个环形下载指示器，在任何页面都能看到总进度；将鼠标移到上面可查看进行中、排队和暂停的任务数，点击即可打开 **下载管理** 页，在其中暂停、继续和管理下载任务。“下载”页面右上角的云形下载图标也会打开同一页面，下载进行时该图标会高亮并带有红点（1.1.0 中只有这个图标会显示下载）。只要没有报错，一般说明仍在下载，只是速度较慢。如果下载过慢或反复失败，可以在下载时测速并切换镜像源，或在设置中开启“使用镜像源”；也可以稍后重试，或改用本地安装包导入。
 
-*适用版本：LeviLauncher 1.x（Windows 版）*
+*适用版本：LeviLauncher 1.x（Windows 版）；标题栏指示器、排队和暂停/继续自 1.2.0-beta.3 起*
 
 ## LeviLauncher 中对未开启版本隔离的版本点“删除实例/删除版本”，会不会把存档等游戏数据全部删掉？
 
-不会。删除实例只会删除启动器实例目录中该实例的文件夹（1.1.0 默认路径为 `%LOCALAPPDATA%\LeviLauncher\Instances\<实例名>`，若设置了自定义数据目录则位于该目录下，旧版为 `versions` 目录；UWP 实例还会先注销包；游戏运行时会拒绝删除），不会删除未隔离版本共享的默认游戏数据（存档、资源包等）。注意：开启了版本隔离的实例会将数据保存在自己的工作区中，删除实例会将其一并删除，请提前备份重要世界。
+不会。删除实例只会删除启动器实例目录中该实例的文件夹（自 1.1.0 起默认路径为 `%LOCALAPPDATA%\LeviLauncher\Instances\<实例名>`，若设置了自定义数据目录则位于该目录下，旧版为 `versions` 目录；UWP 实例还会先注销包；游戏运行时会拒绝删除），不会删除未隔离版本共享的默认游戏数据（存档、资源包等）。注意：开启了版本隔离的实例会将数据保存在自己的工作区中，删除实例会将其一并删除，请提前备份重要世界。
 
 *适用版本：当前所有版本（LeviLauncher 1.1.0 起实例目录位于 `%LOCALAPPDATA%\LeviLauncher\Instances`）*
 
 ## LeviLauncher 中已下载的版本安装包如何删除？找不到删除按钮。
 
-在“下载”页面中，已下载版本的右侧会显示“安装”按钮组。点击旁边的下拉箭头，选择“删除安装包”并确认即可，无需手动打开目录删除。
+在“下载”页面中，已下载版本的右侧会显示“安装”按钮组。点击旁边的下拉箭头，选择 **删除安装包** 并确认即可，无需手动打开目录删除。
 
-*适用版本：当前所有版本（LeviLauncher 1.1.0 已验证）*
+*适用版本：当前所有版本*
 
 ## 使用 LeviLauncher 必须拥有正版 Minecraft 基岩版吗？能否离线/不买正版使用？
 
 必须拥有正版。LeviLauncher 仅支持正版 Minecraft 基岩版，无法绕过正版验证，也不提供类似 Java 版的“离线模式”。
 
-- Windows 版：下载和安装游戏时，启动器需要通过微软账号向微软获取游戏许可证。请在启动器中登录已购买游戏的账户（点击头像或运行 `LeviLauncher.exe account login`）。若该账户未购买游戏，会报错 `ERR_LICENSE_NOT_ENTITLED`；若只有试用许可证，则会报错 `ERR_LICENSE_FULL_REQUIRED`（无法安装正式版）；未取得正版授权时，游戏将以试玩模式运行。游戏内的 Xbox 登录仍在游戏内进行。
+- Windows 版：下载和安装游戏时，启动器需要通过微软账号向微软获取游戏许可证。请在启动器中登录已购买游戏的账户（点击头像或运行 `LeviLauncher.exe account login`）。若该账户未购买游戏，会报错 `ERR_LICENSE_NOT_ENTITLED`。自 1.2.0-beta.4 起，只有试用许可证的账户也能安装游戏，游戏将以试玩模式运行；1.2.0-beta.4 之前（含 1.1.0），这样的账户会报错 `ERR_LICENSE_FULL_REQUIRED`，无法安装游戏。游戏内的 Xbox 登录仍在游戏内进行。
 - Android 版：需要从 Google Play 购买并安装正版基岩版。
 
 项目坚持正版验证。非官方渠道的启动器或来路不明的安装包不受支持，官方社区也不受理盗版问题。官方下载渠道：<https://github.com/LiteLDev/LeviLauncher/releases> 或文档站 <https://levimc.org/zh-Hans/LeviLauncher/>。
 
-*适用版本：当前所有版本（Windows v1.1.0、Android v1.7.1）*
+*适用版本：当前所有版本（Windows 版与 Android 版）*
 
 ## LeviLauncher 可以启动 BDS（基岩版专用服务器）吗？
 
-不能。LeviLauncher 是客户端启动器，仅用于安装、管理和启动 Minecraft 基岩版客户端（Windows 平台的 GDK / UWP 版及 Android 版）并加载客户端模组，与开服无关。搭建 BDS 服务器请使用 LeviLamina 服务端方案（例如用 lip 安装 LeviLamina，或使用 docker-levilamina-server 镜像）。
+不能。LeviLauncher 是客户端启动器，仅用于安装、管理和启动 Minecraft 基岩版客户端（Windows 平台的 GDK / UWP 版、Android 版，以及自 1.2.0-beta.1 测试版起在 Apple 芯片 macOS 上通过 Wine 运行的 Windows GDK 版）并加载客户端模组，与开服无关。搭建 BDS 服务器请使用 LeviLamina 服务端方案（例如用 lip 安装 LeviLamina，或使用 docker-levilamina-server 镜像）。
 
 ## Windows 版 LeviLauncher 怎么导入 `.mcpack` / `.mcaddon` / `.mcworld` 资源包、材质包、皮肤包或地图？
 
-- 方法一：在“启动”页进入“内容管理”（或对应的资源包/行为包/皮肤包/世界页面），将 `.mcpack` / `.mcaddon` / `.mcworld` 文件直接拖入窗口（界面提示“拖入 .mcworld/.mcpack/.mcaddon 以导入”），然后按提示选择目标实例；若导入的是世界或按玩家存储的皮肤包，还需选择玩家。
-- 方法二：在内容页面点击右上角的“导入”按钮选择文件。
-- 方法三：使用命令行 `LeviLauncher.exe pack import "D:\Downloads\xxx.mcpack"`（导入世界用 `world import`），可加 `-i <实例>` 指定实例。
+- 方法一：将文件拖入内容页面（从主页的 **资源管理** 卡片进入，如世界、资源包等页面）或 **模组** 页面，界面提示“拖入地图、资源包、附加包、模组（.mcworld .mcpack .mcaddon .mcmod .zip .toml .dll）或文件夹以导入”，然后按提示选择目标实例；若导入的是世界或按玩家存储的皮肤包，还需选择玩家。
+- 方法二：在内容页面或 **模组** 页面点击 **导入资源**，选择文件，或通过 **选择文件夹…** 选择文件夹。也可以直接用 LeviLauncher 打开文件。
+- 方法三：使用命令行 `LeviLauncher.exe import "D:\Downloads\xxx.mcpack"`，它接受上述任意文件或文件夹，可加 `-i <实例>` 指定实例；`pack import`、`world import` 仍然可用。
 
-包的类型（资源/行为/皮肤）由其 `manifest.json` 决定；手机上的 `.mcpack` 等通用格式同样可用，但需与游戏版本兼容。你也可以在内容页面点击“打开目录”，将文件手动放入对应文件夹。注意：模组（`.mcmod` / `.dll`）需在实例的“管理模组”中导入，不能直接拖入资源区。
+以上方式都接受任意资源：`.mcworld`、`.mcpack`、`.mcaddon`、`.mcmod`、`.zip`、`.toml`、`.dll` 或文件夹。`.zip` 或文件夹会依次按 LeviMC 包（根目录有 `lip.toml`）、模组（模组 `manifest.json`）、世界（`level.dat`）、资源包的顺序识别；导入 `.dll` 时会弹出表单，填写其模组清单。包的类型（资源/行为/皮肤）由其 `manifest.json` 决定；手机上的 `.mcpack` 等通用格式同样可用，但需与游戏版本兼容。你也可以在内容页面点击“打开目录”，将文件手动放入对应文件夹。实例中安装的包（LeviMC 包，包括以上述方式导入的，以及 CurseForge 的附加包、资源包和世界）会列在 **资源管理** 的第一项 **所有包** 中，并显示每个包装入的模组、资源包和世界；也可以在那里卸载包。
 
-*适用版本：LeviLauncher（Windows）当前版本*
+1.1.0 中主页卡片名为 **内容管理**，内容页面只接受 `.mcworld` / `.mcpack` / `.mcaddon`（提示“拖入 .mcworld/.mcpack/.mcaddon 以导入”），模组（`.mcmod` / `.dll`）需在实例的 **管理模组** 页面中导入。
+
+*适用版本：LeviLauncher（Windows）1.2.0-beta.5 及以后；1.1.0 见上文说明*
 
 ## LeviLauncher 安装的 Minecraft 实例能否注册到系统、出现在开始菜单里直接启动，或者创建快捷方式？
 
@@ -71,7 +73,7 @@ GitHub 上标记为 Pre-release（测试版）的版本（如 `1.1.0-beta.x`）�
 
 ## 新版 LeviLauncher（v1，桌面端）如何更新到测试版/自动更新？
 
-在启动器设置中开启“接收测试版更新”。此后启动器在启动时会自动检查更新，发现新的测试版时将弹窗提示，确认后即可原地更新，无需卸载旧版本。
+在启动器 **设置 → 软件更新** 中开启 **接收测试版更新**。此后启动器在启动时会自动检查更新，发现新的测试版时将弹窗提示，确认后即可原地更新，无需卸载旧版本。
 
 *适用版本：LeviLauncher（Windows）v1.0.x 及以上*
 
@@ -93,7 +95,7 @@ GitHub 上标记为 Pre-release（测试版）的版本（如 `1.1.0-beta.x`）�
 
 未开启实例隔离时，GDK 版的数据根目录是 `%APPDATA%\Minecraft Bedrock`（预览版为 `%APPDATA%\Minecraft Bedrock Preview`）。其中，`Users\Shared\games\com.mojang` 存放共享内容（如资源包等），各账号的存档位于 `Users\<账号ID>\games\com.mojang\minecraftWorlds`。如果在 LeviLauncher 中开启了“实例隔离”，数据则会保存在该实例目录下的 `Minecraft Bedrock` 文件夹中（`<实例目录>\Minecraft Bedrock\Users\...`）。
 
-*适用版本：Windows GDK 版基岩版；LeviLauncher v1.1.0*
+*适用版本：Windows GDK 版基岩版；LeviLauncher v1.1.0 及以上*
 
 ## 新版 LeviLauncher 的设置里找不到教程视频中的 “Microsoft GDK” 选项，是不是缺了什么？
 
@@ -105,13 +107,13 @@ GitHub 上标记为 Pre-release（测试版）的版本（如 `1.1.0-beta.x`）�
 
 不会覆盖。安装实例时若不勾选“实例隔离”，该实例会与系统中原有的 Minecraft 共用游戏数据（存档、设置等）；若勾选，数据会单独保存在实例目录中（可选择从共用数据继承一份）。启动器本身不会改动存档。如果要卸载原来的游戏，请先备份 `%APPDATA%\Minecraft Bedrock\Users` 下的存档，再进行删除。
 
-*适用版本：LeviLauncher v1.1.0（GDK 版游戏）*
+*适用版本：LeviLauncher v1.1.0 及以上（GDK 版游戏）*
 
 ## 用 LeviLauncher（PC）每次启动游戏都会弹出一个控制台窗口，能去掉吗？
 
 可以。打开对应实例的“实例设置”，在启动选项中关闭“启用控制台”，之后启动该实例时便不再弹出控制台窗口。该选项按实例保存，每个实例需单独设置。
 
-*适用版本：LeviLauncher v1.1.0*
+*适用版本：LeviLauncher v1.1.0 及以上*
 
 ## LeviLauncher 文档网站打不开了，新地址是什么？
 

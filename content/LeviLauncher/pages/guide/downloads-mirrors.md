@@ -21,6 +21,10 @@ LeviLauncher includes tools to help you choose a working download source, track 
 4. Start the task.
 5. Open the task or download manager view to see detailed progress.
 
+## The download queue
+
+Downloads run in a queue, at most two at a time. In the task center you can pause and resume them, and their progress shows in the title bar on every page.
+
 ## When to change mirrors
 
 Consider switching mirrors when:

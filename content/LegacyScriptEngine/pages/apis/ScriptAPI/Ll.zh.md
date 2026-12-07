@@ -131,7 +131,7 @@
 | `Actor*`                                      | `Entity`            | `Actor*`                               |
 | `Player*`                                     | `Player`            | `Player*`                              |
 | `ItemStack*`, `std::unique_ptr<ItemStack>`    | `Item`              | `RemoteCall::ItemType`                 |
-| `Block*`, `BlockInstance`                     | `Block`             | `RemoteCall::BlockType`                |
+| `Block*`, `Block const*`                      | `Block`             | `RemoteCall::BlockType`                |
 | `BlockActor*`                                 | `BlockEntity`       | `BlockActor*`                          |
 | `Container*`                                  | `Container`         | `Container*`                           |
 | `Vec3`,`std::pair<Vec3,int>`                  | `FloatPos`          | `RemoteCall::WorldPosType`             |

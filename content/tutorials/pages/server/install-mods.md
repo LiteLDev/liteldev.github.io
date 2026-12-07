@@ -14,10 +14,11 @@ A server in Docker installs mods through its `PACKAGES` variable instead: see [A
 
 1. Open the [Marketplace](https://levimc.org/mods/) and search for `LeviOptimize`.
 2. Open its page. Check **Side**: a mod for your server must list the server. Check the game versions: one of them must match your server's version.
-3. Press **Install**. The dialog lets you choose a **Variant** and a **Version**, and shows the command under "Run this in your server folder with lip:", for example:
+3. The page selects the version marked **Latest**. To pick another one, click a row on the **Versions** tab. A mod with more than one variant also has a **Variant** menu beside its name.
+4. Press **Install**. Its menu names the selection after **Installing**. Under **Server**, **Install with lip** opens the `lip` interface, which asks before it installs anything; this works with `lip` 0.44.0 or later installed by its Windows installer. The menu also shows the command under "Or run this in your server folder:", for example:
 
    ```shell
-   lip install github.com/LiteLDev/LeviOptimize@0.18.0
+   lip install github.com/LiteLDev/LeviOptimize@<version>
    ```
 
    If you omit `@<version>` at the end, `lip` automatically picks the newest version compatible with your server.
@@ -32,7 +33,7 @@ You do not need the website to install mods: the **Marketplace** page in `lip` s
 2. Press `↑` until you reach **Search**, type `optim`, and press `Enter`. LeviOptimize is selected.
 3. Press `Enter`, then press `Enter` again on **Install…**.
 4. `lip` lists only the versions compatible with your game and LeviLamina. Keep the newest version selected and press `Enter`.
-5. `lip` shows its plan, such as `Dry run: would install LeviOptimize 0.18.0`. If the mod requires other mods, they are listed too. Press `Enter` on **Apply**.
+5. `lip` shows its plan, such as `Dry run: would install LeviOptimize <version>`. If the mod requires other mods, they are listed too. Press `Enter` on **Apply**.
 6. You should see **✓ Done.**, and back in the list, LeviOptimize now has a **✓**.
 
 ![The Marketplace page after the installation: the row of LeviOptimize starts with a tick.](https://levimc.org/lip/screenshots/en/first-server-19-mod-installed.svg)
@@ -94,7 +95,7 @@ Plugins go into the server's `mods/` folder, each in its own subfolder with a Le
 ## 4. Check that the mods load
 
 1. Start the server: press `Enter` on **Start** on the **Server** page, or run `lip run`.
-2. Look for `[LeviLamina]` lines in the output. You should see a `Loading` and a `loaded` line for each mod, such as `Loading LeviOptimize v0.18.0` and `LeviOptimize loaded`, along with a total such as `5 mod(s) loaded` (dependencies count as mods too).
+2. Look for `[LeviLamina]` lines in the output. You should see a `Loading` and a `loaded` line for each mod, such as `Loading LeviOptimize v<version>` and `LeviOptimize loaded`, along with a total such as `5 mod(s) loaded` (dependencies count as mods too).
 3. Stop the server with `Ctrl+C`.
 
 If a mod is missing from the list, the output explains why. Error codes such as 126 and 127 are explained in [LeviLamina troubleshooting](https://levimc.org/faq/server/levilamina/errors/).
@@ -110,7 +111,7 @@ Stop the server first. Then:
 | Remove a mod | `lip uninstall LeviOptimize` | **Mods** page: `Enter` on the mod, **Uninstall** |
 | See what a command would do | add `--dry-run` | Every change shows its plan first |
 
-`lip` automatically removes dependencies that are no longer needed. `lip update` never changes the game or LeviLamina; to move the server to a new game version, use **Change versions…** on the [Server](https://levimc.org/lip/interface/server.html) page, or run [`lip setup`](https://levimc.org/lip/reference/commands/setup.html).
+`lip` automatically removes dependencies that are no longer needed. `lip update` does not change the game or LeviLamina when it updates mods (only updating a modpack can); to move the server to a new game version, use **Change versions…** on the [Server](https://levimc.org/lip/interface/server.html) page, or run [`lip setup`](https://levimc.org/lip/reference/commands/setup.html).
 
 ## What you have now
 
@@ -123,6 +124,6 @@ Stop the server first. Then:
 - Let other players join: [Let friends join your server](let-friends-join.md).
 - Change a mod's settings: [Config](https://levimc.org/lip/interface/config.html).
 - Search, sort, and filter the catalog in `lip`: [Marketplace](https://levimc.org/lip/interface/get_mods.html). Manage installed mods: [Mods](https://levimc.org/lip/interface/mods.html).
-- See every way to specify a package (versions, branches, ZIP files, folders): [Managing packages](https://levimc.org/lip/guides/managing_packages.html).
+- See every way to specify a package (versions, branches, ZIP files, folders, package files, CurseForge projects): [Managing packages](https://levimc.org/lip/guides/managing_packages.html).
 - Learn about the script engines and their languages: [LegacyScriptEngine](https://levimc.org/LegacyScriptEngine/).
 - Install mods for the game client rather than the server: [Play with mods on Windows](../play/play-with-mods.md).

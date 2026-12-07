@@ -12,9 +12,11 @@ LeviLauncher traite chaque environnement installé comme une version gérable in
     - Supprimer les versions inutilisées
     - Ouvrir les paramètres propres à la version
     - Créer un raccourci bureau pour la version
+    - Faire passer une instance UWP à une autre build de son canal sans la réinstaller (**Change version**)
 
 === "Android"
 
+    - Télécharger Minecraft depuis Google Play en se connectant avec un compte Google qui possède le jeu (**Se connecter avec Google**)
     - Importer des APK officiels de Minecraft et les exécuter dans le lanceur sans installer chaque version sur le système
     - Conserver plusieurs versions et leurs données séparément
     - Choisir la version démarrée depuis l'écran de lancement
@@ -61,6 +63,10 @@ Supprimez les versions dont vous n'avez plus besoin, en particulier les environn
 ::: warning Confirmez avant de supprimer
 La suppression d'une version peut entraîner la perte du contenu associé à cet environnement géré. Sauvegardez d'abord vos mondes importants.
 :::
+
+### Changer la version d'une instance UWP
+
+Dans **Paramètres de l'instance → Gestion**, **Change version** met à niveau ou rétrograde une instance UWP vers une autre build de son canal sans la réinstaller, en conservant ses mondes, packs, mods et paramètres : inutile de configurer une nouvelle instance. Vous pouvez d'abord sauvegarder toute l'instance, et si la mise à niveau échoue, la build précédente est restaurée. Une build pas encore téléchargée se télécharge en arrière-plan. Le lanceur ne télécharge que ce qui a changé : la nouvelle build est assemblée à partir des fichiers inchangés de l'instance et des blocs de 64 Kio modifiés récupérés sur Windows Update (par exemple 57 Mo au lieu de 930 Mo). Les instances GDK ne le proposent pas : installez la nouvelle version comme une nouvelle instance, qui peut importer les données de l'ancienne. (Le bouton s'affiche en anglais dans le lanceur.)
 
 ### Créer un raccourci bureau
 

@@ -49,10 +49,15 @@ void registerMouseCallback(pl::input::MouseCallback callback);
 void showKeyboard();
 void hideKeyboard();
 
-bool openDocument(std::string mimeType, pl::input::DocumentCallback callback);
+bool openDocument(std::string mimeType, pl::input::DocumentCallback callback); // not in a release yet
 ```
 
-`registerTextInputCallback()` receives text committed through the soft keyboard. `openDocument()` opens the Android document picker for `mimeType` (`*/*` when empty) and calls the callback once with a `DocumentResult` (`success`, `path`, `displayName`, `error`). It returns `false` if another request is pending or if the picker cannot be opened.
+`registerTextInputCallback()` receives text committed through the soft keyboard.
+
+!!! warning "Not in a release yet"
+    The [latest preloader-android release](https://github.com/LiteLDev/preloader-android/releases/latest) does not have `openDocument()` or `DocumentResult`. They are only on its `main` branch. The Preloader that LeviLauncher-Android bundles is built from `main`, so mods that use them run in that launcher, but they do not compile against the SDK of that release.
+
+`openDocument()` opens the Android document picker for `mimeType` (`*/*` when empty) and calls the callback once with a `DocumentResult` (`success`, `path`, `displayName`, `error`). It returns `false` if another request is pending or if the picker cannot be opened.
 
 ## Example
 

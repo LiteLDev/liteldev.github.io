@@ -57,8 +57,8 @@ initCommand();
 
 例如，QuickJS 可能会抛出如下错误（原始日志）：
 ```
-19:26:12.343 ERROR [LeviLamina] Failed to load plugin your_plugin: Unexpected token '{'      
-19:26:12.343 ERROR [LeviLamina]     at ./plugins/your_plugin\index.js:1:1
+19:26:12.343 ERR [LeviLamina] Failed to load plugin your_plugin: Unexpected token '{'      
+19:26:12.343 ERR [LeviLamina]     at ./plugins/your_plugin\index.js:1:1
 ```
 
 解决方法是改用**相对于工作目录的路径**：

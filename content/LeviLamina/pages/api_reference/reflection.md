@@ -27,7 +27,7 @@ It is not specific to JSON: `nlohmann::json` is just the most common target. The
 | `ll/api/reflection/Reflection.h` | Core reflection utilities, member iteration, string conversion |
 | `ll/api/reflection/Serialization.h` | Generic serialization |
 | `ll/api/reflection/Deserialization.h` | Generic deserialization |
-| `ll/api/reflection/Serializer.h` | Extension point for custom serializers |
+| `ll/api/reflection/Serializer.h` | Extension point for custom serializers (`Serializer<T>`), `MemberSerializer`, `IsKeyFormatter`, and the declarations of the `member<>` helpers |
 | `ll/api/reflection/Dispatcher.h` | Dispatcher support |
 | `ll/api/reflection/ReflectionError.h` | Common reflection errors |
 | `ll/api/reflection/TypeName.h` | Compile-time type names and name trimming |

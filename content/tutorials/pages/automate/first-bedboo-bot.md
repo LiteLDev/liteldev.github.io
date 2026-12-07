@@ -6,7 +6,7 @@ It takes about half an hour.
 
 ## What you need
 
-- A Bedrock Dedicated Server (BDS) between **1.26.42.1** and **1.26.63.1**, on your PC or local network. A server from [Your first server](../server/first-server.md) works; this tutorial uses `D:\servers\survival`.
+- A Bedrock Dedicated Server (BDS) running a version that bedboo supports (see [Supported versions](https://levimc.org/bedboo/reference/versions/)), on your PC or local network. A server from [Your first server](../server/first-server.md) works; this tutorial uses `D:\servers\survival`.
 - [Node.js](https://nodejs.org/) **24** or newer and [Git](https://git-scm.com), running on Windows, Linux, or macOS on an **x64** processor (the RakNet connection used here has no ARM builds).
 - Minecraft Bedrock, to talk to the bot in the game. Without it, you can still complete steps 1 to 5.
 
@@ -75,7 +75,7 @@ The bot in this tutorial has no Xbox Live account and connects over RakNet. Conf
    | `online-mode=false` | A bot with `auth: 'offline'` has no Xbox Live identity. |
    | `allow-list=false` | Otherwise, add the bot's name to `allowlist.json`. |
 
-3. Start the server and wait for `Server started.` Note the game version printed at startup, such as `1.26.60`: the bot needs it.
+3. Start the server and wait for `Server started.` Note the game version printed at startup: the bot needs it.
 
 ::: warning Keep an offline server private
 With `online-mode=false`, anybody can join under any name. Keep such a server on your own network, or keep `online-mode=true` and give the bot a Microsoft account (`auth: 'microsoft'`, see the [API](https://levimc.org/bedboo/reference/api.html)).
@@ -94,7 +94,7 @@ const { pathfinder, Movements, goals } = require('mineflayer-pathfinder')
 const bot = bedboo.createBot({
   host: process.argv[2] ?? '127.0.0.1',
   port: parseInt(process.argv[3] ?? '19132'),
-  version: process.argv[4], // the server's game version, such as '1.26.60'
+  version: process.argv[4], // the server's game version
   username: 'Bot',
   auth: 'offline'
 })
@@ -129,7 +129,7 @@ bot.on('end', (reason) => console.log('disconnected:', reason))
 
 How it works:
 
-- `createBot` connects to the server. `version` is the server's game version; bedboo accepts either the exact BDS build (`1.26.62.1`) or its version family (`1.26.60`). If omitted, the bot defaults to 1.26.51.
+- `createBot` connects to the server. `version` is the server's game version; bedboo accepts either the exact BDS build or its version family ([Supported versions](https://levimc.org/bedboo/reference/versions/)). If omitted, the bot uses bedboo's default family.
 - `spawn` fires once the bot joins the world; `chat` fires on every chat message, passing the sender's name.
 - `bot.pathfinder.goto` walks to a goal—in this case, within one block of the player.
 
@@ -137,10 +137,10 @@ Blocks and items use their Bedrock names (`grass_block`, `oak_log`, …); everyt
 
 ## 5. Run it
 
-In the root of the repository, run the bot with your server's version:
+In the root of the repository, run the bot with your server's version, the one you noted in step 3:
 
 ```shell
-node packages/my-bot/index.js 127.0.0.1 19132 1.26.60
+node packages/my-bot/index.js 127.0.0.1 19132 <game version>
 ```
 
 You should see `spawned at (…) in overworld (survival)` in your terminal within a few seconds. In the server console, type `list`: you should see `There are 1/10 players online:` and `Bot`.

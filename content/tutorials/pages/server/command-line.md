@@ -28,10 +28,10 @@ cd ~/servers/survival
 
 ## 2. Set up the server
 
-1. Choose a game version that LeviLamina supports, such as `1.26.60`, and preview what `lip` will do:
+1. Choose a game version that LeviLamina supports (the `lip` interface lists them under **Set up server…** on the **Server** page, marked **LeviLamina ✓**). Preview what `lip` will do, with `<game version>` replaced by it:
 
    ```shell
-   lip setup --game 1.26.60 --dry-run
+   lip setup --game <game version> --dry-run
    ```
 
    You should see lines starting with `Dry run:` that list the game (`github.com/LiteLDev/bds`) and LeviLamina, ending with `Dry run: nothing was changed.` If `lip` says that no version of LeviLamina matches that game version, pick another one.
@@ -39,14 +39,14 @@ cd ~/servers/survival
 2. Run the same command without `--dry-run`:
 
    ```shell
-   lip setup --game 1.26.60
+   lip setup --game <game version>
    ```
 
    This installs the game (the Bedrock Dedicated Server), the latest version of LeviLamina that supports it, and LeviLamina's dependencies.
 
 3. `lip` shows the Minecraft End User License Agreement and the Microsoft Privacy Policy and asks you to accept them. Read them, then type `yes` and press `Enter`. Any other answer cancels the command without making any changes.
 
-4. Wait for the downloads to finish. On the first run, `lip` may also install the Microsoft Visual C++ Redistributable (Windows will prompt you for permission), or Wine on Linux and macOS. You should see:
+4. Wait for the downloads to finish. On the first run, `lip` may also download the Visual C++ runtime on Windows (for your user only, with no administrator prompt), or its own Wine on Linux and macOS. You should see:
 
    ```text
    ✓ The server is set up. Run it with 'lip run', or install mods with 'lip install'.
@@ -60,7 +60,13 @@ If you do not mind which version you get, `lip install LeviLamina` installs the 
 In non-interactive environments, `lip` cannot prompt for input, so the setup fails. If you accept the EULA, pass the flag on the command line:
 
 ```shell
-lip setup --game 1.26.60 --accept-eula
+lip setup --game <game version> --accept-eula
+```
+
+On a Mac with Apple silicon where Rosetta 2 is not installed yet, `lip` also needs to install Rosetta 2, which accepts its license. If you accept that license too, add `--accept-rosetta-license`; otherwise the command fails:
+
+```shell
+lip setup --game <game version> --accept-eula --accept-rosetta-license
 ```
 :::
 
@@ -82,7 +88,7 @@ lip setup --game 1.26.60 --accept-eula
 
    You should see `There are 0/10 players online:`.
 
-3. Press `Ctrl+C`. `lip` sends `stop` to the server, the server saves the world and exits, and then `lip` exits. Pressing `Ctrl+C` again will not force-kill the server; `lip` always waits for it to shut down cleanly.
+3. Press `Ctrl+C`. `lip` sends `stop` to the server, the server saves the world and exits, and then `lip` exits. If the server does not exit, press `Ctrl+C` again at least 10 seconds after the first: `lip` then ends the server at once, without letting it save. A second `Ctrl+C` within those 10 seconds only makes `lip` say that it is waiting.
 
 Closing the terminal window also stops a server started with a plain `lip run`.
 

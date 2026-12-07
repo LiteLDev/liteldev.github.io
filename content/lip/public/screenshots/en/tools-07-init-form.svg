@@ -8,7 +8,7 @@
 <text x="472" y="29.5" text-anchor="middle" font-size="13" fill="#9aa3b5">lip</text>
 <rect x="10.5" y="10.5" width="923" height="489" rx="9.5" fill="none" stroke="#3d4454"/>
 <g shape-rendering="crispEdges">
-<rect x="706" y="168" width="9" height="20" fill="#d8dee9"/>
+<rect x="778" y="168" width="9" height="20" fill="#d8dee9"/>
 <rect x="31" y="188" width="162" height="20" fill="#4a5364"/>
 </g>
 <g fill="none" stroke-width="1.25" shape-rendering="crispEdges">
@@ -16,7 +16,7 @@
 <path stroke="#56c8d8" d="M205.88 78H220M355 78H918.13M205.88 458H918.13M206.5 77.38V458.63M917.5 77.38V458.63"/>
 </g>
 <g fill="#d8dee9">
-<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.41.0</text>
+<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.46.0</text>
 <text x="134.5" y="62.5" text-anchor="middle" fill="#8b95a7">·</text>
 <text x="148" y="62.5" textLength="198" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">D:\projects\WelcomeMod</text>
 <text x="229" y="82.5" textLength="117" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">Develop Tools</text>
@@ -32,7 +32,7 @@
 <text x="40" y="182.5" textLength="54" lengthAdjust="spacingAndGlyphs">Config</text>
 <text x="220" y="182.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">&gt;</text>
 <text x="238" y="182.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">Package id</text>
-<text x="463" y="182.5" textLength="243" lengthAdjust="spacingAndGlyphs">github.com/steve/WelcomeMod</text>
+<text x="463" y="182.5" textLength="315" lengthAdjust="spacingAndGlyphs">github.com/steve-example/WelcomeMod</text>
 <text x="890.5" y="182.5" text-anchor="middle" fill="#9ad17b">✓</text>
 <text x="40" y="202.5" textLength="117" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Develop Tools</text>
 <text x="463" y="202.5" textLength="369" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">A Go module path, usually the repository:</text>
@@ -54,7 +54,7 @@
 <text x="319" y="442.5" textLength="90" lengthAdjust="spacingAndGlyphs">[ Cancel ]</text>
 <text x="35.5" y="482.5" text-anchor="middle" font-weight="700">↑</text>
 <text x="44.5" y="482.5" text-anchor="middle" font-weight="700">↓</text>
-<text x="49" y="482.5" textLength="36" lengthAdjust="spacingAndGlyphs" font-weight="700">T:ab</text>
+<text x="49" y="482.5" textLength="36" lengthAdjust="spacingAndGlyphs" font-weight="700">/Tab</text>
 <text x="94" y="482.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Move</text>
 <text x="148" y="482.5" textLength="54" lengthAdjust="spacingAndGlyphs" font-weight="700">Ctrl+S</text>
 <text x="211" y="482.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Save</text>

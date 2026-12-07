@@ -33,9 +33,9 @@ You should see three version numbers. If any command is not recognized, reinstal
 
 ## 2. Create your repository from the template
 
-1. Open [LiteLDev/levilamina-mod-template](https://github.com/LiteLDev/levilamina-mod-template) and click **Use this template** → **Create a new repository**. Give it a name, such as `my-mod`, and make it public if you plan to publish it later.
+1. Sign in to GitHub, open [LiteLDev/levilamina-mod-template](https://github.com/LiteLDev/levilamina-mod-template) and click **Use this template** → **Create a new repository**. Give it a name, such as `my-mod`, and make it public if you plan to publish it later.
 
-   ![The GitHub page of levilamina-mod-template, with the green "Use this template" button at the top right.](./images/levilamina-mod-template.png)
+   ![The GitHub page of LiteLDev/levilamina-mod-template, signed out: "Sign in" at the top right; signed in, "Use this template" is next to "Notifications", "Fork" and "Star".](./images/en/first-levilamina-mod-01-template.svg)
 2. Clone the repository into your projects folder:
 
    ```powershell
@@ -57,7 +57,7 @@ You should see three version numbers. If any command is not recognized, reinstal
 
    This tutorial keeps `my-mod`.
 
-2. In the same file, pin the LeviLamina version to build against. Its first two version numbers must match the LeviLamina version on your server. To check your server's version, run `lip list` in the server folder; it will show a line such as `github.com/LiteLDev/LeviLamina@26.60.3`. Then set:
+2. In the same file, pin the LeviLamina version to build against. Its first two version numbers must match the LeviLamina version on your server. To check your server's version, run `lip list` in the server folder; it will show a line such as `github.com/LiteLDev/LeviLamina@<version>`. Then set the range below, with `26.60` replaced by the first two numbers of that version:
 
    ```lua
    add_requires("levilamina 26.60.*", {configs = {target_type = get_config("target_type")}})

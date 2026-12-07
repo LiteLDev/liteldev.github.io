@@ -1,11 +1,11 @@
 # LeviLauncher
 
-Windows 및 Android용 Minecraft Bedrock 런처: Windows PC나 Android 기기에서 Minecraft Bedrock Edition을 설치, 관리, 격리, 모드 적용 및 실행하세요.
+Windows, macOS 및 Android용 Minecraft Bedrock 런처: Windows PC, Mac 또는 Android 기기에서 Minecraft Bedrock Edition을 설치, 관리, 격리, 모드 적용 및 실행하세요.
 
 **설치:** [설치](./install) 페이지에서 각 버전에 필요한 사항, 다운로드 위치, 업데이트 방법, 베타를 사용해 보는 방법을 확인할 수 있습니다.
 
-::: info Windows 및 Android
-LeviLauncher에는 Minecraft Bedrock Edition(GDK / UWP)용 **Windows 버전**과 Google Play 공식 Minecraft용 **Android 버전**이 있습니다. 두 버전 모두 **정품 라이선스**가 필요합니다. iOS 버전은 없으며, 출시 계획도 없습니다.
+::: info Windows, macOS 및 Android
+LeviLauncher에는 Minecraft Bedrock Edition(GDK / UWP)용 **Windows 버전**과 Google Play 공식 Minecraft용 **Android 버전**이 있습니다. Apple 실리콘 Mac용 **macOS 버전**은 베타이며, Windows(GDK) 게임을 Wine으로 실행합니다. 모든 버전에 **정품 라이선스**가 필요합니다. iOS 버전은 없으며, 출시 계획도 없습니다.
 :::
 
 ::: tip 여기서 시작하세요
@@ -16,8 +16,8 @@ LeviLauncher가 처음이라면 [Play with mods on Windows](https://levimc.org/t
 
 - **버전 중심.** Minecraft 정식판과 프리뷰 판을 설치, 이름 변경, 실행, 삭제하면서 각 환경을 체계적으로 관리합니다. 설치된 각 사본은 *인스턴스*입니다. [버전 관리](./guide/version-management)와 [인스턴스와 게임 버전](./concepts/instances)을 참조하세요.
 - **깨끗한 격리.** 더 안전한 작업 공간이 필요할 때 월드, 팩 및 게임 파일을 기본 AppData 설치와 분리하여 보관합니다. [인스턴스 격리](./concepts/isolation)를 참조하세요.
-- **콘텐츠 관리.** 한곳에서 월드, 리소스 팩, 행동 팩, 스킨 팩, 스크린샷 및 서버 목록을 관리합니다. [콘텐츠 관리](./guide/content-management)를 참조하세요.
-- **모드 기능.** `.mcmod` 모드 패키지를 가져오고, CurseForge를 탐색하며, 내장 패키지 관리자로 LeviLamina와 LIP 패키지를 설치할 수 있습니다. [모드 및 통합](./guide/mods-integrations)과 [모드 로드 방식](./concepts/mod-loading)을 참조하세요.
+- **콘텐츠 관리.** 한곳에서 월드, 리소스 팩, 행동 팩, 스킨 팩, 설치된 패키지, 스크린샷 및 서버 목록을 관리합니다. [콘텐츠 관리](./guide/content-management)를 참조하세요.
+- **모드 기능.** 모드(`.mcmod`, `.zip` 또는 `.dll`)를 가져오고, CurseForge를 탐색하며, 내장 패키지 관리자로 LeviLamina와 LeviMC 패키지([lip](https://github.com/LiteLDev/lip)가 쓰는 형식)를 설치할 수 있습니다. [모드 및 통합](./guide/mods-integrations)과 [모드 로드 방식](./concepts/mod-loading)을 참조하세요.
 - **월드 도구.** 런처를 벗어나지 않고 백업을 내보내고, 월드 데이터를 확인하며, 일부 `level.dat` 필드를 편집할 수 있습니다. [월드 도구](./guide/world-tools)를 참조하세요.
 - **사용자 설정.** 언어, 외관, 다운로드 동작, 개인정보 보호 설정, 업데이트 채널 및 패키지 관리를 조정합니다. [설정 및 개인화](./guide/settings-personalization)와 [모든 설정](./reference/settings)을 참조하세요.
 - **Android 전용 기능.** 같은 런처에서 Xbox 계정 전환과 URI 빠른 실행을 지원합니다. [계정 및 빠른 실행](./guide/accounts-quick-launch)을 참조하세요.

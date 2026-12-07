@@ -6,7 +6,7 @@ When the plugin loads, the server has not finished starting, so the world and th
 
 In this situation, recent LSE versions throw an exception directly (such as `ll::service::getLevel() returns nullptr` or `Item not found`), which makes the issue easier to identify.
 
-*Applies to: LSE 0.23.x*
+*Applies to: LSE current version*
 
 ## How do I spawn a dropped item at the position where a player died, from an LSE plugin?
 
@@ -19,7 +19,7 @@ mc.listen("onPlayerDie", (pl, src) => {
 });
 ```
 
-*Applies to: all current LSE versions (including v0.23.1)*
+*Applies to: all current LSE versions*
 
 ## After modifying a player's items with the newly added LSE APIs, do I need to refresh the player's inventory manually?
 

@@ -45,7 +45,7 @@
 
 2. 输入包 ID，即包的仓库地址，例如 `github.com/owner/repo`。
 
-   ![路径为 D:\projects\WelcomeMod\lip.toml 的“创建 lip.toml”表单。顶部写着“✓ 所有内容均有效。”“包”一节里有“包 ID” github.com/steve/WelcomeMod 和“版本” 0.1.0，各自标着 ✓；“信息”一节里有“名称”“描述”“图标网址”和“标签”；下面开始是“默认变体”一节。底部是“保存”和“取消”两个按钮。](/screenshots/zh-Hans/tools-07-init-form.svg)
+   ![路径为 D:\projects\WelcomeMod\lip.toml 的“创建 lip.toml”表单。顶部写着“✓ 所有内容均有效。”“包”一节里有“包 ID” github.com/steve-example/WelcomeMod 和“版本” 0.1.0，各自标着 ✓；“信息”一节里有“名称”“描述”“图标网址”和“标签”；下面开始是“默认变体”一节。底部是“保存”和“取消”两个按钮。](/screenshots/zh-Hans/tools-07-init-form.svg)
 
    1. 每个值都会在输入时即时检查，结果标在右侧：`✓` 合法，`✗` 不合法，`⋯` 正在联网检查。所选行下方会说明这个值的含义；如果标了 `✗`，下方会说明不合法的原因。
    2. 整个文件是否合法：**所有内容均有效。**，或者提示有几项需要修正、正在联网检查、未能确认。
@@ -54,7 +54,7 @@
 
 3. 按 `Ctrl+S`，或在底部的**保存**上按 `Enter`。lip 在写入文件前会先询问。只要还有标着 `✗` 的值，它就不会写入，而是提示**请先修正标记为 ✗ 的内容。**，并跳转到第一个有问题的项。
 
-   ![“保存 lip.toml”对话框。“更改”下面是“将写入新的 lip.toml：”和五行以 + 开头的内容：format = 4、ID、版本 0.1.0、side "server" 和 platform "win-x64"。“预计安装情况”下面是“依据资源市场的信息，针对使用以下版本的服务器。以 lip install 的实际结果为准。”、BDS ‹ 1.26.60 ›、LeviLamina ‹ 26.60.3 ›，以及“✓ github.com/steve/WelcomeMod  有适用于 server、win-x64 的条目。”底部是“保存”和“取消”。](/screenshots/zh-Hans/tools-08-init-save.svg)
+   ![“保存 lip.toml”对话框。“更改”下面是“将写入新的 lip.toml：”和五行以 + 开头的内容：format = 4、ID、版本 0.1.0、side "server" 和 platform "win-x64"。“预计安装情况”下面是“依据资源市场的信息，针对使用以下版本的服务器。以 lip install 的实际结果为准。”、夹在 ‹ 和 › 之间的 BDS 版本和 LeviLamina 版本，以及一行“✓”、从中间缩短的 ID 和“有适用于 server、win-x64 的条目。”底部是“保存”和“取消”。](/screenshots/zh-Hans/tools-08-init-save.svg)
 
    - **更改**：要写入的键。`+` 表示新增的键，`~` 表示修改的键（附带旧值和新值），`-` 表示删除的键。
    - **预计安装情况**：依据资源市场的信息，把该包安装到上方两行所选 **BDS** 和 **LeviLamina** 版本的服务器上会有什么结果。用 `↑` 移到这两行，用 `←` `→` 切换版本；有多个变体的包还会多出第三行**变体**。该包及其每个依赖各占一行：会被安装的标 `✓`，不会被安装的标 `✗` 并注明原因。这只是预计，实际结果以 [`lip install`](../reference/commands/install.md) 为准。
@@ -67,7 +67,7 @@
 
 ```toml
 format = 4
-id = "github.com/steve/WelcomeMod"
+id = "github.com/steve-example/WelcomeMod"
 version = "0.1.0"
 
 [[variants.""]]
@@ -112,6 +112,8 @@ platform = "win-x64"
 下方会显示所选范围内有多少个已知版本，以及其中的最新版本。按 `Enter` 采用该范围。
 
 在列表中已有的依赖上按 `Enter`，可以选择**选择版本…**、**版本范围…**、**修改包 ID…**和**删除**。每个依赖都会联网检查：找到时标 `✓`，并显示**已找到；范围内最新：**及对应版本号；找不到该包、它的变体或范围内的版本时标 `✗`；lip 无法检查时标 `?`。联网检查的结果绝不会阻止你保存。
+
+要让这个包成为整合包，请用**输入包 ID…**添加虚拟依赖 `@modpack`。它没有任何版本，因此请在**不选版本：直接输入范围**上按 `Enter`，再选择**任意版本**，即范围 `*`。列表中的它不会联网检查，直接标 `✓`；保存对话框的**预计安装情况**也不会列出它。如果输入其他以 `@` 开头的键，输入框会提示**以 @ 开头的键只能是 @modpack。**；`@modpack` 的范围不是 `*` 时标 `✗`，并显示 **@modpack 的值必须是 *。** 参见[整合包](../concepts/lip_toml.md#整合包)。
 
 ## 迁移 tooth.json
 

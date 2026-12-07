@@ -17,23 +17,7 @@ A game with Be.D.D. in its `mods\` folder ignores your real mouse and keyboard a
 
 You do not need any PowerShell modules, `lip`, or the .NET runtime.
 
-## 1. Install the base game
-
-Be.D.D. 0.4 drives Minecraft **1.26.60** (the GDK release) with LeviLamina **26.60.x**. It copies that LeviLauncher instance and never modifies or starts the original, which is called the **base**.
-
-In a terminal, run LeviLauncher from the command line (use the full path to `LeviLauncher.exe` if it is not on your `PATH`):
-
-```powershell
-LeviLauncher.exe account login              # once per PC: sign in with the account that owns Minecraft
-LeviLauncher.exe install 1.26.60 --loader   # the 1.26.60 GDK release, with LeviLamina
-LeviLauncher.exe instance list              # check the result
-```
-
-You should see an instance with game version `1.26.60.xx` and loader `26.60.x` in the list.
-
-If you prefer the LeviLauncher GUI, add version 1.26.60 with LeviLamina there, as shown in step 3 of [Play with mods on Windows](../play/play-with-mods.md); the result is the same.
-
-## 2. Install Be.D.D.
+## 1. Install Be.D.D.
 
 1. Download `bedd-windows-x64-setup.exe` from the [latest release](https://github.com/LiteLDev/BeDD/releases/latest) and run it. It does not need administrator rights: it installs for your user into `%LOCALAPPDATA%\Programs\BeDD`, adds a **BeDD** entry to the Start menu, and adds the folder to your `PATH`.
 2. Open a **new** terminal and run:
@@ -42,9 +26,25 @@ If you prefer the LeviLauncher GUI, add version 1.26.60 with LeviLamina there, a
    BeDD.exe version
    ```
 
-   You should see `Be.D.D. 0.4.0` (or newer) along with the game and LeviLamina versions it drives.
+   You should see the version of Be.D.D., the game and LeviLamina versions it drives, and the Minecraft versions it supports. Note the game version it drives: the next step installs it.
 
 For the archive and the silent installer for CI, see [Install Be.D.D.](https://levimc.org/BeDD/install).
+
+## 2. Install the base game
+
+Be.D.D. drives the Minecraft GDK release that `BeDD.exe version` names, with the LeviLamina for that game version. It copies that LeviLauncher instance and never modifies or starts the original, which is called the **base**.
+
+In a terminal, run LeviLauncher from the command line (use the full path to `LeviLauncher.exe` if it is not on your `PATH`), with `<game version>` replaced by the game version from step 1:
+
+```powershell
+LeviLauncher.exe account login                      # once per PC: sign in with the account that owns Minecraft
+LeviLauncher.exe install <game version> --loader    # that GDK release, with LeviLamina
+LeviLauncher.exe instance list                      # check the result
+```
+
+You should see an instance of that game version with LeviLamina as its loader in the list.
+
+If you prefer the LeviLauncher GUI, add that game version with LeviLamina there, as shown in step 3 of [Play with mods on Windows](../play/play-with-mods.md); the result is the same.
 
 ## 3. Start a game in the background
 
@@ -54,14 +54,14 @@ BeDD.exe launch --slot 1 --json
 
 `launch` does everything at once:
 
-1. It makes a **clone** of the base, named `<game version>-<slot>`, such as `1.26.60.05-1`. A clone has its own `mods\`, worlds, options, and logs; the game files are hard links to the base, so the clone takes almost no extra disk space.
+1. It makes a **clone** of the base, named `<game version>-<slot>`. A clone has its own `mods\`, worlds, options, and logs; the game files are hard links to the base, so the clone takes almost no extra disk space.
 2. It installs the Be.D.D. mod into the clone.
 3. It starts the game in the background, opens the **manager window**, waits until the game is ready, prints one line of JSON, and exits. The game keeps running.
 
 You should see a line like:
 
 ```json
-{"pid":12345,"instance":"1.26.60.05-1","instanceDir":"…","url":"ws://127.0.0.1:53021/v1","token":"9f3c…","label":"…"}
+{"pid":12345,"instance":"<game version>-1","instanceDir":"…","url":"ws://127.0.0.1:53021/v1","token":"9f3c…","label":"…"}
 ```
 
 along with the manager window, which displays the game. A script uses `url` and `token` to talk to the game: each running game serves a WebSocket on `127.0.0.1` with a new token generated on every start.
@@ -126,7 +126,7 @@ You should see the instance name, `default mode: bedboo`, and the title screen r
 screen start_screen
 - button "Play" [e1]
 - button "Settings" [e2]
-- text "v26.60/LeviLamina-26.60.5"
+- text "v…/LeviLamina-…"
 ```
 
 along with `screen.png` saved next to the script, showing the title screen. The `[e1]` after a control is its **ref**: `call('ui', { action: 'click', ref: 'e1' })` would press **Play**.
@@ -134,16 +134,16 @@ along with `screen.png` saved next to the script, showing the title screen. The 
 ## 5. Stop the game
 
 ```powershell
-BeDD.exe stop 1.26.60.05-1
+BeDD.exe stop <instance>
 ```
 
-Use the instance name that `launch` printed. You should see `stopped 1.26.60.05-1 (pid …)`, and the game disappears from the manager window. Closing it from the manager window works too.
+Replace `<instance>` with the instance name that `launch` printed. You should see `stopped <instance> (pid …)`, and the game disappears from the manager window. Closing it from the manager window works too.
 
 The clone stays on disk for next time: `BeDD.exe launch --slot 1` starts it again in a few seconds. Passing `--slot 2` creates a second clone so you can run two games side by side.
 
 ## What you have now
 
-- Be.D.D. installed, with a clone of Minecraft 1.26.60 that runs in the background.
+- Be.D.D. installed, with a clone of Minecraft that runs in the background.
 - A script that finds a running game, talks to it over its WebSocket, reads its screen, and takes screenshots.
 
 ## Next steps

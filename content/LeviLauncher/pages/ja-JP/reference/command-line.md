@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # コマンドライン
 
@@ -9,7 +9,7 @@ platforms: [windows]
 LeviLauncher.exe <command> [arguments] [flags]
 ```
 
-このページには LeviLauncher 1.1.0 のすべてのコマンドを載せています。`LeviLauncher.exe help <command>` で各コマンドのフラグと使用例を、`LeviLauncher.exe help` で概要を表示できます。コマンドラインの出力は英語です。
+このページには LeviLauncher の[最新リリース](https://github.com/LiteLDev/LeviLauncher/releases)のすべてのコマンドを載せています。`LeviLauncher.exe help <command>` で各コマンドのフラグと使用例を、`LeviLauncher.exe help` で概要を表示できます。コマンドラインの出力は英語です。
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -27,6 +27,8 @@ LeviLauncher.exe instance list --json
 - PowerShell では出力をパイプに渡す（`LeviLauncher.exe instance list | Out-String`）か、`Start-Process -Wait -NoNewWindow` を使います。
 
 コマンドライン実行時はウィンドウを開かず、ランチャーのウィンドウが開いている間も実行できます。
+
+macOS では、`LeviLauncher.exe` の代わりに `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher` を実行します。コマンドは同じです。
 
 ## コマンド
 
@@ -54,12 +56,13 @@ LeviLauncher.exe instance list --json
 | `instance unregister [<instance>]` | インスタンスの Windows への登録を解除（ゲームデータは保持） |
 | `instance shortcut [<instance>]` | インスタンスを起動するデスクトップショートカットを作成または削除 |
 | `instance path [<instance>] [<kind>]` | インスタンスのフォルダーパスを表示（必要に応じて開く） |
+| `import <file\|folder>...` | ワールド、パック、アドオン、Mod、LeviMC パッケージをインポート（`.mcworld`、`.mcpack`、`.mcaddon`、`.mcmod`、`.zip`、`.toml`、`.dll`、フォルダー） |
 | `mod list [<filter>]` | インスタンスの Mod を一覧表示 |
 | `mod show <package>` | カタログ内の Mod の詳細を表示 |
 | `mod search [<words>]` | LeviLamina の Mod カタログを検索 |
 | `mod install <package[@version]>...` | カタログから Mod をインストール、アップグレード、またはダウングレード |
 | `mod update [<mod>...]` | カタログから入れた Mod を最新版に更新 |
-| `mod import <file>...` | `.mcmod`、`.zip`、`.dll` ファイルから Mod を追加 |
+| `mod import <file>...` | `.mcmod`、`.zip`、`.dll`、パッケージファイルから Mod を追加 |
 | `mod set <mod>` | Mod のマニフェストを変更 |
 | `mod remove <mod>...` | インスタンスから Mod を削除 |
 | `mod enable <mod>... \| --all` | Mod を有効化 |
@@ -100,7 +103,7 @@ LeviLauncher.exe instance list --json
 | `curseforge search [<words>]` | CurseForge でワールド、アドオン、パック、スキンを検索（名詞の別名：`cf`） |
 | `curseforge show <id>` | CurseForge のプロジェクト情報を表示 |
 | `curseforge categories` | 絞り込みに使える CurseForge のクラスとカテゴリーを一覧表示 |
-| `curseforge install <id>` | CurseForge のファイルをダウンロードしてインスタンスにインポート |
+| `curseforge install <id>` | CurseForge のファイルをインスタンスにインストール。分離された GDK インスタンスでは必要なファイルと一緒に管理対象のパッケージ `curseforge.com/<id>` として、それ以外ではダウンロードしてインポート |
 
 ### この PC とランチャー
 
@@ -116,7 +119,7 @@ LeviLauncher.exe instance list --json
 | `config set <key> <value>` | 設定を変更 |
 | `config unset <key>` | 設定を既定値に戻す |
 | `cache clean [packages\|downloads\|partial]...` | キャッシュが使うディスク容量を空ける |
-| `doctor [--fix [<fix>...]]` | この PC で Minecraft と Mod に必要なものを確認し、`--fix` で修復（`vcruntime`、`gameinput`、`loader-migration`、`developer-mode`） |
+| `doctor [--fix [<fix>...]]` | この PC で Minecraft と Mod に必要なものを確認し、`--fix` で修復（`vcruntime`、`gameinput`、`loader-migration`、`developer-mode`。macOS では `wine`、`loader-migration`） |
 | `self-update` | LeviLauncher 自身を最新のリリースに更新 |
 | `version` | バージョン情報を表示 |
 | `help [<command>...]` | 任意のコマンドのヘルプと例 |
@@ -127,6 +130,7 @@ LeviLauncher.exe instance list --json
 
 - `install` と `installer` の `<version>` には、`installer search` のビルドを指定します。完全なバージョン（`1.21.50.07`）、ドット区切りの接頭辞（`1.21.50` は最新の `1.21.50.x` に一致し、`1.21.5` は一致しない）、または `latest` が使えます。`<file>` にはローカルの `.msixvc`、`.appx`、`.msix`、`.appxbundle`、`.msixbundle` を指定します。
 - `mod install` の `<package>` には `owner/repo`、`github.com/owner/repo`、または URL を指定でき、`#variant` と `@version` を付けられます。
+- `import` は `.zip` やフォルダーを、LeviMC パッケージ（ルートに `lip.toml`）、Mod（Mod の `manifest.json`）、ワールド（`level.dat`）、パックの順に判定します。`--name`、`--type`、`--mod-version`、`--author` は単体の `.dll` のマニフェストを指定します（既定値はファイル名、`preload-native`、`0.0.0`）。`--overwrite` はインストール済みのものを置き換え、`--skip-existing` は残します。
 
 ## グローバルフラグ
 
@@ -179,3 +183,4 @@ LeviLauncher.exe instance list --json
 | --- | --- |
 | `--launch=<instance>` | ランチャーを開いてインスタンスを起動します（デスクトップショートカットが使用）。ランチャーがすでに実行中なら、そちらでインスタンスを起動します。 |
 | `--debug` | ランチャーのログをコンソールウィンドウにも表示します（`debug`、`-debug`、`/debug` でも可）。 |
+| `.mcworld`、`.mcpack`、`.mcaddon`、`.mcmod` ファイル、または `levilauncher://install/…` リンク | そのファイルのインポート、またはリンクが示す Mod をインストールできる状態でランチャーを開きます。セットアップがこれらのファイルの種類と `levilauncher://` スキームを登録します。 |

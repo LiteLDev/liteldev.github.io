@@ -6,7 +6,7 @@
 
 ## 你需要准备
 
-- 一个运行在电脑或局域网上的基岩版专用服务器（BDS），版本在 **1.26.42.1** 到 **1.26.63.1** 之间。直接使用[开你的第一个服务器](../server/first-server.md)中的服务器即可；本教程使用 `D:\servers\survival`。
+- 一个运行在电脑或局域网上的基岩版专用服务器（BDS），版本须为 bedboo 支持的版本（参见[支持的版本](https://levimc.org/zh-Hans/bedboo/reference/versions/)）。直接使用[开你的第一个服务器](../server/first-server.md)中的服务器即可；本教程使用 `D:\servers\survival`。
 - [Node.js](https://nodejs.org/zh-cn) **24** 或更高版本，以及 [Git](https://git-scm.com)。操作系统不限（Windows、Linux 或 macOS 均可），但需要 **x64** 处理器（此处使用的 RakNet 连接没有 ARM 构建）。
 - Minecraft 基岩版，用于在游戏内与机器人对话。没有它也可以完成第 1 到 5 步。
 
@@ -75,7 +75,7 @@ pnpm install
    | `online-mode=false` | 使用 `auth: 'offline'` 的机器人没有 Xbox Live 身份。 |
    | `allow-list=false` | 关闭白名单，否则需要把机器人的名字加入 `allowlist.json`。 |
 
-3. 启动服务器，等待出现 `Server started.`。记下启动时输出的游戏版本（例如 `1.26.60`），后续运行机器人时会用到。
+3. 启动服务器，等待出现 `Server started.`。记下启动时输出的游戏版本，后续运行机器人时会用到。
 
 ::: warning 离线服务器请保持私有
 设为 `online-mode=false` 后，任何人都能以任意名字加入服务器。请仅在私有网络中运行此类服务器；或者保持 `online-mode=true`，并为机器人配置一个 Microsoft 账号（`auth: 'microsoft'`，详见 [API](https://levimc.org/zh-Hans/bedboo/reference/api.html)）。
@@ -94,7 +94,7 @@ const { pathfinder, Movements, goals } = require('mineflayer-pathfinder')
 const bot = bedboo.createBot({
   host: process.argv[2] ?? '127.0.0.1',
   port: parseInt(process.argv[3] ?? '19132'),
-  version: process.argv[4], // 服务器的游戏版本，例如 '1.26.60'
+  version: process.argv[4], // 服务器的游戏版本
   username: 'Bot',
   auth: 'offline'
 })
@@ -129,7 +129,7 @@ bot.on('end', (reason) => console.log('disconnected:', reason))
 
 代码说明：
 
-- `createBot` 用于连接服务器。`version` 是服务器的游戏版本，bedboo 既接受精确的 BDS 构建号（`1.26.62.1`），也接受其协议族版本（`1.26.60`）。若不传该参数，默认使用 1.26.51。
+- `createBot` 用于连接服务器。`version` 是服务器的游戏版本，bedboo 既接受精确的 BDS 构建号，也接受其协议族版本（参见[支持的版本](https://levimc.org/zh-Hans/bedboo/reference/versions/)）。若不传该参数，则使用 bedboo 的默认协议族。
 - 机器人进入世界后触发 `spawn` 事件；每收到一条聊天消息都会触发 `chat` 事件，并传入发送者的名字。
 - `bot.pathfinder.goto` 让机器人走向目标位置，这里是玩家周围一格范围内。
 
@@ -137,10 +137,10 @@ bot.on('end', (reason) => console.log('disconnected:', reason))
 
 ## 5. 运行
 
-在仓库根目录下，传入你的服务器版本并运行：
+在仓库根目录下，传入你的服务器版本（即第 3 步记下的版本）并运行：
 
 ```shell
-node packages/my-bot/index.js 127.0.0.1 19132 1.26.60
+node packages/my-bot/index.js 127.0.0.1 19132 <游戏版本>
 ```
 
 几秒钟内，终端会输出 `spawned at (…) in overworld (survival)`。在服务器控制台输入 `list`，可以看到 `There are 1/10 players online:` 以及在线的 `Bot`。

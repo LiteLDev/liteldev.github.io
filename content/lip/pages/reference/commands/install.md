@@ -20,6 +20,8 @@ lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [-n | --dry
 | `<repo>@branch:<name>` | `github.com/user/repo@branch:main` | The commit that the branch currently points to. |
 | `<repo>@tag:<name>` | `github.com/user/repo@tag:nightly` | The commit that the tag currently points to. Any tag name works. |
 | `<repo>@rev:<commit>` | `github.com/user/repo@rev:0123456789abcdef0123456789abcdef01234567` | That commit. All 40 hexadecimal digits are required. |
+| `curseforge.com/<project ID>` | `curseforge.com/1564118` | The newest file of that Bedrock add-on, pack or world on CurseForge that fits the game. It is not a Git repository; see [Packages of CurseForge](../../concepts/lip_toml.md#packages-of-curseforge). |
+| `curseforge.com/<project ID>@<version>` | `curseforge.com/1564118@9757437.0.0` | That file: the version of the file with the ID 9757437 is `9757437.0.0` (`-beta` or `-alpha` for a beta or alpha file). |
 | An `https://` URL | `https://example.com/package.zip` | The ZIP archive at that URL. `#<variant>` may follow. |
 | A local path | `./package.zip`, `../MyTool`, `./package.toml`, `C:\Downloads\package.zip` | A ZIP file or directory on your disk, or a `.toml` file holding just the `lip.toml` of a package without a `self` asset. `#<variant>` may follow. |
 
@@ -31,6 +33,8 @@ What it does:
 - Their dependencies are installed as **dependency packages**.
 - Already-installed packages keep their versions when compatible; otherwise, a dependency package may change version.
 - Dependency packages that are no longer needed by any explicitly installed package are uninstalled.
+- A package may write a file that a package it depends on owns: it then [overrides](../../concepts/lip_toml.md#overriding-the-files-of-a-dependency) that file, and lip keeps a copy of the old one in `.lip/overrides/`. Writing a file that any other package owns fails.
+- The Bedrock packs of the packages installed (assets of type `mcpack` and `mcaddon`) are written to `behavior_packs/` and `resource_packs/` and turned on in the world of `level-name` and in each world installed (`mcworld` assets), in `world_behavior_packs.json` and `world_resource_packs.json`. See [Bedrock content](../../concepts/lip_toml.md#bedrock-content).
 
 What it rejects before making any changes:
 
@@ -129,6 +133,13 @@ lip install github.com/user/repo@branch:main
 lip install https://example.com/package.zip
 lip install ./package.zip
 lip install ../MyTool
+```
+
+Install an add-on of CurseForge by its project ID, or one given file of it:
+
+```shell
+lip install curseforge.com/1564118
+lip install curseforge.com/1564118@9757437.0.0
 ```
 
 Set up a server and install a mod in one step in a script:

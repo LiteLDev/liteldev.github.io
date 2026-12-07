@@ -103,25 +103,25 @@ const doxLocale = (lang, label, prefix, tabs) => ({
 // the shape of the docs build's _kit/nav.json (same locales, sections and resources as LeviLamina's docs.config.ts)
 const doxFallbackNav = {
   en: doxLocale('en', 'English', '', [
-    ['User Guides', 'user_guides/install/'],
-    ['Developer Guides', 'developer_guides/tutorials/create_your_first_mod/'],
-    ['API Guides', 'api_reference/'],
-    ['API Reference', 'api/', true],
-    ['Maintainer Guides', 'maintainer_guides/cpp_style_guide/'],
+    ['Overview', ''],
+    ['Install', 'install/'],
+    ['Guides', 'developer_guides/how_to_guides/event_guide/'],
+    ['Concepts', 'concepts/mod_lifecycle/'],
+    ['Reference', 'api/', true],
   ]),
   'zh-Hans': doxLocale('zh-Hans', '简体中文', 'zh-Hans/', [
-    ['用户指南', 'user_guides/install/'],
-    ['开发者指南', 'developer_guides/tutorials/create_your_first_mod/'],
-    ['API 指南', 'api_reference/'],
-    ['API 参考', 'api/', true],
-    ['维护者指南', 'maintainer_guides/cpp_style_guide/'],
+    ['概览', ''],
+    ['安装', 'install/'],
+    ['指南', 'developer_guides/how_to_guides/event_guide/'],
+    ['概念', 'concepts/mod_lifecycle/'],
+    ['参考', 'api/', true],
   ]),
   'zh-Hant': doxLocale('zh-Hant', '繁體中文', 'zh-Hant/', [
-    ['用戶指南', 'user_guides/install/'],
-    ['開發者指南', 'developer_guides/tutorials/create_your_first_mod/'],
-    ['API 指南', 'api_reference/'],
-    ['API 參考', 'api/', true],
-    ['維護者指南', 'maintainer_guides/cpp_style_guide/'],
+    ['概覽', ''],
+    ['安裝', 'install/'],
+    ['指南', 'developer_guides/how_to_guides/event_guide/'],
+    ['概念', 'concepts/mod_lifecycle/'],
+    ['參考', 'api/', true],
   ]),
 };
 // the bar with a placeholder language menu: gen-header fills in the docs' locales (buttons, see header-parts.langItem)

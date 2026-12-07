@@ -30,19 +30,24 @@ Mod は 1 つのインスタンスに属します。[隔離](./isolation)はゲ�
 
 [LeviLamina](https://levimc.org/LeviLamina/) は LeviMC の Mod ローダーです。[マーケット](https://levimc.org/mods/) で公開されている Mod の多くは LeviLamina 用であり、インスタンスのゲームバージョンに対応したバージョンの LeviLamina が必要です。LeviLauncher は、対応バージョンの GDK インスタンスに対し、内蔵パッケージマネージャーを使って LeviLamina をパッケージとしてインストールします（バージョンのインストール時の **LeviLamina をインストール** スイッチ、または **インスタンス設定** の **ローダー** タブ）。
 
-## Mod を追加する 3 つの方法 <Badge platform="windows" />
+## Mod を追加する 4 つの方法 <Badge platform="windows" />
 
 | 追加するもの | LeviLauncher の動作 |
 | --- | --- |
 | **リソースマーケット** の Mod（または `mod install owner/repo`） | [lip](https://github.com/LiteLDev/lip) 互換の内蔵パッケージマネージャーを使い、パッケージとしてインストールします。対象プラットフォーム向けのリリースをダウンロードして依存パッケージをインストールし、インスタンスの `.lip\state.json` に記録します。Mod が LeviLamina を必要としており、未インストールまたはインストール済みのものが合わない場合は、互換性のある LeviLamina を先にインストールします。この方法で追加した Mod は、パッケージとして更新・削除できます。 |
-| `.mcmod` パッケージ（または `.zip`） | `mods\` 内の新しいフォルダーに展開します。アーカイブには `manifest.json` が含まれている必要があります。 |
-| 単体の `.dll` | `mods\` 内の新しいフォルダーに配置し、`manifest.json` を生成します。既定では、名前にファイル名、種類に `preload-native`、バージョンに `0.0.0` が設定されます。 |
+| `.mcmod` パッケージ、または Mod の `manifest.json` を含む `.zip` かフォルダー | `mods\` 内の新しいフォルダーに展開します（フォルダーの場合はコピーします）。 |
+| 単体の `.dll` | フォームでマニフェスト（**名前**、**バージョン**、**種類**、任意で **作者**）を尋ね、その `manifest.json` と一緒に `.dll` を `mods\` 内の新しいフォルダーに配置します。コマンドライン（`import` または `mod import`）では、既定で名前にファイル名、種類に `preload-native`、バージョンに `0.0.0` が使われます。 |
+| LeviMC パッケージ：ルートに `lip.toml` がある `.zip` かフォルダー、または `.toml` パッケージファイル | **リソースマーケット** の Mod と同じく、必要なパッケージと一緒にパッケージとしてインストールします。`.toml` ファイル単体では、すべてのファイルをダウンロードするパッケージがインストールされます。 |
 
 パッケージは、`lip.toml` と `.lip\state.json` 内の `side`（`client` または `server`）および `platform`（`win-x64` など）で動作環境を指定します。クライアントには、LeviLauncher は Mod に `client` バリアントがあればそれをインストールし、なければ既定のバリアントをインストールします。古いパッケージの移行など、詳細は[Mod と統合](../guide/mods-integrations)を参照してください。
 
 ## Android <Badge platform="android" />
 
-Android 版はネイティブ Mod、つまりゲームのプロセス内で動作する `.so` ライブラリを読み込みます。Mod を導入した環境は隔離したバージョンにまとめ、信頼できる入手元の Mod のみをインストールしてください。自作する場合は、LeviLamina のドキュメントの [Android native mods](https://levimc.org/LeviLamina/developer_guides/android/) に従ってください。
+Android 版はネイティブ Mod、つまりゲームのプロセス内で動作する `.so` ライブラリを読み込みます。`.so` ファイル、`.zip` の Mod パッケージ、`.levipack` / `.mcmod` パッケージとしてインポートするか、**LeviMC モッド** と **外部 Mod** のページからインストールできます。LeviMC パッケージは lip 互換の内蔵パッケージマネージャーがインストールします。Mod を導入した環境は隔離したバージョンにまとめ、信頼できる入手元の Mod のみをインストールしてください。自作する場合は、チュートリアル [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/)（英語）に沿って進めてください。
+
+## macOS <Badge platform="macos" />
+
+macOS では、LeviLauncher は Windows 版（GDK）のゲームを Wine で実行し、Mod は Windows と同じように動作します。ネイティブローダーと LeviLamina が、Wine の中でインスタンスの `mods\` フォルダーにある Mod を読み込みます。ゲームを macOS に適応させる Mod である LeviWineBridge は、バージョンのインストール時に LeviLamina と一緒に提案され（**LeviWineBridge を一緒にインストール**）、**インスタンス設定 → ローダー** からも導入できます。macOS では UWP インスタンスは使えません。
 
 ## 関連ページ
 

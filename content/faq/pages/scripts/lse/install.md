@@ -14,9 +14,11 @@ To tell which engine a plugin needs:
 
 If you install the wrong engine or miss one, the startup log will also tell you which dependency is missing.
 
+Note that lip skips an LSE tag whose `lip.toml` declares a version other than the tag's (as with the tag `v0.23.2`, whose `lip.toml` declares `0.23.1`). `lip install LegacyScriptEngine` then installs the newest release lip accepts, and pinning the skipped version with `@` fails.
+
 Note that the Python engine requires the matching version of Python on the machine (3.12.10 for LSE >=0.16.2).
 
-*Applies to: all current versions (variant-style package names since LSE 0.10.0; latest 0.23.1)*
+*Applies to: all current versions (variant-style package names since LSE 0.10.0)*
 
 ### Which directory does the plugin directory `/path/to/bedrock_dedicated_server/plugins` in the LSE documentation refer to?
 
@@ -24,13 +26,13 @@ It refers to the `plugins` folder in the BDS server root directory (the director
 
 Note: if a real `plugins` folder already exists in the server root directory (for example, left over from an older version), LSE will not create the link and will report the error `a file or directory with the same name already exists`. If this happens, move the plugins inside it to `mods/` and delete the `plugins` folder.
 
-*Applies to: LSE 0.23.0 and later (current 0.23.x)*
+*Applies to: LSE 0.23.0 and later*
 
 ### How do I install the LSE Python engine on LeviLamina?
 
 In the server root directory, install the Python variant of LSE with lip: `lip install github.com/LiteLDev/LegacyScriptEngine#python` (on the client, use LeviLauncher). The Python engine also requires the matching Python version on the machine (Python 3.12.10 for LSE >=0.16.2). Few plugins use Python, so you can skip it unless you need it.
 
-*Applies to: LSE 0.16.2 and later (current 0.23.x)*
+*Applies to: LSE 0.16.2 and later*
 
 ### To use an LSE plugin such as SimpleTPS, must I install the Python version of LSE (with specific C++/Python versions)?
 
@@ -58,7 +60,7 @@ Place the plugin in `mods/<plugin name>/` (`plugins/` is a link to `mods/`). It 
 
 You can also download the files manually, but you must then supply the dependencies yourself (LegacyRemoteCall, LegacyMoney, iListenAttentively, 7-zip, node-prebuilt, etc.).
 
-*Applies to: lip 0.41.x; LeviLamina 26.x; LSE 0.23.x*
+*Applies to: lip 0.41 and later; LeviLamina 26.x; LSE 0.23.0 and later*
 
 ### After skipping lip and installing the LSE NodeJS engine manually, loading a (`.llplugin`) plugin reports a decode/extract failure. What can I do?
 
@@ -72,7 +74,7 @@ Every engine is now a variant of the LegacyScriptEngine package, so install it w
 
 The Python engine requires the matching version of Python on the machine that runs it: 3.12.10 for LSE >=0.16.2, 3.12.8 for >=0.9.0 \<0.16.2, and 3.10.11 for \<0.9.0. The engine looks for `Lib`/`DLLs`/`site-packages` in directories on `PATH` whose names contain Python, so add that Python to `PATH` when you install it.
 
-*Applies to: LSE 0.23.x (the Python version table applies to all versions)*
+*Applies to: LSE current version (the Python version table applies to all versions)*
 
 ## Configuration
 
@@ -84,13 +86,13 @@ If you use lip, you can remove an individually installed variant with `lip unins
 
 LegacyMoney, however, cannot be removed. In the current version, it is a required dependency of LSE (`dependencies` in `manifest.json` lists LegacyMoney, LegacyRemoteCall, and iListenAttentively). If you delete it, LeviLamina will refuse to load any LSE engine because of a missing dependency (`MissingDependency`).
 
-*Applies to: LegacyScriptEngine 0.23.x (LeviLamina 26.60.x) and the current version*
+*Applies to: LegacyScriptEngine current version*
 
 ## Versions and compatibility
 
 ### After installing the latest LSE on BDS 26.20 (LeviLamina 26.20.x), it doesn't work and LSE plugins don't load. Which LSE version should I install?
 
-Each LSE version targets a single LeviLamina minor series and cannot be used across versions. The latest LSE 0.23.x targets LeviLamina 26.60.* (BDS 26.60) and cannot run on 26.20. LeviLamina 26.20.x corresponds to LSE 0.19.x; install the last release in that series, LSE 0.19.7.
+Each LSE version targets a single LeviLamina minor series and cannot be used across versions. The latest LSE targets the latest LeviLamina series and cannot run on 26.20. LeviLamina 26.20.x corresponds to LSE 0.19.x; install the last release in that series, LSE 0.19.7.
 
 Version correspondence:
 
@@ -100,12 +102,12 @@ Version correspondence:
 - 0.22.x → LL 26.51.*
 - 0.23.x → LL 26.60.*
 
-Check the "Adapted to LeviLamina xx" entries in the LSE CHANGELOG to confirm which LL version an LSE release targets.
+Check the "Adapted to LeviLamina xx" entries in the LSE CHANGELOG (also in the release notes at <https://github.com/LiteLDev/LegacyScriptEngine/releases>) to confirm which LL version an LSE release targets, including releases newer than this list.
 
-*Applies to: LeviLamina 26.20.x; LSE 0.19.x to 0.23.x (the version-matching principle applies to the current version)*
+*Applies to: LeviLamina 26.20.x; the version-matching principle applies to every LSE version*
 
 ### Which version of Node.js is built into the LegacyScriptEngine NodeJS engine (`legacy-script-engine-nodejs`)?
 
 Node.js v22.12.0. When LSE installs the nodejs variant through lip, it also downloads the v22.12.0 prebuilt package of LiteLDev/node (`node-prebuilt.zip`), and the ScriptX V8 backend is built against node v22.12.0 as well.
 
-*Applies to: LSE 0.9.0 and later (currently v0.23.1)*
+*Applies to: LSE 0.9.0 and later*

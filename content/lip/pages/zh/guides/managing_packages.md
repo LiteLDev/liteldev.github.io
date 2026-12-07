@@ -15,11 +15,12 @@ lip 将已安装的包分为两类：
 
 ## 指定一个包
 
-包通过它的出处——即**来源**——来指定。来源有四种：
+包通过它的出处——即**来源**——来指定。来源有六种：
 
 | 来源 | 例子 |
 | --- | --- |
 | git 仓库 | `github.com/LiteLDev/LegacyScriptEngine` |
+| CurseForge 上的项目 | `curseforge.com/1564118` |
 | 网上的 ZIP 文件 | `https://example.com/downloads/my-mod.zip` |
 | 磁盘上的 ZIP 文件 | `./my-mod.zip` |
 | 磁盘上的文件夹 | `../MyMod` |
@@ -42,7 +43,7 @@ lip install github.com/LiteLDev/LegacyScriptEngine#lua
 | 引用 | 安装的是 | 例子 |
 | --- | --- | --- |
 | 不写 | 能在你的工作区里使用的最新正式版本 | `lip install LegacyScriptEngine#lua` |
-| `@<version>` | 恰好那个版本 | `lip install LegacyScriptEngine#lua@0.13.1` |
+| `@<version>` | 恰好那个版本 | `lip install github.com/user/repo@1.2.3` |
 | `@branch:<name>` | 某个分支的最新提交 | `lip install github.com/user/repo@branch:main` |
 | `@tag:<name>` | 任意标签所指的提交 | `lip install github.com/user/repo@tag:nightly` |
 | `@rev:<commit>` | 某一个提交，用完整的 40 位 ID 指定 | `lip install github.com/user/repo@rev:0123456789abcdef0123456789abcdef01234567` |
@@ -87,6 +88,17 @@ lip install ../MyMod
 
 详细规则见[命令行](../reference/cli.md)。
 
+### CurseForge 上的项目
+
+[CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的基岩版附加包、基岩版包或世界，用项目 ID（项目页面上 “Project ID” 的数字）来指定：
+
+```sh
+lip install curseforge.com/1564118
+lip install curseforge.com/1564118@9757437.0.0
+```
+
+对于项目中每个 CurseForge 允许其他程序下载的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，lip 各生成一个包。不带引用时，lip 安装适用于工作区游戏的最新文件；带 `@<version>` 时，安装该 ID 的文件，这个包也就被固定了。lip 把基岩版包写入 `behavior_packs/` 和 `resource_packs/`，并在服务器的世界中启用它们；世界则写入 `worlds/`。见 [CurseForge 的包](../concepts/lip_toml.md#curseforge-的包)和[基岩版内容](../concepts/lip_toml.md#基岩版内容)。界面的[资源市场](../interface/get_mods.md)页面也能列出这些项目。
+
 ## 安装
 
 [`lip install`](../reference/commands/install.md) 接受一个或多个包：
@@ -106,7 +118,7 @@ lip 会找出一组彼此兼容、且与你的游戏和加载器兼容的版本�
 - **模组需要游戏。** 在没有游戏的工作区里安装模组会失败，并提示运行 `lip setup`。
 - **重复安装已由你安装的包会失败。** lip 会提示改用 `lip update`，更换版本应使用该命令。
 - **依赖可以变成由你安装的包。** 直接点名安装即可。lip 会记下这是你要安装的包，即使之后没有其他包需要它，也会将它保留下来。
-- **游戏和加载器保持不变。** 如果某个包所需的游戏或加载器与工作区现有的不一致，命令会失败，并提示运行 `lip setup`。例外情况：执行 `lip install LeviLamina`，或在安装时点名游戏 `github.com/LiteLDev/bds`，本身就相当于一次服务器安装。见 [`lip setup`](../reference/commands/setup.md)。
+- **游戏和加载器保持不变。** 如果某个包所需的游戏或加载器与工作区现有的不一致，命令会失败，并提示运行 `lip setup`。例外情况：执行 `lip install LeviLamina`、在安装时点名游戏 `github.com/LiteLDev/bds`，或安装[整合包](../concepts/lip_toml.md#整合包)，本身就相当于一次服务器安装。见 [`lip setup`](../reference/commands/setup.md)。
 
 ## 列出
 
@@ -120,6 +132,7 @@ lip list
 User-Requested
 ├── github.com/LiteLDev/bds@<version>
 ├── github.com/LiteLDev/LeviLamina@<version>
+├── github.com/LiteLDev/LegacyMoney@<version>
 └── github.com/LiteLDev/LegacyScriptEngine#lua@<version>
 Dependencies
 ├── github.com/LiteLDev/LegacyRemoteCall@<version>
@@ -159,6 +172,8 @@ lip update LegacyScriptEngine#lua
 | 仓库 `@rev:<commit>` | 同一个提交。这个包被固定了。 |
 | 仓库 `@branch:<name>` | 分支现在所指的提交 |
 | 仓库 `@tag:<name>` | 标签现在所指的提交 |
+| `curseforge.com/<项目 ID>` | 该项目适用于你的游戏的最新文件 |
+| `curseforge.com/<项目 ID>@<version>` | 同一个文件。这个包被固定了。 |
 | URL | 重新下载的文件 |
 | 磁盘上的路径 | 重新读取的文件或文件夹 |
 
@@ -166,10 +181,10 @@ lip update LegacyScriptEngine#lua
 
 还需注意：
 
-- **更换或固定版本**：直接指定版本即可，例如 `lip update LegacyScriptEngine#lua@0.13.1`。这也能用来退回旧版本，之后该包就会固定在这个版本上。
+- **更换或固定版本**：直接指定版本即可，例如 `lip update LegacyScriptEngine#lua@<version>`。这也能用来退回旧版本，之后该包就会固定在这个版本上。
 - **取消固定**：指定包名但不带引用，例如 `lip update LegacyScriptEngine#lua`。包会重新跟随正式版本更新。
 - **依赖只做必要的变动。** 除非由你安装的某个包有要求，否则 lip 不会主动将依赖升级到更新的版本。
-- **`lip update` 从不更新游戏和加载器。** 点名更新它们会失败。请改用 [`lip setup`](../reference/commands/setup.md)。
+- **`lip update` 不更新游戏和加载器。** 点名更新它们会失败。请改用 [`lip setup`](../reference/commands/setup.md)。例外是新版本需要其他游戏或加载器的[整合包](../concepts/lip_toml.md#整合包)：更新它时，lip 会为它设置游戏和加载器，且不会再次询问是否接受许可协议。见[更新整合包](../reference/commands/update.md#更新整合包)。
 - **来自某个路径、而该路径已不存在的包会被保留。** 运行不带包名的 `lip update` 时会给出警告，并让该包保持原样。
 - **点名的包必须已经安装。** 更新后，它们会变为由你安装的包。
 
@@ -190,6 +205,8 @@ lip 会删除该包安装的文件，并清理所有不再需要的依赖。
 - **只能卸载由你安装的包。** 当需要某个依赖的所有包都被卸载后，该依赖会自动移除。
 - **仍被别的包需要的包会留下**，并转为依赖。lip 会提示：`<name> is still required by other packages; keeping it as a dependency.`
 - **你可能改过的文件会被保留**（前提是包对此作了声明）。例如，卸载游戏会保留 `server.properties`。见[更换游戏后保留什么](../reference/files.md#更换游戏后保留什么)。
+- **被该包覆盖的文件会恢复原样。** 如果包替换过它所依赖的包的文件（例如整合包为某个模组带了自己的配置），lip 会放回保存的副本，而不是删除该文件。见[覆盖依赖的文件](../concepts/lip_toml.md#覆盖依赖的文件)。
+- **世界会保留。** 包安装到 `worlds/` 中的世界从不删除。该包的基岩版包在 `server.properties` 的 `level-name` 所指的世界中不再启用。
 - **游戏和加载器可以像其他包一样卸载。** 不过，没有游戏的工作区就无法运行服务器了。
 
 ## 试运行
@@ -197,14 +214,13 @@ lip 会删除该包安装的文件，并清理所有不再需要的依赖。
 所有会修改工作区的命令都支持 `--dry-run`（简写为 `-n`）：包括 `lip setup`、`lip install`、`lip update` 和 `lip uninstall`。
 
 ```sh
-lip update --dry-run
+lip uninstall LegacyMoney --dry-run
 ```
 
 试运行会执行正式命令在“开始改动”之前的所有步骤：读取工作区、联网查询版本、选定要安装的包，并检查文件能否正常放置。随后它会输出执行计划并直接退出：
 
 ```text
-Dry run: would uninstall LegacyMoney 0.16.1 (1 file)
-Dry run: would uninstall LegacyRemoteCall 0.13.0 (1 file)
+Dry run: would uninstall LegacyMoney <version> (<n> files)
 Dry run: nothing was changed.
 ```
 

@@ -24,13 +24,15 @@ The server's WebSocket (`kind: "server"` in `ps --json`) accepts `ping`, `state`
 
 ### Setting up a server
 
-`server init` installs LeviLamina's server package with lip (downloaded to `tools`; brings BDS 1.26.60, ~100 MB) and BeDD's server mod (`mods\BeDD-server`). It is idempotent, runs one at a time per PC, and never prompts.
+`server init` installs LeviLamina's server package `github.com/LiteLDev/LeviLamina@<version>` with lip (downloaded to `tools`; brings the BDS of that game line, ~100 MB; by default the default game line with its LeviLamina version from [Other game versions](/guide/installs#other-game-versions)) and BeDD's server mod (`mods\BeDD-server`). The game line is `--mc-version`, else the line of `--ll-version`, else that of the LeviLamina already in the server (`mods\LeviLamina\manifest.json`), else the default line; other lines need a server mod built for them ([Other game versions](/guide/installs#other-game-versions)). It is idempotent, runs one at a time per PC, and never prompts.
 
 | Flag | Default / meaning |
 |---|---|
 | `<name>` | required; a folder under `servers` (`BEDD_SERVERS_DIR`): letters, digits, `.`, `_`, `-` |
 | `--port N` | IPv4 port, IPv6 N+1; default: the server's own, else the first free pair from 19140/19141 up (never 19132) |
-| `--from <dir>` | the server mod; default `BEDD_SERVER_MOD_DIR`, else `mod\BeDD-server` next to `BeDD.exe`, else the nearest `bin\BeDD-server` |
+| `--mc-version <ver>` | the game line, e.g. `1.26.40` or `26.40` (default: as above) |
+| `--ll-version <ver>` | the LeviLamina package version, e.g. `26.60.9` (default: the line's) |
+| `--from <dir>` | the server mod; default `BEDD_SERVER_MOD_DIR` (its `versions\<line>\BeDD-server` or `<line>\BeDD-server` first), else `mod\versions\<line>\BeDD-server` or `mod\BeDD-server` (default line only) next to `BeDD.exe`, else the nearest `bin\versions\<line>\BeDD-server` or `bin\BeDD-server` (default line only) |
 | `--set key=value` | any `server.properties` key, repeatable |
 
 A new server gets `transport=nethernet` (`raknet` fails: "Terracotta"): TCP `server-port` signaling, UDP `127.0.0.1:<port>` (`server-udp-ports`), and the first join asks "Trust this server?"; `server-ip=127.0.0.1` (only this PC can join; `--set server-ip=` binds to all interfaces); `online-mode=false` (`true` requires Xbox sign-in); `gamemode=creative`, `difficulty=peaceful`, and `allow-cheats=true`. The server mod's own keys (`timeScale`, `trace`, …) are in `mods\BeDD-server\config\config.json`.

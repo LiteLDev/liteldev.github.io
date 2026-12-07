@@ -186,6 +186,9 @@ pl:kick()
 
 - Return value type: `Boolean`
 
+    - Since 0.22.3, an empty `msg` is ignored: nothing is sent and `Null` is returned, because an empty text message
+      disconnected the player.
+
 [JavaScript]
 
 ```js

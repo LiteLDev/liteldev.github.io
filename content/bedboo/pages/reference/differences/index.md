@@ -22,8 +22,8 @@ bedboo behaves like mineflayer. The only deviations stem from inherent differenc
 What a bot author may notice. Everything not listed behaves like mineflayer on Java.
 
 **Connection and versions**
-- Bedrock versions are protocol families: `bot.version` is `'1.26.40'`, `'1.26.45'`, `'1.26.51'` (default) or
-  `'1.26.60'`, with BDS 1.26.42.1 to 1.26.63.1 ([supported versions](../versions/index.md),
+- Bedrock versions are protocol families: `bot.version` is the family, such as `'1.26.51'`
+  ([supported versions](../versions/index.md),
   [versions](connection.md#versions)). RakNet by default, NetherNet on request ([transports](connection.md#transport)).
 - No `connect` before login: it fires when the login packet is sent ([client](connection.md#client)); `kicked`
   reasons are Bedrock disconnect messages or reason codes ([kick reason](connection.md#kick-reason)).

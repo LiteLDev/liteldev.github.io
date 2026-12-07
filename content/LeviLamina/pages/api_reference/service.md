@@ -441,11 +441,11 @@ lifecycle stage.
 ```cpp
 #include "ll/api/service/TargetedBedrock.h"
 
-// Server builds (src-server/)
+// Server builds (src/server/common/)
 optional_ref<PropertiesSettings> getPropertiesSettings();
 optional_ref<DedicatedServer>    getDedicatedServer();
 
-// Client builds (src-client/)
+// Client builds (src/client/common/)
 optional_ref<ClientInstance> getClientInstance();
 optional_ref<Level>          getMultiPlayerLevel();
 optional_ref<AppPlatform>    getAppPlatform();

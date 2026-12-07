@@ -380,6 +380,34 @@ function loadImage(source, options, what) {
   }
 }
 
+/**
+ * A vector screen: an SVG file (or its text) drawn from the live interface, never a raster capture. Its size is the
+ * width and height of its root element, in CSS pixels. Its ids must not collide with the annotator's (prefix them).
+ */
+function loadVector(source, options, what) {
+  let text = source;
+  if (typeof source !== 'string' || source === '') throw new Error(`${what} must be the path of an SVG file or its text.`);
+  if (!source.trimStart().startsWith('<')) {
+    const file = path.resolve(options.baseDir ?? process.cwd(), source);
+    try {
+      text = readFileSync(file, 'utf8');
+    } catch (error) {
+      throw new Error(`${what}: cannot read ${file} (${error.code ?? error.message}).`, { cause: error });
+    }
+  }
+  const root = /<svg\b([^>]*)>/.exec(text);
+  if (!root) throw new Error(`${what}: not an SVG document.`);
+  const attr = (name) => new RegExp(`\\s${name}="([0-9.]+)(?:px)?"`).exec(root[1])?.[1];
+  const width = Number(attr('width'));
+  const height = Number(attr('height'));
+  if (!(width > 0) || !(height > 0)) throw new Error(`${what}: the root <svg> needs a width and a height in pixels.`);
+  if (/<image\b/.test(text) || /<foreignObject\b/.test(text) || /data:image\//.test(text) || /url\(\s*["']?(?!#)/.test(text)) {
+    throw new Error(`${what}: a vector screen must not embed a raster image.`);
+  }
+  const inner = text.slice(root.index + root[0].length, text.lastIndexOf('</svg>')).trim();
+  return { width, height, inner };
+}
+
 class Box {
   /**
    * @param {number} x
@@ -478,13 +506,24 @@ export function renderShot(spec, lang, options = {}) {
     throw new Error(`${where}: "${lang}" is not one of its languages (${JSON.stringify(languages)}).`);
   }
 
-  // The capture and the part of it that is shown, in CSS pixels.
-  const bytes = loadImage(pick(spec.image, lang, `${where}: image`), options, `${where}: image`);
-  const info = imageInfo(bytes);
-  const scale = spec.scale ?? 1;
-  if (typeof scale !== 'number' || !(scale > 0)) throw new Error(`${where}: scale must be a positive number.`);
-  const imageWidth = info.width / scale;
-  const imageHeight = info.height / scale;
+  // The screen and the part of it that is shown, in CSS pixels: a vector screen (`vector`) or a capture (`image`).
+  const vector = spec.vector === undefined ? null : loadVector(pick(spec.vector, lang, `${where}: vector`), options, `${where}: vector`);
+  /** @type {{ bytes: Uint8Array, type: string } | null} */
+  let raster = null;
+  let imageWidth;
+  let imageHeight;
+  if (vector) {
+    imageWidth = vector.width;
+    imageHeight = vector.height;
+  } else {
+    const bytes = loadImage(pick(spec.image, lang, `${where}: image`), options, `${where}: image`);
+    const info = imageInfo(bytes);
+    const scale = spec.scale ?? 1;
+    if (typeof scale !== 'number' || !(scale > 0)) throw new Error(`${where}: scale must be a positive number.`);
+    imageWidth = info.width / scale;
+    imageHeight = info.height / scale;
+    raster = { bytes, type: info.type };
+  }
   const cropValue = pick(spec.crop, lang, `${where}: crop`);
   const crop = cropValue === undefined ? null : rect(cropValue, `${where}: crop`);
   if (crop) within(crop, imageWidth, imageHeight, `${where}: crop`);
@@ -676,15 +715,22 @@ export function renderShot(spec, lang, options = {}) {
       ` stroke="${C.border}"/>\n`;
   }
 
-  // The capture, cropped by a viewBox: the image is embedded as it is.
-  const href = `data:${info.type};base64,${Buffer.from(bytes).toString('base64')}`;
+  // The screen, cropped by a viewBox: a vector screen is drawn as it is; a capture is embedded as it is.
   svg += `<g clip-path="url(#${id('screen')})">\n`;
-  if (crop) {
+  if (vector) {
+    const view = crop ?? { x: 0, y: 0, width: imageWidth, height: imageHeight };
+    svg +=
+      `<svg x="${fmt(content.x)}" y="${fmt(content.y)}" width="${fmt(content.w)}" height="${fmt(content.h)}"` +
+      ` viewBox="${fmt(view.x)} ${fmt(view.y)} ${fmt(view.width)} ${fmt(view.height)}" preserveAspectRatio="none"` +
+      ` overflow="hidden">\n${vector.inner}\n</svg>\n`;
+  } else if (raster && crop) {
+    const href = `data:${raster.type};base64,${Buffer.from(raster.bytes).toString('base64')}`;
     svg +=
       `<svg x="${fmt(content.x)}" y="${fmt(content.y)}" width="${fmt(content.w)}" height="${fmt(content.h)}"` +
       ` viewBox="${fmt(crop.x)} ${fmt(crop.y)} ${fmt(crop.width)} ${fmt(crop.height)}" preserveAspectRatio="none">` +
       `<image width="${fmt(imageWidth)}" height="${fmt(imageHeight)}" preserveAspectRatio="none" href="${href}"/></svg>\n`;
-  } else {
+  } else if (raster) {
+    const href = `data:${raster.type};base64,${Buffer.from(raster.bytes).toString('base64')}`;
     svg +=
       `<image x="${fmt(content.x)}" y="${fmt(content.y)}" width="${fmt(imageWidth)}" height="${fmt(imageHeight)}"` +
       ` preserveAspectRatio="none" href="${href}"/>\n`;

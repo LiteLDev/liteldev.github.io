@@ -4,6 +4,14 @@ LeviLauncher のインストール、更新、起動がうまくいかない場�
 
 ## よくある問題 <Badge platform="windows" />
 
+### 診断で原因を見つける
+
+何かが失敗すると、エラーダイアログ、パッケージのタスクコンソール、ダウンロードマネージャーが考えられる原因と解決手順を説明し、[LeviMC FAQ](https://levimc.org/faq/play/levilauncher/)（英語）の該当する質問へのリンクを表示します。**Run diagnostics**（これらのダイアログ、または**設定 → その他 → Troubleshooting**）は、ランタイム、Windows の設定、ディスク、アカウント、ネットワークを確認し、見つかった問題を修正ボタンとともに表示します。ターミナルでは `LeviLauncher.exe doctor` で確認を実行し、`doctor --fix` で修復できるものを修復します。
+
+### Xbox Live に接続できない
+
+ランチャーが Xbox Live に接続できない場合、ダウンロードページ、アカウントメニュー、診断がその旨を表示し、再サインインを求めることはありません。アバターに警告が表示され、診断の実行、再試行、サインインのボタンが出ます。
+
 ### ランチャーで Release バージョンが承認されていないと表示される
 
 1 つの Microsoft アカウントで Microsoft Store にサインインできるのは 10 台までで、ランチャーも 1 台のデバイスとしてカウントされます。  
@@ -60,6 +68,16 @@ Google Play から公式の Minecraft アプリ（1.21.80 以降）をインス�
 
 起動時に、ランチャーが古いデータディレクトリを移行することがあります。移行が完了し、ワールド、パック、設定が使えることを確認するまで、古いディレクトリを削除しないでください。
 
+## macOS でのよくある問題 <Badge platform="macos" />
+
+### Wine がセットアップされていない、または Minecraft が起動しない
+
+**設定 → Wine** を開き、**Install MetalSharp Wine** でランタイムをインストールするか、失敗したセットアップを再試行します。ランタイムには macOS 15 以降と Rosetta 2 が必要で、Rosetta はランチャーがインストールを提案します。**設定 → その他 → Troubleshooting → Run diagnostics** は Wine、Rosetta、ゲームのランタイム、ネットワーク接続、ライセンスを確認します。ターミナルでは `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine` で Wine をセットアップできます。
+
+### ログの場所
+
+ランチャーのログは `~/Library/Logs/LeviLauncher/` にあります。Issue を作成するときに添付してください。
+
 ## より安全な回復手順
 
 1. まず重要なワールドをバックアップしてください。
@@ -81,7 +99,7 @@ LeviLauncher はアプリ自身の更新を確認、ダウンロード、イン�
 
 報告する際は、次の情報を添えてください：
 
-- Windows バージョン
+- OS のバージョン（Windows または macOS）
 - LeviLauncher バージョン
 - 具体的な操作手順
 - スクリーンショットまたはログ（ある場合）

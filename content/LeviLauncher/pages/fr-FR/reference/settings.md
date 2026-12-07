@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # Tous les paramètres
 
-Voici tous les paramètres de la page **Paramètres** de la version Windows (LeviLauncher 1.1.0), onglet par onglet, ainsi que la clé `config` correspondante en [ligne de commande](./command-line) lorsqu'elle existe. Le champ de recherche en haut de la page permet de trouver un paramètre par son nom. Pour savoir quels réglages modifier, consultez [Paramètres & Personnalisation](../guide/settings-personalization).
+Voici tous les paramètres de la page **Paramètres** de la version Windows ([dernière version](https://github.com/LiteLDev/LeviLauncher/releases), avec l'onglet **Wine** que seule la version macOS possède), onglet par onglet, ainsi que la clé `config` correspondante en [ligne de commande](./command-line) lorsqu'elle existe. Le champ de recherche en haut de la page permet de trouver un paramètre par son nom. Pour savoir quels réglages modifier, consultez [Paramètres & Personnalisation](../guide/settings-personalization).
 
 ## Paramètres généraux
 
@@ -63,12 +63,23 @@ La page [Paramètres & Personnalisation](../guide/settings-personalization#fond-
 | **Utiliser des miroirs** | Télécharge les mises à jour du lanceur, les paquets et les listes de versions depuis des miroirs hébergés en Chine continentale. Activé par défaut pour les utilisateurs situés en Chine continentale. | `mirror` |
 | **Proxy GitHub** | Proxy GitHub utilisé pour télécharger les paquets (affiché lorsque **Utiliser des miroirs** est activé). Choisissez un préréglage ou **Personnalisé** pour saisir une URL. Laisser ce champ vide rétablit la valeur par défaut (`https://gh-proxy.org/https://github.com`). | `github-proxy` |
 
+## Wine <Badge platform="macos" />
+
+Version macOS uniquement. LeviLauncher exécute le jeu Windows via Wine ; cet onglet l'installe et le règle. Ses textes s'affichent en anglais dans le lanceur.
+
+| Paramètre | Ce qu'il fait |
+| --- | --- |
+| **Wine runtime** | Installe MetalSharp Wine (**Install MetalSharp Wine**), le met à jour ou bascule entre les versions installées. Si le Mac n'a pas Rosetta, **Install Rosetta** est proposé d'abord. Sur un Mac qui utilise encore Sikarugir, **Upgrade to MetalSharp Wine** crée un préfixe Wine séparé ; l'ancien environnement peut ensuite être retiré pour libérer de l'espace sans toucher aux mondes ni aux mods. La source de téléchargement de l'environnement se règle aussi ici. |
+| **Graphics & display** | Le backend graphique (D3DMetal, Mullion ou VKD3D-Proton) et la version de D3DMetal, une limite d'images par seconde, la VSync forcée ou désactivée, la mise à l'échelle MetalFX de 1,33× à 4×, la résolution Retina, le HUD de performances Metal, le ray tracing (RTX / DXR) avec la mise à l'échelle temporelle MetalFX et l'association de la touche Commande gauche à Ctrl. |
+| **Advanced & maintenance** | Le mode de compatibilité Metal 3, la synchronisation, la planification des threads du processeur, l'accélération AVX/AVX2 de Rosetta, la journalisation de débogage de compatibilité, le cache des shaders et l'arrêt des processus Wine en arrière-plan. |
+
 ## Autres
 
 | Paramètre | Ce qu'il fait |
 | --- | --- |
 | **Gestionnaire de processus → Scanner les processus** | Liste les processus Minecraft en cours. **Terminer la tâche** en arrête un, **Terminer tous les processus** les arrête tous. Toute progression non sauvegardée peut être perdue. |
 | **Fonctionnalités expérimentales → Sauvegarde d'instance (Expérimental)** | Ajoute des options de sauvegarde et de restauration aux **Paramètres de l'instance**. Un avertissement s'affiche lors de l'activation. |
+| **Troubleshooting → Run diagnostics** | Vérifie, sans rien modifier, ce dont dépend le lanceur et liste les problèmes trouvés avec des boutons pour les corriger : sous Windows, les runtimes, les paramètres Windows, le réseau, le proxy et les licences du compte ; sous macOS, Wine, Rosetta, les runtimes du jeu, l'accès au réseau et les licences du compte. En ligne de commande, `LeviLauncher.exe doctor` vérifie ce dont Minecraft et les mods ont besoin. (Ce texte s'affiche en anglais dans le lanceur.) |
 
 ## Confidentialité
 
@@ -89,7 +100,7 @@ Crédits du lanceur et liens vers LiteLDev sur GitHub et la communauté Discord.
 
 ## Clés de la ligne de commande {#command-line-keys}
 
-`LeviLauncher.exe config list` affiche chaque clé avec sa valeur et son origine : `set` (enregistrée), `default` (par défaut), `auto` (détectée) ou `lip` (issue du fichier `config.toml` de lip). `config set <key> <value>` modifie une clé et `config unset <key>` rétablit sa valeur par défaut.
+`LeviLauncher.exe config list` affiche chaque clé avec sa valeur et son origine : `set` (enregistrée), `default` (par défaut), `auto` (détectée) ou `path` (l'un des dossiers et fichiers en lecture seule du lanceur, ci-dessous). Le lanceur ne lit pas le `config.toml` propre à lip. `config set <key> <value>` modifie une clé et `config unset <key>` rétablit sa valeur par défaut.
 
 | Clé | Valeurs | Signification |
 | --- | --- | --- |

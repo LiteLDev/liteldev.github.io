@@ -20,6 +20,8 @@ lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [-n | --dry
 | `<repo>@branch:<name>` | `github.com/user/repo@branch:main` | 该分支当前指向的提交。 |
 | `<repo>@tag:<name>` | `github.com/user/repo@tag:nightly` | 该标签当前指向的提交，标签名不限。 |
 | `<repo>@rev:<commit>` | `github.com/user/repo@rev:0123456789abcdef0123456789abcdef01234567` | 该提交，必须写全 40 位十六进制数字。 |
+| `curseforge.com/<项目 ID>` | `curseforge.com/1564118` | CurseForge 上该基岩版附加包、基岩版包或世界中适用于当前游戏的最新文件。它不是 git 仓库；见 [CurseForge 的包](../../concepts/lip_toml.md#curseforge-的包)。 |
+| `curseforge.com/<项目 ID>@<version>` | `curseforge.com/1564118@9757437.0.0` | 该文件：ID 为 9757437 的文件版本是 `9757437.0.0`（beta 或 alpha 文件带 `-beta` 或 `-alpha`）。 |
 | `https://` URL | `https://example.com/package.zip` | 该 URL 指向的 ZIP 归档，后面可带 `#<variant>`。 |
 | 本地路径 | `./package.zip`、`../MyTool`、`./package.toml`、`C:\Downloads\package.zip` | 磁盘上的 ZIP 文件或目录，或者只含一个包的 `lip.toml` 内容的 `.toml` 文件（该包不能有 `self` 资产），后面可带 `#<variant>`。 |
 
@@ -31,6 +33,8 @@ lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [-n | --dry
 - 这些包的依赖作为**依赖包**安装。
 - 已安装的包若当前版本仍然适用，则保持不变；否则，依赖包可能会更换版本。
 - 不再被任何显式安装的包依赖的包会被卸载。
+- 包可以写入它所依赖的包所拥有的文件：这时它[覆盖](../../concepts/lip_toml.md#覆盖依赖的文件)该文件，lip 会把旧文件的副本保存在 `.lip/overrides/` 中。写入其他任何包拥有的文件会失败。
+- 所安装的包中的基岩版包（类型为 `mcpack` 和 `mcaddon` 的资源）会写入 `behavior_packs/` 和 `resource_packs/`，并在 `level-name` 所指的世界以及所安装的每个世界（`mcworld` 资源）中，通过 `world_behavior_packs.json` 和 `world_resource_packs.json` 启用。见[基岩版内容](../../concepts/lip_toml.md#基岩版内容)。
 
 遇到以下情况时，命令会在做任何更改前直接报错退出：
 
@@ -129,6 +133,13 @@ lip install github.com/user/repo@branch:main
 lip install https://example.com/package.zip
 lip install ./package.zip
 lip install ../MyTool
+```
+
+按项目 ID 安装 CurseForge 上的附加包，或只安装它的某个指定文件：
+
+```shell
+lip install curseforge.com/1564118
+lip install curseforge.com/1564118@9757437.0.0
 ```
 
 在脚本中一步完成服务器设置和模组安装：

@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # Ordner & Dateien
 
-Alle Dateien und Ordner, die die Windows-Version von LeviLauncher liest und schreibt (Stand: LeviLauncher 1.1.0). In den temporären Ordner des Systems (`%TEMP%`) schreibt der Launcher nichts.
+Alle Dateien und Ordner, die die Windows-Version von LeviLauncher liest und schreibt (Stand: [neuestes Release](https://github.com/LiteLDev/LeviLauncher/releases)). In den temporären Ordner des Systems (`%TEMP%`) schreibt der Launcher nichts.
 
 ## Überblick
 
@@ -31,6 +31,8 @@ Alle Dateien und Ordner, die die Windows-Version von LeviLauncher liest und schr
     Updates\                       Launcher-Updates; nach der Installation gelöscht
     Downloads\                     für einen Import heruntergeladene Dateien; beim Start nach 1 Tag bereinigt
     Imports\                       an einen Import übergebene Dateien; beim Start nach 1 Tag bereinigt
+    Upgrades\                      hält den neuen Build und die ersetzten Spieldateien, während eine UWP-Instanz die Version wechselt; danach gelöscht
+    Packages\                      der Download-Cache des Paketmanagers (Archive und Git-Objekte); Cache leeren leert ihn
     gdk-pending-versions.json
     gamertags.json                 die Gamertags der Spielerprofile, die der Launcher gesehen hat
 ```
@@ -48,6 +50,7 @@ Instances\<Instanz>\
     icon.ico                       das Symbol der Instanz, aus der LargeLogo.png des Spiels erzeugt
     xbox-auth-key-v1               eine Markierung von UWP-Instanzen für die Xbox-Anmeldung
   .lip\                            der Zustand der in der Instanz installierten Pakete (Format von lip)
+    overrides\                     die Dateien anderer Pakete, die ein Paket überschreibt; bei seiner Deinstallation wiederhergestellt
   mods\                            die Mods (siehe „Wie Mods geladen werden“)
   Minecraft Bedrock\               die Spieldaten bei eingeschalteter Isolierung (Preview: Minecraft Bedrock Preview)
 ```
@@ -59,10 +62,18 @@ Die Spieldatenordner von Instanzen mit und ohne Isolierung sind unter [Instanz-I
 | Pfad | Inhalt |
 | --- | --- |
 | `Minecraft - <Instanz>.lnk` auf deinem Desktop | Die Desktop-Verknüpfung einer Instanz (**Desktop-Verknüpfung erstellen** oder `instance shortcut`). Sie startet den Launcher mit `--launch=<Instanz>` und wird nur auf deinem eigenen Desktop angelegt, nicht auf dem öffentlichen. |
-| `%APPDATA%\lip\` | Die Einstellungen von lip (`config.toml`), etwa die Option `github_proxy`, die auch der integrierte Paketmanager ausliest. |
-| `%LOCALAPPDATA%\lip\Cache\` | Der Paket-Cache des integrierten Paketmanagers – derselbe, den auch lip nutzt. **Cache leeren** unter **Einstellungen → Paketverwaltung** leert ihn. |
 | `%APPDATA%\Minecraft Bedrock\`, `%APPDATA%\Minecraft Bedrock Preview\` | Die gemeinsamen Spieldaten von GDK-Instanzen ohne Isolierung. |
 | `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\` (Preview: `Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`) | Die gemeinsamen Spieldaten von UWP-Instanzen ohne Isolierung. |
+
+## macOS <Badge platform="macos" />
+
+Die macOS-Version nutzt dieselbe Struktur in den Ordnern, die macOS für Apps vorsieht:
+
+| Ordner | Ort |
+| --- | --- |
+| Einstellungsordner und lokaler Ordner (auch das Standard-Datenstammverzeichnis) | `~/Library/Application Support/LeviLauncher/` |
+| Protokolle | `~/Library/Logs/LeviLauncher/` |
+| Cache | `~/Library/Caches/LeviLauncher/` |
 
 ## Wie Dateien geschrieben werden
 

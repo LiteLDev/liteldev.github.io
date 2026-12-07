@@ -64,9 +64,9 @@ LeviLamina's API is organized into the following modules:
 
 ## Scope Legend
 
-- **Common** — Available in both server and client builds. Headers are in `src/ll/api/`.
-- **Server** — Server-specific extensions. Headers are in `src-server/ll/api/`.
-- **Client** — Client-specific extensions. Headers are in `src-client/ll/api/`.
+- **Common** — Available in both server and client builds. Headers are in `src/common/common/ll/api/`.
+- **Server** — Server-specific extensions. Headers are in `src/server/common/ll/api/`.
+- **Client** — Client-specific extensions. Headers are in `src/client/common/ll/api/`.
 
 ## Conventions
 

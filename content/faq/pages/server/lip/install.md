@@ -10,11 +10,11 @@ Run `lip uninstall <package>` in the server directory. You can specify the packa
 
 There is no functional difference. The msi is a standard installer: it automatically adds lip to the PATH environment variable so you can run `lip` in a command prompt right after installing, and you can uninstall it from "Programs and Features". It is best for users who do not know how to edit environment variables. The zip is a portable build that you extract yourself and place in a directory in PATH. Both can be updated with `lip self-update` (an msi installation updates silently through msiexec). After installing, run `lip` in the server folder to open the interface.
 
-*Applies to: lip 0.41.x (Windows)*
+*Applies to: lip 0.41 and later (Windows)*
 
 ## GitHub is not reachable. How do I download and install lip?
 
-The lip installers are on GitHub Releases: <https://github.com/LiteLDev/lip/releases/latest> (the old `futrime/lip` address redirects automatically). On Windows, download `lip-<version>-win-x64.msi` (or `-win-arm64.msi`; a portable `.zip` is also available), for example <https://github.com/LiteLDev/lip/releases/download/v0.41.1/lip-0.41.1-win-x64.msi>. On Linux and macOS, the install script also downloads from GitHub; pass your GitHub proxy in `LIP_GITHUB_PROXY` (which works the same as lip's `github_proxy`): `curl -fsSL https://levimc.org/lip/install.sh | LIP_GITHUB_PROXY=<proxy URI> sh`. You can also download the matching `.tar.xz` or `.zip` archive manually.
+The lip installers are on GitHub Releases: <https://github.com/LiteLDev/lip/releases/latest> (the old `futrime/lip` address redirects automatically). On Windows, download `lip-<version>-win-x64.msi` (or `-win-arm64.msi`; a portable `.zip` is also available) from that page. On Linux and macOS, the install script also downloads from GitHub; pass your GitHub proxy in `LIP_GITHUB_PROXY` (which works the same as lip's `github_proxy`): `curl -fsSL https://levimc.org/lip/install.sh | LIP_GITHUB_PROXY=<proxy URI> sh`. You can also download the matching `.tar.xz` or `.zip` archive manually.
 
 If you cannot reach GitHub, download through a third-party GitHub mirror (prepend the mirror's prefix to the URL, or replace `github.com` with the mirror's domain). After installation, run `lip config set github_proxy <proxy URI>` so lip uses the proxy for future GitHub downloads.
 
@@ -22,7 +22,7 @@ If you cannot reach GitHub, download through a third-party GitHub mirror (prepen
 
 Run `lip cache clean` to clear lip's cache, then run the install command again, such as `lip install LegacyScriptEngine#lua`. Clearing the cache does not lose any data; lip simply redownloads the files it needs. Do not run other lip commands while the cache is being cleared. If the installation still fails, check the failure report in `.lip/logs/`. If it reports an incompatible game or loader version, that LSE version does not yet support the current LeviLamina: wait for an LSE update, or use `lip setup` to switch to a supported version.
 
-*Applies to: lip 0.41.x*
+*Applies to: lip 0.41 and later*
 
 ## I ran a lip install in the plugins (or mods) directory by mistake, and it downloaded a lot of files (even another server). What should I do?
 
@@ -40,17 +40,19 @@ lip install LegacyScriptEngine#quickjs
 
 If you do not specify a variant (`lip install LegacyScriptEngine`), lip installs both the QuickJS and Lua engines. `LegacyScriptEngine` is shorthand for `github.com/LiteLDev/LegacyScriptEngine`. Before installing, the workspace must already contain a server and LeviLamina (`lip install LeviLamina` or `lip setup --game <version>`). If the installation fails, first update to the latest lip with `lip self-update`, then run `lip cache clean` and try again, and check the error or hint that lip prints along with the failure report under `.lip/logs/`.
 
-*Applies to: lip 0.41.x; LegacyScriptEngine 0.23.x*
+Note: lip skips an LSE tag whose `lip.toml` declares a version other than the tag's (as with the tag `v0.23.2`, whose `lip.toml` declares `0.23.1`). `lip install LegacyScriptEngine` then installs the newest release lip accepts, and pinning the skipped version with `@` fails.
+
+*Applies to: lip 0.41 and later; LegacyScriptEngine current version*
 
 ## A manually downloaded LeviLamina mod reports missing dependencies or fails to load on startup. How do I install the matching mod version on older versions such as BDS 1.21.70?
 
 Manually downloaded files may be incomplete or missing dependencies, so install mods with lip instead, which resolves dependencies automatically. To use an older BDS version: in the server folder, first set up the game and loader with `lip setup --game 1.21.70` (which also installs the latest LeviLamina that supports that version), and then run `lip install <package>`; lip automatically selects the latest version compatible with the current workspace. Alternatively, look up the release that supports your BDS version in the mod's GitHub Releases and pin it with `lip install <package address>@<version>` (for example, `lip install github.com/user/repo@1.2.0`); add `--dry-run` first to preview what will be installed. The mod must have a release that supports the target BDS version.
 
-*Applies to: lip 0.41.x*
+*Applies to: lip 0.41 and later*
 
 ## When I run the lip install commands from the LeviLamina/LSE installation docs, the commands with `@version` fail. How should I write them?
 
-In `<repo>@<version>` in the documentation, version is just a placeholder—do not copy it literally. To install the latest version, omit `@version` entirely, for example `lip install github.com/LiteLDev/LegacyScriptEngine` (LiteLDev repositories can also be shortened to `lip install LegacyScriptEngine`). To install a specific version, replace the placeholder with the actual version number, for example `lip install github.com/LiteLDev/LegacyScriptEngine@0.23.1` (corresponding to the repository's `v0.23.1` tag). When specifying a variant, put `#variant` before the `@`, such as `LegacyScriptEngine#lua@0.23.1`.
+In `<repo>@<version>` in the documentation, version is just a placeholder—do not copy it literally. To install the latest version, omit `@version` entirely, for example `lip install github.com/LiteLDev/LegacyScriptEngine` (LiteLDev repositories can also be shortened to `lip install LegacyScriptEngine`). To install a specific version, replace the placeholder with the actual version number, for example `lip install github.com/LiteLDev/LegacyScriptEngine@0.19.7` (corresponding to the repository's `v0.19.7` tag). When specifying a variant, put `#variant` before the `@`, such as `LegacyScriptEngine#lua@0.19.7`.
 
 Note: in current versions of lip, `lip install LeviLamina` and `lip install LeviLamina@<version>` also install the matching BDS just like `lip setup` does (you must accept the EULA). To change the version of an existing LeviLamina installation, use `lip setup`.
 
@@ -69,7 +71,7 @@ No `#` is needed. Running `lip install github.com/LiteLDev/LegacyScriptEngine@<v
 
 If it still fails, check the terminal hint and the failure report under `.lip/logs/` to find the cause.
 
-*Applies to: lip 0.41.x and later*
+*Applies to: lip 0.41 and later*
 
 ## Does installing BDS/LeviLamina with lip stop at a step that requires accepting the Minecraft EULA? Is there a parameter to skip the acceptance in a one-click install script?
 
@@ -81,7 +83,7 @@ lip setup --game 1.21.0 --loader levilamina@1.0.0 --accept-eula
 
 or `lip install LeviLamina github.com/user/repo --accept-eula` (this takes effect when install runs as a setup). lip prompts again every time the game is installed; your acceptance is not saved.
 
-*Applies to: lip 0.41.x and later*
+*Applies to: lip 0.41 and later*
 
 ## Installing LeviLamina or plugins with lip fails. In which directory should lip run? Do I need to install the LSE dependencies one by one?
 
@@ -89,7 +91,7 @@ lip uses the current working directory as its workspace, so you must run it in t
 
 To install LegacyScriptEngine, you only need to install the package itself (for example, `lip install LegacyScriptEngine#lua`); its other dependencies, such as LegacyRemoteCall, are resolved and installed automatically. However, `lip install` does not install or modify the game or LeviLamina. You must first run `lip setup` to install a LeviLamina version that satisfies the LSE version constraint; otherwise, the command fails and directs you to `lip setup`. Installing LeviLamina automatically runs PeEditor to generate `bedrock_server_mod.exe`. For non-interactive scripts, use `--accept-eula` (newer versions of lip no longer have the `-y` option).
 
-*Applies to: lip 0.41.x and later*
+*Applies to: lip 0.41 and later*
 
 ## Installing or upgrading LeviLamina with lip was interrupted (`bdsdown.exe` and other files remain in the directory), or the server cannot start after installing in a directory that already has old server files. How do I install and upgrade correctly?
 
@@ -101,7 +103,7 @@ Interruption: installation in current lip is atomic. After an interruption, the 
 
 If the server does not start, first check the server output and `logs\latest.log` (typical causes are a port already in use or a mod failing to load).
 
-*Applies to: lip 0.41.x; LeviLamina 26.x*
+*Applies to: lip 0.41 and later; LeviLamina 26.x*
 
 ## After installing LeviLamina with lip, which file do I use to start the server?
 
@@ -109,12 +111,12 @@ A server with LeviLamina must run `bedrock_server_mod.exe` (which PeEditor gener
 
 ## Can lip update only the BDS itself?
 
-Yes. In lip, BDS is the package `github.com/LiteLDev/bds` (the "game" of the workspace). Run `lip setup --game <version>` in the server directory (for example, `lip setup --game 1.26.60`) to switch to a specific BDS version. lip also selects the latest LeviLamina that supports that version (you can specify one with `--loader levilamina@<version>`, or install only the vanilla server with `--no-loader`) and switches the other mods to compatible versions. Worlds, `server.properties`, `allowlist.json`, and `permissions.json` are kept. Add `-n` (`--dry-run`) to preview the changes first. Note that `lip install` and `lip update` cannot update BDS directly and tell you to use `lip setup` instead.
+Yes. In lip, BDS is the package `github.com/LiteLDev/bds` (the "game" of the workspace). Run `lip setup --game <version>` in the server directory (for example, `lip setup --game 1.21.70`) to switch to a specific BDS version. lip also selects the latest LeviLamina that supports that version (you can specify one with `--loader levilamina@<version>`, or install only the vanilla server with `--no-loader`) and switches the other mods to compatible versions. Worlds, `server.properties`, `allowlist.json`, and `permissions.json` are kept. Add `-n` (`--dry-run`) to preview the changes first. Note that `lip install` and `lip update` cannot update BDS directly and tell you to use `lip setup` instead.
 
-*Applies to: lip 0.41.x*
+*Applies to: lip 0.41 and later*
 
 ## Can I use lip to update LeviLamina to the latest commit of the development branch?
 
 You cannot get unreleased development builds with lip. lip installs or switches LeviLamina (the loader) with `lip setup --loader levilamina@<released version>` (or with `lip install` without a ref or with a version number, which installs it as the loader). Although `lip install` supports `@branch:<name>` and `@rev:<commit>` references, the resource URLs in LeviLamina's `lip.toml` point to release packages on GitHub Releases, so specifying a branch still installs a released version. To use a build from the latest commit, the only option is to download the artifacts from GitHub Actions (the build workflow) in the LeviLamina repository and replace the files manually. Note that LeviLamina's default branch is now `main` (there is no `develop` branch anymore).
 
-*Applies to: LeviLamina 26.x; lip 0.41.x*
+*Applies to: LeviLamina 26.x; lip 0.41 and later*

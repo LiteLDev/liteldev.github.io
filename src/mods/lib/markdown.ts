@@ -38,11 +38,12 @@ const RETIRED_DOCS: RetiredDocs[] = [
     paths: {
       // The Quickstart became the install guide (LeviLamina's own README
       // switched to it in 1.9.3).
-      "quickstart/": "user_guides/install/",
-      "user_guides/install/": "user_guides/install/",
-      "user_guides/install_on_client/": "user_guides/install_on_client/",
+      "quickstart/": "install/",
+      // The user guides became one Install page; the first-mod tutorial moved to the tutorials.
+      "user_guides/install/": "install/",
+      "user_guides/install_on_client/": "install/",
       "developer_guides/tutorials/create_your_first_mod/":
-        "developer_guides/tutorials/create_your_first_mod/",
+        "https://levimc.org/tutorials/develop/first-levilamina-mod/",
       "logo.svg": "logo.svg",
     },
   },
@@ -131,10 +132,12 @@ function moveRetiredDocs(url: string): string | null {
   const hash = match[4] ?? "";
   const paths = site.paths ?? {};
   // A known page keeps its fragment; the fragment is the route on hash-routed hosts.
+  // A new path is relative to the home, unless it names another site (an absolute URL).
+  const at = (to: string) => (/^https?:\/\//.test(to) ? to : site.home + to);
   const withHash = paths[path + hash];
-  if (withHash !== undefined) return site.home + withHash;
+  if (withHash !== undefined) return at(withHash);
   const known = paths[path] ?? paths[`${path}/`];
-  if (known !== undefined) return site.home + known + hash;
+  if (known !== undefined) return at(known) + hash;
   return site.home;
 }
 

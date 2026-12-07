@@ -6,7 +6,7 @@ To find and install mods from levimc.org, use the [Marketplace](./get_mods.md) p
 
 ## The list
 
-![The Mods page of a server with four mods. Numbers mark the action rows, a mod that the user installed, and a row without a box.](/screenshots/en/mods-01-list.svg)
+![The Mods page of a server with four mods and two dependencies. Numbers mark the action rows, a mod that the user installed, and a row without a box.](/screenshots/en/mods-01-list.svg)
 
 1. **The action rows** act on the whole workspace.
 2. **Your mods**: the mods you installed. Each has a checkbox, `[ ]`, in front of it.
@@ -127,8 +127,8 @@ Type or paste one of the following:
 
 | What you type | Installs |
 | --- | --- |
-| `github.com/engsr6982/PLand` | The newest version from that repository compatible with your server. |
-| `github.com/engsr6982/PLand@0.19.0` | That specific version. |
+| `github.com/IceBlcokMC/PLand` | The newest version from that repository compatible with your server. |
+| `github.com/IceBlcokMC/PLand@0.26.1` | That specific version. |
 | `github.com/LiteLDev/LegacyScriptEngine#lua` | The `lua` variant of the mod. |
 | `github.com/owner/repo@branch:main` | The `main` branch. `tag:` and `rev:` specify a tag and a commit in the same way. |
 | `https://example.com/mod.zip` | The `.zip` file at that address. |
@@ -136,11 +136,11 @@ Type or paste one of the following:
 
 To install several mods at once, separate them with spaces.
 
-![The same dialog with "github.com/engsr6982/PLand@0.19.0" typed into the field.](/screenshots/en/mods-18-type-source.svg)
+![The same dialog with github.com/IceBlcokMC/PLand, an "@" and a version typed into the field.](/screenshots/en/mods-18-type-source.svg)
 
 Press `Enter`. lip shows the plan; choose **Apply** to install.
 
-![The plan of the install: "Dry run: would install github.com/engsr6982/PLand 0.19.0 (3 files)".](/screenshots/en/mods-19-install-plan.svg)
+![The plan of the install: "Dry run: would install github.com/IceBlcokMC/PLand", the version, and the number of files.](/screenshots/en/mods-19-install-plan.svg)
 
 If the mod requires other mods, the plan lists them as well, and lip installs them alongside it. [Managing packages from the commands](../guides/managing_packages.md) describes every source format.
 
@@ -152,7 +152,7 @@ There are three ways to update, and all of them show a [plan](./tour.md#preview-
 
 **Update** in a mod's menu updates that mod to the newest version compatible with your server's game and LeviLamina versions.
 
-![The plan of an update: "would uninstall LegacyScriptEngine#lua 0.13.1" and "would install LegacyScriptEngine#lua 0.13.2".](/screenshots/en/mods-26-update-plan.svg)
+![The plan of an update: "would uninstall LegacyScriptEngine#lua" with the old version and "would install LegacyScriptEngine#lua" with the new one.](/screenshots/en/mods-26-update-plan.svg)
 
 An update removes the old version and installs the new one. Choose **Apply**:
 
@@ -160,7 +160,7 @@ An update removes the old version and installs the new one. Choose **Apply**:
 
 The list then shows the new version:
 
-![The list after the update. The mod now has the version 0.13.2.](/screenshots/en/mods-28-updated.svg)
+![The list after the update. The mod now has the new version.](/screenshots/en/mods-28-updated.svg)
 
 ### Update to version…
 
@@ -170,9 +170,9 @@ The list then shows the new version:
 
    ![The menu of a mod with "Update to version…" highlighted.](/screenshots/en/mods-22-update-to-menu.svg)
 
-2. Type what follows the `@`: a version such as `0.13.0`, or `branch:`, `tag:`, or `rev:` followed by a name.
+2. Type what follows the `@`: a version such as `0.23.0`, or `branch:`, `tag:`, or `rev:` followed by a name.
 
-   ![The dialog "Update to version". The label ends in "@", and the field holds "0.13.0".](/screenshots/en/mods-24-update-to.svg)
+   ![The dialog "Update to version". The label ends in "@", and the field holds a version.](/screenshots/en/mods-24-update-to.svg)
 
    If lip cannot parse what you typed, the dialog stays open and shows the expected format.
 
@@ -180,7 +180,7 @@ The list then shows the new version:
 
 3. Press `Enter`, review the plan, and choose **Apply**.
 
-   ![The plan: "would uninstall LegacyScriptEngine#lua 0.13.1" and "would install LegacyScriptEngine#lua 0.13.0".](/screenshots/en/mods-25-update-to-plan.svg)
+   ![The plan: "would uninstall LegacyScriptEngine#lua" with the installed version and "would install LegacyScriptEngine#lua" with the older version typed.](/screenshots/en/mods-25-update-to-plan.svg)
 
 A mod installed from a `.zip` file on the web or from your disk has no other versions to specify. For these mods, the action is grayed out, and the menu explains why:
 
@@ -208,11 +208,11 @@ How Update and Update all handle a mod depends on where it was installed from. C
 | A branch, such as `branch:main` | Stays on that branch and updates to its latest state. |
 | A tag or a commit | Stays there. A commit never changes, and a tag changes only if its author moves it. |
 | A `.zip` file on the web | Downloads the file again and installs its current contents. |
-| A `.zip` file or a folder on your disk | Reads it again and installs its current contents. |
+| A `.zip` file, `.toml` file or folder on your disk | Reads it again and installs its current contents. |
 
 Here, Update re-downloads a mod's file from the web and finds a newer version inside:
 
-![The plan of updating a mod from a URL: the old version would be uninstalled and version 1.2.1 installed from the same address.](/screenshots/en/mods-13-update-url-plan.svg)
+![The plan of updating a mod from a URL: the old version would be uninstalled and the new version installed from the same address.](/screenshots/en/mods-13-update-url-plan.svg)
 
 Update to version… always moves the mod to the target you specify, regardless of what it was tracking before. If a mod is on a branch, specifying a version takes it off that branch.
 
@@ -230,7 +230,7 @@ The first case is running **Update to version…** with the version that is alre
 
 The second case is running Update on a dependency. lip then promotes the dependency to one of your mods: it moves up into your mods list, gets a box, and can be uninstalled directly.
 
-![The plan: "would mark LegacyRemoteCall 0.13.0 as explicitly installed." and "Only lip's record of the packages would change."](/screenshots/en/plan-03-record-only.svg)
+![The plan: "would mark LegacyRemoteCall" and its version "as explicitly installed." and "Only lip's record of the packages would change."](/screenshots/en/plan-03-record-only.svg)
 
 ## Uninstalling
 
@@ -241,11 +241,11 @@ The second case is running Update on a dependency. lip then promotes the depende
 
 3. Review the plan. It lists the mod alongside any dependencies that no other mod needs anymore.
 
-   ![The plan of an uninstall: the mod and one dependency would be uninstalled.](/screenshots/en/plan-01-changes.svg)
+   ![The plan of an uninstall: the mod and two dependencies would be uninstalled.](/screenshots/en/plan-01-changes.svg)
 
 4. Choose **Apply**.
 
-   ![The result: "Uninstalling LegacyMoney 0.16.1", then "✓ Done."](/screenshots/en/mods-35-uninstall-result.svg)
+   ![The result: "Uninstalling" iListenAttentively, LegacyRemoteCall and LegacyScriptEngine#lua, each with its version, then "✓ Done."](/screenshots/en/mods-35-uninstall-result.svg)
 
 Uninstalling removes the files that the mod installed. Files that the mod created while the server was running, such as configuration or data files, may remain in its folder under `mods`.
 
@@ -255,7 +255,7 @@ To update or uninstall several mods at once, check them first.
 
 1. Highlight a mod and press `Space`. Its box changes to `[x]`. Do the same for the others.
 
-   ![Two mods are checked. The header of the list says "Installed (5) · 2 checked".](/screenshots/en/mods-07-checked.svg)
+   ![Two mods are checked. The header of the list says "Installed (6) · 2 checked".](/screenshots/en/mods-07-checked.svg)
 
    1. `Space` checks or unchecks the highlighted mod.
    2. The header shows how many are checked.

@@ -14,6 +14,7 @@ BeDD.exe launch --slot 1 --json
 | 参数 | |
 |---|---|
 | `--slot N` / `<instance>` / `--dir <folder>` | 克隆 `<gameVersion>-<N>`（默认 1）、指定名字的实例，或任意含 `Minecraft.Windows.exe` 的目录 |
+| `--mc-version <ver>` / `--base <name>` | 游戏版本线（例如 `1.26.40`；[其他版本](/zh/guide/installs#其他游戏版本)）/ 要克隆的 LeviLauncher 基础实例（[用哪个实例](/zh/guide/installs#用哪个实例)）；不能与 `--dir` 同时使用 |
 | `--label <text>` | 管理窗口里的名字（默认取 `BEDD_LABEL`，否则为调用方项目） |
 | `--exclusive-signaling` | 等待其他游戏关闭；独占整台电脑（[规矩](/zh/guide/several-games#并行测试的规矩)） |
 | `--keep-mod` | 保留克隆里的模组 |

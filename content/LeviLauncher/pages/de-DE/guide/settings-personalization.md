@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, android, macos]
 ---
 # Einstellungen & Personalisierung
 
@@ -12,10 +12,13 @@ Die Einstellungen sind derzeit in mehrere Bereiche unterteilt, zum Beispiel:
 - Allgemeine Einstellungen
 - Personalisierung
 - Paketverwaltung
+- Wine (nur macOS)
 - Sonstiges
 - Datenschutz
 - Updates
 - Über
+
+Die Android-Version hat dieselben Tabs außer **Wine**. Ihr Tab **Package Management** bietet **Clean Cache** und Vorgaben für Mirror und GitHub-Proxy (Standard ist `gh-proxy.org`), und die Einstellung **Foreground service** hält Minecraft am Laufen, wenn du die App wechselst (das Telefon kann dabei schneller warm werden und mehr Akku verbrauchen).
 
 ## Was du anpassen kannst
 
@@ -55,6 +58,18 @@ Enthält der Ordner mehrere Bilder, kannst du mit **Nächstes Bild** zwischen ih
 - Integrierter Paketmanager (kompatibel mit [lip](https://github.com/LiteLDev/lip); keine Installation oder Aktualisierung nötig): Entferne heruntergeladene Paketdateien über **Cache leeren**, falls Paket-Downloads fehlschlagen
 - **Mirror-Quellen verwenden**: Lädt Launcher-Updates, Pakete und Versionslisten von Mirrors auf dem chinesischen Festland (für Nutzer in Festlandchina standardmäßig aktiviert)
 - **GitHub-Proxy** für Paket-Downloads (sichtbar, wenn **Mirror-Quellen verwenden** aktiviert ist): Wähle eine Vorgabe oder gib unter **Benutzerdefiniert** eine eigene URL ein; lasse das Feld leer, um den Standard wiederherzustellen
+
+### Wine <Badge platform="macos" />
+
+- Die Laufzeitumgebung MetalSharp Wine installieren, aktualisieren oder wechseln (sie braucht macOS 15 und Rosetta 2) oder von Sikarugir umsteigen
+- Grafik: das Backend (D3DMetal, Mullion oder VKD3D-Proton), ein Bildratenlimit, VSync, MetalFX-Hochskalierung, Retina-Auflösung und das Metal-Leistungs-HUD
+- Wartung: der Shader-Cache und Wine-Hintergrundprozesse
+
+[Alle Einstellungen](../reference/settings#wine) listet jede Wine-Einstellung auf.
+
+### Fehlerbehebung
+
+- **Sonstiges → Troubleshooting → Run diagnostics** prüft, ohne etwas zu ändern, was der Launcher braucht (Laufzeitumgebungen, Systemeinstellungen, Netzwerk, Proxy und Kontolizenzen; unter macOS auch Wine und Rosetta), und bietet Lösungen für gefundene Probleme an. Siehe [Updates & Fehlerbehebung](./update-troubleshooting).
 
 ### Datenschutz
 

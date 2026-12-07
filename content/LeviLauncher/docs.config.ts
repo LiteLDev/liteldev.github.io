@@ -1,7 +1,7 @@
 // LeviLauncher user documentation — levimc-kit site config. Built from this folder by levimc.org's deploy since
 // 2026-11-16 (before: LiteLDev/LeviLauncher's docs/) and published language first: English at /LeviLauncher/,
 // the other languages at /<language>/LeviLauncher/ (/zh-Hans/, /zh-Hant/, /es/, /ru/, /de/, /ja/, /ko/, /fr/).
-// One guide for both versions of LeviLauncher (Windows: LiteLDev/LeviLauncher; Android: LiteLDev/LeviLauncher-Android), organised
+// One guide for every version of LeviLauncher (Windows and macOS: LiteLDev/LeviLauncher; Android: LiteLDev/LeviLauncher-Android), organised
 // by task like mainstream multi-platform docs: where the platforms differ, a page shows `=== "Windows"` /
 // `=== "Android"` tabs (one site-wide choice: the visitor's device, their last pick or ?platform=), sections that
 // apply to one platform carry a <Badge platform="…" />, and whole pages a `platforms:` frontmatter.
@@ -140,7 +140,7 @@ const SIDEBAR: Record<string, SidebarLabels> = {
     settings: 'Ajustes y personalización',
     help: 'Ayuda',
     troubleshooting: 'Actualizaciones y solución de problemas',
-    faq: 'Preguntas frecuentes, comunidad y comentarios',
+    faq: 'Comunidad y comentarios',
     accounts: 'Cuentas e inicio rápido',
     privacy: 'Política de privacidad (Android)',
     instances: 'Instancias y versiones del juego',
@@ -206,7 +206,7 @@ const SIDEBAR: Record<string, SidebarLabels> = {
     settings: 'Настройки и персонализация',
     help: 'Помощь',
     troubleshooting: 'Обновление и устранение неполадок',
-    faq: 'ЧаВО, сообщество и обратная связь',
+    faq: 'Сообщество и обратная связь',
     accounts: 'Аккаунты и быстрый запуск',
     privacy: 'Политика конфиденциальности (Android)',
     instances: 'Инстансы и версии игры',
@@ -228,7 +228,7 @@ const SIDEBAR: Record<string, SidebarLabels> = {
     settings: 'Einstellungen & Personalisierung',
     help: 'Hilfe',
     troubleshooting: 'Update & Fehlerbehebung',
-    faq: 'FAQ, Community & Feedback',
+    faq: 'Community & Feedback',
     accounts: 'Konten & Schnellstart',
     privacy: 'Datenschutzerklärung (Android)',
     instances: 'Instanzen & Spielversionen',
@@ -250,7 +250,7 @@ const SIDEBAR: Record<string, SidebarLabels> = {
     settings: '設定とカスタマイズ',
     help: 'ヘルプ',
     troubleshooting: '更新とトラブルシューティング',
-    faq: 'FAQ、コミュニティ、フィードバック',
+    faq: 'コミュニティとフィードバック',
     accounts: 'アカウントとクイック起動',
     privacy: 'プライバシーポリシー（Android）',
     instances: 'インスタンスとゲームバージョン',
@@ -272,7 +272,7 @@ const SIDEBAR: Record<string, SidebarLabels> = {
     settings: '설정 및 개인화',
     help: '도움말',
     troubleshooting: '업데이트 및 문제 해결',
-    faq: '자주 묻는 질문, 커뮤니티 및 피드백',
+    faq: '커뮤니티 및 피드백',
     accounts: '계정 및 빠른 실행',
     privacy: '개인정보 처리방침(Android)',
     instances: '인스턴스와 게임 버전',
@@ -294,7 +294,7 @@ const SIDEBAR: Record<string, SidebarLabels> = {
     settings: 'Paramètres & Personnalisation',
     help: 'Aide',
     troubleshooting: 'Mises à jour & Dépannage',
-    faq: 'FAQ, communauté & Retour',
+    faq: 'Communauté et retours',
     accounts: 'Comptes & Lancement rapide',
     privacy: 'Politique de confidentialité (Android)',
     instances: 'Instances & versions du jeu',
@@ -335,14 +335,14 @@ const NAV: Record<string, NavLabels> = {
 // (kit `docsLocales`: /ja/LeviLauncher/ …). The sources stay in their folders (zh-CN/, zh-HK/, ja-JP/ …). zh-HK is written by hand, not converted.
 const LOCALES: LocaleConfig[] = [
   { code: 'en-US', label: 'English', lang: 'en', prefix: '' },
-  { code: 'zh-CN', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh-CN', description: 'LeviLauncher 用户文档：适用于 Windows（GDK / UWP）与 Android 的 Minecraft 基岩版启动器。' },
-  { code: 'zh-HK', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', folder: 'zh-HK', description: 'LeviLauncher 使用者文檔：適用於 Windows（GDK / UWP）與 Android 的 Minecraft 基岩版啟動器。' },
-  { code: 'es-ES', label: 'Español', lang: 'es', prefix: 'es/', folder: 'es-ES', description: 'Documentación de usuario de LeviLauncher, el lanzador de Minecraft Bedrock Edition para Windows (GDK / UWP) y Android.' },
-  { code: 'ru-RU', label: 'Русский', lang: 'ru', prefix: 'ru/', folder: 'ru-RU', description: 'Документация для пользователей LeviLauncher — лаунчера Minecraft Bedrock Edition для Windows (GDK / UWP) и Android.' },
-  { code: 'de-DE', label: 'Deutsch', lang: 'de', prefix: 'de/', folder: 'de-DE', description: 'Benutzerdokumentation für LeviLauncher, den Launcher für Minecraft Bedrock Edition unter Windows (GDK / UWP) und Android.' },
-  { code: 'ja-JP', label: '日本語', lang: 'ja', prefix: 'ja/', folder: 'ja-JP', description: 'LeviLauncher のユーザードキュメント。Windows（GDK / UWP）と Android 向けの Minecraft 統合版ランチャーです。' },
-  { code: 'ko-KR', label: '한국어', lang: 'ko', prefix: 'ko/', folder: 'ko-KR', description: 'LeviLauncher 사용자 문서: Windows(GDK / UWP)와 Android용 Minecraft 베드락 에디션 런처.' },
-  { code: 'fr-FR', label: 'Français', lang: 'fr', prefix: 'fr/', folder: 'fr-FR', description: 'Documentation utilisateur de LeviLauncher, le lanceur de Minecraft Bedrock Edition pour Windows (GDK / UWP) et Android.' },
+  { code: 'zh-CN', label: '简体中文', lang: 'zh-Hans', prefix: 'zh-Hans/', folder: 'zh-CN', description: 'LeviLauncher 用户文档：适用于 Windows（GDK / UWP）、macOS（测试版）与 Android 的 Minecraft 基岩版启动器。' },
+  { code: 'zh-HK', label: '繁體中文', lang: 'zh-Hant', prefix: 'zh-Hant/', folder: 'zh-HK', description: 'LeviLauncher 使用者文檔：適用於 Windows（GDK / UWP）、macOS（測試版）與 Android 的 Minecraft 基岩版啟動器。' },
+  { code: 'es-ES', label: 'Español', lang: 'es', prefix: 'es/', folder: 'es-ES', description: 'Documentación de usuario de LeviLauncher, el lanzador de Minecraft Bedrock Edition para Windows (GDK / UWP), macOS (beta) y Android.' },
+  { code: 'ru-RU', label: 'Русский', lang: 'ru', prefix: 'ru/', folder: 'ru-RU', description: 'Документация для пользователей LeviLauncher — лаунчера Minecraft Bedrock Edition для Windows (GDK / UWP), macOS (бета) и Android.' },
+  { code: 'de-DE', label: 'Deutsch', lang: 'de', prefix: 'de/', folder: 'de-DE', description: 'Benutzerdokumentation für LeviLauncher, den Launcher für Minecraft Bedrock Edition unter Windows (GDK / UWP), macOS (Beta) und Android.' },
+  { code: 'ja-JP', label: '日本語', lang: 'ja', prefix: 'ja/', folder: 'ja-JP', description: 'LeviLauncher のユーザードキュメント。Windows（GDK / UWP）、macOS（ベータ版）、Android 向けの Minecraft 統合版ランチャーです。' },
+  { code: 'ko-KR', label: '한국어', lang: 'ko', prefix: 'ko/', folder: 'ko-KR', description: 'LeviLauncher 사용자 문서: Windows(GDK / UWP), macOS(베타), Android용 Minecraft 베드락 에디션 런처.' },
+  { code: 'fr-FR', label: 'Français', lang: 'fr', prefix: 'fr/', folder: 'fr-FR', description: 'Documentation utilisateur de LeviLauncher, le lanceur de Minecraft Bedrock Edition pour Windows (GDK / UWP), macOS (bêta) et Android.' },
 ];
 
 // VitePress docFooter / editLink.text / returnToTopLabel / sidebarMenuLabel, as kit UI strings. The LeviMC bar's own
@@ -376,7 +376,7 @@ const perLocale = <T>(fn: (code: string, prefix: string) => T): Record<string, T
 export default defineDocsConfig({
   base: '/LeviLauncher/',
   title: 'LeviLauncher',
-  description: 'User documentation for LeviLauncher, the Minecraft Bedrock Edition launcher for Windows (GDK / UWP) and Android.',
+  description: 'User documentation for LeviLauncher, the Minecraft Bedrock Edition launcher for Windows (GDK / UWP), macOS (beta) and Android.',
   project: 'LeviLauncher',
   // the leaf mark of the app icon, without its tile (public/appicon.png, the full app icon, stays at its URL)
   logo: { src: '/logo.webp', dark: '/logo-dark.webp', alt: 'LeviLauncher' },

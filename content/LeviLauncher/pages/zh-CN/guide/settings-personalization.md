@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, android, macos]
 ---
 # 设置与个性化
 
@@ -12,10 +12,13 @@ LeviLauncher 提供了完善的设置页，用于调整路径、外观、包管�
 - 基础设置
 - 个性化
 - 包管理
+- Wine（仅 macOS）
 - 其他设置
 - 隐私
 - 软件更新
 - 关于
+
+Android 版的选项卡与此相同，只是没有 **Wine**。它的 **包管理** 选项卡提供 **清理缓存** 以及镜像源和 GitHub 代理的预设（默认为 `gh-proxy.org`）；**前台服务** 设置可在切换应用时让 Minecraft 保持运行（可能使手机更快发热、耗电更多）。
 
 ## 你可以调整什么
 
@@ -55,6 +58,18 @@ LeviLauncher 提供了完善的设置页，用于调整路径、外观、包管�
 - 内置包管理器（兼容 [lip](https://github.com/LiteLDev/lip)，无需安装或更新）：软件包下载失败时，可通过 **清理缓存** 删除已下载的软件包文件
 - **使用镜像源**：从中国大陆镜像源下载启动器更新、软件包和版本列表（中国大陆用户默认开启）
 - 下载软件包时使用的 **GitHub 代理**（开启 **使用镜像源** 时显示）：可选择预设，或选择 **自定义** 填写代理地址；留空即恢复默认值
+
+### Wine <Badge platform="macos" />
+
+- 安装、更新或切换 MetalSharp Wine 运行时（需要 macOS 15 和 Rosetta 2），或从 Sikarugir 升级
+- 图形：图形后端（D3DMetal、Mullion 或 VKD3D-Proton）、帧率上限、垂直同步、MetalFX 超分、Retina 分辨率和 Metal 性能 HUD
+- 维护：着色器缓存和后台 Wine 进程
+
+[全部设置](../reference/settings#wine)列出了每一项 Wine 设置。
+
+### 故障排查
+
+- **其他设置 → 故障排查 → 运行诊断** 会在不做任何更改的情况下检查启动器所依赖的环境（运行库、系统设置、网络、代理和账号授权；macOS 上还有 Wine 和 Rosetta），并为发现的问题提供修复。参见[更新与故障排查](./update-troubleshooting)。
 
 ### 隐私
 

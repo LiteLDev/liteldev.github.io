@@ -10,7 +10,7 @@ lip 會在資料夾裡安裝並執行 Minecraft 基岩版伺服器，同時負�
 
 ### 它只能用於 LeviLamina 嗎？
 
-不是，不過它是為此設計的。lip 安裝的都是 LeviLamina 模組，而 LeviLamina 也是 lip 唯一會安裝的載入器。你也可以執行不含載入器的原版伺服器：Windows 版請用 `lip setup --game <version> --no-loader`，Linux 版請加上 `--build linux`。詳見[遊戲版本與組建](https://levimc.org/zh-Hant/lip/reference/commands/setup.html)。
+不是，不過它是為此設計的。lip 安裝的都是 LeviLamina 模組，而 LeviLamina 也是 lip 唯一會安裝的載入器。自 lip 0.45 起，它也能安裝基岩版的附加包、資源包和世界（`.mcaddon`、`.mcpack`、`.mcworld`），例如 CurseForge 上的，並啟用其中的包。你也可以執行不含載入器的原版伺服器：Windows 版請用 `lip setup --game <version> --no-loader`，Linux 版請加上 `--build linux`。詳見[遊戲版本與組建](https://levimc.org/zh-Hant/lip/reference/commands/setup.html)。
 
 ### lip 能安裝客戶端模組嗎？
 
@@ -115,11 +115,11 @@ Windows、x64 的 Linux，以及 macOS。在 Linux 和 macOS 上，lip 會自行
 
 ### 套件從哪裡來？
 
-來自公開的 git 儲存庫，大多數託管在 GitHub 上。lip 沒有中央儲存庫，套件是透過儲存庫位址來指定，例如 `github.com/LiteLDev/LegacyScriptEngine`。介面的「資源市場」頁面列出的則是 [levimc.org](https://levimc.org) 上的模組。詳見[指定一個套件](https://levimc.org/zh-Hant/lip/guides/managing_packages.html)。
+來自公開的 git 儲存庫，大多數託管在 GitHub 上。lip 沒有中央儲存庫，套件是透過儲存庫位址來指定，例如 `github.com/LiteLDev/LegacyScriptEngine`。自 lip 0.45 起，`curseforge.com/<專案 ID>` 也可以指定 [CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的基岩版附加包、資源包或世界專案，例如 `curseforge.com/1564118`。介面的「資源市場」頁面列出的則是 [levimc.org](https://levimc.org) 上的模組或 CurseForge 上的專案，一次顯示一個來源。詳見[指定一個套件](https://levimc.org/zh-Hant/lip/guides/managing_packages.html)。
 
 ### 怎麼安裝磁碟上的套件？
 
-準備好根目錄下含有 `lip.toml` 的 ZIP 檔案或資料夾，並將路徑傳給 `lip install`，例如 `lip install ./my-mod.zip`。詳見[磁碟上的 ZIP 檔案或資料夾](https://levimc.org/zh-Hant/lip/guides/managing_packages.html)。
+準備好根目錄下含有 `lip.toml` 的 ZIP 檔案或資料夾，並將路徑傳給 `lip install`，例如 `lip install ./my-mod.zip`。自 lip 0.45 起，路徑也可以是單獨的套件檔（檔名以 `.toml` 結尾），例如 `lip install ./my-mod.toml`，前提是套件的所有檔案都從 `urls` 下載（沒有 `self` 資產）。詳見[磁碟上的 ZIP 檔案或資料夾](https://levimc.org/zh-Hant/lip/guides/managing_packages.html)。
 
 ### lip 支援私有儲存庫嗎？
 

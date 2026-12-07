@@ -105,7 +105,7 @@ Boss 死亡后，调用 `clearInterval(timer)` 并对玩家调用 `removeBossBar
 
 不建议用 `mc.runcmd` 执行 `title` / `say` 命令。LSE 提供了现成接口：给玩家显示标题用 `pl.setTitle(content[, type[, fadeInTime, stayTime, fadeOutTime]])`，发送全服消息用 `mc.broadcast(msg[, type])`。有原生接口时应优先使用接口。
 
-*适用版本：LSE 当前所有版本（含 v0.23.1）*
+*适用版本：LSE 当前所有版本*
 
 ## LSE 有没有判断玩家是否处于爬行 / 游泳状态的 API？
 

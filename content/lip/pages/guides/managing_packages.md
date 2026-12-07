@@ -15,11 +15,12 @@ Mods require a server. Set one up first: see [A server from the command line](ht
 
 ## Name a package
 
-You name a package by where it comes from—its **source**. There are four kinds:
+You name a package by where it comes from—its **source**. There are six kinds:
 
 | Source | Example |
 | --- | --- |
 | A git repository | `github.com/LiteLDev/LegacyScriptEngine` |
+| A project of CurseForge | `curseforge.com/1564118` |
 | A ZIP file on the web | `https://example.com/downloads/my-mod.zip` |
 | A ZIP file on your disk | `./my-mod.zip` |
 | A folder on your disk | `../MyMod` |
@@ -42,7 +43,7 @@ Three parts can follow the address:
 | Ref | Installs | Example |
 | --- | --- | --- |
 | none | The newest released version that works in your workspace | `lip install LegacyScriptEngine#lua` |
-| `@<version>` | Exactly that version | `lip install LegacyScriptEngine#lua@0.13.1` |
+| `@<version>` | Exactly that version | `lip install github.com/user/repo@1.2.3` |
 | `@branch:<name>` | The newest commit of a branch | `lip install github.com/user/repo@branch:main` |
 | `@tag:<name>` | The commit of any tag | `lip install github.com/user/repo@tag:nightly` |
 | `@rev:<commit>` | One commit, by its full 40-digit id | `lip install github.com/user/repo@rev:0123456789abcdef0123456789abcdef01234567` |
@@ -87,6 +88,17 @@ To make sure lip reads a name as a path rather than a repository, start it with 
 
 See [Command line](../reference/cli.md) for the exact rules.
 
+### A project of CurseForge
+
+A Bedrock add-on, pack or world on [CurseForge](https://www.curseforge.com/minecraft-bedrock) is named by its project ID, the number in "Project ID" on the project's page:
+
+```sh
+lip install curseforge.com/1564118
+lip install curseforge.com/1564118@9757437.0.0
+```
+
+lip makes a package of each `.mcaddon`, `.mcpack` and `.mcworld` file of the project that CurseForge lets other programs download. Without a ref, lip installs the newest file for the game of your workspace; with `@<version>`, the file with that ID, and the package is pinned. lip writes the packs to `behavior_packs/` and `resource_packs/` and turns them on in the world of the server; it writes a world to `worlds/`. See [Packages of CurseForge](../concepts/lip_toml.md#packages-of-curseforge) and [Bedrock content](../concepts/lip_toml.md#bedrock-content). The [Marketplace](../interface/get_mods.md) page of the interface can list these projects too.
+
 ## Install
 
 [`lip install`](../reference/commands/install.md) takes one or more packages:
@@ -106,7 +118,7 @@ Things to know:
 - **Mods need a game.** In a workspace without a game, installing a mod fails and points you to `lip setup`.
 - **Installing what you already asked for fails.** lip tells you to use `lip update` instead, which is the command for changing versions.
 - **A dependency can become a package you asked for.** Install it by name. lip then records that you want it, so it stays even when nothing else needs it.
-- **The game and the loader stay as they are.** If a package needs a different game or loader than the workspace has, the command fails and points you to `lip setup`. Exception: `lip install LeviLamina`, or an install that names the game `github.com/LiteLDev/bds`, acts as a setup. See [`lip setup`](../reference/commands/setup.md).
+- **The game and the loader stay as they are.** If a package needs a different game or loader than the workspace has, the command fails and points you to `lip setup`. Exception: `lip install LeviLamina`, an install that names the game `github.com/LiteLDev/bds`, or an install of a [modpack](../concepts/lip_toml.md#modpacks), acts as a setup. See [`lip setup`](../reference/commands/setup.md).
 
 ## List
 
@@ -120,6 +132,7 @@ lip list
 User-Requested
 ├── github.com/LiteLDev/bds@<version>
 ├── github.com/LiteLDev/LeviLamina@<version>
+├── github.com/LiteLDev/LegacyMoney@<version>
 └── github.com/LiteLDev/LegacyScriptEngine#lua@<version>
 Dependencies
 ├── github.com/LiteLDev/LegacyRemoteCall@<version>
@@ -159,6 +172,8 @@ What "update" means depends on how the package was installed:
 | A repository `@rev:<commit>` | The same commit. The package is pinned. |
 | A repository `@branch:<name>` | The commit the branch points to now |
 | A repository `@tag:<name>` | The commit the tag points to now |
+| `curseforge.com/<project ID>` | The newest file of the project for your game |
+| `curseforge.com/<project ID>@<version>` | The same file. The package is pinned. |
 | A URL | The file, downloaded again |
 | A path on your disk | The file or folder, read again |
 
@@ -166,10 +181,10 @@ lip replaces a package only when what it finds differs from what is installed. O
 
 More things to know:
 
-- **Change or pin a version** by naming it: `lip update LegacyScriptEngine#lua@0.13.1`. This can also roll back to an older version. The package then stays on that version.
+- **Change or pin a version** by naming it: `lip update LegacyScriptEngine#lua@<version>`. This can also roll back to an older version. The package then stays on that version.
 - **Unpin** by naming the package without a ref: `lip update LegacyScriptEngine#lua`. It follows the released versions again.
 - **Dependencies change only as far as needed.** lip does not move a dependency to a newer version unless a package you asked for needs it.
-- **The game and the loader are never updated** by `lip update`. Naming either of them fails. Change them with [`lip setup`](../reference/commands/setup.md).
+- **The game and the loader are not updated** by `lip update`. Naming either of them fails. Change them with [`lip setup`](../reference/commands/setup.md). The exception is a [modpack](../concepts/lip_toml.md#modpacks) whose new version needs another game or loader: updating it sets them up for it, without asking for the license again. See [Updating a pack](../reference/commands/update.md#updating-a-pack).
 - **A package from a path that is gone is kept.** `lip update` without names warns and leaves the package as it is.
 - **The packages you name must be installed.** They become packages you asked for.
 
@@ -190,6 +205,8 @@ Things to know:
 - **Only packages you asked for can be uninstalled.** A dependency is removed when the packages that need it are uninstalled.
 - **A package that others still need stays** as a dependency. lip tells you when this happens: `<name> is still required by other packages; keeping it as a dependency.`
 - **Files you may have edited are kept** when the package specifies this. For example, uninstalling the game keeps `server.properties`. See [What survives a game change](../reference/files.md#what-survives-a-game-change).
+- **Files that the package overrode come back.** When a package replaced a file of a package it depends on, such as a modpack with its own configuration for a mod, lip puts the saved copy back instead of deleting the file. See [Overriding the files of a dependency](../concepts/lip_toml.md#overriding-the-files-of-a-dependency).
+- **Worlds stay.** A world that a package installed into `worlds/` is never deleted. The packs of the package are no longer active in the world named by `level-name` in `server.properties`.
 - **The game and the loader can be uninstalled** like any package. A workspace without a game has no server to run.
 
 ## Dry run
@@ -197,14 +214,13 @@ Things to know:
 Every command that changes the workspace accepts `--dry-run`, or `-n` for short: `lip setup`, `lip install`, `lip update`, and `lip uninstall`.
 
 ```sh
-lip update --dry-run
+lip uninstall LegacyMoney --dry-run
 ```
 
 A dry run does everything the real command does up to the point where it would change something. It reads the workspace, checks the network for versions, chooses the packages, and verifies that their files can be placed. Then it shows you the plan and stops:
 
 ```text
-Dry run: would uninstall LegacyMoney 0.16.1 (1 file)
-Dry run: would uninstall LegacyRemoteCall 0.13.0 (1 file)
+Dry run: would uninstall LegacyMoney <version> (<n> files)
 Dry run: nothing was changed.
 ```
 

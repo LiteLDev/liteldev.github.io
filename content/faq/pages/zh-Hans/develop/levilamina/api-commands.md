@@ -11,7 +11,7 @@
 
 服务端（BDS）在世界加载完成后才启用 mod，因此可以直接在 `enable()` 中注册命令。此外，BDS 上只能注册服务端命令；本地世界中两类命令均可注册；多人游戏中只能注册客户端命令。
 
-*适用版本：LeviLamina 客户端版 26.60.x*
+*适用版本：LeviLamina 客户端版，当前版本*
 
 ## LeviLamina 注册命令时 `command.overload().execute([](CommandOrigin const& origin, CommandOutput& output){...})` 中的 `origin` 和 `output` 分别是什么？logger 必须从入口类获取吗？
 
@@ -23,7 +23,7 @@ logger 不必从入口 mod 获取：`ll::io::Logger` 不能直接构造，但可
 
 ## 在 LeviLamina 原生 mod 中注册命令时，物品、方块、效果等类型的参数（对应旧 LLSE 的 `ParamType.Item/Block/Effect`）该用什么类型？
 
-不要参考 LL2 的实现，请查阅 LeviLamina 源码 `src/ll/api/command/runtime/ParamKind.h`。其中 `ParamKind::Kind` 枚举列出了运行时命令支持的所有参数类型，包括 `Item`、`BlockName`、`BlockState`、`Effect`、`ActorType`、`Actor`、`Player`、`BlockPos`、`Vec3`、`JsonValue`、`FilePath` 等，`ParamKindList` 则给出了对应的 C++ 类型（例如 `Effect` 对应 `MobEffect const*`）。
+不要参考 LL2 的实现，请查阅 LeviLamina 源码 `src/common/common/ll/api/command/runtime/ParamKind.h`。其中 `ParamKind::Kind` 枚举列出了运行时命令支持的所有参数类型，包括 `Item`、`BlockName`、`BlockState`、`Effect`、`ActorType`、`Actor`、`Player`、`BlockPos`、`Vec3`、`JsonValue`、`FilePath` 等，`ParamKindList` 则给出了对应的 C++ 类型（例如 `Effect` 对应 `MobEffect const*`）。
 
 *适用版本：LeviLamina 0.11 及以上*
 

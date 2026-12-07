@@ -37,7 +37,7 @@ BDS 1.26.51.1（protocol 2193）与 bedrock-protocol 3.60.1。
   - **NetherNet**（BDS 默认）：WebRTC data channel，信令可走 `server-port` TCP 上的 HTTP
     （`POST /v1/join/<network id>` 携带 SDP offer，返回签名的 SDP answer）、UDP 7551 上的局域网发现，或 Xbox 服务。
   - **RakNet**（`transport=raknet`）：迄今所有 Bedrock 版本使用的传输层。选用该传输层时 BDS 会打印
-    `TRANSPORT TYPE ERROR` 横幅；Mojang 已宣布将其移除（BDS 1.26.60 至 1.26.63.1 仍提供）。
+    `TRANSPORT TYPE ERROR` 横幅；Mojang 已宣布将其移除（受支持的 BDS 版本仍提供）。
 
   NetherNet 服务器不会打开 RakNet 端口，反之亦然。
 - **bedboo：** 默认 `transport: 'raknet'`（raknet-native）。除非 `nethernet.signalling` 指定为 `'lan'` / `'services'`，否则 `transport: 'nethernet'` 会通过 `host:port` 上的 HTTP 信令加入。

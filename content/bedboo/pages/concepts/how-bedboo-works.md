@@ -37,7 +37,7 @@ The bot's API is identical across all three. To choose and set them up, see [Con
 
 ## Versions and game data {#data}
 
-Bedrock versions are grouped into **protocol families**: all BDS builds in a family speak the same network protocol and share one set of game data. bedboo supports four families: `1.26.40`, `1.26.45`, `1.26.51` (the default), and `1.26.60`, and sets `bot.version` to the family ([Supported versions](../reference/versions/index.md)). bedboo does not detect the server's version; to target another family, specify it in `createBot({ version })`.
+Bedrock versions are grouped into **protocol families**: all BDS builds in a family speak the same network protocol and share one set of game data. bedboo supports several families, one of them the default (listed in [Supported versions](../reference/versions/index.md)), and sets `bot.version` to the family. bedboo does not detect the server's version; to target another family, specify it in `createBot({ version })`.
 
 The game data (blocks, block states, items, entities, effects, biomes, collision shapes, foods, …) comes from [minecraft-data](https://github.com/PrismarineJS/minecraft-data), overlaid by `@bedboo/bedrock-data`, which provides one `data/<family>/` folder per family to replace minecraft-data's `bedrock_<family>` datasets. `require('bedboo')` installs this overlay immediately, before bedrock-protocol or any prismarine library reads Bedrock data. bedboo also makes `require('minecraft-data')(bot.version)` return the Bedrock data, as mineflayer's documentation promises, so code such as prismarine-physics' `PlayerState` works.
 

@@ -64,7 +64,7 @@ lip 会记住你用过的工作区，保存为一张列表。启动 `lip` 时，
 
 详情描述的是列表中焦点所在的工作区，不管它是不是当前工作区。在列表中上下移动，无需切换就能看到每个服务器里有什么。
 
-![焦点在 D:\servers\creative 上，它不是当前工作区。详情显示它的游戏是 1.26.50，加载器是 LeviLamina 26.50.2。](/screenshots/zh-Hans/workspace-03-other.svg)
+![焦点在 D:\servers\creative 上，它不是当前工作区。详情显示它的游戏版本和 LeviLamina 版本。](/screenshots/zh-Hans/workspace-03-other.svg)
 
 1. 焦点所在的工作区。按 `Enter` 可切换到它。
 2. 它里面有什么。当前工作区不会改变。

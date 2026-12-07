@@ -1,11 +1,11 @@
 # LeviLauncher
 
-適用於 Windows 與 Android 的 Minecraft Bedrock 啟動器：在 Windows 電腦或 Android 裝置上安裝、管理、隔離、設定模組並啟動 Minecraft Bedrock。
+適用於 Windows、macOS 與 Android 的 Minecraft Bedrock 啟動器：在 Windows 電腦、Mac 或 Android 裝置上安裝、管理、隔離、設定模組並啟動 Minecraft Bedrock。
 
 **安裝：** [安裝](./install)頁面說明了各版本的系統需求、下載管道、更新方式，以及試用測試版的方法。
 
-::: info Windows 版與 Android 版
-LeviLauncher 提供支援 Minecraft Bedrock Edition (GDK / UWP) 的 **Windows 版**，以及支援 Google Play 官方 Minecraft 的 **Android 版**。兩者皆須擁有**正版授權**。我們目前沒有開發 iOS 版的計劃。
+::: info Windows 版、macOS 版與 Android 版
+LeviLauncher 提供支援 Minecraft Bedrock Edition (GDK / UWP) 的 **Windows 版**，以及支援 Google Play 官方 Minecraft 的 **Android 版**。適用於 Apple 晶片 Mac 的 **macOS 版**仍在測試階段，它透過 Wine 執行 Windows（GDK）版遊戲。各版本皆須擁有**正版授權**。我們目前沒有開發 iOS 版的計劃。
 :::
 
 ::: tip 從這裏開始
@@ -16,8 +16,8 @@ LeviLauncher 提供支援 Minecraft Bedrock Edition (GDK / UWP) 的 **Windows �
 
 - **以版本為核心。** 安裝、重新命名、啟動及移除 Minecraft 正式版或預覽版，讓每個環境都井井有條。每個已安裝的副本稱為一個「實例」：詳見[版本管理](./guide/version-management)與[實例與遊戲版本](./concepts/instances)。
 - **乾淨隔離。** 需要更安全的工作區時，可將世界、資源包與遊戲檔案與預設的 AppData 安裝目錄分開存放：詳見[實例隔離](./concepts/isolation)。
-- **內容管理。** 在同一處集中管理世界、資源包、行為包、外觀包、截圖與伺服器列表：詳見[內容管理](./guide/content-management)。
-- **模組就緒。** 匯入 `.mcmod` 模組包、瀏覽 CurseForge，並透過內建套件管理器安裝 LeviLamina 與 LIP 套件：詳見[模組與整合](./guide/mods-integrations)與[模組如何載入](./concepts/mod-loading)。
+- **內容管理。** 在同一處集中管理世界、資源包、行為包、外觀包、已安裝的套件、截圖與伺服器列表：詳見[內容管理](./guide/content-management)。
+- **模組就緒。** 匯入模組（`.mcmod`、`.zip` 或 `.dll`）、瀏覽 CurseForge，並透過內建套件管理器安裝 LeviLamina 與 LeviMC 套件（[lip](https://github.com/LiteLDev/lip) 使用的格式）：詳見[模組與整合](./guide/mods-integrations)與[模組如何載入](./concepts/mod-loading)。
 - **世界工具。** 匯出備份、檢視世界資訊，並直接在啟動器內編輯部分 `level.dat` 欄位：詳見[世界工具](./guide/world-tools)。
 - **使用者設定。** 調整語言、外觀、下載行為、私隱偏好、更新通道與套件管理：詳見[設定與個人化](./guide/settings-personalization)與[全部設定](./reference/settings)。
 - **Android 專屬功能。** 在啟動器內切換 Xbox 帳號，並透過 URI 快速啟動遊戲：詳見[帳號與快速啟動](./guide/accounts-quick-launch)。

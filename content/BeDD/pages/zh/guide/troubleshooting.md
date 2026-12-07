@@ -9,8 +9,10 @@
 | 游戏约 30 秒后关闭 | 没有管理窗口（见 `latest.log`）→ 查看 `manager status`、`logs\manager.log`，去掉 `--no-manager`；CI：配置 `manager=false` |
 | 克隆耗时数分钟、占用数 GB | 跨卷复制 → 将 `BEDD_INSTANCES_DIR` 设到基础实例所在盘，重新克隆（[克隆](/zh/guide/installs#克隆)） |
 | 找不到 LeviLauncher | 未安装或版本低于 1.1 → 更新，或设置 `BEDD_LEVILAUNCHER` |
-| 找不到实例 | → `LeviLauncher.exe install 1.26.60 --loader`；有多个实例：设置 `BEDD_INSTANCE`；见 `instance list --bases --all` |
-| 没有 WebSocket，模组未加载 | 版本不是 1.26.60 + LeviLamina 26.60.x（见 `latest.log`）→ `LeviLauncher.exe loader install`、`instance refresh` |
+| 找不到实例 | → `LeviLauncher.exe install <version> --loader`；有多个实例：设置 `BEDD_INSTANCE`；见 `instance list --bases --all` |
+| 没有 WebSocket，模组未加载 | LeviLamina 与游戏版本线不匹配（例如 1.26.60 需要 26.60.x；[其他版本线](/zh/guide/installs#其他游戏版本)）（见 `latest.log`）→ `LeviLauncher.exe loader install`、`instance refresh` |
+| `ERR_MOD_SOURCE`“found no build of the BeDD mod for Minecraft …” | 发行版只带默认版本线的模组 → 构建该版本线（[其他游戏版本](/zh/guide/installs#其他游戏版本)）或 `mod install --from` |
+| `ERR_VERSION_MISMATCH` | 指定的实例与 `--mc-version` 不是同一版本线 → 去掉 `--mc-version`，或传入该实例的版本线 |
 | 克隆中的 BeDD 模组过旧或版本不对 | 使用了 `--keep-mod`、游戏正在运行或 `--from` 固定了来源 → `mod install <instance>`（[升级](/zh/guide/installs#升级)） |
 | “发生错误”（“Blaze”） | 共用登录 → `world singleplayer`；在线：`--exclusive-signaling` |
 | 游戏使用了平时的存档和设置 | 不是用 `launch` 启动的，或基础实例不是用 LeviLauncher 1.1+ 安装的 |

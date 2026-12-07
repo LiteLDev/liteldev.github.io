@@ -4,6 +4,14 @@
 
 ## 常见问题 <Badge platform="windows" />
 
+### 用诊断找出原因
+
+出错时，错误对话框、包任务控制台或下载管理器会说明可能的原因和解决步骤，并链接到 [LeviMC 问答](https://levimc.org/zh-Hans/faq/play/levilauncher/)中对应的问题。**运行诊断**（在这些对话框中，或在**设置 → 其他设置 → 故障排查**中）会检查运行库、Windows 设置、磁盘、账号和网络，列出发现的问题并提供修复按钮。在终端中，`LeviLauncher.exe doctor` 会运行这些检查，`doctor --fix` 会修复能修复的问题。
+
+### 无法连接 Xbox Live
+
+如果启动器无法连接 Xbox Live，下载页面、账号菜单和诊断会如实说明，而不会要求你重新登录。头像上会显示警告，并提供运行诊断、重试或登录的按钮。
+
 ### 启动器显示 Release 版本未获授权
 
 一个微软账户最多只能在10台设备上登录微软商店，而启动器会单独占用一个设备名额。  
@@ -60,6 +68,16 @@
 
 启动器可能需要先迁移旧版数据目录。在迁移完成，且确认存档世界、资源包和设置均正常可用之前，请勿删除旧目录。
 
+## macOS 上的常见问题 <Badge platform="macos" />
+
+### Wine 未配置，或 Minecraft 无法启动
+
+打开**设置 → Wine**，用**安装 MetalSharp Wine**安装运行时，或重试失败的安装。该运行时需要 macOS 15 或更高版本以及 Rosetta 2，启动器会提示安装 Rosetta。**设置 → 其他设置 → 故障排查 → 运行诊断**会检查 Wine、Rosetta、游戏运行库、网络访问和授权。在终端中，`/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine` 会配置 Wine。
+
+### 日志在哪里
+
+启动器的日志位于 `~/Library/Logs/LeviLauncher/`。提交 Issue 时请附上。
+
 ## 更安全的恢复步骤
 
 1. 备份重要世界存档。
@@ -81,7 +99,7 @@ LeviLauncher 支持检查、下载并安装自身更新。如果安装目录不�
 
 提交时请尽量提供以下信息：
 
-- Windows 版本
+- 操作系统版本（Windows 或 macOS）
 - LeviLauncher 版本
 - 具体的复现步骤
 - 相关截图或日志（如有）

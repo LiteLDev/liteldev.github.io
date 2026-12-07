@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # Командная строка
 
@@ -9,7 +9,7 @@ platforms: [windows]
 LeviLauncher.exe <command> [arguments] [flags]
 ```
 
-На этой странице перечислены все команды LeviLauncher 1.1.0. Команда `LeviLauncher.exe help` выводит общий обзор, а `LeviLauncher.exe help <command>` — флаги и примеры для конкретной команды. Вывод командной строки — на английском языке.
+На этой странице перечислены все команды [последнего релиза](https://github.com/LiteLDev/LeviLauncher/releases) LeviLauncher. Команда `LeviLauncher.exe help` выводит общий обзор, а `LeviLauncher.exe help <command>` — флаги и примеры для конкретной команды. Вывод командной строки — на английском языке.
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -27,6 +27,8 @@ LeviLauncher.exe instance list --json
 - в PowerShell передайте вывод по конвейеру (`LeviLauncher.exe instance list | Out-String`) или используйте `Start-Process -Wait -NoNewWindow`.
 
 В режиме командной строки лаунчер не открывает окно и может работать параллельно с уже открытым окном.
+
+В macOS вместо `LeviLauncher.exe` запускайте `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher`; команды те же.
 
 ## Команды
 
@@ -54,12 +56,13 @@ LeviLauncher.exe instance list --json
 | `instance unregister [<instance>]` | Снимает регистрацию инстанса в Windows (игровые данные сохраняются) |
 | `instance shortcut [<instance>]` | Создаёт или удаляет ярлык на рабочем столе для запуска инстанса |
 | `instance path [<instance>] [<kind>]` | Выводит путь к папке инстанса (и при необходимости открывает её) |
+| `import <file\|folder>...` | Импортирует миры, паки, аддоны, моды и пакеты LeviMC (`.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod`, `.zip`, `.toml`, `.dll` или папку) |
 | `mod list [<filter>]` | Список модов инстанса |
 | `mod show <package>` | Показывает мод из каталога |
 | `mod search [<words>]` | Ищет моды в каталоге LeviLamina |
 | `mod install <package[@version]>...` | Устанавливает, обновляет или откатывает версию модов из каталога |
 | `mod update [<mod>...]` | Обновляет моды из каталога до последней версии |
-| `mod import <file>...` | Добавляет моды из файлов `.mcmod`, `.zip` или `.dll` |
+| `mod import <file>...` | Добавляет моды из файлов `.mcmod`, `.zip`, `.dll` или файлов пакетов |
 | `mod set <mod>` | Меняет манифест мода |
 | `mod remove <mod>...` | Удаляет моды из инстанса |
 | `mod enable <mod>... \| --all` | Включает моды |
@@ -100,7 +103,7 @@ LeviLauncher.exe instance list --json
 | `curseforge search [<words>]` | Ищет в CurseForge миры, аддоны, паки и скины (сокращение существительного: `cf`) |
 | `curseforge show <id>` | Показывает проект CurseForge |
 | `curseforge categories` | Показывает классы и категории CurseForge для фильтрации |
-| `curseforge install <id>` | Скачивает файл с CurseForge и импортирует его в инстанс |
+| `curseforge install <id>` | Устанавливает файл с CurseForge в инстанс: в изолированном инстансе GDK — как отслеживаемый пакет `curseforge.com/<id>` вместе с нужными ему файлами, иначе скачивает и импортирует его |
 
 ### Этот ПК и лаунчер
 
@@ -116,7 +119,7 @@ LeviLauncher.exe instance list --json
 | `config set <key> <value>` | Меняет настройку |
 | `config unset <key>` | Сбрасывает настройку к значению по умолчанию |
 | `cache clean [packages\|downloads\|partial]...` | Очищает кэш и освобождает место |
-| `doctor [--fix [<fix>...]]` | Проверяет компоненты, нужные Minecraft и модам на этом ПК; `--fix` устраняет проблемы (`vcruntime`, `gameinput`, `loader-migration`, `developer-mode`) |
+| `doctor [--fix [<fix>...]]` | Проверяет компоненты, нужные Minecraft и модам на этом ПК; `--fix` устраняет проблемы (`vcruntime`, `gameinput`, `loader-migration`, `developer-mode`; в macOS: `wine`, `loader-migration`) |
 | `self-update` | Обновляет LeviLauncher до последнего релиза |
 | `version` | Выводит информацию о версии |
 | `help [<command>...]` | Показывает справку по любой команде с примерами |
@@ -127,6 +130,7 @@ LeviLauncher.exe instance list --json
 
 - `<version>` в командах `install` и `installer` — это сборка из `installer search`: точная версия (`1.21.50.07`), префикс через точку (`1.21.50` означает последнюю `1.21.50.x`; `1.21.5` ей не соответствует) или `latest`. `<file>` — локальный файл `.msixvc`, `.appx`, `.msix`, `.appxbundle` или `.msixbundle`.
 - `<package>` в команде `mod install` — это `owner/repo`, `github.com/owner/repo` или URL, при необходимости с `#variant` и `@version`.
+- `import` распознаёт `.zip` или папку по порядку как пакет LeviMC (`lip.toml` в корне), мод (`manifest.json` мода), мир (`level.dat`) или паки. `--name`, `--type`, `--mod-version` и `--author` заполняют манифест отдельного `.dll` (по умолчанию: имя файла, `preload-native` и `0.0.0`); `--overwrite` заменяет уже установленное, а `--skip-existing` сохраняет его.
 
 ## Глобальные флаги
 
@@ -179,3 +183,4 @@ LeviLauncher.exe instance list --json
 | --- | --- |
 | `--launch=<instance>` | Открывает лаунчер и запускает указанный инстанс (используется ярлыками на рабочем столе). Если лаунчер уже открыт, инстанс запускается в нём. |
 | `--debug` | Дополнительно открывает окно консоли с журналом лаунчера (также поддерживаются `debug`, `-debug` и `/debug`). |
+| Файл `.mcworld`, `.mcpack`, `.mcaddon` или `.mcmod` либо ссылка `levilauncher://install/…` | Открывает лаунчер на импорте этого файла или на моде из ссылки, готовом к установке. Установщик регистрирует эти типы файлов и схему `levilauncher://`. |

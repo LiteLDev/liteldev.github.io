@@ -64,7 +64,7 @@ Pressing `Enter` on a workspace other than the selected one opens its actions. T
 
 The details describe the workspace that has the focus in the list, whichever one is selected. Move through the list to see what each of your servers holds without switching to it.
 
-![The focus is on D:\servers\creative, which is not the selected workspace. The details show its game 1.26.50 and LeviLamina 26.50.2.](/screenshots/en/workspace-03-other.svg)
+![The focus is on D:\servers\creative, which is not the selected workspace. The details show its game version and LeviLamina version.](/screenshots/en/workspace-03-other.svg)
 
 1. The workspace with the focus. `Enter` offers to switch to it.
 2. What it holds. The selected workspace stays the same.

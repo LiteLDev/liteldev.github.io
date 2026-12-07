@@ -16,10 +16,10 @@ There is no built-in config option for this. LeviLamina hard-codes the console f
 
 Set these fields in the mod's `manifest.json`. Key names must be lowercase—for example, `"author"`, `"version"`, and `"description"`; capitalized keys are not recognized. Once set, run `ll show <mod name>` to view the information.
 
-*Applies to: LeviLamina 0.9 to 26.60.x*
+*Applies to: LeviLamina 0.9 to the current version*
 
 ## How should a non-LeviLamina plugin (for example, a DLL to be loaded at the PreLoader stage) write its manifest? Can I use a LeviLamina plugin's manifest directly?
 
 Do not use `"type": "native"`, which is for ordinary C++ mods loaded by LeviLamina's native mod manager. For a DLL that PreLoader must load before the game starts, set `"type": "preload-native"` in the manifest. PreLoader loads it before the game starts and before LeviLamina's mods (LeviLamina itself uses this type). LeviLamina's mod registry skips these manifests and does not count them as LeviLamina mods.
 
-*Applies to: LeviLamina 1.x and later (currently 26.60.x)*
+*Applies to: LeviLamina 1.x and later*

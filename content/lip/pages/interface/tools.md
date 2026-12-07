@@ -45,7 +45,7 @@ The action becomes available again as soon as the files allow it—within two se
 
 2. Type the package id—the address of the package's repository, such as `github.com/owner/repo`.
 
-   ![The form "Create lip.toml" with the path D:\projects\WelcomeMod\lip.toml. At the top: "✓ Every value is valid." The section Package holds "Package id" github.com/steve/WelcomeMod and Version 0.1.0, each marked ✓; the section Information holds Name, Description, "Logo URL" and Tags; the section "Default variant" starts below. At the bottom: the buttons Save and Cancel.](/screenshots/en/tools-07-init-form.svg)
+   ![The form "Create lip.toml" with the path D:\projects\WelcomeMod\lip.toml. At the top: "✓ Every value is valid." The section Package holds "Package id" github.com/steve-example/WelcomeMod and Version 0.1.0, each marked ✓; the section Information holds Name, Description, "Logo URL" and Tags; the section "Default variant" starts below. At the bottom: the buttons Save and Cancel.](/screenshots/en/tools-07-init-form.svg)
 
    1. Each value is validated as you type and marked on the right: `✓` valid, `✗` invalid, or `⋯` being checked online. A line below the selected row describes the value; if a value is marked `✗`, the line explains why it is invalid.
    2. Overall file status: **Every value is valid.**, or the number of values that need fixing, are being checked online, or could not be confirmed.
@@ -54,7 +54,7 @@ The action becomes available again as soon as the files allow it—within two se
 
 3. Press `Ctrl+S`, or select **Save** at the bottom and press `Enter`. lip asks for confirmation before writing anything. If any value is marked `✗`, it writes nothing, displays **Fix the values marked ✗ first.**, and jumps to the first invalid value.
 
-   ![The dialog "Save lip.toml". Under Changes, "A new lip.toml is written:" and five lines that start with +: format = 4, the id, the version 0.1.0, side "server" and platform "win-x64". Under "Expected installation": "As the Marketplace tells, for a server with these versions. lip install decides.", BDS ‹ 1.26.60 ›, LeviLamina ‹ 26.60.3 ›, and "✓ github.com/steve/WelcomeMod  Has an entry for server on win-x64." At the bottom: Save and Cancel.](/screenshots/en/tools-08-init-save.svg)
+   ![The dialog "Save lip.toml". Under Changes, "A new lip.toml is written:" and five lines that start with +: format = 4, the id, the version 0.1.0, side "server" and platform "win-x64". Under "Expected installation": "As the Marketplace tells, for a server with these versions. lip install decides.", a BDS version and a LeviLamina version, each between ‹ and ›, and a line with "✓", the id shortened in the middle, and "Has an entry for server on win-x64." At the bottom: Save and Cancel.](/screenshots/en/tools-08-init-save.svg)
 
    - **Changes**: the keys to be written, prefixed with `+` for an added key, `~` for a changed key (showing both old and new values), and `-` for a removed key.
    - **Expected installation**: what would happen if the package were installed on a server with the selected **BDS** and **LeviLamina** versions, according to the Marketplace. Move up to a row with `↑` and change its value with `←` and `→`; if a package has more than one variant, a third **Variant** row appears. The package and each of its dependencies get a line: `✓` if it would be installed, or `✗` and the reason if it would not. This is only a forecast; [`lip install`](../reference/commands/install.md) makes the final decision.
@@ -67,7 +67,7 @@ The `lip.toml` from this example:
 
 ```toml
 format = 4
-id = "github.com/steve/WelcomeMod"
+id = "github.com/steve-example/WelcomeMod"
 version = "0.1.0"
 
 [[variants.""]]
@@ -112,6 +112,8 @@ lip then lists the package's versions, newest first; if the package has variants
 Below the list, lip shows how many known versions the selected range allows and which of them is newest. Press `Enter` to confirm the range.
 
 Pressing `Enter` on a dependency in the list offers **Choose version…**, **Version range…**, **Change package id…**, and **Remove**. Each dependency is checked online: `✓` with **Found; newest in range:** and a version; `✗` when the package, its variant, or a version in its range cannot be found; and `?` when lip could not complete the check. The result of the online check never prevents you from saving.
+
+To make the package a modpack, add the virtual dependency `@modpack` with **Type a package id…**. It has no versions, so press `Enter` on **Without a version: type a range** and choose **Any version**, the range `*`. In the list it is not checked online: it is marked `✓` right away, and the **Expected installation** of the Save dialog leaves it out. If you type another key that starts with `@`, the prompt says **The only key starting with @ is @modpack.**, and `@modpack` with any range other than `*` is marked `✗` with **The value of @modpack must be *.** See [Modpacks](../concepts/lip_toml.md#modpacks).
 
 ## Migrate tooth.json
 

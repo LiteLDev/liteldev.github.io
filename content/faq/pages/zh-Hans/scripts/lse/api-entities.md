@@ -2,7 +2,7 @@
 
 ## LSE 中 `entity.hurt()` 需要传整数伤害类型，如何得到枚举值？`onMobHurt` 事件的 `cause` 能直接传给 `hurt()` 吗？
 
-LSE 注册了全局伤害原因枚举对象 `DamageCause`（为兼容同时保留了内容相同的 `ActorDamageCause`），键为枚举名、值为 int，可直接使用，例如 `pl.hurt(1.0, ActorDamageCause.Fire)` 或 `pl.hurt(1.0, DamageCause.Fire)`；`hurt` 的签名为 `hurt(damage, type?, source?)`。`onMobHurt` 回调的 `cause` 参数就是该枚举的整数值，可直接传给 `hurt()`。枚举定义以 LeviLamina 源码 `src/mc/deps/shared_types/legacy/actor/ActorDamageCause.h` 为准（文档中的枚举表可能不完整）。
+LSE 注册了全局伤害原因枚举对象 `DamageCause`（为兼容同时保留了内容相同的 `ActorDamageCause`），键为枚举名、值为 int，可直接使用，例如 `pl.hurt(1.0, ActorDamageCause.Fire)` 或 `pl.hurt(1.0, DamageCause.Fire)`；`hurt` 的签名为 `hurt(damage, type?, source?)`。`onMobHurt` 回调的 `cause` 参数就是该枚举的整数值，可直接传给 `hurt()`。枚举定义以 LeviLamina 源码 `src/common/common/mc/deps/shared_types/legacy/actor/ActorDamageCause.h` 为准（文档中的枚举表可能不完整）。
 
 *适用版本：当前 LSE 版本*
 

@@ -208,10 +208,10 @@ void registerCallbacks(ll::mod::Mod& mod) {
 
 ### 目录结构
 
-模组位于模组根目录（`getModsRoot()`）下：服务端为 `plugins/`，客户端为 `mods/`。（若 `plugins/` 目录存在，PreLoader 会优先使用它，否则使用 `mods/`；可通过 `PreLoaderConfig.json` 中的 `modsPath` 覆盖该设置。）每个模组的目录结构如下：
+模组位于模组根目录（`getModsRoot()`）`mods/` 下，服务端和客户端都是如此。每个模组的目录结构如下：
 
 ```
-plugins/                       # 客户端为 mods/
+mods/
 └── MyMod/
     ├── manifest.json          # 模组元数据
     ├── MyMod.dll              # 模组二进制文件

@@ -8,7 +8,7 @@ To fix it, change the parameter to a supported type. The simplest way is to seri
 
 Also note that numbers passed to JS are converted as double (in LSE: `Number::newNumber(v.get<double>())`), so large integers such as `long long` may lose precision; pass them as strings if necessary.
 
-*Applies to: LegacyRemoteCall, all current versions (up to 0.23.x)*
+*Applies to: LegacyRemoteCall, all current versions*
 
 ## If an async function is exported with `ll.exports` in LSE, can another plugin that imports it with `ll.imports` await the async return value?
 
@@ -36,7 +36,7 @@ When you call `ll.exports`, `ll.imports`, or `ll.hasExported` without specifying
 
 ## After an upgrade, LSE's support libraries such as nodejs fail to install or load, with errors related to LegacyRemoteCall. What should I do?
 
-This happens when LegacyRemoteCall, LegacyScriptEngine, and LeviLamina have mismatched versions; all three must match. The current LSE `lip.toml` already declares LegacyRemoteCall as a dependency (for example, LSE 0.23.x depends on LegacyRemoteCall 0.23.* and LeviLamina 26.60.*), so installing or updating with lip pulls in the matching version automatically. Update the package with `lip update` (or `lip update github.com/LiteLDev/LegacyScriptEngine`), and use `lip setup` to change the LeviLamina version itself. If you install manually, be sure to replace LegacyRemoteCall as well. Commands follow the current lip.
+This happens when LegacyRemoteCall, LegacyScriptEngine, and LeviLamina have mismatched versions; all three must match. The current LSE `lip.toml` already declares LegacyRemoteCall as a dependency (each LSE release names the LegacyRemoteCall and LeviLamina version ranges that match it), so installing or updating with lip pulls in the matching version automatically. Update the package with `lip update` (or `lip update github.com/LiteLDev/LegacyScriptEngine`), and use `lip setup` to change the LeviLamina version itself. If you install manually, be sure to replace LegacyRemoteCall as well. Commands follow the current lip.
 
 ## When exporting a function/event with RemoteCall for LSE to call, the call works but throws `bad variant access`. What is the cause?
 

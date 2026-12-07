@@ -4,9 +4,9 @@
 
 ### LeviLamina 启动时报错，原因是 `bedrock-runtime-data` 版本太老，怎么修复？是否需要升级 BDS？
 
-这是因为服务器根目录下的 `bedrock_runtime_data` 数据与当前 LeviLamina 不匹配，并非 BDS 本身的问题（BDS 版本只需符合 LeviLamina 的要求即可）。`bedrock-runtime-data` 是 LeviLamina 的 lip 依赖（版本已精确固定）。你可以用 lip 重新设置游戏与加载器，从而自动安装匹配版本，例如运行 `lip setup --game 1.26.60 --loader levilamina@26.60.8`（注意：当前 lip 的 `lip update` 会拒绝对 LeviLamina/bds 执行操作，并提示改用 `lip setup`）；也可以从 <https://github.com/LiteLDev/bedrock-runtime-data> 的 release 下载 LeviLamina 的 `lip.toml` 所要求的版本，替换根目录下的 `bedrock_runtime_data` 文件夹。
+这是因为服务器根目录下的 `bedrock_runtime_data` 数据与当前 LeviLamina 不匹配，并非 BDS 本身的问题（BDS 版本只需符合 LeviLamina 的要求即可）。`bedrock-runtime-data` 是 LeviLamina 的 lip 依赖（版本已精确固定）。你可以用 lip 重新设置游戏与加载器，从而自动安装匹配版本，例如运行 `lip setup --game <游戏版本> --loader levilamina@<LeviLamina 版本>`（注意：当前 lip 的 `lip update` 会拒绝对 LeviLamina/bds 执行操作，并提示改用 `lip setup`）；也可以从 <https://github.com/LiteLDev/bedrock-runtime-data> 的 release 下载 LeviLamina 的 `lip.toml` 所要求的版本，替换根目录下的 `bedrock_runtime_data` 文件夹。
 
-*适用版本：当前所有版本（LeviLamina 26.60.8 依赖 bedrock-runtime-data 26.60.6-server.16）*
+*适用版本：当前所有版本（每个 LeviLamina 版本都在其 `lip.toml` 中固定了一个 bedrock-runtime-data 版本）*
 
 ### LeviLamina 启动时模组无法加载，报依赖缺失（`... is missing` / `missing module`），是什么意思？
 

@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, android, macos]
 ---
 # 設定與個人化
 
@@ -12,10 +12,13 @@ LeviLauncher 的設定頁面可用於調整路徑、外觀、套件管理、私�
 - 基礎設定
 - 個性化
 - 套件管理
+- Wine（僅 macOS）
 - 其他設定
 - 私隱
 - 軟體更新
 - 關於
+
+Android 版的分頁與此相同，只是沒有 **Wine**。它的 **Package Management** 分頁提供 **Clean Cache** 以及鏡像來源和 GitHub 代理的預設（預設為 `gh-proxy.org`）；**Foreground service** 設定可在切換應用程式時讓 Minecraft 保持執行（可能使手機更快發熱、耗電更多）。
 
 ## 你可以調整什麼
 
@@ -55,6 +58,18 @@ LeviLauncher 的設定頁面可用於調整路徑、外觀、套件管理、私�
 - 內置套件管理器（相容 [lip](https://github.com/LiteLDev/lip)，毋須另外安裝或更新）：套件下載失敗時，可透過 **清理快取** 刪除已下載的套件檔案
 - **使用鏡像來源**：從中國大陸的鏡像來源下載啟動器更新、套件和版本清單（中國大陸使用者預設開啟）
 - 下載套件時使用的 **GitHub 代理**（開啟 **使用鏡像來源** 時顯示）：可選擇預設項目，或選擇 **自訂** 輸入自己的網址；留空即可恢復預設值
+
+### Wine <Badge platform="macos" />
+
+- 安裝、更新或切換 MetalSharp Wine 執行環境（需要 macOS 15 與 Rosetta 2），或從 Sikarugir 升級
+- 圖形：圖形後端（D3DMetal、Mullion 或 VKD3D-Proton）、影格率上限、垂直同步、MetalFX 超解析度、Retina 解析度與 Metal 效能 HUD
+- 維護：著色器快取與背景 Wine 程序
+
+[全部設定](../reference/settings#wine)列出了每一項 Wine 設定。
+
+### 故障排查
+
+- **其他設定 → 故障排查 → 執行診斷** 會在不作任何變更的情況下檢查啟動器所依賴的環境（執行階段、系統設定、網絡、代理與帳號授權；macOS 上還有 Wine 與 Rosetta），並為發現的問題提供修復。詳見[更新與故障排查](./update-troubleshooting)。
 
 ### 私隱
 

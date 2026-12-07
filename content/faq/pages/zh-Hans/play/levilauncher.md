@@ -26,7 +26,7 @@
 
 ## 能通过命令行使用 LeviLauncher 吗？
 
-可以（仅限 Windows 版）。直接运行 `LeviLauncher.exe`（不带参数）会打开界面窗口；如果附带 `install latest`、`play`、`instance list` 或 `mod install <模组>` 等命令，程序则会在终端中运行并在完成后退出。运行 `LeviLauncher.exe help` 可查看所有命令，运行 `LeviLauncher.exe help <命令>` 可查看指定命令的参数和示例。
+可以：Windows 版支持，macOS 版（Apple 芯片）自 1.2.0-beta.1 测试版起也支持，命令为 `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher`（代替 `LeviLauncher.exe`）。直接运行 `LeviLauncher.exe`（不带参数）会打开界面窗口；如果附带 `install latest`、`play`、`instance list` 或 `mod install <模组>` 等命令，程序则会在终端中运行并在完成后退出。运行 `LeviLauncher.exe help` 可查看所有命令，运行 `LeviLauncher.exe help <命令>` 可查看指定命令的参数和示例。
 
 ## Android 版需要什么？
 

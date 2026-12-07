@@ -141,6 +141,10 @@ The Windows server requires this runtime. lip installs it for you without admini
 
 A Mac with Apple silicon needs Rosetta 2 to run lip's Wine, and lip did not install it: you answered no, lip could not prompt you because no one was at the terminal, or the installation failed. Run the command again in a terminal and answer yes, pass `--accept-rosetta-license` to the command, or install Rosetta 2 yourself with `softwareupdate --install-rosetta --agree-to-license`. See [macOS on Apple silicon](linux_macos.md#macos-on-apple-silicon).
 
+**`lip runs the server with Wine, which needs libraries that this system does not have.`**
+
+On Linux, lip's Wine needs GnuTLS (`libgnutls.so.30`), and Fontconfig (`libfontconfig.so.1`) where FreeType is installed. The message names what is missing and, on most distributions, the command that installs it, which usually needs root. Install it and run the command again. `lip setup` and an installation that runs a package's own program can fail with this message too, before they change anything. See [Libraries on Linux](linux_macos.md#libraries-on-linux).
+
 **`lip run --managed needs the daemon of lip`**
 
 See [lip carries out the command itself](#lip-carries-out-the-command-itself).
@@ -154,6 +158,16 @@ When `restart` is `on-failure` and the server keeps failing, lip stops trying af
 ```text
 ⚠ The server exited with code 1. lip restarted it 5 times within 10 minutes, so it does not restart it again. Look at what the server wrote above for why it fails.
 ```
+
+## The server does not stop
+
+You pressed Ctrl+C in `lip run`, or chose **Stop** on the Server page, and the server keeps running. lip has written `stop` to the server and waits for it to save and exit, which can take a while for a large world. If it never exits, for example because a mod keeps it from reading commands, ask lip to stop again: press Ctrl+C again, or choose **Stop** again. Once 10 seconds have passed since the server read `stop`, lip ends it at once (on Windows by terminating the process, elsewhere with `SIGKILL`), and says:
+
+```text
+lip ended the server, which did not exit within 10 seconds of reading the line 'stop'. What it had not saved is lost.
+```
+
+If you ask sooner, lip ends nothing and says that it waits, and that asking again once 10 seconds have passed ends the server. See [Stopping](../reference/commands/run.md#stopping) in `lip run`.
 
 ## A daemon of another version
 

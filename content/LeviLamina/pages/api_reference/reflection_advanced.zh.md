@@ -10,7 +10,7 @@
 - 厘清框架选择特化的规则，排查特化“明明写了却没生效”的原因；
 - 随时查阅完整的签名表、返回值约束与编译期报错对照表。
 
-文中所有复杂示例均摘自测试文件 `src-test/server/ReflectionTest.cpp`。每个示例末尾都标注了对应的 gtest 用例名，可直接搜索并运行。
+文中所有复杂示例均摘自测试文件 `test/server/common/ReflectionTest.cpp`。每个示例末尾都标注了对应的 gtest 用例名，可直接搜索并运行。
 
 ## 调度模型与术语
 
@@ -152,6 +152,37 @@ formatter 会传给成员键名和关联键，但**不会漏进值式特化内�
 - 写出方向：当成员是空的 `std::optional<T>` 时，框架不会写出这个键，而不是写出 `null`；
 - 参数顺序：序列化是“先 json 后值”，反序列化是“先值后 json”，容易写反；
 - 成员指针版会自动提取反射成员名；当字段名与成员名不一致时，请改用固定键名版。
+
+### `MemberSerializer`
+
+`MemberSerializer<T, &T::a, &T::b, ...>`（位于 `ll/api/reflection/Serializer.h`，自 26.60.8 起提供）是现成的值式特化：按列出的顺序，通过 `member<>` 写出或读入这些成员。特化可以直接继承它：
+
+```cpp
+template <>
+struct ll::reflection::Serializer<mce::Color>
+: MemberSerializer<mce::Color, &mce::Color::r, &mce::Color::g, &mce::Color::b, &mce::Color::a> {};
+```
+
+也可以把它作为成员类型，在自己的 `serialize` / `deserialize` 中调用，例如在对象形式之外再提供一对 `to_string` / `from_string`：
+
+```cpp
+template <>
+struct ll::reflection::Serializer<TestVersion> {
+    using Members = MemberSerializer<TestVersion, &TestVersion::mMajor, &TestVersion::mMinor, &TestVersion::mPatch>;
+
+    template <typename J>
+    static ll::Expected<J> serialize(TestVersion const& value) {
+        return Members::template serialize<J>(value, detail::default_key_formatter);
+    }
+
+    template <typename J>
+    static ll::Expected<TestVersion> deserialize(J const& json) {
+        return Members::deserialize(json, detail::default_key_formatter);
+    }
+};
+```
+
+`Members::serialize<J>(value, keyFormatter)` 从 `J::object()` 开始写出，遇到第一个失败的成员即停止；`Members::deserialize(json, keyFormatter)` 会值初始化一个 `T`，因此 `T` 必须可默认构造。`IsKeyFormatter` 和 `detail::default_key_formatter` 同样声明在 `Serializer.h` 中。
 
 ## 复杂示例（摘自测试）
 
@@ -396,7 +427,7 @@ template <class T>
 
 ### 完整实现与测试
 
-`src-test/server/ReflectionTest.cpp` 中的 `JsonValueNode` 就是按照这份契约为 Bedrock 的 `Json::Value` 编写的适配类型。它同时也是个可写视图：拷贝节点是浅拷贝（共享同一个 `Json::Value`），给节点赋值会**写穿**到底层 `Json::Value`，元素访问则返回子节点缓存中的引用——因此框架的左值路径也能走通。配套测试如下：
+`test/server/common/ReflectionTest.cpp` 中的 `JsonValueNode` 就是按照这份契约为 Bedrock 的 `Json::Value` 编写的适配类型。它同时也是个可写视图：拷贝节点是浅拷贝（共享同一个 `Json::Value`），给节点赋值会**写穿**到底层 `Json::Value`，元素访问则返回子节点缓存中的引用——因此框架的左值路径也能走通。配套测试如下：
 
 | 测试 | 覆盖 |
 | --- | --- |

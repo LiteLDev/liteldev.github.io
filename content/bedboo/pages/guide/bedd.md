@@ -12,7 +12,7 @@ Switching modes only requires changing `transport`; direct BDS mode (`raknet`, `
 
 ## Setup {#setup}
 
-Requires Windows (BeDD runs the Windows client of Minecraft) and Node 24 or later. bedboo requires **BeDD 0.4.0 or newer**, which serves every game over a local WebSocket; BeDD 0.3 and older (using named pipes at `\\.\pipe\BeDD`) are no longer supported.
+Requires Windows (`BeDD.exe` and the Minecraft client it hosts run on Windows; BeDD 0.5.0 and newer can also host Android clients, which this guide does not cover) and Node 24 or later. bedboo requires **BeDD 0.4.0 or newer**, which serves every game over a local WebSocket; BeDD 0.3 and older (using named pipes at `\\.\pipe\BeDD`) are no longer supported.
 
 1. Install BeDD 0.4.0 or newer (see the [BeDD docs](https://levimc.org/BeDD/)) and start a game with it:
 
@@ -20,7 +20,7 @@ Requires Windows (BeDD runs the Windows client of Minecraft) and Node 24 or late
    BeDD.exe launch --slot 2
    ```
 
-   BeDD runs each game in its own copy of your LeviLauncher instance (`%LOCALAPPDATA%\BeDD\instances\<base>-<slot>`) and announces it in `%LOCALAPPDATA%\BeDD\run\<pid>.json` (`$BEDD_HOME` moves that folder) while it listens:
+   BeDD runs each game in its own copy of your LeviLauncher instance (`%LOCALAPPDATA%\BeDD\instances\<gameVersion>-<slot>`) and announces it in `%LOCALAPPDATA%\BeDD\run\<pid>.json` (`$BEDD_HOME` moves that folder) while it listens:
    `{ "protocol": 2, "kind": "client", "pid", "url": "ws://127.0.0.1:<port>/v1", "token", "instance", "label", … }`.
    bedboo reads this file to connect; the token is the only credential.
 2. Everything bedboo uses is **on by default** since BeDD 0.4.0 (the token is the security boundary). The relevant keys in the game's `mods\BeDD\config\config.json` are:
@@ -41,7 +41,7 @@ Requires Windows (BeDD runs the Windows client of Minecraft) and Node 24 or late
 
    `loopbackOnly` (BeDD's own key) restricts the client to servers on the same PC (127.0.0.1). Connecting to a remote server requires BeDD's Remote mode: `BeDD.exe mod config <instance> --world-mode Remote --server-host <host>` lets the client reach that specific host, while `--server-host '*'` (config `"allowHosts": ["*"]`) allows any host passed to `join` (`host` below) without a restart; any other remote hosts remain unreachable. The client joins BDS over NetherNet, so start the server with `transport=nethernet`. Because NetherNet joins go through Minecraft's online signalling service, no other Minecraft game on the PC may start while the client joins and plays (a later sign-in knocks the session out with "Multiplayer Connection Failed … NetherNet").
 3. Put the player into a world (a server, a LAN world, or singleplayer), because bedboo attaches to an already-playing client rather than logging in itself. Alternatively, pass `host` (and `port`) to `createBot`: bedboo will then use BeDD's `join` op to make the client join that server first (leaving its current world and answering "Trust this server?") and attach once it is in the level.
-4. Call `createBot({ transport: 'bedd', version: '1.26.60', bedd: {} })`, setting `version` to the game's protocol family (otherwise the tap's HELLO is refused; in this mode it defaults to `1.26.60`, the game version BeDD 0.4.0 runs). `bedd: {}` automatically selects the running BeDD game if there is only one; if several are running, specify which one to use (see [options](#options)). `spawn` fires once the join journal has been replayed, and from then on `bot.*` reflects the client's state.
+4. Call `createBot({ transport: 'bedd', version: '1.26.60', bedd: {} })`, setting `version` to the game's protocol family (otherwise the tap's HELLO is refused; in this mode it defaults to `1.26.60`; a game of any other line BeDD supports (for example, with a mod built from source) needs `version` set to its own protocol family, where bedboo supports it ([versions](../reference/versions/index.md))). `bedd: {}` automatically selects the running BeDD game if there is only one; if several are running, specify which one to use (see [options](#options)). `spawn` fires once the join journal has been replayed, and from then on `bot.*` reflects the client's state.
 
 The `bedd_follow.js` example makes the client follow the nearest other player:
 
@@ -62,8 +62,8 @@ bot.* state ← plugins ← decoder ← tap reader ←──(binary frames)─�
 - **State in:** the second connection sends `{ op: 'tap', action: 'subscribe' }` and then receives one binary message per tap frame: every clientbound packet the client receives, an echo of every serverbound packet it sends, and JSON markers (`HELLO`, `LINK_UP`/`LINK_DOWN`, `REPLAY_BEGIN`/`REPLAY_END`, `DROPPED`). bedboo decodes them with bedrock-protocol exactly as in direct mode, so `bot.entities`, the world, inventory, chat, and every event come from the real session. A **join journal** (since `start_game`, compacted to keep the latest chunk per position and the latest attributes per entity, with removed entities pruned) is replayed to every new subscriber, so bedboo can attach mid-session. The tap accepts one subscriber at a time (a second one gets `code: 'busy'`). If bedboo falls more than 32 MiB behind, BeDD sends `DROPPED` and closes the connection; the bot ends with `bedd_dropped`, and a new bot gets a full replay.
 - **Self state:** `bot.entity` position, velocity, yaw, pitch, and onGround follow the echoed `player_auth_input` (eye − 1.62). `physicsTick` and `move` fire once per client tick; bedboo's own physics engine does not step.
 - **Intents out:** a router diffs what bedboo would have sent and calls BeDD's control ops: `input` (move vector, jump, sneak, sprint, with a dead-man TTL), `look` (absolute yaw/pitch), `slot`, `button` (attack/use/pick, released on block change for digging), `action` (drop, inventory, …), `send` (allowlisted packet bytes: text/command_request, and any id you add to `sendAllow`), `stack` (item_stack_request through the client's ItemStackNetManager), `ui` (the client's screens: Respawn, Leave Bed, the sign editor), and `join` (createBot's `host`). Input is applied only while the game has the mouse and shows no menu. Requests are `{ id, op, … }` text frames, answered in order, one in flight.
-- **Negotiation:** on attach, bedboo pings the control connection (BeDD 0.4.0 and newer answer `protocol: 2`, `defaultMode:
-  'bedboo'` and `modes`, the ops of each operation mode) and probes each op with no arguments: `unknown op` (or not
+- **Negotiation:** on attach, bedboo pings the control connection (BeDD 0.4.0 and newer answer `protocol: 2`, `defaultMode`
+  (`'bedboo'` for a Windows game) and `modes`, the ops of each operation mode) and probes each op with no arguments: `unknown op` (or not
   listed in `modes`) → absent, `code:'disabled'` → present but turned off in config.json, `ok` → present.
   `bot.bedrock.bedd.caps` holds the result, and `bot.bedrock.bedd.supports(name)` answers per mineflayer API.
 

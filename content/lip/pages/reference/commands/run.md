@@ -31,7 +31,7 @@ The server is a file at the workspace root, determined by the game and the loade
 | No loader, and the build `windows` | `bedrock_server.exe` | The same. |
 | No loader, and the build `linux` | `bedrock_server` | Directly by lip, only on Linux on x64. |
 
-For the Linux server, lip sets the environment variable `LD_LIBRARY_PATH` to `.` if it is unset or empty, so that the server finds the libraries next to it.
+For the Linux server, lip sets the environment variable `LD_LIBRARY_PATH` to `.` if it is unset or empty, so that the server finds the libraries next to it. If `SSL_CERT_FILE` is unset or empty, lip also sets it to the first of these files that exists, so that the server can sign in to the services of Minecraft on distributions that keep their certificates elsewhere: `/etc/ssl/certs/ca-certificates.crt`, `/etc/pki/tls/certs/ca-bundle.crt`, `/etc/ssl/ca-bundle.pem`, `/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem`, `/etc/ssl/cert.pem`.
 
 On Windows, if the Visual C++ runtime is installed only for the user (in the [data directory](../files.md#data-directory)) and not system-wide, lip puts its directory first in `PATH` for the Windows server so that the server can find it.
 

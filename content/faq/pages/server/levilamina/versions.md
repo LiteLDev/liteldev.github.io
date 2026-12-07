@@ -4,17 +4,17 @@
 
 No. LeviLamina jumped directly from 1.9.x (BDS 1.21.132) to 26.10.0 (supporting 26.10) and never supported 26.0. LL supports only specific BDS versions, not every release.
 
-Choose your LeviLamina version first, then install the matching BDS version. When you install LeviLamina with lip, it installs the matching BDS automatically through the `github.com/LiteLDev/bds` dependency (for example, the current LeviLamina 26.60.x matches BDS 1.26.60). Chasing the newest version is not recommended.
+Choose your LeviLamina version first, then install the matching BDS version. When you install LeviLamina with lip, it installs the matching BDS automatically through the `github.com/LiteLDev/bds` dependency (the BDS version of each LeviLamina version is listed at <https://levimc.org/LeviLamina/versions/>). Chasing the newest version is not recommended.
 
 ## After Minecraft switched to version numbers starting with 26, how did LeviLamina's version number change? What is the next version after 1.9.x?
 
-Starting with support for BDS 1.26.10, LeviLamina's version number follows the MC version. The next version after 1.9.x (which matches BDS 1.21.132) is 26.10.0 (followed by 26.10.1 and so on); there is no 26.0. Subsequent versions are 26.20.x, 26.32.x, 26.40.x, 26.51.x, and 26.60.x, where the major and minor numbers match the supported MC version (for example, LeviLamina 26.60.x matches BDS 1.26.60.6).
+Starting with support for BDS 1.26.10, LeviLamina's version number follows the MC version. The next version after 1.9.x (which matches BDS 1.21.132) is 26.10.0 (followed by 26.10.1 and so on); there is no 26.0. Later series (26.20.x, 26.32.x, and so on) follow the same scheme: the major and minor numbers match the supported MC version (for example, LeviLamina 26.20.x supports BDS 1.26.20). The full list is at <https://levimc.org/LeviLamina/versions/>.
 
 *Applies to: LeviLamina 26.10.0 and later*
 
 ## Is LeviLamina no longer tied to a specific version of Bedrock BDS? How do I get the matching BDS version?
 
-Each LeviLamina version still matches a specific BDS version (for example, LeviLamina 26.60.8 matches BDS 1.26.60). When you install LeviLamina with lip, it automatically downloads and installs the matching BDS (package `github.com/LiteLDev/bds`), so you do not need to match it manually. Run `lip install LeviLamina` to install the latest LeviLamina and its supported game version, or run `lip setup --game <version>` to specify a game version (lip selects the latest LeviLamina that supports it, or reports an error if there is no match).
+Each LeviLamina version still matches a specific BDS version (listed at <https://levimc.org/LeviLamina/versions/>). When you install LeviLamina with lip, it automatically downloads and installs the matching BDS (package `github.com/LiteLDev/bds`), so you do not need to match it manually. Run `lip install LeviLamina` to install the latest LeviLamina and its supported game version, or run `lip setup --game <version>` to specify a game version (lip selects the latest LeviLamina that supports it, or reports an error if there is no match).
 
 ## Can I downgrade LeviLamina manually? After replacing only the LeviLamina files, the server (on a hosting panel) no longer loads LeviLamina. What should I do?
 

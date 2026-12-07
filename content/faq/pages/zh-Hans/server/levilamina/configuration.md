@@ -16,10 +16,10 @@
 
 在 mod 的 `manifest.json` 中设置。键名必须全部小写，例如 `"author"`、`"version"`（以及 `"description"` 等），首字母大写无法识别。设置后执行 `ll show <mod名>` 即可查看。
 
-*适用版本：LeviLamina 0.9 至 26.60.x*
+*适用版本：LeviLamina 0.9 至当前版本*
 
 ## 非 LeviLamina 插件（例如要在 PreLoader 阶段加载的 DLL）应该怎么写 manifest？可以直接用 LL 插件的 manifest 吗？
 
 不能直接使用。不要将类型设为 `"type": "native"`，因为那代表由 LeviLamina 原生模组管理器加载的普通 C++ 模组。对于需要由 PreLoader 在游戏启动前加载的 DLL，应在 manifest 中填写 `"type": "preload-native"`。这类 DLL 会在游戏启动前、加载 LeviLamina 模组之前由 PreLoader 加载（LeviLamina 本身也属于这种类型）。它们不属于 LeviLamina 模组，LeviLamina 的模组注册表会跳过这类清单。
 
-*适用版本：LeviLamina 1.x 及以上（当前 26.60.x）*
+*适用版本：LeviLamina 1.x 及以上*

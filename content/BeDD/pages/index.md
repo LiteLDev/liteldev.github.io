@@ -77,10 +77,11 @@ New to Be.D.D.? The tutorial [Drive the game client with Be.D.D.](https://levimc
 | `mod\BeDD\` | The client mod that `BeDD.exe mod install` puts into an instance |
 | `mod\BeDD-server\` | The server mod, for [client + server runs](/guide/modes) |
 | `spec\bedd.asyncapi.yaml` | The [WebSocket protocol](/reference/websocket) spec, for code generators |
+| `bedd_android-<version>-arm64-v8a.levipack` | A separate file of the release: the mod for [Android](/guide/android) LeviLauncher, which `BeDD.exe android mod install` puts on an emulator or device |
 
 ## Requirements
 
-Windows 10 or 11 (x64), and LeviLauncher with a Minecraft Bedrock 1.26.60 instance that has LeviLamina installed. See [Install](/install) for details and the installer.
+Windows 10 or 11 (x64), and LeviLauncher with a Minecraft Bedrock instance of the release's default game line that has LeviLamina installed (the other supported lines work with a mod built from source: [Other game versions](/guide/installs#other-game-versions)). Android emulators and devices work too ([Android](/guide/android)). See [Install](/install) for details and the installer.
 
 ## Where it fits
 
@@ -95,8 +96,8 @@ Without bedboo, any language with a WebSocket client works ([Operation modes](/g
 ## The rest of this site
 
 - **Guides**: [driving the game](/guide/usage), [several games at once](/guide/several-games),
-  [integrating with your tests](/guide/integrating), [installs and clones](/guide/installs) (upgrades, CI, folders),
-  and [troubleshooting](/guide/troubleshooting).
+  [integrating with your tests](/guide/integrating), [installs and clones](/guide/installs) (upgrades, CI, game versions,
+  folders), [Android](/guide/android), and [troubleshooting](/guide/troubleshooting).
 - **Concepts**: the three [operation modes](/guide/operation-modes), [where the world runs](/guide/modes), and
   [how it works](/reference/how-it-works).
 - **Reference**: the [command line](/reference/cli), the [configuration](/guide/configuration), the

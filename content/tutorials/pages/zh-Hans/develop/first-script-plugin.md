@@ -69,7 +69,7 @@ log("MyPlugin is running!");
 
 `log` 会向服务器控制台输出一行文本。你不需要导入或定义它：LSE 会为每个脚本自动提供 `log`、`mc` 以及 API 中的其他对象。
 
-启动服务器（在 `lip` 中选择**启动服务器**，或运行 `lip run`）。在 LeviLamina 加载模组的日志中，你会看到一行 `MyPlugin is running!`。如果插件有误，控制台也会在那里显示错误信息和行号。
+启动服务器（在 `lip` 的「服务器」页面选择**启动**，或运行 `lip run`）。在 LeviLamina 加载模组的日志中，你会看到一行 `MyPlugin is running!`。如果插件有误，控制台也会在那里显示错误信息和行号。
 
 进入下一步前，先停止服务器。
 

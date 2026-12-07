@@ -15,7 +15,11 @@ The following APIs provide essential helper interfaces for scripts.
 - Parameter:
     - Variables or data to output.  
       Accepts any number of parameters of any type.
-- Return value: none
+- Return value: `true`
+- Return value type: `Boolean`
+
+The text is written through the plugin's logger at the Info level, so each line starts with the time, `IFO` and the
+plugin's name, the same as `logger.info`.
 
 ### Output Color Text
 
@@ -26,14 +30,33 @@ This is an enhanced version of the function above that supports colored output.
 - Parameter:
     - color : `String`  
       The output color for this line (see the example and result below).
+      One of `blue`, `sky_blue`, `green`, `red`, `cyan`, `bt_blue`, `yellow`, `pink`, `dk_blue`, `dk_green`, `dk_red`,
+      `dk_yellow`, `purple`, `white` and `grey`. `blue` and `sky_blue` are the same color, and so are `cyan` and
+      `bt_blue`. Any other value throws an error (`Invalid color!`).
     - data... :
       Variables or data to output.  
       Accepts any number of parameters of any type.
-- Return value: none
+- Return value: `true`
+- Return value type: `Boolean`
+
+Like `log`, the colored text is written through the plugin's logger at the Info level, after the time, `IFO` and the
+plugin's name.
+
+#### Example:
+
+```js
+const colors = [
+    "blue", "sky_blue", "green", "red", "cyan", "bt_blue", "yellow", "pink",
+    "dk_blue", "dk_green", "dk_red", "dk_yellow", "purple", "white", "grey"
+];
+for (const color of colors) {
+    colorLog(color, `colorLog("${color}", ...)`);
+}
+```
 
 #### Show results:
 
-![ColorLogExample](../../img/ColorLog.png)
+![The server console after a plugin calls colorLog with each of the 15 colors](../../img/ColorLog.svg)
 
 ### Asynchronous Output
 
@@ -46,7 +69,8 @@ Because the underlying implementation uses locks, output from different `fastLog
     - data... :
       Variables or data to output.
       Accepts any number of parameters of any type.
-- Return value: none
+- Return value: `true`
+- Return value type: `Boolean`
 
 ### Delay the execution of a function for a period of time
 

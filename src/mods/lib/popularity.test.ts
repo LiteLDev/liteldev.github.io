@@ -12,7 +12,7 @@ interface FixtureMod {
   heat: number;
 }
 
-// The fixture every Marketplace client (the site, lip, the launchers) checks itself against.
+// The fixture the site, lip and LeviLauncher check themselves against.
 const fixture = JSON.parse(readFileSync(new URL("./testdata/heat.json", import.meta.url), "utf8")) as { mods: FixtureMod[] };
 
 test("reproduces the shared fixture: k, percentile and heat of every mod", () => {

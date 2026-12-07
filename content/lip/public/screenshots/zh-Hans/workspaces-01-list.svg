@@ -17,7 +17,7 @@
 <path stroke="#56c8d8" d="M160.88 78H175M247 78H918.13M178.88 98H193M301 98H477.13M178.88 438H477.13M160.88 458H918.13M161.5 77.38V458.63M179.5 97.38V438.63M476.5 97.38V438.63M917.5 77.38V458.63"/>
 </g>
 <g fill="#d8dee9">
-<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.41.0</text>
+<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.46.0</text>
 <text x="134.5" y="62.5" text-anchor="middle" fill="#8b95a7">·</text>
 <text x="148" y="62.5" textLength="171" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">D:\servers\survival</text>
 <text x="193 211 229" y="82.5" text-anchor="middle" fill="#56c8d8" font-weight="700">工作区</text>
@@ -38,7 +38,7 @@
 <text x="197.5" y="162.5" text-anchor="middle" fill="#ffffff">●</text>
 <text x="211" y="162.5" textLength="171" lengthAdjust="spacingAndGlyphs" fill="#ffffff">D:\servers\survival</text>
 <text x="508 526 544" y="162.5" text-anchor="middle" fill="#8b95a7">加载器</text>
-<text x="589" y="162.5" textLength="162" lengthAdjust="spacingAndGlyphs">LeviLamina 26.60.3</text>
+<text x="589" y="162.5" textLength="171" lengthAdjust="spacingAndGlyphs">LeviLamina 26.60.13</text>
 <text x="49 67" y="182.5" text-anchor="middle">配置</text>
 <text x="211" y="182.5" textLength="171" lengthAdjust="spacingAndGlyphs">D:\servers\creative</text>
 <text x="508 526" y="182.5" text-anchor="middle" fill="#8b95a7">模组</text>
@@ -47,7 +47,7 @@
 <text x="211" y="202.5" textLength="171" lengthAdjust="spacingAndGlyphs">D:\servers\skyblock</text>
 <text x="409 427 445" y="202.5" text-anchor="middle" fill="#e5c07b">已丢失</text>
 <text x="508 526" y="202.5" text-anchor="middle" fill="#8b95a7">依赖</text>
-<text x="589" y="202.5" textLength="9" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="589" y="202.5" textLength="9" lengthAdjust="spacingAndGlyphs">2</text>
 <text x="49 67" y="222.5" text-anchor="middle">设置</text>
 <text x="508 526 544" y="222.5" text-anchor="middle" fill="#8b95a7">服务器</text>
 <text x="593.5" y="222.5" text-anchor="middle" fill="#8b95a7">○</text>

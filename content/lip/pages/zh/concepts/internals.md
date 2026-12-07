@@ -11,9 +11,9 @@
 3. **环境。** 无论在什么系统上，包都按运行端 `server` 和平台 `win-x64` 来选择。
 4. **解析。** 把每个来源变成一串候选：它指向的各个版本，最新的在前，每个版本带上所请求变体在该环境下的条目。
 5. **求解。** 为每个请求和每个依赖选定一个候选，使每个包只出现一次，并且没有两个模组同名。
-6. **计划。** 先计划卸载离开集合的包（按安装顺序的逆序），再安装进入集合的包（依赖在前）。做计划时会下载所有将要写入的归档和资源，并检查一切可能失败的地方：每个文件归谁所有、`preserve`、路径、每条放置规则的 `src`、每个模组在其 `manifest.json` 里的名字，以及 `mods` 是不是链接。
+6. **计划。** 先计划卸载离开集合的包（按安装顺序的逆序），再安装进入集合的包（依赖在前）。做计划时会下载所有将要写入的归档和资源，并检查一切可能失败的地方：每个文件归谁所有（包只能[覆盖](lip_toml.md#覆盖依赖的文件)它所依赖的包的文件）、`preserve`、路径、每条放置规则的 `src`、每个模组在其 `manifest.json` 里的名字，以及 `mods` 是不是链接。
 7. **准备系统**，如果要运行 Windows 程序。见[系统依赖](#系统依赖)。
-8. **应用。** 如果 `mods` 不存在就创建它，然后执行计划好的钩子命令和文件更改，每一项操作前都先记入日志。
+8. **应用。** 如果 `mods` 不存在就创建它，然后执行计划好的钩子命令和文件更改，再启用这次操作安装的基岩版包（见[基岩版内容](lip_toml.md#基岩版内容)），每一项更改前都先记入日志。
 9. **状态文件。** 所有步骤都成功后，保存一次状态文件。
 
 第 8 步之前的失败不会动工作区。第 8 步当中的失败，或者按下 Ctrl+C，会让 lip 撤销这次操作的每一处更改。钩子命令做过的事不会被撤销。
@@ -46,7 +46,7 @@ lip 没有中央仓库，也没有模块代理。像 `github.com/user/repo` 这�
 - **怎样才算候选。** 一个版本要成为候选，它的 `lip.toml` 必须有效，其中的 `id` 必须是仓库的路径，`version` 必须等于标签的版本，并且所请求的变体在该环境下有条目。否则 lip 会继续看下一个版本，并记下原因，以便在没有任何版本合适时告知你。
 - **没有标签版本时。** 在分支、提交，或者不是版本号的标签上，包的版本取自其 `lip.toml` 里的 `version`。
 - **游戏**是例外。`github.com/LiteLDev/bds` 不是仓库。lip 根据 `https://levimc.org/api/v4/mc/versions/` 上的服务器构建列表自己生成它的包，并从 minecraft.net 下载服务器。同样，`curseforge.com/<项目 ID>` 也不是仓库：lip 根据 CurseForge API 列出的项目文件自己生成它的包，并从 CurseForge 下载它们。
-- **其他来源。** URL 指向通过 HTTPS 下载的 ZIP 压缩包，本地路径指向 ZIP 文件或文件夹。它们各有一个候选。
+- **其他来源。** URL 指向通过 HTTPS 下载的 ZIP 压缩包，本地路径指向 ZIP 文件、文件夹或本地包文件：名称以 `.toml` 结尾的文件会被当作只含这一个文件的归档中的 `lip.toml` 读取，因此只适用于没有 `self` 资源的包。它们各有一个候选。
 
 一个版本只有在它的标签仍存在于仓库里时才能安装。只支持能通过 HTTPS 访问的公开仓库。比较包 ID 时不区分 ASCII 字母的大小写。
 
@@ -81,7 +81,7 @@ lip 用内置的客户端与 git 仓库通信，使用的是 git 智能 HTTP 协
 - **固定。** 已安装的包按原样参与求解，不联网，直接从状态文件重建。如果这样无法满足请求，lip 会重新求解：这次只固定由你显式安装的包，依赖的版本则可以变动。依赖已安装的版本会被优先尝试，所以只有必须变动的才会变动。
 - **更新。** `lip update` 从一开始就按第二种方式求解，这样已安装的依赖绝不会拖住你要更新的包，阻碍它升级到最新版本。
 - **偏好。** 靠前的候选优先，也就是优先选择仓库的最新版本。
-- **游戏和加载器不动。** `lip install` 和 `lip update` 会围绕现有的游戏和加载器求解。找不到合适的组合时，错误信息会给出它们的版本，并提示运行 `lip setup`。安装服务器时则按新的游戏和加载器求解，只有当某个模组没有任何版本与之相配时，才把它排除在外。
+- **游戏和加载器不动。** `lip install` 和 `lip update` 会围绕现有的游戏和加载器求解，除非它们作为设置执行：点名指定游戏或 LeviLamina、或安装[整合包](lip_toml.md#整合包)的 `lip install`，以及所更新的整合包的新版本需要其他游戏、构建或 LeviLamina 的 `lip update`。找不到合适的组合时，错误信息会给出它们的版本，并提示运行 `lip setup`。安装服务器时则按新的游戏和加载器求解，只有当某个模组没有任何版本与之相配时，才把它排除在外。
 - **顺序。** 包按依赖在前的顺序安装。循环依赖里的包按标识排序。
 - **清理。** 不再被任何由你安装的包所需要的依赖会被卸载。
 - **同一个包。** 只有当 lip 解析出的包在标识、版本或提交上与已安装的不同时，才会替换它。来自 URL 或本地路径的包没有提交。
@@ -91,14 +91,14 @@ lip 用内置的客户端与 git 仓库通信，使用的是 git 智能 HTTP 协
 
 `lip.toml` 由 [`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/lip.schema.toml) 描述，用户设置由 [`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/config.schema.toml) 描述，工作区设置由 [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/workspace-config.schema.toml) 描述，状态文件由 [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/protocol/state.schema.json) 描述。
 
-- **在 schema 之外**，lip 还会检查 [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/protocol/lip.toml.md) 的要求：有效的包 ID 和版本、有效的依赖键和范围、运行端和平台、同一变体里没有两个条目针对相同的运行端和平台、每个条目最多一个 `mcmod` 资源，以及有效的 glob。`lip.toml` 无效的归档不视为包，不会产生候选，lip 也会报告原因。
+- **在 schema 之外**，lip 还会检查 [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/protocol/lip.toml.md) 的要求：有效的包 ID 和版本、有效的依赖键和范围、运行端和平台、同一变体里没有两个条目针对相同的运行端和平台、每个条目最多一个 `mcmod` 资源（`mcpack`、`mcaddon` 和 `mcworld` 资源不限数量），以及有效的 glob。`lip.toml` 无效的归档不视为包，不会产生候选，lip 也会报告原因。
 - **lip v0.x 的文件。** 没有 `lip.toml` 的归档会读取其格式 1、2 或 3 的 `tooth.json`，并在解析时直接完整转换成包文件。因此所有包都由同一个安装器处理。位于版本标签上的 `tooth.json` 按标签的版本安装，无论它自己的 `version` 写的是什么。`tooth_lock.json` 会变成 `.lip/state.json`，`liprc.json` 会变成 `config.toml`，都在 lip 第一次处理它们时自动完成。见 [lip-compatibility(7)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-compatibility.md)。
 
 包的作者可以在 [lip.toml](lip_toml.md) 一页找到格式说明。
 
 ## 工作区状态和日志
 
-[状态文件](state_file.md) `.lip/state.json` 为每个已安装的包记录：是否由你主动安装、安装时使用的包文件、来源、来自仓库时的提交，以及它拥有的文件。
+[状态文件](state_file.md) `.lip/state.json` 为每个已安装的包记录：是否由你主动安装、安装时使用的包文件、来源、来自仓库时的提交，以及它拥有的文件。它还记录每个被覆盖的文件，以及 lip 在 `.lip/overrides/` 中保存的旧文件副本（以其 SHA-256 命名）；操作完成时，lip 会删除状态文件不再提到的副本。
 
 操作之所以能做到“全有或全无”，靠的是三类文件：
 
@@ -118,7 +118,7 @@ lip 用内置的客户端与 git 仓库通信，使用的是 git 智能 HTTP 协
 
 工作区里的程序（即包的钩子命令和 Windows 服务器）需要两项系统依赖，均由 lip 自动安装：
 
-- **Wine**（Linux 和 macOS）。每个版本的 lip 都指定了一个 x64 Linux 版的 Wine 构建（来自 [Kron4ek/Wine-Builds](https://github.com/Kron4ek/Wine-Builds)）和一个 macOS 版的构建（来自 [Gcenx/macOS_Wine_builds](https://github.com/Gcenx/macOS_Wine_builds)，在 arm64 上通过 Rosetta 2 运行）。lip 只下载一次，解压到数据目录的 `wine/` 下供所有工作区共用，且从不运行其他 `wine`。
+- **Wine**（Linux 和 macOS）。每个版本的 lip 都指定了一个 x64 Linux 版的 Wine 构建（来自 [Kron4ek/Wine-Builds](https://github.com/Kron4ek/Wine-Builds)）和一个 macOS 版的构建（来自 [Gcenx/macOS_Wine_builds](https://github.com/Gcenx/macOS_Wine_builds)，在 arm64 上通过 Rosetta 2 运行）。lip 只下载一次，解压到数据目录的 `wine/` 下供所有工作区共用，且从不运行其他 `wine`。在 Linux 上，Wine 需要系统的 GnuTLS 库（`libgnutls.so.30`）；能加载 FreeType（`libfreetype.so.6`）时还需要 Fontconfig（`libfontconfig.so.1`）。lip 不安装它们，而是检查动态链接器能否加载它们，否则就失败，并说出缺少的每个库以及发行版中提供它的软件包。见 [Linux 上需要的库](../guides/linux_macos.md#linux-上需要的库)。
 - **Microsoft Visual C++ 运行库**（x64，即 Visual C++ Redistributable，Windows）。注册表项 `HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64` 下的 `Installed` 值为 1 时，视为已为系统安装。若其文件——即 Microsoft 允许应用程序随附分发的运行库 DLL（`msvcp140*.dll`、`vcruntime140*.dll`、`concrt140.dll` 和 `vccorlib140.dll`）——已完整解压到数据目录的 `vc-runtime\14.44.35211` 下，则视为已为用户安装。若两种方式均未安装，Windows 上的 lip 会从 Microsoft 下载 `Microsoft.VC.14.44.17.14.CRT.Redist.X64.base.vsix`，并以当前运行 lip 的用户身份将这些 DLL 解压到该目录，无需管理员权限，也不会弹出用户帐户控制提示。运行库仅为当前用户安装而未为系统安装时，lip 会将该目录置于服务器和钩子命令 `PATH` 的最前面。在 Linux 和 macOS 上，lip 不安装此项：Wine 自带的 Visual C++ 运行库已足以运行服务器。
 
 lip 通过以下机制保证安全：
@@ -128,7 +128,7 @@ lip 通过以下机制保证安全：
 - **一次一个。** 同时执行安装的多个 lip 进程会通过数据目录里的 `lock` 文件互相等待。
 - **在更改工作区之前。** 在需要运行钩子命令的操作开始更改工作区之前、`lip setup` 安装 Windows 构建期间，以及 `lip run` 启动 Windows 服务器之前，lip 会先准备好系统环境。若在此步骤失败，工作区将保持原样。
 
-Linux 服务器不需要这两项依赖。当所有依赖均已就绪时，准备系统环境只需检查一下 Wine 目录；在 Windows 上则只需查询一次注册表，再检查一下运行库目录。
+Linux 服务器不需要这两项依赖。当所有依赖均已就绪时，准备系统环境只需检查一下 Wine 目录（在 Linux 上还要检查上述库）；在 Windows 上则只需查询一次注册表，再检查一下运行库目录。
 
 通过 Wine 运行时，lip 使用 `wine cmd /s /c <command>` 运行钩子命令，使用 `wine` 加服务器文件的绝对路径运行服务器；除非你自行设置，否则会将 `WINEPREFIX` 设为工作区下的 `.lip/wine`，将 `WINEDEBUG` 设为 `-all`，并将 `WINEDLLOVERRIDES` 设为 `mscoree,mshtml=;winemac.drv,winex11.drv=d`。详见 [Linux 与 macOS](../guides/linux_macos.md)。
 
