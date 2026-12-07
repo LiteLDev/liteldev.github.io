@@ -95,7 +95,7 @@ Mods for LeviLamina—the mod loader for the Windows game and servers—are buil
 
 ![Instance Settings, the "Loader" tab: "LeviLamina has no Android build yet".](./images/en/play-with-mods-android-10-loader.svg)
 
-**LeviMC Mods** in the **Content download** card lists packages from the [Marketplace](https://levimc.org/mods/) that have an Android build (`android-arm64`). There are none yet, so this list is currently empty.
+**Marketplace** in the **Content download** card lists the resources of [levimc.org](https://levimc.org/mods/) that have an Android build (`android-arm64`). There are none yet, so this list is currently empty.
 
 ## What you have now
 

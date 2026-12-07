@@ -43,7 +43,7 @@ LeviLauncher 安装或准备实例时，会把自带的加载器 `LeviLauncher.d
 
 ## Android <Badge platform="android" />
 
-Android 版加载原生模组，即在游戏进程中运行的 `.so` 库。你可以导入 `.so` 文件、`.zip` 模组包或 `.levipack` / `.mcmod` 包，也可以从 **LeviMC 模组** 和 **外部模组** 页面安装；LeviMC 包由兼容 lip 的内置包管理器安装。请将安装模组的环境放在隔离版本中，并只安装来源可信的模组。如需自行开发，请跟随教程[你的第一个 Android 原生模组](https://levimc.org/zh-Hans/tutorials/develop/first-android-mod/)。
+Android 版加载原生模组，即在游戏进程中运行的 `.so` 库。你可以导入 `.so` 文件、`.zip` 模组包或 `.levipack` / `.mcmod` 包，也可以从 **资源市场** 和 **外部模组** 页面安装；LeviMC 包由兼容 lip 的内置包管理器安装。请将安装模组的环境放在隔离版本中，并只安装来源可信的模组。如需自行开发，请跟随教程[你的第一个 Android 原生模组](https://levimc.org/zh-Hans/tutorials/develop/first-android-mod/)。
 
 ## macOS <Badge platform="macos" />
 

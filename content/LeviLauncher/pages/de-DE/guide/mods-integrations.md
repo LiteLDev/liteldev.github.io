@@ -19,7 +19,7 @@ LeviLauncher unterstützt Mod-Arbeitsabläufe, die über einen „Basis-Launcher
 
 === "Android"
 
-    - Die Seiten **LeviMC Mods** und **External Mods** sowie CurseForge-Inhalte durchsuchen
+    - Die Seiten **Marketplace** und **External Mods** sowie CurseForge-Inhalte durchsuchen
     - Mods als `.so`-Dateien, `.zip`-Mod-Pakete oder `.levipack`- / `.mcmod`-Pakete importieren
     - LeviMC-Pakete mit dem integrierten, lip-kompatiblen Paketmanager installieren (**Package Management** in den Einstellungen)
     - Integrierte Module wie FPS Unlocker, FPS Display, CPS Display, Zoom und Auto Sprint hinzufügen

@@ -19,7 +19,7 @@ LeviLauncher 除了基础启动器功能外，还支持完整的模组工作流�
 
 === "Android"
 
-    - 浏览 **LeviMC 模组** 和 **外部模组** 页面，以及 CurseForge 内容
+    - 浏览 **资源市场** 和 **外部模组** 页面，以及 CurseForge 内容
     - 导入 `.so` 文件、`.zip` 模组包或 `.levipack` / `.mcmod` 包形式的模组
     - 使用兼容 lip 的内置包管理器安装 LeviMC 包（设置中的 **包管理**）
     - 添加 FPS Unlocker、FPS Display、CPS Display、Zoom、Auto Sprint 等内置模块

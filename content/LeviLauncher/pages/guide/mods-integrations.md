@@ -19,7 +19,7 @@ LeviLauncher supports mod workflows that go beyond a basic launcher.
 
 === "Android"
 
-    - browse the **LeviMC Mods** and **External Mods** pages, and CurseForge content
+    - browse the **Marketplace** and **External Mods** pages, and CurseForge content
     - import mods as `.so` files, `.zip` mod packages, or `.levipack` / `.mcmod` packages
     - install LeviMC packages with the built-in, lip-compatible package manager (**Package Management** in Settings)
     - add built-in modules such as FPS Unlocker, FPS Display, CPS Display, Zoom, and Auto Sprint
