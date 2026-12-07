@@ -146,7 +146,7 @@ const LABELS: Record<Locale, Labels> = {
   },
 };
 
-const COMMANDS = ['cache_clean', 'config', 'daemon', 'install', 'list', 'pkg_init', 'pkg_migrate', 'run', 'self_update', 'setup', 'uninstall', 'update'];
+const COMMANDS = ['cache_clean', 'config', 'daemon', 'install', 'list', 'pkg_export', 'pkg_init', 'pkg_migrate', 'run', 'self_update', 'setup', 'uninstall', 'update'];
 
 /**
  * The tabs of one locale, each with the tree of its sidebar. `p` is the folder of its pages, '/', '/zh/' or '/zh-Hant/':

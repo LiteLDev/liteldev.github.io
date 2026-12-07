@@ -74,6 +74,8 @@ export const TERMS = {
   清理: '清除',
   刷新: '重新整理',
   迁移: '移轉',
+  导出: '匯出',
+  远程: '遠端',
   查看: '檢視',
   替换: '取代',
   覆盖: '覆寫',
@@ -105,6 +107,8 @@ export const TERMS = {
   底栏: '底端列',
   // Packages: 包 is 套件, but not in the words that only hold the character.
   包: '套件',
+  资源包: '資源包',
+  行为包: '行為包',
   包含: '包含',
   包括: '包括',
   打包: '封裝',

@@ -156,13 +156,15 @@ Version ranges follow the syntax and semantics of `SemVersionRange.Parse` from [
 A key that starts with `@` is a **virtual dependency**: it names no package and installs nothing. The only one is `@modpack`, whose value must be `"*"`; it makes the package a **modpack**:
 
 ```toml
-[variants."".deps]
-"@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.21.*"
-"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+[[variants.""]]
+side = "server"
+platform = "win-x64"
+deps = { "@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*", "github.com/LiteLDev/LeviLamina" = "^1.0.0" }
 ```
 
 Installing a modpack with [`lip install`](../reference/commands/install.md#packs) sets up the game it depends on, and the LeviLamina it depends on, if any. A modpack must depend on `github.com/LiteLDev/bds`. Any other key that starts with `@`, or `@modpack` with a value other than `"*"`, makes `lip.toml` invalid.
+
+[`lip pkg export`](../reference/commands/pkg_export.md) writes a workspace as a modpack.
 
 #### Packages of CurseForge
 
@@ -181,11 +183,24 @@ A dependency can also name a Bedrock add-on, pack or world of [CurseForge](https
 
 | Type | Fields | Description |
 | --- | --- | --- |
-| `self` | `place` (optional) | The archive containing the `lip.toml` itself, e.g. the repository at the tag. Any `urls` field is ignored. A package installed from a `.toml` file alone has no such archive, so installing it fails. |
+| `self` | `place` (optional) | The archive containing the `lip.toml` itself, e.g. the repository at the tag. Any `urls` or `src` field is ignored. A package installed from a `.toml` file alone has no such archive, so installing it fails. |
 | `zip` | `urls`, `place` (optional) | A ZIP archive downloaded over HTTPS. |
-| `mcmod` | `urls` | A ZIP archive downloaded over HTTPS that contains a LeviLamina mod; it takes no `place` field. See [Mods](#mods). |
+| `mcmod` | `urls` or `src` | A ZIP archive that contains a LeviLamina mod. See [Mods](#mods). |
+| `mcpack` | `urls` or `src` | A ZIP archive holding one Bedrock pack, written into the pack directories its modules name: `behavior_packs/<pack id>/` for `data`, `script` and `javascript` modules, `resource_packs/<pack id>/` for `resources` modules. |
+| `mcaddon` | `urls` or `src` | A ZIP archive holding Bedrock packs, as `.mcpack` files or as directories, each written as an `mcpack` asset is. |
+| `mcworld` | `urls` or `src` | A ZIP archive holding a Bedrock world, written into `worlds/` unless a world of its name is there. |
 
 `urls` is a non-empty array of HTTPS URLs pointing to the same file, tried in order. An entry may have at most one `mcmod` asset. Assets are extracted in order; if two assets or placements write to the same path, the later one overwrites the earlier one.
+
+An `mcmod`, `mcpack`, `mcaddon` or `mcworld` asset takes no `place`, and exactly one of `urls` and `src`. With `urls`, its ZIP archive is downloaded; with `src`, it is an **embedded asset**: its ZIP archive is the file `src` in the archive of the package itself, so a package can carry its packs and worlds without hosting them elsewhere:
+
+```toml
+[[variants."".assets]]
+type = "mcpack"
+src = "packs/MyPack.mcpack"
+```
+
+`src` is the path of a file in the archive, as in the [file form](#placements) of a placement: it is not `""`, does not end with `/`, and contains none of `*`, `?` and `[`. Installing fails when the archive has no such file or the file is not a ZIP archive; like a `self` asset, an embedded asset cannot be installed from a `.toml` file alone.
 
 ### Placements
 
