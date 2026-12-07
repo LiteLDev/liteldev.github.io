@@ -43,7 +43,7 @@ Ein Paket gibt in seiner `lip.toml` sowie in `.lip\state.json` mit `side` (`clie
 
 ## Android <Badge platform="android" />
 
-Die Android-Version lädt native Mods – `.so`-Bibliotheken, die direkt im Spielprozess laufen. Du kannst sie als `.so`-Dateien, `.zip`-Mod-Pakete oder `.levipack`- / `.mcmod`-Pakete importieren oder über die Seiten **LeviMC Mods** und **External Mods** installieren; LeviMC-Pakete installiert der integrierte, lip-kompatible Paketmanager. Nutze für gemoddete Umgebungen isolierte Versionen und installiere Mods nur aus vertrauenswürdigen Quellen. Wenn du selbst einen Mod entwickeln möchtest, folge dem Tutorial [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (auf Englisch).
+Die Android-Version lädt native Mods – `.so`-Bibliotheken, die direkt im Spielprozess laufen. Du kannst sie als `.so`-Dateien, `.zip`-Mod-Pakete oder `.levipack`- / `.mcmod`-Pakete importieren oder über die Seiten **Marketplace** und **External Mods** installieren; LeviMC-Pakete installiert der integrierte, lip-kompatible Paketmanager. Nutze für gemoddete Umgebungen isolierte Versionen und installiere Mods nur aus vertrauenswürdigen Quellen. Wenn du selbst einen Mod entwickeln möchtest, folge dem Tutorial [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (auf Englisch).
 
 ## macOS <Badge platform="macos" />
 

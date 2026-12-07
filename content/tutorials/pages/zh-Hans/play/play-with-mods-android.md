@@ -95,7 +95,7 @@ LeviLamina 是面向 Windows 版游戏和服务器的模组加载器。它的模
 
 ![实例设置的“加载器”标签页：“LeviLamina 暂无 Android 版本”。](../../play/images/zh-Hans/play-with-mods-android-10-loader.svg)
 
-**内容下载**卡片中的 **LeviMC 模组**会列出[资源市场](https://levimc.org/mods/)中带有 Android 构建（`android-arm64`）的包。目前还没有这类包，所以列表暂时为空。
+**内容下载**卡片中的**资源市场**会列出 [levimc.org](https://levimc.org/zh-Hans/mods/) 上带有 Android 构建（`android-arm64`）的资源。目前还没有这类资源，所以列表暂时为空。
 
 ## 你现在有了
 
