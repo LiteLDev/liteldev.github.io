@@ -189,6 +189,7 @@ sh-ayu/SoundRadar
 sh-ayu/Sounds
 sh-ayu/Strontium
 sh-ayu/SubtleEffects
+sh-ayu/Visuality
 ShangguanXi/Advancements-ll-release
 ShangguanXi/FarmersDelight-ll-release
 ShrBox/BackupHelper
