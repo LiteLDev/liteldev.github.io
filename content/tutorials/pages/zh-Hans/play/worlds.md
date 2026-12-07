@@ -3,13 +3,13 @@
 学完这篇教程，你会将一个自定义地图（世界）添加到 LeviLauncher 实例中，在 Minecraft 基岩版里打开游玩，并将其导出备份，方便日后恢复或分享。
 
 ::: warning 需要 LeviLauncher 1.2.0 或更高版本
-在 Windows 上，统一的**导入资源**按钮、**资源管理**以及 CurseForge 世界包追踪功能需要 LeviLauncher 1.2.0 或更高版本。
+在 Windows 和 macOS 上，统一的**导入资源**按钮、**资源管理**以及 CurseForge 世界包追踪功能需要 LeviLauncher 1.2.0 或更高版本。
 :::
 
 ## 你需要准备
 
-- 在 Windows 版或 Android 版 LeviLauncher 中有一个可正常运行的 Minecraft 基岩版实例。如果还没有，请先阅读[用 LeviLauncher 玩 Minecraft 基岩版](./get-started.md)。
-- 要导入的地图文件（`.mcworld` 文件；在 Windows 上也可以是包含 `level.dat` 的 `.zip` 压缩包或文件夹），或者网络连接以便在启动器内浏览 CurseForge 上的世界。
+- 在 Windows 版、macOS 版或 Android 版 LeviLauncher 中有一个可正常运行的 Minecraft 基岩版实例。如果还没有，请先阅读[用 LeviLauncher 玩 Minecraft 基岩版](./get-started.md)。
+- 要导入的地图文件（`.mcworld` 文件；在 Windows 和 macOS 上也可以是包含 `level.dat` 的 `.zip` 压缩包或文件夹），或者网络连接以便在启动器内浏览 CurseForge 上的世界。
 
 ## 1. 选择合适的实例
 
@@ -18,7 +18,7 @@
 - **独立隔离的实例可以让世界互不干扰。** 为实例开启隔离后，它的世界会保存在该实例自己的工作区中，不会与其他实例或你平时安装的 Minecraft 混在一起。专门建一个实例来放自定义地图，可以让你的主生存世界保持整洁。
 - **匹配游戏版本。** 为较新版本 Minecraft 制作的地图可能无法在旧版游戏中打开。先确认地图要求的游戏版本，然后选择运行该版本或更高版本的实例。
 
-在 LeviLauncher 中选中目标实例（在 Windows 上查看**启动**页面的**当前实例**；在 Android 上选择你已隔离的版本）。确认选中了目标实例且它能正常启动后，就可以进入下一步。如果需要其他游戏版本，请先安装一个新的隔离实例。
+在 LeviLauncher 中选中目标实例（在 Windows 和 macOS 上查看**启动**页面的**当前实例**；在 Android 上选择你已隔离的版本）。确认选中了目标实例且它能正常启动后，就可以进入下一步。如果需要其他游戏版本，请先安装一个新的隔离实例。
 
 ## 2. 将地图添加到实例
 
@@ -46,6 +46,9 @@
 
 如果 `.zip` 或文件夹没有被识别为世界，请检查其中是否包含 `level.dat`，以及它是不是在外层又套了一层压缩包（里面装着 `.mcworld` 文件或另一层文件夹）——请先解压外层压缩包，再导入里面的 `.mcworld` 文件或世界文件夹。
 
+== macOS
+与 Windows 相同，但 macOS 仅通过 Wine 运行 Windows（GDK）实例——UWP 实例仅限 Windows。
+
 == Android
 **导入 `.mcworld` 文件**
 
@@ -64,13 +67,13 @@ Android 版 LeviLauncher 同样支持在启动器内浏览 CurseForge 内容。�
 
 ## 3. 在 Minecraft 中打开地图
 
-1. 启动你的实例。在 Windows 上，确认**启动**页面的**当前实例**无误后点击**启动**；在 Android 上，启动你刚导入地图的隔离版本。
+1. 启动你的实例。在 Windows 和 macOS 上，确认**启动**页面的**当前实例**无误后点击**启动**；在 Android 上，启动你刚导入地图的隔离版本。
 2. 在 Minecraft 标题画面中，前往**游戏** → **世界**。
 3. 选择你添加的地图即可加载进入。
 
 你应该能在**游戏** → **世界**中看到这张地图，点击后即可正常加载。
 
-如果世界没有出现在**游戏** → **世界**里，请关闭游戏，确认你启动的是刚才导入地图的同一个实例——开启隔离的实例之间不会共享世界，也不会与你平时安装的 Minecraft 共享世界。如果游戏因版本不匹配而拒绝打开世界，请在单独的实例中安装一个更新且匹配的游戏版本，再将地图导入进去。
+如果世界没有出现在**游戏** → **世界**里，请关闭游戏，确认你启动的是刚才导入地图的同一个实例——开启隔离的实例之间不会共享世界，也不会与你平时安装的 Minecraft 共享世界。如果游戏因版本不匹配而拒绝打开世界，请在单独的实例中安装一个更新且匹配的游戏版本，再将地图导入进去。在 macOS 上，如果 Minecraft 无法启动，请打开**设置 → Wine** 检查你的 Wine 运行时，或运行**设置 → 其他 → 故障排查 → 运行诊断**（见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)）。
 
 ## 4. 备份、导出或移除世界
 
@@ -92,6 +95,9 @@ Android 版 LeviLauncher 同样支持在启动器内浏览 CurseForge 内容。�
 
 如果你在开启隔离的 GDK 实例上通过 CurseForge 安装了世界，打开**资源管理**下的**全部包**即可查看该包及其安装的世界。点击**卸载包**会移除该包以及它安装的所有模组和包，但会保留已安装的世界，以免你的存档被意外删除。要移除世界本身，请从世界列表中将其删除。
 
+== macOS
+与 Windows 相同。LeviLauncher 在 macOS 上的默认数据根目录为 `~/Library/Application Support/LeviLauncher/`，因此请将导出的 `.mcworld` 备份保存到该文件夹之外。
+
 == Android
 **备份、导出及使用世界工具**
 
@@ -106,7 +112,7 @@ Android 版 LeviLauncher 同样支持在启动器内浏览 CurseForge 内容。�
 :::
 
 ::: warning 编辑 level.dat 前请先备份
-在 Windows 上，`level.dat` 包含敏感的世界元数据。请先导出备份你的世界，且只修改你了解的设置。
+在 Windows 和 macOS 上，`level.dat` 包含敏感的世界元数据。请先导出备份你的世界，且只修改你了解的设置。
 :::
 
 将导出的 `.mcworld` 文件或备份保存到实例工作区之外的安全位置后，你就完成了全部步骤；万一出现问题，随时可以重新导入。
@@ -120,7 +126,7 @@ Android 版 LeviLauncher 同样支持在启动器内浏览 CurseForge 内容。�
 ## 下一步
 
 - 为世界添加行为包和资源包：[添加行为包和资源包](./add-ons.md)。
-- 在 Windows 或 Android 上玩模组：[玩模组](./install-mods.md)。
+- 在 Windows、macOS 或 Android 上玩模组：[玩模组](./install-mods.md)。
 - 为实例添加光影：[玩光影](./shaders.md)。
 - 将实例连同世界和包一起分享：[从 LeviLauncher 导出整合包](../develop/export-modpack-from-levilauncher.md)。
 - 阅读世界、资源包、行为包与包的完整说明：[内容管理](https://levimc.org/zh-Hans/LeviLauncher/guide/content-management)。

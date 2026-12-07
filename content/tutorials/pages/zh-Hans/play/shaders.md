@@ -7,7 +7,7 @@
 :::
 
 ::: info 仅支持 Windows
-Arke 目前还没有 Android 构建（Android 支持在 Arke 的计划列表中），因此本教程仅适用于 Windows。如果你在 Android 上使用 LeviLauncher 游玩，见[玩模组](./install-mods.md)和[添加行为包和资源包](./add-ons.md)。
+Arke 是为 Windows（x64、Direct3D 12）构建的，因此本教程仅适用于 Windows，不涵盖 macOS。Arke 目前还没有 Android 构建（Android 支持在 Arke 的计划列表中）。如果你在 macOS 上游玩，或在 Android 上使用 LeviLauncher 游玩，见[玩模组](./install-mods.md)和[添加行为包和资源包](./add-ons.md)。
 :::
 
 ## 你需要准备

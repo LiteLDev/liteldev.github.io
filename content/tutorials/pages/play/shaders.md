@@ -7,7 +7,7 @@ Browsing and installing Arke shader packs from CurseForge requires LeviLauncher 
 :::
 
 ::: info Windows only
-Arke has no Android build yet (Android support is on Arke's plan list), so this tutorial is for Windows. If you play with LeviLauncher for Android, see [Play with mods](./install-mods.md) and [Add behavior packs and resource packs](./add-ons.md).
+Arke is built for Windows (x64, Direct3D 12), so this tutorial is for Windows and does not cover macOS. Arke has no Android build yet (Android support is on Arke's plan list). If you play on macOS or with LeviLauncher for Android, see [Play with mods](./install-mods.md) and [Add behavior packs and resource packs](./add-ons.md).
 :::
 
 ## What you need
