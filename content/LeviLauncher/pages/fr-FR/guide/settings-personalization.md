@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, android, macos]
 ---
 # Paramètres & Personnalisation
 
@@ -12,10 +12,13 @@ L'application répartit actuellement les paramètres en plusieurs sections, par 
 - Paramètres généraux
 - Personnalisation
 - Gestion des paquets
+- Wine (macOS uniquement)
 - Autres
 - Confidentialité
 - Mises à jour
 - À propos
+
+La version Android a les mêmes onglets, sauf **Wine**. Son onglet **Gestion des paquets** propose **Vider le cache** et des préréglages pour le miroir et le proxy GitHub (par défaut `gh-proxy.org`), et le réglage **Service au premier plan** garde Minecraft actif quand vous changez d'application (le téléphone peut chauffer plus vite et consommer plus de batterie).
 
 ## Ce que vous pouvez ajuster
 
@@ -55,6 +58,18 @@ Utilisez **Image suivante** lorsque le dossier contient plusieurs images. L'ordr
 - Gestionnaire de paquets intégré (compatible avec [lip](https://github.com/LiteLDev/lip) ; rien à installer ni à mettre à jour) : utilisez **Nettoyer le cache** pour supprimer les fichiers de paquets téléchargés si un téléchargement échoue
 - **Utiliser des miroirs** : télécharge les mises à jour du lanceur, les paquets et les listes de versions depuis des miroirs hébergés en Chine continentale (activé par défaut pour les utilisateurs situés en Chine continentale)
 - **Proxy GitHub** utilisé pour télécharger les paquets (affiché lorsque **Utiliser des miroirs** est activé) : choisissez un préréglage ou **Personnalisé** pour saisir votre propre URL ; laissez le champ vide pour rétablir la valeur par défaut
+
+### Wine <Badge platform="macos" />
+
+- Installer, mettre à jour ou changer l'environnement MetalSharp Wine (il nécessite macOS 15 et Rosetta 2), ou passer de Sikarugir à celui-ci
+- Graphismes : le backend (D3DMetal, Mullion ou VKD3D-Proton), une limite d'images par seconde, la VSync, la mise à l'échelle MetalFX, la résolution Retina et le HUD de performances Metal
+- Maintenance : le cache des shaders et les processus Wine en arrière-plan
+
+[Tous les paramètres](../reference/settings#wine) liste chaque réglage de Wine.
+
+### Dépannage
+
+- **Autres → Troubleshooting → Run diagnostics** vérifie, sans rien modifier, ce dont dépend le lanceur (runtimes, paramètres système, réseau, proxy et licences du compte ; sous macOS, aussi Wine et Rosetta) et propose des corrections pour les problèmes trouvés. Voir [Mises à jour & dépannage](./update-troubleshooting).
 
 ### Confidentialité
 

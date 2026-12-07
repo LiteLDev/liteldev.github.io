@@ -8,7 +8,7 @@ The discovery file `%LOCALAPPDATA%\BeDD\run\<pid>.json` (root `BEDD_HOME`) is pr
 
 ```json
 {"protocol": 2, "kind": "client", "pid": 23116, "url": "ws://127.0.0.1:53021/v1", "token": "9c1f…(64 hex)",
- "instance": "1.26.60.05-2", "instanceDir": "…\\instances\\1.26.60.05-2", "label": "smoke test", "modVersion": "0.4.0", "startedAt": "2026-11-13T09:41:07Z"}
+ "instance": "1.26.60.05-2", "instanceDir": "…\\instances\\1.26.60.05-2", "label": "smoke test", "modVersion": "0.5.0", "startedAt": "2026-11-13T09:41:07Z"}
 ```
 
 | Item | |
@@ -54,6 +54,8 @@ Prefer bedboo ops first, then `ui`, then input ops ([why](/guide/operation-modes
  "hwnd": 4589122, "managed": true, "client": {"w": 1280, "h": 720}, "cursor": {"x": 640, "y": 360}, "realForeground": false}
 ```
 
+`defaultMode` is the recommended mode: `bedboo` for a Windows game, `input` for an [Android](#android) target.
+
 ## bedboo ops
 
 Setting the config key to `false` returns `disabled`.
@@ -64,9 +66,9 @@ Setting the config key to `false` returns `disabled`.
 | `look` | `gameHooks` | `inLevel, yaw, pitch, tick` | `yaw`, `pitch`, `timeoutMs` (1000\*, ≤60000) |
 | `input` | `gameHooks` | `active`, `via` hooks\|keys, `hooks{raw,state}`, `tick`, `applied`, `ticksLeft` | `move{x,z}`, `jump`, `sneak`, `sprint`, `ttlMs` (300) or `ttlTicks` |
 | `slot` | `gameHooks` | `slot` (null: no world) | `slot` 0..8, `timeoutMs` (1000\*) |
-| `action` | `gameHooks` | `names` | `name` drop\|dropAll\|inventory\|perspective\|pause\|swing; `hand` main\|off (swing); `timeoutMs` (1000\*) |
+| `action` | `gameHooks` | `names` | `name` drop\|dropAll\|inventory\|perspective\|pause\|swing; `hand` main\|off (swing; 1.26.51+†); `timeoutMs` (1000\*) |
 | `button` | `gameHooks` | `held` | `button` attack\|use\|pick; `action` down\|up\|click (click); `holdTicks` (click: 2); `releaseOn` blockChange; `timeoutMs` (1000\*) |
-| `settings` | `gameHooks` | `renderDistance` (chunks; null before the first world), `inLevel` | `renderDistance` (chunks, 1..255) |
+| `settings` | `gameHooks` | `renderDistance` (chunks; null before the first world), `inLevel` | `renderDistance` (chunks, 1..255; 1.26.51+†) |
 | `send` | `allowSend` | `allow` (`sendAllow` ids; `"*"` spelled out), `allowAll` | `buf`, `timeoutMs` (2000\*, ≤10000) |
 | `stack` | `allowStack` | `enabled, via:"raw", stats{sent, answered, rejected, failed, resyncs}` | `buf`, `timeoutMs` (2000\*); or `view:true` |
 | `tap` | `tap` | `enabled`, `attached`, `link{state up\|down, type remote\|local, address}`, `journal{frames, bytes, complete}`, `lastReplay`, `replay`, `counters{in, out, dropped, sent, readers}`, `hooks` | `action:"subscribe"` → [tap stream](/reference/tap) |
@@ -74,6 +76,8 @@ Setting the config key to `false` returns `disabled`.
 | `join` | none | `mode`, `connection` none\|local\|remote, `host`, `port`, `inLevel`, `joining`, `last`, `allowHosts` (reachable off the PC; `"*"` without `loopbackOnly`), `anyHost` | `host` (null: leave the world), `port` (19132), `wait`, `timeoutMs` (60000) |
 
 \* At ≥20 ticks/s; when running slower, defaults scale by tick interval / 50 ms (up to the maximum). `not_in_level`: no client tick within 20 tick intervals (≥1 s).
+
+† Only on mod builds for the [game lines](/guide/installs#other-game-versions) that have it; the release's mod (for the default line) has all of them. Before 1.26.51, setting `renderDistance` answers `unavailable` ("setting renderDistance requires Minecraft 1.26.51 or newer"; reading it still works) and `action swing` ignores `hand` (replies `hand:"main"`); on 1.26.20 builds, `world` and `settings` have no `renderDistance`.
 
 | op | Behaviour | Errors |
 |---|---|---|
@@ -129,7 +133,7 @@ No config key. Replies after the game thread dispatches the input (`timeoutMs` 5
 
 | op | fields (default) | |
 |---|---|---|
-| `key` | `key` or `vk` (1..254); `action` press\|down\|up (press); `holdMs` (60) | letters, digits, ESC, ENTER, BACK, TAB, SPACE, SHIFT, CTRL, ALT, LEFT/UP/RIGHT/DOWN, HOME, END, PGUP, PGDN, INSERT, DELETE, F1..F24, SLASH, GRAVE, MINUS, EQUALS |
+| `key` | `key` or `vk` (an integer 1..254, not a mouse button: otherwise `key: bad vk N` / `key: vk must be an integer`); `action` press\|down\|up (press); `holdMs` (60) | letters, digits, ESC, ENTER, BACK, TAB, SPACE, SHIFT, CTRL, ALT, LEFT/UP/RIGHT/DOWN, HOME, END, PGUP, PGDN, INSERT, DELETE, F1..F24, SLASH, GRAVE, MINUS, EQUALS |
 | `text` | `text`, `delayMs` (0) | one `WM_CHAR` per UTF-16 unit |
 | `mouse` | `action` move\|down\|up\|click\|wheel (move); `x`,`y` (client px) or `rx`,`ry` (fractions) or [`ref`](/reference/ui#mouse-on-a-ref); `button` left\|right\|middle (left); `notches` (1); `holdMs` (80, ≥50); `settleMs` (50, hover first); `afterMs` (50) | moves the virtual cursor, then sends GameInput buttons/wheel |
 | `raw` | as `mouse`, with `dx`,`dy` (counts), `steps` (1, spread over frames) | moves the camera while the mouse is grabbed |
@@ -137,7 +141,7 @@ No config key. Replies after the game thread dispatches the input (`timeoutMs` 5
 | `focus` | | re-sends "focus gained" |
 | `window` | `clientWidth`, `clientHeight` | resizes; replies with `result` + window fields; never activates |
 | `flush` | | waits until all posted input is dispatched |
-| `screenshot` | `format` png\|jpeg, `quality`, `maxWidth` (960), `region{x,y,w,h}` | `{width, height, format, data}` (base64) |
+| `screenshot` | `format` png\|jpeg, `quality`, `maxWidth` (960), `region{x,y,w,h}`; Android: `preferNative`, `source` ([below](#android)) | `{width, height, format, data}` (base64), `bytes`; Android also `source` egl\|adb |
 
 ## System ops
 
@@ -145,8 +149,9 @@ No config key. Replies after the game thread dispatches the input (`timeoutMs` 5
 |---|---|
 | `ping` | [example](#choosing-a-mode); `hwnd` is 0 before the window exists, `managed` = manager attached, `audio` = sound on, `grabbed` = the game holds the mouse |
 | `state` | window fields, `stats{synthetic, swallowedInput, swallowedFocus, passed, realForegroundSeen, api, gameInput, loopbackRebinds, serverQueriesRefused, audio, tapLoopback, send, journal, sendsRefused}`, `clients`, `held[{vk, client}]`, `hooks{name: installed}`, `mode` ClientOnly\|ClientServer\|Remote, `connection{connection none\|local\|remote, inLevel, host, port}` |
-| `manager` | `action:"attach"`: makes this connection the manager; keeps the window off-screen and out of the taskbar and Alt+Tab. Config `manager` (true): the game closes if no manager attaches within 30 s of window creation or if the attached manager drops; `false`: hidden, never self-closes. Label: env `BEDD_LABEL`. Reply includes `audio`. Attached manager only: `action:"audio"`, `on` true\|false (toggles the game's sound on this PC; turns off again when the manager drops); `action:"input"`, `events[]` of `{t:"key", vk, down}`, `{t:"char", c}`, `{t:"move", x, y}`, `{t:"raw", dx, dy}`, `{t:"button", button, down}` (left\|right\|middle\|x1\|x2), `{t:"wheel", notches}`, `{t:"release"}`: forwards user input while controlling the game in the manager window without waiting; replies `{grabbed, audio}` |
-| `close` | `{ok}`, then the game closes |
+| `manager` | `action:"attach"`: makes this connection the manager (`detach` undoes it; `status` reports the attachment and sound); keeps the window off-screen and out of the taskbar and Alt+Tab. Config `manager` (true): the game closes if no manager attaches within 30 s of window creation or if the attached manager drops; `false`: hidden, never self-closes. Label: env `BEDD_LABEL`. Reply includes `audio`. Attached manager only: `action:"audio"`, `on` true\|false (toggles the game's sound on this PC; turns off again when the manager drops); `action:"input"`, `events[]` of `{t:"key", vk, down, repeat?}`, `{t:"char", c}`, `{t:"move", x, y}`, `{t:"raw", dx, dy}`, `{t:"button", button, down, x?, y?}` (left\|right\|middle\|x1\|x2), `{t:"wheel", notches, x?, y?}`, `{t:"release"}`: forwards user input while controlling the game in the manager window without waiting; replies `{grabbed, audio}`. A key event needs `vk`, checked like the `key` op (`input: bad vk N`, `input: key event needs 'vk'`) |
+| `close` | `{ok}`, then the game closes (Android proxy: `proxyOnly:true` stops only the proxy) |
+| `symbols` | Android hybrid diagnostics: `libraries`, `minecraftpe`, `anchors` ([Android](#android)) |
 
 ## Errors
 
@@ -168,8 +173,9 @@ No config key. Replies after the game thread dispatches the input (`timeoutMs` 5
 | `remote` | world is on a server not hosted here |
 | `server_led` | a BeDD server controls the speed |
 | `stale_ref`, `occluded`, `not_ready`, `unsupported` | [UI tree errors](/reference/ui#errors) |
+| `upstream_unavailable` | Android: the proxy is not connected to the mod in the game |
 
-No `code`: unknown op, not a JSON object, input not dispatched in time, or invalid names (key, button).
+No `code`: unknown op, not a JSON object, input not dispatched in time, or invalid names (key, button) and `vk` values.
 
 ## Several clients
 
@@ -194,6 +200,31 @@ Anyone who can read the discovery file (the user's processes) can control the ga
 - tap: exposes the entire session.
 
 Disable `allowSend`, `allowStack`, and `tap` when not needed; never share a token.
+
+## Android
+
+An [Android](/guide/android) target answers through a proxy `BeDD.exe` runs on the PC. The rest of this page applies, with these additions (Windows games answer as before):
+
+| | |
+|---|---|
+| `ping`, `state` | also `platform` windows\|android, `androidMode` vm\|device, `previewMode` thumbnail\|frame, `bridgeMode` adb (ADB only) \| hybrid (the mod runs in the game), `upstreamConnected`, `serial`, `avd`; `defaultMode` `input`; `client` may carry `width`/`height` for `w`/`h` |
+| `manager` | `audio` also accepts `muted` (the inverse of `on`) |
+| `close` | `proxyOnly:true`: stops the proxy only, not the game or the emulator |
+| `screenshot` | ADB `screencap` by default; `preferNative:true` or `source:"egl"` (auto\|egl\|adb): the game's own frame (hybrid) |
+| `stream` | hybrid preview frames: `action` start\|stop\|status (status; aliases subscribe/unsubscribe); with `start`: `fps` 1..60 (30), `maxWidth` 160..1920 (640), `quality` 20..95 (75); frames are JPEG. Replies `streaming`, `fps`, `maxWidth`, `quality`, `format`, `subscribers` (status: `framesSent`, `pboActive`) |
+| `symbols` | hybrid diagnostics: the game's native libraries, `libminecraftpe.so`'s dynamic symbols, and the hook anchors |
+
+After `stream` `start`, the connection receives one binary message per frame: a 16-byte little-endian header, then the image.
+
+| Bytes | |
+|---|---|
+| 0..3 | `BDFR` |
+| 4 | version (`1`) |
+| 5 | format: `1` JPEG (`2` PNG is reserved; only JPEG is sent) |
+| 6..9 | width, height (`u16` each) |
+| 10..13 | width and height of the original frame (`u16` each) |
+| 14..15 | flags (`0`) |
+| 16.. | the JPEG or PNG |
 
 ## Server target
 

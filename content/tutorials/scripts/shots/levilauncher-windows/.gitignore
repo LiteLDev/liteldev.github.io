@@ -1,2 +1,2 @@
-# The raw captures: the pictures (pages/play/images) embed them, so they are not kept twice.
-captures/
+# The vector screens drawn from the live interface: the pictures (pages/play/images) include them, so they are not kept twice.
+screens/

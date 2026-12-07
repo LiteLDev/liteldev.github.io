@@ -15,7 +15,10 @@
 - 参数：
     - 待输出的变量或数据  
       支持任意类型和任意数量的参数。
-- 返回值：无
+- 返回值：`true`
+- 返回值类型：`Boolean`
+
+文本通过插件的日志记录器以 Info 等级输出，因此每行开头都有时间、`IFO`和插件名称，与`logger.info`相同。
 
 ### 输出带颜色文本
 
@@ -25,15 +28,31 @@
 
 - 参数：
     - color : `String`  
-      此行输出的颜色（代码示例和效果见下图）。
+      此行输出的颜色（代码示例和效果见下图）。  
+      可选`blue`、`sky_blue`、`green`、`red`、`cyan`、`bt_blue`、`yellow`、`pink`、`dk_blue`、`dk_green`、`dk_red`、`dk_yellow`、`purple`、`white`和`grey`。其中`blue`与`sky_blue`颜色相同，`cyan`与`bt_blue`颜色相同。传入其他值会抛出错误（`Invalid color!`）。
     - data... :
       待输出的变量或数据  
       支持任意类型和任意数量的参数。
-- 返回值：无
+- 返回值：`true`
+- 返回值类型：`Boolean`
+
+与`log`一样，带颜色的文本通过插件的日志记录器以 Info 等级输出，前面带有时间、`IFO`和插件名称。
+
+#### 代码示例：
+
+```js
+const colors = [
+    "blue", "sky_blue", "green", "red", "cyan", "bt_blue", "yellow", "pink",
+    "dk_blue", "dk_green", "dk_red", "dk_yellow", "purple", "white", "grey"
+];
+for (const color of colors) {
+    colorLog(color, `colorLog("${color}", ...)`);
+}
+```
 
 #### 效果展示：
 
-![ColorLogExample](../../img/ColorLog.png)
+![插件用 15 种颜色分别调用 colorLog 后的服务器控制台](../../img/ColorLog.svg)
 
 ### 异步输出
 
@@ -46,7 +65,8 @@
     - data... :
       待输出的变量或数据  
       支持任意类型和任意数量的参数。
-- 返回值：无
+- 返回值：`true`
+- 返回值类型：`Boolean`
 
 ### 推迟一段时间执行函数
 

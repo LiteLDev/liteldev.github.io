@@ -6,4 +6,4 @@ This applies to the current LeviLamina client. For a game with LeviLamina instal
 
 The launcher's own logs are in `%LOCALAPPDATA%\LeviLauncher\Logs` (if the launcher exits before showing a window, check `startup.log` there). The error dialog also has a button to open the log folder.
 
-*Applies to: LeviLauncher 1.1.0*
+*Applies to: LeviLauncher 1.1.0 and later*

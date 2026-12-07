@@ -12,7 +12,7 @@ bot.once('spawn', () => bot.chat('hello from bedboo'))
 
 ## 安装配置 {#setup}
 
-仅支持 Windows（BeDD 运行的是 Minecraft Windows 客户端），且需要 Node 24 或更高版本。bedboo 需要 **BeDD 0.4.0 或更高版本**，该版本通过本机 WebSocket 暴露每个游戏实例；不再支持 BeDD 0.3 及更早版本（命名管道 `\\.\pipe\BeDD`）。
+仅支持 Windows（`BeDD.exe` 及其托管的 Minecraft 客户端运行在 Windows 上；BeDD 0.5.0 及更高版本也能托管 Android 客户端，但本指南不涉及），且需要 Node 24 或更高版本。bedboo 需要 **BeDD 0.4.0 或更高版本**，该版本通过本机 WebSocket 暴露每个游戏实例；不再支持 BeDD 0.3 及更早版本（命名管道 `\\.\pipe\BeDD`）。
 
 1. 安装 BeDD 0.4.0 或更高版本（参见 [BeDD 文档](https://levimc.org/zh-Hans/BeDD/)），并用它启动游戏：
 
@@ -20,7 +20,7 @@ bot.once('spawn', () => bot.chat('hello from bedboo'))
    BeDD.exe launch --slot 2
    ```
 
-   BeDD 会将每个游戏运行在 LeviLauncher 实例的独立副本中（`%LOCALAPPDATA%\BeDD\instances\<base>-<slot>`），并在监听期间将其信息写入 `%LOCALAPPDATA%\BeDD\run\<pid>.json`（可通过 `$BEDD_HOME` 更改目录）：
+   BeDD 会将每个游戏运行在 LeviLauncher 实例的独立副本中（`%LOCALAPPDATA%\BeDD\instances\<gameVersion>-<slot>`），并在监听期间将其信息写入 `%LOCALAPPDATA%\BeDD\run\<pid>.json`（可通过 `$BEDD_HOME` 更改目录）：
    `{ "protocol": 2, "kind": "client", "pid", "url": "ws://127.0.0.1:<port>/v1", "token", "instance", "label", … }`。
    bedboo 读取此文件进行连接，其中 token 是唯一的凭据。
 2. 自 BeDD 0.4.0 起，bedboo 所需的功能均**默认开启**（受 token 保护）。游戏的 `mods\BeDD\config\config.json` 中与 bedboo 相关的配置项如下：
@@ -41,7 +41,7 @@ bot.once('spawn', () => bot.chat('hello from bedboo'))
 
    `loopbackOnly`（BeDD 自身的配置项）限制客户端仅连接本机（127.0.0.1）上的服务器。连接非本机服务器需要启用 BeDD 的 Remote 模式：运行 `BeDD.exe mod config <instance> --world-mode Remote --server-host <host>` 允许客户端访问指定主机；使用 `--server-host '*'`（即配置 `"allowHosts": ["*"]`）则允许连接由 `join`（见下文 `host`）指定的任意主机，无需重启，未指定的主机仍不可达。客户端通过 NetherNet 加入 BDS，因此请使用 `transport=nethernet` 启动服务器。由于 NetherNet 加入需要经过 Minecraft 的在线信令服务，在客户端加入和游玩期间，同一台电脑上不能再启动其他 Minecraft 游戏，否则后续登录会挤掉当前会话（报错 "Multiplayer Connection Failed … NetherNet"）。
 3. 让玩家进入世界（服务器、局域网世界或单人游戏）：bedboo 只能附加到已进入游戏的客户端，本身不负责登录。你也可以向 `createBot` 传入 `host`（及 `port`）：bedboo 会先调用 BeDD 的 `join` 操作让客户端加入该服务器（离开当前世界并自动确认 “Trust this server?”），待客户端进入存档后再附加。
-4. 调用 `createBot({ transport: 'bedd', version: '1.26.60', bedd: {} })`。其中 `version` 为游戏的协议族（不匹配会导致 tap 的 HELLO 被拒绝；该模式下默认为 BeDD 0.4.0 运行的游戏版本 `1.26.60`）。`bedd: {}` 会自动选择当前唯一运行的 BeDD 游戏；若同时运行多个，请明确指定目标实例（参见[选项](#options)）。加入日志回放完成后会触发 `spawn`，此后 `bot.*` 即反映客户端的实时状态。
+4. 调用 `createBot({ transport: 'bedd', version: '1.26.60', bedd: {} })`。其中 `version` 为游戏的协议族（不匹配会导致 tap 的 HELLO 被拒绝；该模式下默认为 `1.26.60`；若游戏属于 BeDD 支持的其他版本线（例如使用从源码构建的模组），需把 `version` 设为它自己的协议族，前提是 bedboo 支持该版本（参见[版本](../reference/versions/index.md)））。`bedd: {}` 会自动选择当前唯一运行的 BeDD 游戏；若同时运行多个，请明确指定目标实例（参见[选项](#options)）。加入日志回放完成后会触发 `spawn`，此后 `bot.*` 即反映客户端的实时状态。
 
 以下 `bedd_follow.js` 示例让客户端跟随距离最近的其他玩家：
 
@@ -62,7 +62,7 @@ bot.* state ← plugins ← decoder ← tap reader ←──(binary frames)─�
 - **状态输入：** 第二个连接发送 `{ op: 'tap', action: 'subscribe' }` 后，每个 tap 帧会作为二进制消息到达，包含客户端收到的每一个客户端方向数据包、客户端发出的每一个服务端方向数据包的回显，以及 JSON 标记（`HELLO`、`LINK_UP`/`LINK_DOWN`、`REPLAY_BEGIN`/`REPLAY_END`、`DROPPED`）。bedboo 使用与直连模式完全相同的方式，通过 bedrock-protocol 解码这些数据，因此 `bot.entities`、世界、物品栏、聊天及所有事件均源自真实会话。每个新订阅者都会收到一份压缩过的**加入日志**回放（从 `start_game` 开始，每个位置仅保留最新区块，每个实体仅保留最新属性，已移除的实体会被剔除），使 bedboo 能够在会话中途附加。tap 同一时间仅允许一个订阅者（第二个连接会收到 `code: 'busy'`）。如果 bedboo 接收滞后超过 32 MiB，BeDD 会发送 `DROPPED` 并断开连接；此时机器人以 `bedd_dropped` 结束，重新创建机器人即可获取完整回放。
 - **自身状态：** `bot.entity` 的位置、速度、偏航角、俯仰角和 onGround 状态直接取自回显的 `player_auth_input`（眼睛高度 − 1.62）。`physicsTick` 和 `move` 在每个客户端 tick 触发一次，bedboo 自身的物理引擎不执行步进。
 - **意图输出：** 路由器对比 bedboo 原本要发送的内容，转而调用 BeDD 的控制操作：`input`（移动向量、跳跃、潜行、疾跑，带失效保护 TTL）、`look`（绝对偏航角/俯仰角）、`slot`、`button`（攻击/使用/选取，挖掘时方块一变化即释放）、`action`（丢弃、物品栏等）、`send`（白名单内的数据包字节：text/command_request，以及加入 `sendAllow` 的任意 ID）、`stack`（通过客户端的 ItemStackNetManager 发送 item_stack_request）、`ui`（操作客户端界面：重生、离开床、告示牌编辑器）以及 `join`（createBot 的 `host`）。仅当游戏窗口捕获鼠标且未打开菜单时，输入才会生效。控制请求为 `{ id, op, … }` 文本帧，按顺序应答，同一时间仅保持一个在途请求。
-- **协商：** 附加时，bedboo 会 ping 控制连接（BeDD 0.4.0 及更高版本会返回 `protocol: 2`、`defaultMode: 'bedboo'` 和 `modes`，即各操作模式下的操作列表），并不带参数逐一探测每个操作：`unknown op`（或不在 `modes` 中）表示不存在（absent），`code:'disabled'` 表示存在但在 config.json 中被禁用，`ok` 表示可用（present）。探测结果保存在 `bot.bedrock.bedd.caps` 中，`bot.bedrock.bedd.supports(name)` 则按 mineflayer API 逐项返回支持情况。
+- **协商：** 附加时，bedboo 会 ping 控制连接（BeDD 0.4.0 及更高版本会返回 `protocol: 2`、`defaultMode`（Windows 游戏为 `'bedboo'`）和 `modes`，即各操作模式下的操作列表），并不带参数逐一探测每个操作：`unknown op`（或不在 `modes` 中）表示不存在（absent），`code:'disabled'` 表示存在但在 config.json 中被禁用，`ok` 表示可用（present）。探测结果保存在 `bot.bedrock.bedd.caps` 中，`bot.bedrock.bedd.supports(name)` 则按 mineflayer API 逐项返回支持情况。
 
 ## 权威归属表 {#authority-table}
 

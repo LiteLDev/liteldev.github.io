@@ -16,4 +16,4 @@ Press <kbd>Ctrl</kbd> <kbd>K</kbd> (or <kbd>/</kbd>) to search the reference by 
 
 ## Where it comes from
 
-This reference is built from the `src/`, `src-server/`, and `src-client/` headers of the [LeviLamina repository](https://github.com/LiteLDev/LeviLamina)'s default branch within an hour of each change. Functions marked *not yet publicly available* are part of %Minecraft, but are not yet exported to mods; their documentation explains how to request access.
+This reference is built from the `ll/api/` and `mc/` headers in `src/common/common/`, `src/server/common/`, and `src/client/common/` of the [LeviLamina repository](https://github.com/LiteLDev/LeviLamina)'s default branch within an hour of each change. Functions marked *not yet publicly available* are part of %Minecraft, but are not yet exported to mods; their documentation explains how to request access.

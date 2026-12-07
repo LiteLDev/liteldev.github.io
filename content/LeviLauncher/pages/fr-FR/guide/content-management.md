@@ -7,16 +7,20 @@ LeviLauncher permet de gérer le contenu propre à chaque version, ce qui s'avè
 === "Windows"
 
     - Mondes
-    - Packs de ressources
     - Packs de comportements
+    - Packs de ressources
     - Packs de skins
-    - Captures d'écran
+    - Paquets (**Tous les paquets**)
     - Listes de serveurs
+    - Captures d'écran
 
 === "Android"
 
     - mondes
     - packs de ressources
+    - packs de comportements
+    - packs de skins
+    - outils de monde : sauvegarder et exporter un monde, le modifier, créer un monde plat personnalisé, afficher et exporter sa carte
     - données et sauvegardes du lanceur
 
 ## Pourquoi cette partie est-elle importante ?
@@ -33,11 +37,15 @@ Par exemple :
 
 ### Ouvrir la vue d'ensemble du contenu
 
-Depuis la page **Lancer**, ouvrez **Gestion du contenu** pour consulter le nombre d'éléments de chaque type et accéder rapidement aux rubriques correspondantes.
+Depuis la page **Lancer**, ouvrez **Gestion des ressources** pour consulter le nombre d'éléments et les raccourcis des mondes, packs de comportements, packs de ressources, packs de skins, de tous les paquets, des serveurs et des captures d'écran. Vous pouvez faire glisser ses entrées dans un autre ordre (ou en déplacer une avec Alt et les flèches) ; la page du contenu suit le même ordre.
 
 ### Importer du contenu
 
-LeviLauncher permet d'importer certains types de contenu, notamment par glisser-déposer.
+Utilisez le bouton **Importer des ressources** (**Choisir des fichiers…** ou **Choisir des dossiers…**), déposez des fichiers sur la page ou ouvrez un fichier avec LeviLauncher. Il accepte `.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod`, `.zip`, `.toml`, `.dll` ou un dossier ; voir [Importer des mods et des paquets](./mods-integrations#import-mods-and-packages) pour savoir comment un `.zip` ou un dossier est reconnu.
+
+### Paquets installés
+
+**Tous les paquets**, une entrée de **Gestion des ressources**, liste les paquets installés dans l'instance (mods LeviMC, ainsi qu'add-ons, packs et mondes CurseForge) avec les mods, packs et mondes que chacun a installés. **Désinstaller le paquet** retire un paquet avec les mods et packs qu'il a installés ; les mondes qu'il a installés sont conservés, et vous pouvez les supprimer depuis la liste des mondes.
 
 ### Ouvrir le dossier réel
 
@@ -49,7 +57,7 @@ Lorsqu'une version est isolée, son contenu est enregistré dans un espace de tr
 
 ## Importer, exporter et sauvegarder <Badge platform="android" />
 
-La version Android permet d'importer et d'exporter des mondes et des packs de ressources, ainsi que de créer des sauvegardes avant d'effectuer des modifications risquées.
+La version Android permet d'importer des mondes, des packs de ressources, des packs de comportements et des packs de skins (fichiers `.mcworld`, `.mcpack` et `.mcaddon`), d'exporter des mondes et de créer des sauvegardes avant d'effectuer des modifications risquées.
 
 - Les sauvegardes sont enregistrées à l'emplacement géré par le lanceur.
 - Pour les mondes importants, conservez également une copie en dehors du stockage de l'application.

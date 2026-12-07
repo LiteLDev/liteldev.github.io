@@ -71,8 +71,8 @@ Consequently, `./command/command.js` cannot be resolved, and the plugin fails to
 
 For example, QuickJS may produce an error like the following (original log output):
 ```
-19:26:12.343 ERROR [LeviLamina] Failed to load plugin your_plugin: Unexpected token '{'      
-19:26:12.343 ERROR [LeviLamina]     at ./plugins/your_plugin\index.js:1:1
+19:26:12.343 ERR [LeviLamina] Failed to load plugin your_plugin: Unexpected token '{'      
+19:26:12.343 ERR [LeviLamina]     at ./plugins/your_plugin\index.js:1:1
 ```
 
 To fix this issue, use a path **relative to the current working directory (CWD)**:

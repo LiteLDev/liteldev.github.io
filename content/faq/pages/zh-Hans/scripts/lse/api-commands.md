@@ -78,7 +78,7 @@ LSE 运行时的 `OriginType` 枚举直接由 BDS 原版的 `CommandOriginType` 
 
 `ParamType` 枚举里保留了 `BlockState`（数值为 16），可用于 `mandatory` / `optional` 注册参数。但 LSE 在将命令解析结果转换成脚本值时未处理该类型，回调中拿到的参数值为空（`undefined`），因此实际上无法使用。需要方块状态时，可改用字符串或 JSON 等参数自行解析。
 
-*适用版本：LSE v0.23.1*
+*适用版本：LSE 当前版本*
 
 ## LSE/LLSE 中 `Command` 对象的 `setSoftEnum()` 和 `setEnum()` 有什么区别？
 
@@ -88,7 +88,7 @@ LSE 运行时的 `OriginType` 枚举直接由 BDS 原版的 `CommandOriginType` 
 
 LSE 的命令在首次调用 `mc.newCommand` 注册时就确定了名称、描述、权限等信息。重载插件时命令已存在，LSE 会输出警告 `Runtime command xxx already exists, changes will not beapplied except for setOverload!`（源码原文如此），此时只有重载和回调会更新，权限等改动需要重启服务器才能生效。另外注意权限枚举的大小关系：`PermType.Any`（0）\< `PermType.GameMasters`（1，OP）\< `PermType.Admin`（2，`mc.newCommand` 默认值）\< `PermType.HostPlayer`（3）\< `PermType.Console`（4），其中 `Admin` 比 `GameMasters` 高一级。如果不想限制权限，可使用 `PermType.Any` 并在回调中自行判断（如 `origin.player?.isOP()`）。LSE 本身未提供注册后修改命令权限的接口。
 
-*适用版本：LSE 0.9 及以上；当前 0.23.x*
+*适用版本：LSE 0.9 及以上至当前版本*
 
 ## 在 LSE 脚本插件中用 `mc.runcmdEx("list")` 获取在线玩家列表时，返回结果里带有 `§` 颜色代码，导致解析/显示异常，怎么处理？
 

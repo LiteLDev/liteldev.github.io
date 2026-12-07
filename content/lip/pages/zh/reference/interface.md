@@ -40,7 +40,7 @@ lip
 | [工作区](../interface/workspace.md) | 列出各个工作区；添加文件夹、切换工作区、把工作区从列表移除；显示每个工作区里有什么、服务器是否在运行。 | |
 | [服务器](../interface/server.md) | [安装服务器](../interface/server.md#安装服务器)，[更改游戏或加载器的版本](../interface/server.md#更改游戏或加载器的版本)；启动和停止服务器，显示服务器输出，并向其发送你输入的内容。 | [`lip setup`](commands/setup.md)、[`lip run --managed --detach`](commands/run.md)、[`lip config set restart … --workspace`](commands/config.md) |
 | [模组](../interface/mods.md) | 列出已安装的模组及其依赖包（不含游戏和加载器）；安装、更新和卸载它们。 | [`lip list`](commands/list.md)、[`lip install`](commands/install.md)、[`lip update`](commands/update.md)、[`lip uninstall`](commands/uninstall.md) |
-| [资源市场](../interface/get_mods.md) | 搜索 levimc.org 上的模组，并安装指定版本。 | [`lip install`](commands/install.md) |
+| [资源市场](../interface/get_mods.md) | 每次列出一个来源的模组，来源在筛选的**来源**中选择：**LeviMC**，即 levimc.org 上的资源市场（默认），或 **CurseForge**，即 CurseForge 上服务器可用的项目（带有 `.mcaddon`、`.mcpack` 或 `.mcworld` 文件的附加包、地图、世界、材质包和脚本）。可以搜索它们并安装指定版本；CurseForge 的项目以 `curseforge.com/<项目 ID>` 安装。 | [`lip install`](commands/install.md) |
 | [配置](../interface/config.md) | 编辑 `server.properties`、`allowlist.json` 和 `permissions.json`，以及已安装模组的配置文件。 | 无 |
 | [开发工具](../interface/tools.md) | 在带内容校验的表单中创建和编辑 `lip.toml`；迁移 `tooth.json`。 | [`lip pkg migrate`](commands/pkg_migrate.md)；表单除涵盖 [`lip pkg init`](commands/pkg_init.md) 的功能外，还支持更多操作 |
 | [设置](../interface/settings.md) | 语言、GitHub 代理、自动重启、缓存、lip 更新、守护进程、版本。 | [`lip config`](commands/config.md)、[`lip cache clean`](commands/cache_clean.md)、[`lip self-update`](commands/self_update.md)、[`lip daemon status`](commands/daemon.md)、`lip --version` |
@@ -83,7 +83,9 @@ lip
 
 以上限制仅针对界面。在服务器运行期间，命令 `lip install`、`lip update`、`lip uninstall` 和 `lip setup` 不会被拒绝，详见[界面与命令](../concepts/how_lip_works.md#界面与命令)。
 
-退出界面不会停止由守护进程运行的服务器。但如果 lip 因无法使用守护进程而自行运行界面，退出时则会停止由该界面启动的服务器。
+在服务器页面上，lip 等待服务器退出期间，**停止**和 `Ctrl+C` 仍然可用。从服务器读到 `stop` 起满 10 秒后再次要求停止，会立即结束服务器，如 `lip run` 的[停止](commands/run.md#停止)所述。
+
+退出界面不会停止由守护进程运行的服务器。但如果 lip 因无法使用守护进程而自行运行界面，退出时则会停止由该界面启动的服务器；在它们仍在停止时再次退出，会让 lip 再次要求它们各自停止。
 
 ## 配置文件
 
@@ -142,6 +144,7 @@ lip
 | 缓存目录里的 `http-<hash>` | 保存模组配置文件中以 `https://` 网址给出的 schema（[Schema](../interface/config.md#schema)）。 |
 | 模组配置文件的 `https://` schema | 每次打开文件时下载，不经过 `github_proxy`。 |
 | `https://levimc.org/api/v4/mods/` | 读取资源市场的资源，供“资源市场”页和 `lip.toml` 表单中的依赖项使用。内容不写入磁盘，也不经过 `github_proxy`。 |
+| `https://api.curseforge.com/v1/` | 读取 CurseForge 项目的类别、搜索结果和描述，以及项目的文件，供“资源市场”页的 CurseForge 来源和 `lip.toml` 表单中的 CurseForge 依赖项使用；请求带 `x-api-key` 请求头，只在界面运行期间发送。内容不写入磁盘。没有 API 密钥的 lip 构建不会发送这些请求。 |
 
 界面执行的命令会读写各自页面所说明的文件。lip 的所有文件和目录见[文件](files.md)。
 

@@ -40,6 +40,9 @@ test("mod content: a loader's folder, or where the game loads add-ons from", () 
   assert.equal(installsMod(manifest(["games/com.mojang/skin_packs/X/"])), true);
   assert.equal(installsMod(manifest(["games/com.mojang/minecraftWorlds/X/"])), true);
   assert.equal(installsMod(manifest(["X.mcaddon"])), true);
+  // where lib/lipfile.ts records mcpack, mcaddon and mcworld assets (lip v0.45+)
+  assert.equal(installsMod(manifest(["behavior_packs/", "resource_packs/"])), true);
+  assert.equal(installsMod(manifest(["worlds/"])), true);
   // one placement of mod content is enough (Glacie also ships libraries/)
   assert.equal(installsMod(manifest(["libraries/x.dll", "plugins/X/"])), true);
   // images (Lip-Sese), a launcher script (LeviBox), a program (lualoader)

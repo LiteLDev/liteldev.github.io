@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, android, macos]
 ---
 # Settings & Personalization
 
@@ -12,10 +12,13 @@ Settings are grouped into several sections, including:
 - Basic Settings
 - Personalization
 - Package Management
+- Wine (macOS only)
 - Others
 - Privacy
 - Updates
 - About
+
+The Android version has the same tabs except **Wine**. Its **Package Management** tab has **Clean Cache** and presets for the mirror and the GitHub proxy (the default is `gh-proxy.org`), and the **Foreground service** setting keeps Minecraft running when you switch apps (it may make the phone warm up faster and use more battery).
 
 ## What you can adjust
 
@@ -55,6 +58,18 @@ Use **Next image** when the folder contains multiple pictures. **Sequential** or
 - built-in package manager (compatible with [lip](https://github.com/LiteLDev/lip); nothing to install or update): use **Clean Cache** to remove downloaded package files if package downloads fail
 - **Use mirror sources**: download launcher updates, packages, and version lists from mirrors hosted in mainland China (on by default for users in mainland China)
 - **GitHub proxy** used for package downloads (shown while **Use mirror sources** is on): pick a preset or choose **Custom** to enter your own URL; leave it empty to restore the default
+
+### Wine <Badge platform="macos" />
+
+- install, update, or switch the MetalSharp Wine runtime (it needs macOS 15 and Rosetta 2), or upgrade from Sikarugir
+- graphics: the backend (D3DMetal, Mullion, or VKD3D-Proton), a frame rate limit, VSync, MetalFX upscaling, Retina resolution, and the Metal performance HUD
+- maintenance: the shader cache and background Wine processes
+
+[All Settings](../reference/settings#wine) lists every Wine setting.
+
+### Troubleshooting
+
+- **Others → Troubleshooting → Run diagnostics** checks, without changing anything, what the launcher depends on (runtimes, system settings, network, proxy, and account licences; on macOS also Wine and Rosetta) and offers fixes for the problems it finds. See [Update & Troubleshooting](./update-troubleshooting).
 
 ### Privacy
 

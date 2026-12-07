@@ -48,8 +48,24 @@ BeDD.exe mod config 1.26.60.05-2 --set clientWidth=1600 --unset timeScale # --un
 |---|---|---|
 | `BEDD_HOME`、`BEDD_INSTANCES_DIR`、`BEDD_SERVERS_DIR` | `BeDD.exe`（模组读取 `BEDD_HOME`） | [目录](/zh/guide/installs#目录) |
 | `BEDD_LEVILAUNCHER`、`BEDD_INSTANCE` | `BeDD.exe` | [用哪个实例](/zh/guide/installs#用哪个实例) |
-| `BEDD_MOD_DIR`、`BEDD_SERVER_MOD_DIR` | `BeDD.exe` | 客户端模组构建目录（优先于 `mod\BeDD`，见[升级](/zh/guide/installs#升级)）/ `server init` 使用的服务端模组构建目录 |
+| `BEDD_MOD_DIR`、`BEDD_SERVER_MOD_DIR` | `BeDD.exe` | 客户端模组构建目录（优先于 `mod\BeDD`，见[升级](/zh/guide/installs#升级)）/ `server init` 使用的服务端模组构建目录；其中的 `versions\<line>\` 或 `<line>\` 子目录用于对应的[游戏版本线](/zh/guide/installs#其他游戏版本) |
 | `BEDD_LIP` | `BeDD.exe` | `server init` 运行的 `lip.exe`（默认依次使用 `PATH` 中的、`tools` 目录下的，都没有则自动下载） |
 | `BEDD_LABEL` | `BeDD.exe`、模组 | 管理窗口中显示的名称（同 `launch --label`） |
 | `BEDD_RETURN_FOCUS` | 模组 | 若游戏启动时抢占了前台焦点，则将焦点归还（由 `launch` 设置） |
 | `BEDD_DIR` | 你的测试框架 | 已解压的 Be.D.D. 目录（见[安装](/zh/guide/installs#让测试框架自己下载)） |
+| `BEDD_PREVIEW_FPS`、`BEDD_PREVIEW_WIDTH` | `BeDD.exe` | 管理窗口中帧流预览的帧率和最大宽度（同 `manager open --preview-fps`、`--preview-width`） |
+
+用于 [Android](/zh/guide/android) 时，`BeDD.exe` 还会读取：
+
+| 变量 | |
+|---|---|
+| `BEDD_ADB` | 使用的 `adb.exe`（默认依次为 `PATH` 中的、`ANDROID_HOME`/`ANDROID_SDK_ROOT` 中的、它自己安装的 SDK 中的、常见的 Android SDK 目录中的） |
+| `BEDD_ADB_URL` | platform-tools 的下载地址 |
+| `BEDD_ANDROID_SDK`（也读 `ANDROID_HOME`、`ANDROID_SDK_ROOT`） | Android SDK（默认：`BEDD_HOME` 下的 `sdk`） |
+| `BEDD_ANDROID_AVD_HOME`（也读 `ANDROID_AVD_HOME`） | AVD 目录（默认：`BEDD_HOME` 下的 `avd`） |
+| `BEDD_ANDROID_REPO_URL` | 下载所用的 Android SDK 仓库 |
+| `BEDD_ANDROID_MOD_DIR` | `android mod install` 部署的 Android 模组构建目录或 `.levipack` |
+| `BEDD_ANDROID_MOD_REPO` | `android mod install --download` 下载所用的 GitHub 仓库（默认 `LiteLDev/BeDD`） |
+| `BEDD_ANDROID_PROXY` | 模拟器的 HTTP 代理（`--proxy auto`；其次为 `HTTPS_PROXY`、`HTTP_PROXY`，再次为 Windows 的代理设置；`none`：不用代理） |
+| `BEDD_NO_AUTO_DOWNLOAD` | `1`/`true`/`yes`：从不自动下载 SDK 组件 |
+| `BEDD_ALLOW_INSECURE_HTTP` | `1`/`true`/`yes`：允许 `http://` 下载地址 |

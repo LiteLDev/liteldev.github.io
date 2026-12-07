@@ -96,6 +96,13 @@ You can also use these commands in add-ons.
     A top-level command is the first word after `/`, such as `list` `gamerule`.  
     After registering the top-level command, this function returns a command object, which you use to further configure the command.
 
+### Command Object - Properties
+
+| Property         | Description                                                     | Type      |
+|------------------|-----------------------------------------------------------------|-----------|
+| `cmd.name`       | The command name.                                               | `String`  |
+| `cmd.registered` | Whether the command is registered. Currently always `true`.     | `Boolean` |
+
 ### Command Object - Function
 
 Through the command object, you can register various forms and functions for the command. Given a `Command` object, you can call the following member functions:
@@ -191,7 +198,7 @@ Unlike ordinary enumerations, the values of a soft enumeration can still be modi
     - identifier : `String`  
       Parameter identifier, used to uniquely identify the parameter in special cases. Can generally be replaced by `enumName` or `name`.
     - enumOptions : `Integer`  
-      Parameter options. Set to `1` to expand enumeration options in the command prompt.  
+      Parameter options, a value of `ParamOption` (see below). Set to `1` (`ParamOption.EnumAutocompleteExpansion`) to expand enumeration options in the command prompt.  
       For example, `<action : TagChangeAction>` becomes `<add|remove>`.
 - Return value: Whether the operation succeeded.
 - Return value type: `Boolean`
@@ -210,7 +217,7 @@ Unlike ordinary enumerations, the values of a soft enumeration can still be modi
     - identifier : `String`  
       Parameter identifier, used to uniquely identify the parameter in special cases. Can generally be replaced by `enumName` or `name`.
     - enumOptions : `Integer`  
-      Parameter options. Set to `1` to expand enumeration options in the command prompt.  
+      Parameter options, a value of `ParamOption` (see below). Set to `1` (`ParamOption.EnumAutocompleteExpansion`) to expand enumeration options in the command prompt.  
       For example, `<action : TagChangeAction>` becomes `<add|remove>`.
 - Return value: Whether the operation succeeded.
 - Return value type: `Boolean`
@@ -238,6 +245,18 @@ Unlike ordinary enumerations, the values of a soft enumeration can still be modi
 | `ParamType.SoftEnum`   | Variable enum parameter                                                                                         |
 | `ParamType.ActorType`  | Entity type parameter                                                                                           |
 | `ParamType.Command`    | Command name parameter (for testing only)                                                                       |
+
+#### Valid Parameter Options
+
+The `enumOptions` of `mandatory` and `optional` takes a value of the global `ParamOption` enumeration (the game's
+`CommandParameterOption`):
+
+| Parameter Option                        | Value |
+|-----------------------------------------|-------|
+| `ParamOption.None`                      | `0`   |
+| `ParamOption.EnumAutocompleteExpansion` | `1`   |
+| `ParamOption.HasSemanticConstraint`     | `2`   |
+| `ParamOption.EnumAsChainedCommand`      | `4`   |
 
 #### Add a New Command Overload
 

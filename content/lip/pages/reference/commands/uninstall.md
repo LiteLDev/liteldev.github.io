@@ -22,7 +22,8 @@ As with `lip install`, a name without `/` (such as `LeviLamina`) refers to a Lit
 What it does:
 
 - The named packages are no longer marked as explicitly installed.
-- Every package no longer needed by any remaining explicitly installed package is uninstalled: its `pre_uninstall` hooks run, its owned files are deleted (except those kept by its `preserve`), the paths in its `purge` are deleted, and its `post_uninstall` hooks run.
+- Every package no longer needed by any remaining explicitly installed package is uninstalled: its `pre_uninstall` hooks run, its owned files are deleted (except those kept by its `preserve`), the paths in its `purge` are deleted, and its `post_uninstall` hooks run. A file that the package [overrode](../../concepts/lip_toml.md#overriding-the-files-of-a-dependency) is not deleted: lip puts back the copy it saved in `.lip/overrides/` and gives the file back to the package it came from. The worlds that the package installed (`mcworld` assets) are never deleted.
+- The packs of the uninstalled packages are removed from `world_behavior_packs.json` and `world_resource_packs.json` of the world of `level-name`, unless the operation installs them again. See [Bedrock content](../../concepts/lip_toml.md#bedrock-content).
 - A named package that is still needed by another explicitly installed package remains installed as a dependency package.
 
 What it rejects before making any changes:

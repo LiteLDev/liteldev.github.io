@@ -40,7 +40,7 @@ When you press Start, the state is `● Starting` until the server program begin
 
 Then the state becomes `● Running`. The server counts as running from the moment its program runs, even while it is still loading its world and its mods.
 
-![The Server page right after Start. The state says "Running · 00:00:00", the button is now Stop, the output has one gray line, and the input line has appeared.](/screenshots/en/server-05-just-started.svg)
+![The Server page right after Start. The state says "Running · 00:00:01", the button is now Stop, the output has one gray line, and the input line has appeared.](/screenshots/en/server-05-just-started.svg)
 
 1. `● Running`, followed by how long the server has been running, in hours, minutes, and seconds.
 2. The button is now **Stop**.
@@ -120,11 +120,11 @@ To set up a server in another folder, select that folder first on the [Workspace
 
 lip fetches the list of downloadable game versions, which takes a moment, and displays them: releases first (from newest to oldest), followed by previews marked **preview**.
 
-![The dialog "Game version" lists 1.26.60 down to 1.21.130. Most rows show "LeviLamina ✓"; the first is marked "newest".](/screenshots/en/new-server-04-game-version.svg)
+![The dialog "Game version" lists the game versions, newest first. Most rows show "LeviLamina ✓"; the first is marked "newest".](/screenshots/en/new-server-04-game-version.svg)
 
 The column next to the version indicates whether it supports mods:
 
-![The same list with the row 1.26.30 selected, which shows "No LeviLamina". The line below says "Mods need LeviLamina, which this version lacks."](/screenshots/en/new-server-12-no-levilamina.svg)
+![The same list with a row selected that shows "No LeviLamina". The line below says "Mods need LeviLamina, which this version lacks."](/screenshots/en/new-server-12-no-levilamina.svg)
 
 1. **LeviLamina ✓**: a version of LeviLamina supports this game version. Choose one of these for a server with mods.
 2. **No LeviLamina**: no version of LeviLamina was built for this game version. It can only run as a plain server.
@@ -144,7 +144,7 @@ The game comes in two **builds**: the Windows server and the Linux server. LeviL
 
 lip asks for the build only where both can run: on Linux with an x64 processor, and for a game version that offers both. Everywhere else, the build is `windows` and this step is skipped. On Linux, if a version has only one of the two builds, the version list notes it:
 
-![The list of game versions on Linux. The row 1.26.30 shows "windows only" after "No LeviLamina".](/screenshots/en/new-server-16-linux-games.svg)
+![The list of game versions on Linux. One row shows "windows only" after "No LeviLamina".](/screenshots/en/new-server-16-linux-games.svg)
 
 1. A version with no Linux server: lip does not ask for the build.
 
@@ -159,7 +159,7 @@ lip asks for the build only where both can run: on Linux with an x64 processor, 
 
 lip looks for the LeviLamina versions that match the game version you chose—which may take a moment—and lists them, newest first, followed by **No loader**.
 
-![The dialog "Loader" lists LeviLamina 26.60.3, marked "newest", down to 26.60.0, then "No loader". The line below says "Lets the server run mods."](/screenshots/en/new-server-05-loader.svg)
+![The dialog "Loader" lists the LeviLamina versions for the chosen game, the first marked "newest", then "No loader". The line below says "Lets the server run mods."](/screenshots/en/new-server-05-loader.svg)
 
 For a modded server, press `Enter` on the first row to select the newest LeviLamina.
 
@@ -218,10 +218,10 @@ The page now shows the server, stopped and ready to start.
 Press `Enter` on **Start** to start the server, or go to the [Marketplace](get_mods.md) first.
 
 ::: details The same with a command
-This setup runs [`lip setup`](../reference/commands/setup.md) in the selected workspace with your choices, for example:
+This setup runs [`lip setup`](../reference/commands/setup.md) in the selected workspace with your choices, in this form:
 
 ```shell
-lip setup --game 1.26.60 --loader levilamina@26.60.3
+lip setup --game <game-version> --loader levilamina@<levilamina-version>
 ```
 
 With **No loader**, it uses `--no-loader`, and with the Linux server, `--build linux`.
@@ -237,15 +237,15 @@ To move a server to another game version or another LeviLamina version, set it u
 
 2. Choose the game version. The server's current version is marked **installed** and selected by default.
 
-   ![The dialog "Game version" with 1.26.60 selected, which is marked "newest" and "installed".](/screenshots/en/workspaces-14-change-game-version.svg)
+   ![The dialog "Game version" with the server's game version selected, which is marked "newest" and "installed".](/screenshots/en/workspaces-14-change-game-version.svg)
 
 3. Choose the loader. The dialog starts on the server's current LeviLamina version, or on **No loader** if none is installed.
 
-   ![The dialog "Loader" with LeviLamina 26.60.2 selected, one row below the newest.](/screenshots/en/workspaces-15-change-loader.svg)
+   ![The dialog "Loader" with a LeviLamina version selected, one row below the newest.](/screenshots/en/workspaces-15-change-loader.svg)
 
 4. Review the plan, and choose **Apply**.
 
-   ![The dialog "Set up server" says that lip would uninstall LeviLamina 26.60.3 and install LeviLamina 26.60.2, with the buttons Apply and Cancel.](/screenshots/en/workspaces-16-change-plan.svg)
+   ![The dialog "Set up server" says that lip would uninstall the installed LeviLamina and install the chosen one, with the buttons Apply and Cancel.](/screenshots/en/workspaces-16-change-plan.svg)
 
    1. What lip will remove and install, shown in the command's own wording.
    2. Nothing changes until you choose **Apply**.

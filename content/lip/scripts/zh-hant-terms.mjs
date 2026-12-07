@@ -114,6 +114,13 @@ export const TERMS = {
   打包: '封裝',
   压缩包: '壓縮檔',
   软件包: '套件',
+  // The packs of Minecraft Bedrock are 包 in Taiwan too, not 套件.
+  资源包: '資源包',
+  行为包: '行為包',
+  材质包: '材質包',
+  附加包: '附加包',
+  整合包: '整合包',
+  基岩版包: '基岩版包',
   // Computing in general.
   软件: '軟體',
   硬盘: '硬碟',

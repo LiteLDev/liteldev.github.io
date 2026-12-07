@@ -24,7 +24,7 @@ Yes. The official documentation includes a form guide at <https://levimc.org/Lev
 
 ## What type does the callback result of `appendStepSlider` in a LeviLamina C++ `CustomForm` have?
 
-Unlike LSE, which returns the index, `ll::form::CustomForm::appendStepSlider(name, text, std::vector<std::string> steps, defaultVal, tooltip)` in LeviLamina C++ puts the selected item's string itself—not its index—into the callback result `CustomFormResult` (`std::unordered_map<std::string, CustomFormElementResult>`), as a `std::string` inside `std::variant<std::monostate, uint64, double, std::string>`. This remains true as of v26.60.8.
+Unlike LSE, which returns the index, `ll::form::CustomForm::appendStepSlider(name, text, std::vector<std::string> steps, defaultVal, tooltip)` in LeviLamina C++ puts the selected item's string itself—not its index—into the callback result `CustomFormResult` (`std::unordered_map<std::string, CustomFormElementResult>`), as a `std::string` inside `std::variant<std::monostate, uint64, double, std::string>`. This is still the case in the current version.
 
 Example of reading the value:
 

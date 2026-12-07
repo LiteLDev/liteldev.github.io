@@ -12,9 +12,11 @@ LeviLauncher verwaltet jede installierte Umgebung als eigenständige Version. In
     - Nicht mehr benötigte Versionen löschen
     - Versionsspezifische Einstellungen öffnen
     - Eine Desktop-Verknüpfung für die Version erstellen
+    - Eine UWP-Instanz direkt auf einen anderen Build ihres Kanals umstellen (**Change version**)
 
 === "Android"
 
+    - Minecraft aus Google Play herunterladen, angemeldet mit einem Google-Konto, dem das Spiel gehört (**Sign in with Google**)
     - Offizielle Minecraft-APKs importieren und im Launcher starten, ohne jede Version im System zu installieren
     - Mehrere Versionen und ihre Daten getrennt halten
     - Auswählen, welche Version über die Startansicht gestartet wird
@@ -61,6 +63,10 @@ Entferne nicht mehr benötigte Versionen, insbesondere abgeschlossene Minecraft 
 ::: warning Vor dem Löschen prüfen
 Beim Löschen einer Version können die zugehörigen Inhalte in dieser verwalteten Umgebung entfernt werden. Sichere vorher wichtige Welten.
 :::
+
+### Die Version einer UWP-Instanz ändern
+
+Unter **Instanz-Einstellungen → Verwaltung** stellt **Change version** eine UWP-Instanz direkt auf einen neueren oder älteren Build ihres Kanals um und behält dabei Welten, Pakete, Mods und Einstellungen, sodass du keine neue Instanz einrichten musst. Du kannst vorher die ganze Instanz sichern, und schlägt das Upgrade fehl, wird der vorherige Build wiederhergestellt. Ein noch nicht heruntergeladener Build wird im Hintergrund geladen. Der Launcher lädt nur, was sich geändert hat: Der neue Build wird aus den unveränderten Dateien der Instanz und den geänderten 64-KiB-Blöcken aus Windows Update zusammengesetzt (zum Beispiel 57 MB statt 930 MB). GDK-Instanzen bieten das nicht: Installiere die neue Version als neue Instanz, die die Daten der alten übernehmen kann. (Die Schaltfläche ist im Launcher englisch beschriftet.)
 
 ### Desktop-Verknüpfung erstellen
 

@@ -27,7 +27,7 @@ Reflection 模块负责在 C++ 结构体与 JSON / NBT 之间双向映射，免�
 | `ll/api/reflection/Reflection.h` | 核心反射工具、成员遍历、字符串转换 |
 | `ll/api/reflection/Serialization.h` | 通用序列化 |
 | `ll/api/reflection/Deserialization.h` | 通用反序列化 |
-| `ll/api/reflection/Serializer.h` | 自定义扩展点 |
+| `ll/api/reflection/Serializer.h` | 自定义扩展点（`Serializer<T>`）、`MemberSerializer`、`IsKeyFormatter`，以及 `member<>` 辅助函数的声明 |
 | `ll/api/reflection/Dispatcher.h` | Dispatcher 支持 |
 | `ll/api/reflection/ReflectionError.h` | 常见反射错误 |
 | `ll/api/reflection/TypeName.h` | 编译期类型名与类型名裁剪工具 |

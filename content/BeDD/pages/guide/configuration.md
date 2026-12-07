@@ -48,8 +48,24 @@ Windows shows a firewall prompt once per exe path (per clone) on a non-loopback 
 |---|---|---|
 | `BEDD_HOME`, `BEDD_INSTANCES_DIR`, `BEDD_SERVERS_DIR` | `BeDD.exe` (+ mod: `BEDD_HOME`) | [Folders](/guide/installs#folders) |
 | `BEDD_LEVILAUNCHER`, `BEDD_INSTANCE` | `BeDD.exe` | [Which instance](/guide/installs#which-instance) |
-| `BEDD_MOD_DIR`, `BEDD_SERVER_MOD_DIR` | `BeDD.exe` | the client mod build (before `mod\BeDD`, [Upgrading](/guide/installs#upgrading)) / the server mod build for `server init` |
+| `BEDD_MOD_DIR`, `BEDD_SERVER_MOD_DIR` | `BeDD.exe` | the client mod build (before `mod\BeDD`, [Upgrading](/guide/installs#upgrading)) / the server mod build for `server init`; a `versions\<line>\` or `<line>\` folder in it is used for that [game line](/guide/installs#other-game-versions) |
 | `BEDD_LIP` | `BeDD.exe` | the `lip.exe` that `server init` runs (default: on `PATH`, else in `tools`, else downloaded) |
 | `BEDD_LABEL` | `BeDD.exe`, mod | manager window name (`launch --label`) |
 | `BEDD_RETURN_FOCUS` | mod | restores the foreground if the game takes it at start (set by `launch`) |
 | `BEDD_DIR` | your harness | an unpacked Be.D.D. ([Installation](/guide/installs#let-the-harness-fetch-it)) |
+| `BEDD_PREVIEW_FPS`, `BEDD_PREVIEW_WIDTH` | `BeDD.exe` | frame rate and maximum width of frame-streamed previews in the manager window (`manager open --preview-fps`, `--preview-width`) |
+
+For [Android](/guide/android), `BeDD.exe` also reads:
+
+| Variable | |
+|---|---|
+| `BEDD_ADB` | the `adb.exe` to use (default: on `PATH`, then `ANDROID_HOME`/`ANDROID_SDK_ROOT`, then the SDK it installs, then the usual Android SDK folders) |
+| `BEDD_ADB_URL` | where to download platform-tools from |
+| `BEDD_ANDROID_SDK` (also `ANDROID_HOME`, `ANDROID_SDK_ROOT`) | the Android SDK (default: `sdk` under `BEDD_HOME`) |
+| `BEDD_ANDROID_AVD_HOME` (also `ANDROID_AVD_HOME`) | the AVD folder (default: `avd` under `BEDD_HOME`) |
+| `BEDD_ANDROID_REPO_URL` | the Android SDK repository to download from |
+| `BEDD_ANDROID_MOD_DIR` | the Android mod build or `.levipack` that `android mod install` deploys |
+| `BEDD_ANDROID_MOD_REPO` | the GitHub repository `android mod install --download` fetches from (default `LiteLDev/BeDD`) |
+| `BEDD_ANDROID_PROXY` | the emulator's HTTP proxy (`--proxy auto`; then `HTTPS_PROXY`, `HTTP_PROXY`, then the Windows proxy setting; `none`: no proxy) |
+| `BEDD_NO_AUTO_DOWNLOAD` | `1`/`true`/`yes`: never download SDK parts automatically |
+| `BEDD_ALLOW_INSECURE_HTTP` | `1`/`true`/`yes`: allow `http://` download URLs |

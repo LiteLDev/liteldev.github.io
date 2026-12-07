@@ -188,8 +188,8 @@ test("the variant to install: client, then the default, then the others; for the
 
 // Rule A2's shared fixture: testdata/github.com/example/FormatFour/index.json, a mod page of api/v4 with a lip.toml
 // version 1.0.0 ("" with a server and a client entry, client a legacy alias of it) and a tooth.json version 0.9.0 with
-// the same variants. It is the agreed definition of the fixture LeviLauncher (internal/lipindex/testdata, read by
-// frontend/scripts/lipCatalog.test.mjs too) and LeviLauncher-Android (test/resources/catalog/site) copy byte for byte;
+// the same variants. It is the agreed definition of the fixture LeviLauncher (internal/modindex/testdata, read by
+// frontend/scripts/modCatalog.test.mjs too) and LeviLauncher-Android (app/src/test/resources/catalog/site) copy byte for byte;
 // expected there as here: 1.0.0 → "", 0.9.0 → client, for the client on win-x64.
 const FORMAT_FOUR_PAGE = JSON.parse(readFileSync(new URL("./testdata/github.com/example/FormatFour/index.json", import.meta.url), "utf8")) as {
   id: string;
@@ -244,7 +244,7 @@ test("the variant to install, rule A2: a lip.toml version prefers its default va
   assert.equal(preferredVariant(FORMAT_FOUR.variants, "client", "linux-x64", true), undefined);
 });
 
-// testdata/derive.jsonl.gz is LeviLauncher's (internal/lipcore/compat/testdata), its package files rewritten for lip
+// testdata/derive.jsonl.gz is LeviLauncher's (internal/pkgcore/compat/testdata), its package files rewritten for lip
 // v0.40's keys: what lip derives from a tooth.json for one side and platform. The variants and dependencies the site
 // reads for that platform are lip's (for format 3; the site's own migration of formats 1 and 2 is lipr's, see above).
 test("tooth.json as a package file: lip's variants and dependencies, platform by platform (LeviLauncher's golden cases)", () => {

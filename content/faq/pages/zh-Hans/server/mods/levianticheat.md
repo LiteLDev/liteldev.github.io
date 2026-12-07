@@ -4,13 +4,13 @@
 
 关闭正版验证后，服务端可能无法按原方式读取玩家数据，从而导致“丢档”。LeviAntiCheat（LAC）自带离线模式背包保护功能（修复离线模式玩家背包丢失问题）：在 `mods/LeviAntiCheat/config/config.json` 中将 `worldSafety.offlineInventoryProtection` 设为 `true`（默认为 `false`），然后重启服务器或执行 `/lac reload` 即可。此外，你也可以自行编写插件来保存玩家数据。
 
-*适用版本：当前 LeviAntiCheat（v0.18.0）*
+*适用版本：当前 LeviAntiCheat*
 
 ## LeviAntiCheat（LAC）提示检测到使用 NoPacket 是什么意思？
 
 这表示停止发包检测发现该玩家超过一定时间没有发送数据包。判定阈值由 `config.json` 中的 `movement.noPacketCheck.maxNoPacketTime` 控制（默认 12 秒）。如果出现误报，可以调大该值，或将 `movement.noPacketCheck.enable` 设为 `false` 关闭检测。在开发调试期间，你也可以关闭该检测，或订阅 `PlayerCheatEvent` 自行处理（详见 LeviPenalizeCheat）。
 
-*适用版本：当前 LeviAntiCheat（v0.18.0）*
+*适用版本：当前 LeviAntiCheat*
 
 ## LeviAntiCheat 的禁言命令怎么用？直接输入 mute 无法运行。
 
@@ -26,11 +26,11 @@ GitHub 地址为 <https://github.com/LiteLDev/LeviAntiCheat>，可通过 `lip in
 
 LAC 自带 UI 槽位刷物修复，对应配置项为 `bugFixes.uiItemDuplicateFix`（默认 `true`）。LAC 的各项功能均可在 `mods/LeviAntiCheat/config/config.json` 中单独关闭：保留 `bugFixes.uiItemDuplicateFix` 为 `true`，将不需要的检测项的 `enable` 或布尔值改为 `false` 即可（例如 `cheatPrevention.antiXray.enable`、`movement.timerCheck.enable`、`combat.autoClickCheck.enable` 等；如不想让玩家被踢出，也可将 `punish.enable` 设为 `false`）。建议直接修改值，不要删除配置项。修改后执行 `/lac reload` 或重启服务器生效。安装命令：`lip install github.com/LiteLDev/LeviAntiCheat`
 
-*适用版本：LeviAntiCheat 当前版本（0.18.0，LeviLamina 26.60.\*）*
+*适用版本：LeviAntiCheat 当前版本*
 
 ## LeviLamina 服务器有什么反作弊插件可用？旧的 LLAC 有 LeviLamina 版本吗？
 
-有，即 LiteLDev 官方推出的 LeviAntiCheat（LAC），仓库地址为 <https://github.com/LiteLDev/LeviAntiCheat>。可通过 lip 安装：`lip install github.com/LiteLDev/LeviAntiCheat`，也可直接从 GitHub Releases 下载。请注意选择与当前 LeviLamina 版本匹配的 LAC 版本（例如 LAC 0.18.0 依赖 LeviLamina 26.60.*）。
+有，即 LiteLDev 官方推出的 LeviAntiCheat（LAC），仓库地址为 <https://github.com/LiteLDev/LeviAntiCheat>。可通过 lip 安装：`lip install github.com/LiteLDev/LeviAntiCheat`，也可直接从 GitHub Releases 下载。请注意选择与当前 LeviLamina 版本匹配的 LAC 版本（各 LAC 版本依赖的 LeviLamina 版本见 <https://github.com/LiteLDev/LeviAntiCheat/releases> 中的发布说明）。
 
 *适用版本：LeviLamina 当前版本*
 
@@ -58,46 +58,46 @@ LAC 自带 UI 槽位刷物修复，对应配置项为 `bugFixes.uiItemDuplicateF
 
 配置文件要在开服一次且插件成功加载后才会自动生成，路径为 `mods/LeviAntiCheat/config/config.json`。修改后，重启服务器或执行 `/lac reload` 即可重载配置。
 
-*适用版本：LeviAntiCheat 当前版本（0.18.0）*
+*适用版本：LeviAntiCheat 当前版本*
 
 ## 服务器安装 LeviAntiCheat（LAC）后主世界出现方块显示异常，如何解决？
 
 这通常是 LAC 的反矿透（anti-xray）功能导致的。该功能会混淆被实心方块完全包围的方块；默认 `engineMode` 为 1，会将这些隐藏的实心方块随机替换为 `obfuscateBlocks` 中的矿物后再发往客户端。在 `mods/LeviAntiCheat/config/config.json` 中，将 `cheatPrevention.antiXray.dimensions.overworld.enable` 设为 `false` 即可关闭主世界的反矿透（或将 `cheatPrevention.antiXray.enable` 设为 `false` 彻底关闭），随后执行 `/lac reload` 或重启服务器。如果是附加包方块显示异常，也可以检查 `treatAddonBlocksAsNonSolid`、`nonSolidBlocks` 等配置项。
 
-*适用版本：当前所有版本（配置键以 LAC 0.17.x/0.18.0 为准）*
+*适用版本：当前所有版本（配置键以当前 LAC 为准）*
 
 ## 安装 LeviAntiCheat（LAC）后启动报版本相关错误、无法加载，怎么办？
 
-LAC 是针对特定 LeviLamina 版本编译的，二者版本必须严格匹配。请安装与当前 LeviLamina 版本对应的 LAC，或将两者一同升级到对应版本。推荐使用 lip 安装，以便自动解析依赖：`lip install github.com/LiteLDev/LeviAntiCheat`。例如，当前最新的 LAC 0.18.0 要求 LeviLamina 26.60.*；各 LAC 版本对应的 LL 版本可查阅 CHANGELOG。
+LAC 是针对特定 LeviLamina 版本编译的，二者版本必须严格匹配。请安装与当前 LeviLamina 版本对应的 LAC，或将两者一同升级到对应版本。推荐使用 lip 安装，以便自动解析依赖：`lip install github.com/LiteLDev/LeviAntiCheat`。各 LAC 版本对应的 LL 版本可查阅 CHANGELOG。
 
-*适用版本：当前所有版本（LAC 0.18.0 对应 LeviLamina 26.60.\*）*
+*适用版本：当前所有版本*
 
 ## LeviAntiCheat（LAC）惩罚配置中的封禁时长（`duration`）字段是什么意思？
 
 该字段表示惩罚（封禁）的持续时间，而非作弊次数。在当前配置中对应 `punish.banDuration`，单位为秒，`0` 表示永久封禁；是否触发封禁由 `punish.banVL` 决定（`-1` 表示不封禁），`kickVL` 则为踢出玩家的违规值。此外，手动命令 `/lac ban <玩家> [原因] [时长(分钟)]` 中的时长单位为分钟。
 
-*适用版本：当前版本（LeviAntiCheat 0.18.0，配置版本 21）*
+*适用版本：LeviAntiCheat 当前版本（配置版本 21）*
 
 ## LeviAntiCheat 的配置文件有中文说明/教程吗？
 
 有。仓库的中文 README（<https://github.com/LiteLDev/LeviAntiCheat/blob/release/README.zh.md>）提供了带中文注释的完整默认配置（配置文件位于 `mods/LeviAntiCheat/config/config.json`）；反矿透子模块另有说明文档 `anti_x_ray.zh.md`。注意：配置文件中的 `"version"` 字段是配置版本号（当前为 21），请勿手动修改。
 
-*适用版本：LeviAntiCheat 当前版本（0.18.0）*
+*适用版本：LeviAntiCheat 当前版本*
 
 ## 装了 LeviAntiCheat（LAC）后，服务器后台一直踢人，甚至所有玩家都被踢、进不去服务器，怎么解决？
 
 这通常是 LAC 的“停止发包检测”（NoPacket）误判所致。该检测用于检查玩家是否长时间停止向服务器发包，关闭它并不会让作弊者“无敌”。可在 `mods/LeviAntiCheat/config/config.json` 中将 `movement.noPacketCheck.enable` 设为 `false`，或调大 `movement.noPacketCheck.maxNoPacketTime`（默认 12 秒）。此外，0.4.5 已修复服务器主线程卡顿引发的 NoPacket 误判问题，请先确认已升级到最新版 LAC。
 
-*适用版本：LeviAntiCheat 当前版本（0.18.0）*
+*适用版本：LeviAntiCheat 当前版本*
 
 ## 某些通过发包修改玩家名字显示的插件和 LeviAntiCheat 的假名检测冲突，怎么处理？
 
 在 `mods/LeviAntiCheat/config/config.json` 中将 `cheatPrevention.antiFakeName` 设为 `false` 即可（当前版本默认即为 `false`）。
 
-*适用版本：LeviAntiCheat 当前版本（0.18.0）*
+*适用版本：LeviAntiCheat 当前版本*
 
 ## 装了 LeviAntiCheat（LAC）后仍有人刷屏拦不住怎么办？
 
 调整 `mods/LeviAntiCheat/config/config.json` 中 `playerInteractions.antiSpam` 的设置：确认 `enable` 为 `true`，调小 `maxChatRate`（`chatRateDuration` 秒内允许的最大聊天条数，默认为 10 秒 5 条）、`maxCmdRate`（每秒最大命令数）和 `maxChatLength`（最大聊天长度），并可开启 `disableSelector` 以禁止在命令中使用目标选择器；同时可调高 `punish.checkTypeViolationMap` 中 `Spam`、`CommandSpam` 和 `MessageTooLong` 的违规值，让刷屏者更快被踢出。
 
-*适用版本：LeviAntiCheat 当前版本（0.18.0）*
+*适用版本：LeviAntiCheat 当前版本*

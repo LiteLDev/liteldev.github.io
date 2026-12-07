@@ -17,7 +17,7 @@ LeviLauncher installs each copy of Minecraft as an **instance**: one game versio
 
 === "Android"
 
-    An instance is an official Minecraft APK imported into LeviLauncher. It runs inside the launcher without being installed on the system. The Minecraft app from Google Play (1.21.80 or later) must still be installed on the device; LeviLauncher lists it alongside your imported versions.
+    An instance is a Minecraft version that LeviLauncher downloaded from Google Play (signed in with a Google account that owns the game) or an official Minecraft APK that you imported. It runs inside the launcher without being installed on the system. The Minecraft app from Google Play (1.21.80 or later) must still be installed on the device; LeviLauncher lists it alongside your imported versions.
 
     Version isolation keeps an imported version's worlds, packs, and settings separate from the installed Google Play version. Imported versions often require isolation to launch.
 
@@ -46,6 +46,7 @@ Minecraft for Windows has been published in two package formats, and LeviLaunche
 | Isolation | Every version | x64 versions 1.19.70.2 and later |
 | LeviLamina | Installed by LeviLauncher on supported versions | Not installed by LeviLauncher |
 | Launch arguments and environment variables | Yes | No |
+| Change version in place | No: install the new version as a new instance | Yes (**Change version** in **Instance Settings → Management**) |
 
 When you import a local installer file (`.msixvc`, `.appx`, `.msix`, `.appxbundle`, or `.msixbundle`), LeviLauncher installs it as GDK or UWP based on its file extension.
 

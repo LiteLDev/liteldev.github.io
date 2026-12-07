@@ -78,10 +78,11 @@ bot.once('spawn', () => bot.setControlState('forward', true));
 | `mod\BeDD\` | 由 `BeDD.exe mod install` 装入实例的客户端模组 |
 | `mod\BeDD-server\` | 服务端模组，用于[客户端 + 服务端测试](/zh/guide/modes) |
 | `spec\bedd.asyncapi.yaml` | [WebSocket 协议](/zh/reference/websocket)，供代码生成器使用 |
+| `bedd_android-<version>-arm64-v8a.levipack` | 发行版中单独提供的文件：用于 [Android](/zh/guide/android) LeviLauncher 的模组，由 `BeDD.exe android mod install` 装到模拟器或设备上 |
 
 ## 系统要求
 
-x64 的 Windows 10 或 11，以及装有 Minecraft 基岩版 1.26.60（带 LeviLamina）实例的 LeviLauncher。详细要求和安装程序见[安装](/zh/install)。
+x64 的 Windows 10 或 11，以及装有发行版默认游戏版本线的 Minecraft 基岩版（带 LeviLamina）实例的 LeviLauncher（其他受支持的版本线需使用从源码构建的模组，见[其他游戏版本](/zh/guide/installs#其他游戏版本)）。也支持 Android 模拟器和设备（见 [Android](/zh/guide/android)）。详细要求和安装程序见[安装](/zh/install)。
 
 ## 在生态里的位置
 
@@ -95,7 +96,7 @@ x64 的 Windows 10 或 11，以及装有 Minecraft 基岩版 1.26.60（带 LeviL
 
 ## 本站的其他内容
 
-- **指南**：[驱动游戏](/zh/guide/usage)、[多开](/zh/guide/several-games)、[接入你的测试](/zh/guide/integrating)、[安装与克隆](/zh/guide/installs)（升级、CI、目录），以及[故障排查](/zh/guide/troubleshooting)。
+- **指南**：[驱动游戏](/zh/guide/usage)、[多开](/zh/guide/several-games)、[接入你的测试](/zh/guide/integrating)、[安装与克隆](/zh/guide/installs)（升级、CI、游戏版本、目录）、[Android](/zh/guide/android)，以及[故障排查](/zh/guide/troubleshooting)。
 - **概念**：三种[操作模式](/zh/guide/operation-modes)、[世界在哪里运行](/zh/guide/modes)和[工作原理](/zh/reference/how-it-works)。
 - **参考**：[命令行](/zh/reference/cli)、[配置](/zh/guide/configuration)、[WebSocket 接口](/zh/reference/websocket)、[UI 控件树](/zh/reference/ui)和 [Tap 协议](/zh/reference/tap)。
 

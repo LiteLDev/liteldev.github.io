@@ -10,7 +10,7 @@ lip sets up a Minecraft Bedrock server in a folder, installs and updates its mod
 
 ### Is it only for LeviLamina?
 
-No, though that is what it is made for. The mods lip installs are LeviLamina mods, and LeviLamina is the only loader lip sets up. You can also run a plain server without a loader: the Windows one with `lip setup --game <version> --no-loader`, or the Linux one with `--build linux`. See [Game versions and builds](https://levimc.org/lip/reference/commands/setup.html#game-versions-and-builds).
+No, though that is what it is made for. The mods lip installs are LeviLamina mods, and LeviLamina is the only loader lip sets up. Since lip 0.45, it also installs Bedrock add-ons, packs and worlds (`.mcaddon`, `.mcpack` and `.mcworld`), such as those of CurseForge, and turns their packs on. You can also run a plain server without a loader: the Windows one with `lip setup --game <version> --no-loader`, or the Linux one with `--build linux`. See [Game versions and builds](https://levimc.org/lip/reference/commands/setup.html#game-versions-and-builds).
 
 ### Can lip install client mods?
 
@@ -115,11 +115,11 @@ Stop the server and move or copy the whole folder, including `.lip`. Then run li
 
 ### Where do packages come from?
 
-From public git repositories, mostly on GitHub. There is no central registry. A package is named by its repository address, such as `github.com/LiteLDev/LegacyScriptEngine`. The Marketplace page in the interface lists mods from [levimc.org](https://levimc.org). See [Name a package](https://levimc.org/lip/guides/managing_packages.html#name-a-package).
+From public git repositories, mostly on GitHub. There is no central registry. A package is named by its repository address, such as `github.com/LiteLDev/LegacyScriptEngine`. Since lip 0.45, `curseforge.com/<project id>` also names a Bedrock add-on, pack or world project of [CurseForge](https://www.curseforge.com/minecraft-bedrock), such as `curseforge.com/1564118`. The Marketplace page in the interface lists the mods of [levimc.org](https://levimc.org) or the projects of CurseForge, one source at a time. See [Name a package](https://levimc.org/lip/guides/managing_packages.html#name-a-package).
 
 ### How do I install a package from my disk?
 
-Pass `lip install` the path to a ZIP file or folder that has a `lip.toml` at its root, for example `lip install ./my-mod.zip`. See [A ZIP file or a folder on your disk](https://levimc.org/lip/guides/managing_packages.html#a-zip-file-or-a-folder-on-your-disk).
+Pass `lip install` the path to a ZIP file or folder that has a `lip.toml` at its root, for example `lip install ./my-mod.zip`. Since lip 0.45, the path can also be a package file on its own, whose name ends with `.toml`, for example `lip install ./my-mod.toml`, when all the files of the package are downloaded from `urls` (no `self` asset). See [A ZIP file or a folder on your disk](https://levimc.org/lip/guides/managing_packages.html#a-zip-file-or-a-folder-on-your-disk).
 
 ### Does lip support private repositories?
 

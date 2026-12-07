@@ -34,9 +34,9 @@ For older versions and updates, see [Install LeviLauncher](https://levimc.org/Le
 An instance is a version of the game with its own mods. LeviLauncher finds the Minecraft you installed from Google Play and shows it as the **Minecraft** instance.
 
 1. On **Launch**, look at **Current Instance**: it says **Minecraft**.
-2. Tap it. The list shows your game with its version, for example `1.26.60.5`, and a check mark. Tap outside the list to close it.
+2. Tap it. The list shows your game with its version and a check mark. Tap outside the list to close it.
 
-   ![The instance list under "Current Instance", with the instance "Minecraft" 1.26.60.5 selected.](./images/en/play-with-mods-android-03-instances.svg)
+   ![The instance list under "Current Instance", with the instance "Minecraft" and its game version selected.](./images/en/play-with-mods-android-03-instances.svg)
 
 If the list is empty, Minecraft is not installed: install it from Google Play and open LeviLauncher again.
 

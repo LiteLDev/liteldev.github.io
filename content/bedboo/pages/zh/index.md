@@ -21,7 +21,7 @@ bot.on('chat', (username, message) => {
 
 - **mineflayer API。** 提供与 mineflayer 4.39.0 完全一致的 `createBot()`、所有 `bot.*` 属性、方法、事件以及 TypeScript 类型，参数、错误和事件顺序也完全相同（[API](reference/api.md)）。
 - **插件无需修改。** mineflayer-pathfinder、-pvp、-collectblock、-tool、-armor-manager 和 -auto-eat 可通过 `bot.loadPlugin()` 加载，在基岩版上照常工作（[生态插件](guide/plugins.md)）。
-- **RakNet 与 NetherNet。** 支持通过 RakNet 或 NetherNet，使用离线模式或 Microsoft 账号加入 1.26.42.1 至 1.26.63.1 的所有稳定版 BDS（共 4 个协议族）（[连接服务器](guide/connecting.md)）。
+- **RakNet 与 NetherNet。** 支持通过 RakNet 或 NetherNet，使用离线模式或 Microsoft 账号加入[支持的版本](reference/versions/index.md)中的所有稳定版 BDS（[连接服务器](guide/connecting.md)）。
 - **差异逐条记录。** 基岩版方块名称、服务端权威的物品栏、挖掘与移动——Java 版与基岩版之间的每一处固有差异都有文档说明（[基岩版差异](reference/differences/index.md)）。
 - **驱动真实客户端。** 指定 `transport: 'bedd'` 时，同一份脚本即可驱动由 Be.D.D. 托管的真实 Minecraft 基岩版客户端（[驱动真实客户端](guide/bedd.md)）。
 - **内置生存智能体。** `@bedboo/agent` 能玩生存模式：从砍树一路发展到挖钻石，还会建造和战斗，全程仅调用公开 API（[生存智能体](guide/agent.md)）。
@@ -40,7 +40,7 @@ mineflayer 是用 JavaScript 编写 Minecraft 机器人的常用工具，拥有�
 
 ## 支持范围
 
-- **服务器：** 1.26.42.1（2026 年 8 月 7 日）至 1.26.63.1（2026 年 11 月 6 日）的所有稳定版 BDS，涵盖 4 个协议族：1.26.40（protocol 2168）、1.26.45（2169）、1.26.51（2193，默认）和 1.26.60（2225）。`createBot({ version })` 接受协议族或 BDS 版本；`bot.version` 为协议族。详见[支持的版本](reference/versions/index.md)。
+- **服务器：** 受支持协议族的所有稳定版 BDS；各协议族及其 BDS 版本、协议号和默认值见[支持的版本](reference/versions/index.md)。`createBot({ version })` 接受协议族或 BDS 版本；`bot.version` 为协议族。
 - **传输层：** 默认使用 RakNet；传入 `transport: 'nethernet'` 时使用 NetherNet（BDS 的默认传输层）（[连接服务器](guide/connecting.md#transports)）。
 - **认证：** `auth: 'offline'`（默认）用于 `online-mode=false` 的服务器，`auth: 'microsoft'` 用于 Xbox Live。
 - **真实客户端：** 传入 `transport: 'bedd'` 可改为驱动由 [Be.D.D.](guide/bedd.md) 托管的真实基岩版客户端。

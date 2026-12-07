@@ -12,9 +12,11 @@ LeviLauncher gestiona cada entorno instalado como una versión independiente. En
     - Eliminar las versiones que ya no necesites
     - Abrir la configuración específica de la versión
     - Crear un acceso directo en el escritorio para la versión
+    - Cambiar una instancia UWP a otra compilación de su canal sin reinstalarla (**Change version**)
 
 === "Android"
 
+    - Descargar Minecraft desde Google Play iniciando sesión con una cuenta de Google que tenga el juego (**Iniciar sesión con Google**)
     - Importar APK oficiales de Minecraft y ejecutarlos desde el lanzador sin tener que instalar cada versión en el sistema
     - Mantener varias versiones y sus datos por separado
     - Elegir qué versión se inicia desde la pantalla de inicio
@@ -61,6 +63,10 @@ Elimina las versiones que ya no necesites, sobre todo los entornos de prueba de 
 ::: warning Confirma antes de eliminar
 Al eliminar una versión, podría borrarse también el contenido asociado a ese entorno gestionado. Haz antes una copia de seguridad de tus mundos importantes.
 :::
+
+### Cambiar la versión de una instancia UWP
+
+En **Configuración de instancia → Gestión**, **Change version** actualiza o baja una instancia UWP a otra compilación de su canal sin reinstalarla, conservando sus mundos, paquetes, mods y ajustes, así que no hace falta preparar una instancia nueva. Puedes hacer antes una copia de seguridad de toda la instancia y, si la actualización falla, se restaura la compilación anterior. Una compilación que aún no está descargada se descarga en segundo plano. El lanzador solo descarga lo que cambia: la nueva compilación se monta con los archivos sin cambios de la instancia y los bloques de 64 KiB modificados que obtiene de Windows Update (por ejemplo, 57 MB en lugar de 930 MB). Las instancias GDK no lo ofrecen: instala la nueva versión como una instancia nueva, que puede importar los datos de la anterior. (El botón aparece en inglés en el lanzador).
 
 ### Crear un acceso directo en el escritorio
 

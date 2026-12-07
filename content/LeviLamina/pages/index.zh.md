@@ -9,7 +9,7 @@
 LeviLamina 是非官方的 Minecraft 基岩版模组加载器，也是 LiteLoaderBDS 的后继者。它注入到基岩版专用服务器（BDS）或 Windows 版 Minecraft 客户端中，负责加载已安装的模组，并提供模组所需的 API。
 
 - **对服主来说**，LeviLamina 是所有服务端模组的基石：先将它[安装](install.md)到服务器，再安装各类模组。
-- **对玩家来说**，LeviLamina 可在 Windows 版 Minecraft 中运行客户端模组。
+- **对玩家来说**，LeviLamina 可在 Windows 版 Minecraft 中运行客户端模组；在 Mac 上，LeviLauncher 1.2.0 测试版及以上会通过 Wine 运行 Windows 版游戏，同样可以使用。
 - **对模组开发者来说**，LeviLamina 提供模组依赖的 C++ API（包括 `ll::` 和游戏自身的类），相关文档详见本站及 [C++ 参考](https://levimc.org/LeviLamina/api/)。
 
 它为模组提供：
@@ -20,7 +20,7 @@ LeviLamina 是非官方的 Minecraft 基岩版模组加载器，也是 LiteLoade
 
 ## 几行代码的模组
 
-LeviLamina 模组是一个 DLL 文件，与 `manifest.json` 一起存放在 `plugins/`（客户端为 `mods/`）下的独立文件夹中。模组入口是通过 `LL_REGISTER_MOD` 注册的类：LeviLamina 在加载 DLL 时调用 `load()`，在游戏启动后调用 `enable()`。下面这个模组会向每位加入游戏的玩家问好：
+LeviLamina 模组是一个 DLL 文件，与 `manifest.json` 一起存放在 `mods/` 下的独立文件夹中。模组入口是通过 `LL_REGISTER_MOD` 注册的类：LeviLamina 在加载 DLL 时调用 `load()`，在游戏启动后调用 `enable()`。下面这个模组会向每位加入游戏的玩家问好：
 
 ```cpp
 #include "ll/api/event/EventBus.h"

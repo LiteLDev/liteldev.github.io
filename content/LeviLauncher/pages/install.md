@@ -16,7 +16,7 @@ LeviLauncher is available for Windows, Android, and—in beta—macOS. The tab f
 
 === "macOS"
 
-    - macOS 14.6 or later on a Mac with Apple silicon.
+    - macOS 15 or later on a Mac with Apple silicon, with Rosetta 2. LeviLauncher itself opens on macOS 14.6, but the Wine runtime it installs to run the game needs macOS 15 and Rosetta 2.
     - A licensed copy of Minecraft Bedrock Edition. LeviLauncher runs the Windows (GDK) game through Wine.
 
 ::: info iOS
@@ -48,6 +48,9 @@ There is no iOS version of LeviLauncher, and we have no plans to make one.
 
     1. Open the [releases of LeviLauncher](https://github.com/LiteLDev/LeviLauncher/releases) and find the newest release that includes `LeviLauncher-macos-arm64-installer.dmg`.
     2. Download that file, open it, and drag **LeviLauncher** into **Applications**.
+    3. Start LeviLauncher and set up Wine when it asks: on the first install, or in **Settings → Wine**, choose **Install MetalSharp Wine**. If your Mac does not have Rosetta yet, the launcher offers **Install Rosetta** first. A Mac that already uses a Sikarugir runtime keeps working, and **Upgrade to MetalSharp Wine** moves it to the new runtime.
+
+    The game, LeviLamina, and mods run through Wine. When you install a game version with LeviLamina, the **Install LeviWineBridge** switch (**Recommended**) also installs LeviWineBridge, which improves Minecraft on macOS: Xbox sign-in from the launcher, input and Cmd shortcut fixes, a native terminal console, and CJK fallback fonts. You can install, enable, or update it later in **Instance Settings → Loader**. When the game asks you to sign in to Xbox, LeviLauncher shows **Minecraft sign-in** with a Microsoft sign-in code: confirm your account on the Microsoft verification page in the browser.
 
     UWP instances are for Windows only.
 
@@ -67,7 +70,7 @@ Start LeviLauncher. Its window opens; on first launch, it shows the initial setu
 
 === "macOS"
 
-    LeviLauncher checks for a newer version at startup and offers to install it.
+    LeviLauncher checks for a newer version at startup and offers to install it. It downloads the release's disk image and opens it in Finder: quit LeviLauncher and drag the new app into **Applications** to finish updating.
 
 ## Beta and older versions
 

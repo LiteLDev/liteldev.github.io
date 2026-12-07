@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # フォルダーとファイル
 
-Windows 版 LeviLauncher（1.1.0 時点）が読み書きするすべてのファイルとフォルダーを説明します。ランチャーはシステムの一時フォルダー（`%TEMP%`）には何も書き込みません。
+Windows 版 LeviLauncher（[最新リリース](https://github.com/LiteLDev/LeviLauncher/releases)時点）が読み書きするすべてのファイルとフォルダーを説明します。ランチャーはシステムの一時フォルダー（`%TEMP%`）には何も書き込みません。
 
 ## 概要
 
@@ -31,6 +31,8 @@ Windows 版 LeviLauncher（1.1.0 時点）が読み書きするすべてのフ�
     Updates\                       ランチャーの更新。インストール後に削除
     Downloads\                     インポート用にダウンロードしたファイル。1 日経つと起動時に削除
     Imports\                       インポートに渡されたファイル。1 日経つと起動時に削除
+    Upgrades\                      UWP インスタンスのバージョン変更中に新しいビルドと置き換えたゲームファイルを一時保存。完了後に削除
+    Packages\                      パッケージマネージャーのダウンロードキャッシュ（アーカイブと git オブジェクト）。キャッシュを削除で空になる
     gdk-pending-versions.json
     gamertags.json                 ランチャーが見たプレイヤープロファイルのゲーマータグ
 ```
@@ -48,6 +50,7 @@ Instances\<インスタンス>\
     icon.ico                       ゲームの LargeLogo.png から作ったインスタンスのアイコン
     xbox-auth-key-v1               Xbox サインイン用の UWP インスタンスの目印
   .lip\                            インスタンスにインストールしたパッケージの状態（lip の形式）
+    overrides\                     パッケージが上書きした他のパッケージのファイル。そのパッケージのアンインストール時に復元
   mods\                            Mod（「Mod の読み込み」を参照）
   Minecraft Bedrock\               隔離が有効なときのゲームデータ（プレビュー版: Minecraft Bedrock Preview）
 ```
@@ -59,10 +62,18 @@ Instances\<インスタンス>\
 | パス | 内容 |
 | --- | --- |
 | デスクトップの `Minecraft - <インスタンス>.lnk` | インスタンスのデスクトップショートカット（**デスクトップにショートカットを作成**、または `instance shortcut`）。`--launch=<インスタンス>` を付けてランチャーを開きます。個人のデスクトップにのみ書き込まれ、パブリックデスクトップには書き込まれません。 |
-| `%APPDATA%\lip\` | lip の設定ファイル `config.toml`。たとえば `github_proxy` の設定は内蔵パッケージマネージャーも読み込みます。 |
-| `%LOCALAPPDATA%\lip\Cache\` | 内蔵パッケージマネージャーのパッケージキャッシュ（lip と共通）。**設定 → パッケージ管理** の **キャッシュを削除** で空にできます。 |
 | `%APPDATA%\Minecraft Bedrock\`、`%APPDATA%\Minecraft Bedrock Preview\` | 隔離していない GDK インスタンスの共有ゲームデータ。 |
 | `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\`（プレビュー版：`Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`） | 隔離していない UWP インスタンスの共有ゲームデータ。 |
+
+## macOS <Badge platform="macos" />
+
+macOS 版も同じ構成で、macOS がアプリ用に用意するフォルダーを使います。
+
+| フォルダー | 場所 |
+| --- | --- |
+| 設定フォルダーとローカルフォルダー（既定のデータルートも兼ねる） | `~/Library/Application Support/LeviLauncher/` |
+| ログ | `~/Library/Logs/LeviLauncher/` |
+| キャッシュ | `~/Library/Caches/LeviLauncher/` |
 
 ## ファイルの書き込み方
 

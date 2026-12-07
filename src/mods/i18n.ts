@@ -1,7 +1,9 @@
 // The interface strings of the Marketplace in its three languages, in the
-// words every Marketplace client uses (lip, LeviLauncher, LeviLauncher-Android):
-// a "resource" (资源 / 資源) is what it lists, never a "project". Mod data
-// (names, descriptions, tags, READMEs) is shown as published.
+// words lip and LeviLauncher use too (LeviLauncher-Android v1.7.2 still has
+// its older "LeviMC Mods" words; lip v0.46.0 names the license families its
+// own way, see data/licenses.ts): a "resource" (资源 / 資源) is what it lists,
+// never a "project". Mod data (names, descriptions, tags, READMEs) is shown
+// as published.
 import { createContext, useContext } from "react";
 import type { Locale } from "./locales";
 

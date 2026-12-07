@@ -4,13 +4,13 @@
 
 ### 已经在运行的原版 BDS 服务器能否直接加装 LeviLamina？需要重装吗？
 
-可以加装，存档无需重做，但 LeviLamina 与 BDS 版本严格绑定：每个 LeviLamina 版本只适配特定的 BDS 版本（例如 LeviLamina 26.60.8 依赖 BDS 1.26.60）。如果原版 BDS 版本不匹配，必须先换成 LeviLamina 支持的版本。
+可以加装，存档无需重做，但 LeviLamina 与 BDS 版本严格绑定：每个 LeviLamina 版本只适配特定的 BDS 版本（各版本适配的 BDS 版本见 <https://levimc.org/zh-Hans/LeviLamina/versions/>）。如果原版 BDS 版本不匹配，必须先换成 LeviLamina 支持的版本。
 
 推荐做法：新建一个空文件夹，安装 lip 后在其中执行 `lip install LeviLamina`（会自动下载适配的 BDS、LeviLamina 以及 PreLoader、PeEditor、bedrock-runtime-data 等依赖，并由 PeEditor 生成 `bedrock_server_mod.exe`），或执行 `lip setup --game <BDS版本>` 指定游戏版本（会自动选择适配该版本的最新 LeviLamina）。接着将旧服务器的 `worlds/`、`server.properties`、`allowlist.json`、`permissions.json` 等文件复制过去，最后用 `lip run` 或双击 `bedrock_server_mod.exe` 启动。
 
 不建议手动拼装（即手动放入 `bedrock_runtime_data`、PeEditor、LeviLamina 本体后再运行 PeEditor），这样容易遗漏依赖。
 
-*适用版本：当前所有 LeviLamina 版本（lip 0.41.x 的 install/setup 语义）*
+*适用版本：当前所有 LeviLamina 版本（lip 0.41 及以上的 install/setup 语义）*
 
 ### 装好 lip 后，如何从零安装 LeviLamina 服务端（以及 LegacyScriptEngine）？
 
@@ -21,7 +21,7 @@
 
 网络较慢时，可执行 `lip config set github_proxy <URL>` 设置 GitHub 代理。不建议手动拼装服务端，以免遗漏语言包、CrashLogger 等依赖；重装时建议直接使用新的空文件夹。官方教程：<https://levimc.org/zh-Hans/tutorials/server/first-server/>。
 
-*适用版本：LeviLamina 26.60.x；lip 0.41.x*
+*适用版本：LeviLamina 当前版本；lip 0.41 及以上*
 
 ### 手动把多个插件/模组压缩包解压到服务器目录时，`README.md`、`CHANGELOG.md`、`LICENSE` 文件重名冲突，怎么处理？
 
@@ -31,11 +31,11 @@
 
 ### 运行 `bdsdown.exe` 时停在 Minecraft EULA / 隐私政策同意提示，输入 y 无效，并且 LeviLamina 提示与 BDS 协议版本不匹配，如何下载指定版本的 BDS？
 
-可以通过命令行参数直接同意协议并指定下载版本：`bdsdown.exe -y --source version://windows/x.x.x.x`。将命令中的 `x.x.x.x` 替换为当前 LeviLamina 所适配的 BDS 完整版本号（即四段式完整构建号，可在 <https://levimc.org/LeviLamina/versions/> 查询，例如 LeviLamina 26.60.x 对应 1.26.60.6；注意 LeviLamina 的 `lip.toml` 中 `github.com/LiteLDev/bds` 依赖只写到了 1.26.60 三段）。
+可以通过命令行参数直接同意协议并指定下载版本：`bdsdown.exe -y --source version://windows/x.x.x.x`。将命令中的 `x.x.x.x` 替换为当前 LeviLamina 所适配的 BDS 完整版本号（即四段式完整构建号，可在 <https://levimc.org/LeviLamina/versions/> 查询；注意 LeviLamina 的 `lip.toml` 中 `github.com/LiteLDev/bds` 依赖只写到前三段）。
 
 不过目前更推荐直接使用 lip：运行 `lip setup --game <游戏版本>`（在脚本中使用时可加上 `--accept-eula`），即可自动下载相互匹配的 BDS 和 LeviLamina。
 
-*适用版本：bdsdown v1.x（当前 v1.2.1）*
+*适用版本：bdsdown v1.x*
 
 ## PreLoader 与 PeEditor
 
@@ -55,7 +55,7 @@
 
 建议尽量用 lip 安装，它会自动装好 CrashLogger 等依赖；否则像 LSE NodeJS 这类依赖也得手动寻找。
 
-*适用版本：LeviLamina 服务端当前版本（CrashLogger 1.4.x）*
+*适用版本：LeviLamina 服务端当前版本*
 
 ### 用 lip 单独安装了 PeEditor，却没有 PreLoader，PeEditor 和 PreLoader 不是在一起的吗？
 

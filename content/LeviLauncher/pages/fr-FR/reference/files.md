@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # Dossiers & fichiers
 
-Voici tous les fichiers et dossiers que lit et écrit la version Windows de LeviLauncher (version 1.1.0). Le lanceur n'écrit rien dans le dossier temporaire du système (`%TEMP%`).
+Voici tous les fichiers et dossiers que lit et écrit la version Windows de LeviLauncher ([dernière version](https://github.com/LiteLDev/LeviLauncher/releases)). Le lanceur n'écrit rien dans le dossier temporaire du système (`%TEMP%`).
 
 ## Vue d'ensemble
 
@@ -31,6 +31,8 @@ Voici tous les fichiers et dossiers que lit et écrit la version Windows de Levi
     Updates\                       mises à jour du lanceur ; supprimées une fois installées
     Downloads\                     fichiers téléchargés pour une importation ; nettoyés au démarrage après 1 jour
     Imports\                       fichiers transmis pour une importation ; nettoyés au démarrage après 1 jour
+    Upgrades\                      conserve la nouvelle build et les fichiers du jeu remplacés pendant qu'une instance UWP change de version ; supprimé ensuite
+    Packages\                      le cache de téléchargement du gestionnaire de paquets (archives et objets git) ; vidé par Nettoyer le cache
     gdk-pending-versions.json
     gamertags.json                 les gamertags des profils de joueur que le lanceur a vus
 ```
@@ -48,6 +50,7 @@ Instances\<instance>\
     icon.ico                       l'icône de l'instance, créée à partir du LargeLogo.png du jeu
     xbox-auth-key-v1               un marqueur des instances UWP pour la connexion Xbox
   .lip\                            l'état des paquets installés dans l'instance (format de lip)
+    overrides\                     les fichiers d'autres paquets qu'un paquet remplace ; restaurés à sa désinstallation
   mods\                            les mods (voir Chargement des mods)
   Minecraft Bedrock\               les données de jeu, quand l'isolation est activée (Preview : Minecraft Bedrock Preview)
 ```
@@ -59,10 +62,18 @@ Consultez [Isolation des instances](../concepts/isolation) pour connaître les d
 | Chemin | Description |
 | --- | --- |
 | `Minecraft - <instance>.lnk` sur votre bureau | Raccourci d'une instance (**Créer un raccourci sur le bureau**, ou `instance shortcut`). Il ouvre le lanceur avec `--launch=<instance>`. Seul votre bureau personnel est modifié, pas le bureau public. |
-| `%APPDATA%\lip\` | Paramètres de lip (`config.toml`), dont le paramètre `github_proxy` qui est également lu par le gestionnaire de paquets intégré. |
-| `%LOCALAPPDATA%\lip\Cache\` | Cache de paquets du gestionnaire de paquets intégré, partagé avec lip. Le bouton **Nettoyer le cache** dans **Paramètres → Gestion des paquets** permet de le vider. |
 | `%APPDATA%\Minecraft Bedrock\`, `%APPDATA%\Minecraft Bedrock Preview\` | Données de jeu partagées des instances GDK sans isolation. |
 | `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\` (Preview : `Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`) | Données de jeu partagées des instances UWP sans isolation. |
+
+## macOS <Badge platform="macos" />
+
+La version macOS utilise la même organisation, dans les dossiers que macOS prévoit pour les applications :
+
+| Dossier | Emplacement |
+| --- | --- |
+| Dossier des paramètres et dossier local (aussi la racine de données par défaut) | `~/Library/Application Support/LeviLauncher/` |
+| Journaux | `~/Library/Logs/LeviLauncher/` |
+| Cache | `~/Library/Caches/LeviLauncher/` |
 
 ## Comment les fichiers sont écrits
 

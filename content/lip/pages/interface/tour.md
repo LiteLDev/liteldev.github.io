@@ -140,7 +140,7 @@ Nothing that changes your server happens right away. Installing, updating, or un
 
 First, lip works out what it would do and shows you the plan. The lines starting with `Dry run:` list the changes.
 
-![The plan of an uninstall: two lines that start with "Dry run: would uninstall", and the buttons Apply and Cancel.](/screenshots/en/plan-01-changes.svg)
+![The plan of an uninstall: three lines that start with "Dry run: would uninstall", and the buttons Apply and Cancel.](/screenshots/en/plan-01-changes.svg)
 
 1. What lip would do. Nothing has changed yet.
 2. **Apply** carries out the plan. **Cancel**, or `Esc`, leaves everything as it is.
@@ -218,7 +218,7 @@ Whenever lip needs a folder or a file, it opens a browser so you do not have to 
 
 Press `Esc` to close the browser without choosing anything.
 
-Hidden folders and files, or those whose names start with a dot (such as `.lip`), are not listed. If lip Does not have permission to read a folder, it says so in a single line.
+Hidden folders and files, or those whose names start with a dot (such as `.lip`), are not listed. If lip does not have permission to read a folder, it says so in a single line.
 
 ### Typing a path
 

@@ -24,7 +24,7 @@ LeviLamina 自 1.9.0 起内置了自定义数据包支持（`ll/api/network`）�
 
 ## LeviLamina C++ 表单 `CustomForm` 中 `appendStepSlider` 的回调结果是什么类型？
 
-与返回序号的 LSE 不同，在 LeviLamina C++ 中调用 `ll::form::CustomForm::appendStepSlider(name, text, std::vector<std::string> steps, defaultVal, tooltip)` 后，回调结果 `CustomFormResult`（`std::unordered_map<std::string, CustomFormElementResult>`）中对应的值是所选项的字符串本身（即存放在 `std::variant<std::monostate, uint64, double, std::string>` 中的 `std::string`），而不是索引。当前 v26.60.8 依然如此。
+与返回序号的 LSE 不同，在 LeviLamina C++ 中调用 `ll::form::CustomForm::appendStepSlider(name, text, std::vector<std::string> steps, defaultVal, tooltip)` 后，回调结果 `CustomFormResult`（`std::unordered_map<std::string, CustomFormElementResult>`）中对应的值是所选项的字符串本身（即存放在 `std::variant<std::monostate, uint64, double, std::string>` 中的 `std::string`），而不是索引。当前版本依然如此。
 
 取值示例：
 

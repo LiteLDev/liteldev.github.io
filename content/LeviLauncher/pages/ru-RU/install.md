@@ -16,7 +16,7 @@ LeviLauncher доступен для Windows, Android и macOS (в бета-те
 
 === "macOS"
 
-    - macOS 14.6 или новее на Mac с чипом Apple silicon.
+    - macOS 15 или новее на Mac с чипом Apple silicon и Rosetta 2. Сам LeviLauncher открывается уже на macOS 14.6, но среде Wine, которую он устанавливает для запуска игры, нужны macOS 15 и Rosetta 2.
     - Лицензионная копия Minecraft Bedrock Edition. LeviLauncher запускает версию игры для Windows (GDK) через Wine.
 
 ::: info iOS
@@ -48,6 +48,9 @@ LeviLauncher доступен для Windows, Android и macOS (в бета-те
 
     1. Откройте [релизы LeviLauncher](https://github.com/LiteLDev/LeviLauncher/releases) и найдите самый свежий выпуск, в котором есть файл `LeviLauncher-macos-arm64-installer.dmg`.
     2. Скачайте этот файл, откройте его и перетащите **LeviLauncher** в папку **Программы**.
+    3. Запустите LeviLauncher и настройте Wine, когда он попросит: при первой установке или в **Настройки → Wine** выберите **Install MetalSharp Wine**. Если на Mac ещё нет Rosetta, лаунчер сначала предложит **Install Rosetta**. Mac, на котором уже используется среда Sikarugir, продолжает работать, а **Upgrade to MetalSharp Wine** переводит его на новую среду. (Эти надписи Wine в лаунчере на английском.)
+
+    Игра, LeviLamina и моды работают через Wine. При установке версии игры с LeviLamina переключатель **Установить LeviWineBridge** (**Рекомендуется**) устанавливает и LeviWineBridge, который улучшает Minecraft на macOS: вход в Xbox из лаунчера, исправления ввода и сочетаний с Cmd, нативную консоль терминала и резервные шрифты CJK. Позже его можно установить, включить или обновить в **Настройки инстанса → Загрузчик**. Когда игра просит войти в Xbox, LeviLauncher показывает **Minecraft sign-in** с кодом входа Microsoft: подтвердите учётную запись на странице проверки Microsoft, которая откроется в браузере.
 
     Экземпляры UWP работают только в Windows.
 
@@ -67,7 +70,7 @@ LeviLauncher доступен для Windows, Android и macOS (в бета-те
 
 === "macOS"
 
-    При запуске LeviLauncher проверяет наличие новой версии и предлагает её установить.
+    При запуске LeviLauncher проверяет наличие новой версии и предлагает её установить. Он скачивает образ диска этого выпуска и открывает его в Finder: закройте LeviLauncher и перетащите новое приложение в **Программы**, чтобы завершить обновление.
 
 ## Бета-версии и старые версии
 

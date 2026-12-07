@@ -75,13 +75,13 @@ mc.listen('onUseItemOn', (player, item, block) => {
 
 你可以根据需要去掉对手持物品（桶）的判断。注意：Win10 客户端点击右键时，可能会在服务端连续触发多次该事件。
 
-*适用版本：LSE 当前所有版本（含 v0.23.1）*
+*适用版本：LSE 当前所有版本*
 
 ## LSE 插件中如何拦截玩家使用烟花等物品对方块使用的行为？
 
 监听 `onUseItemOn` 事件（`mc.listen("onUseItemOn", (player, item, block, side, pos) => {...})`），在回调中判断 `item.type`（如 `"minecraft:firework_rocket"`）并返回 `false` 即可拦截。
 
-*适用版本：LSE 当前所有版本（含 v0.23.1）*
+*适用版本：LSE 当前所有版本*
 
 ## LSE 的 `onBlockChanged`（方块变化）事件能否通过 `return false` 拦截？LeviLamina C++ 中呢？
 
@@ -135,7 +135,7 @@ mc.listen('onLiquidFlow', (from, to) => false);
 
 首先，监听玩家打开容器事件 `mc.listen("onOpenContainer", (player, block) => ...)`（或方块交互事件 `onUseItemOn`），当玩家不是箱子主人时 `return false` 拦截。同时，还必须监听 `onHopperSearchItem`（回调参数为 `pos, isMinecart, item`，`return false` 即可阻止吸取），以拦截漏斗和漏斗矿车从箱子中抽取物品，否则玩家可以利用漏斗绕过箱子锁。
 
-*适用版本：LegacyScriptEngine 0.23.x*
+*适用版本：LegacyScriptEngine 当前版本*
 
 ## LSE JS 插件在 `onBlockExplode` 监听器里调用 `mc.explode`（或在获取经验事件里再加经验）导致服务器崩溃/卡死，原因是什么？
 

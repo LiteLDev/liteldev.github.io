@@ -67,15 +67,15 @@ test("retired documentation hosts point at pages that exist on levimc.org", () =
   const cases: [string, string][] = [
     ["https://lamina.levimc.org/", LL],
     ["https://lamina.levimc.org", LL],
-    ["https://lamina.levimc.org/quickstart/", `${LL}user_guides/install/`],
-    ["https://lamina.levimc.org/quickstart", `${LL}user_guides/install/`],
-    ["https://levilamina.liteldev.com/quickstart/", `${LL}user_guides/install/`],
+    ["https://lamina.levimc.org/quickstart/", `${LL}install/`],
+    ["https://lamina.levimc.org/quickstart", `${LL}install/`],
+    ["https://levilamina.liteldev.com/quickstart/", `${LL}install/`],
     ["https://levilamina.liteldev.com", LL],
-    ["https://lamina.levimc.org/user_guides/install/", `${LL}user_guides/install/`],
-    ["https://lamina.levimc.org/user_guides/install_on_client/#client", `${LL}user_guides/install_on_client/#client`],
+    ["https://lamina.levimc.org/user_guides/install/", `${LL}install/`],
+    ["https://lamina.levimc.org/user_guides/install_on_client/#client", `${LL}install/#client`],
     [
       "https://lamina.levimc.org/developer_guides/tutorials/create_your_first_mod/",
-      `${LL}developer_guides/tutorials/create_your_first_mod/`,
+      "https://levimc.org/tutorials/develop/first-levilamina-mod/",
     ],
     // A page that is not known to exist goes to the docs home, not to a 404.
     ["https://lamina.levimc.org/no/such/page/#x", LL],

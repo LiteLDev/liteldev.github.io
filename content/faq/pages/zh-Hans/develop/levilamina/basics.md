@@ -28,7 +28,7 @@ ll::command::CommandRegistrar::getInstance(true); // 客户端
 
 ## 通过 LeviLauncher 使用的客户端 mod 能用什么语言开发？LeviLamina 客户端有相机等客户端类的头文件吗？
 
-客户端 mod 基于 LeviLamina（client）使用 C++ 开发。当前 LeviLamina 已包含大量客户端相关类，如 `src/mc/client/camera/`、`src-client/mc/client/game/ClientInstance.h`、`src-client/mc/client/gui/controls/renderers/HudCameraRenderer.h` 等，基本已覆盖常用的客户端类。
+客户端 mod 基于 LeviLamina（client）使用 C++ 开发。当前 LeviLamina 已包含大量客户端相关类，如 `src/common/common/mc/client/camera/`、`src/client/common/mc/client/game/ClientInstance.h`、`src/client/common/mc/client/gui/controls/renderers/HudCameraRenderer.h` 等，基本已覆盖常用的客户端类。
 
 *适用版本：LeviLamina 客户端版（2026 年 3 月之后的版本）*
 
@@ -68,11 +68,11 @@ struct Config {
 
 ## LeviLamina 的 API 只能在官网文档一个个点开看吗？有没有方便搜索的方法？
 
-官网 C++ Reference（由头文件经 Doxygen 生成）可按 `Ctrl+K` 或 `/` 按名称搜索类、函数和文件。更高效的做法是直接克隆 LeviLamina 仓库，在本地用 VS Code 等编辑器全局搜索头文件（`src/ll/api` 是 LL 自身 API，`src/mc` 是 BDS 公共头文件，`src-server` / `src-client` 分别是服务端/客户端专有头文件）。
+官网 C++ Reference（由头文件经 Doxygen 生成）可按 `Ctrl+K` 或 `/` 按名称搜索类、函数和文件。更高效的做法是直接克隆 LeviLamina 仓库，在本地用 VS Code 等编辑器全局搜索头文件（`src/common/common/ll/api` 是 LL 自身 API，`src/common/common/mc` 是 BDS 公共头文件，`src/server/common` / `src/client/common` 分别是服务端/客户端专有头文件）。这些目录都是 include 根目录，所以两端的 `#include "ll/api/..."`、`#include "mc/..."` 路径相同。
 
 ## LeviLamina 的 API 文档缺少客户端相关内容（例如 `ClientInstance`），找头文件很费劲怎么办？
 
-客户端相关头文件在 LeviLamina 仓库的 `src-client` 目录下，例如 `ClientInstance` 位于 `src-client/mc/client/game/ClientInstance.h`。建议直接 clone 仓库并在 `src-client` 中搜索。另外，当前官网 C++ Reference 的 Doxygen 输入已包含 `src-client/ll/api` 和 `src-client/mc`，也可以直接在文档中搜索客户端类。
+客户端相关头文件在 LeviLamina 仓库的 `src/client/common` 目录下，例如 `ClientInstance` 位于 `src/client/common/mc/client/game/ClientInstance.h`。建议直接 clone 仓库并在 `src/client/common` 中搜索。另外，当前官网 C++ Reference 的 Doxygen 输入已包含 `src/client/common/ll/api` 和 `src/client/common/mc`，也可以直接在文档中搜索客户端类。
 
 *适用版本：LeviLamina 当前版本（含客户端支持的版本）*
 

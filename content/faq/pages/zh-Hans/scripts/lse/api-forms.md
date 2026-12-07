@@ -41,7 +41,7 @@ CustomForm 自带提交按钮，无需手动添加。`pl.sendForm(fm, callback)`
 
 不确定时，可以将回调参数全部 `log` 出来查看。
 
-*适用版本：LSE 0.23.x*
+*适用版本：LSE 当前版本*
 
 ## LSE 的 `player.sendForm` 等表单回调现在能拿到玩家取消表单的原因吗？
 
@@ -53,4 +53,4 @@ CustomForm 自带提交按钮，无需手动添加。`pl.sendForm(fm, callback)`
 
 回调原型为 `function(player, result, reason)`。`result` 为 `true` 表示点击了确认（上方/按钮1），为 `false` 表示点击了取消（下方/按钮2）；玩家直接点 X 关闭表单时 `result` 没有值（文档记作 Null，JS 中实际收到的是 `undefined`）。一般将关闭与取消归为同一分支处理即可，例如直接写 `if (result) {...} else {...}`，无需再单独用 `else if` 判断 `null`。如需区分关闭原因，可查看第三个参数 `reason`（表单取消原因，仅在取消时有值）。
 
-*适用版本：LSE 0.9 及以上；当前 0.23.x*
+*适用版本：LSE 0.9 及以上至当前版本*

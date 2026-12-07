@@ -19,6 +19,7 @@ exits while the game keeps running. If the instance is already running, it exits
 | Flag | |
 |---|---|
 | `--slot N` / `<instance>` / `--dir <folder>` | clone `<gameVersion>-<N>` (default 1), a named instance, or any folder with `Minecraft.Windows.exe` |
+| `--mc-version <ver>` / `--base <name>` | the game line (e.g. `1.26.40`; [other versions](/guide/installs#other-game-versions)) / the LeviLauncher base to clone ([which instance](/guide/installs#which-instance)); not with `--dir` |
 | `--label <text>` | name in the manager window (default `BEDD_LABEL`, else the calling project) |
 | `--exclusive-signaling` | wait for other games to close; keep the PC to itself ([rules](/guide/several-games#rules-for-parallel-runs)) |
 | `--keep-mod` | keep the clone's mod |

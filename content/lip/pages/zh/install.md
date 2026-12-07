@@ -7,6 +7,7 @@
 - x64 或 ARM64 架构的 Windows 10、Windows 11 或 Windows Server 2019 及以上版本；搭载 Apple 芯片或 Intel 处理器的 macOS；或 x64 架构的 Linux。`lip` 没有 ARM64 Linux 版本。关于服务器在各系统上支持的功能，请参阅 [lip 能在哪里运行](index.md#lip-能在哪里运行)。
 - 终端：Windows 上的 Windows 终端或 PowerShell，macOS 上的“终端”，或 Linux 桌面环境自带的终端。
 - 网络连接。
+- 在 Linux 上：glibc 2.27 或更高版本（因此不支持 Alpine 等基于 musl 的系统），以及 OpenSSL（`libssl`）。要通过 Wine 运行 Windows 版服务器，还需要 GnuTLS 库（`libgnutls.so.30`）；如果系统装有 FreeType，还需要 Fontconfig（`libfontconfig.so.1`）。大多数桌面发行版都自带这些库；缺少哪个，lip 会说出它以及提供它的软件包。见 [Linux 与 macOS](guides/linux_macos.md#linux-上需要的库)。
 
 ## 安装
 
@@ -78,7 +79,7 @@ tar -xJf lip-<version>-linux-x64.tar.xz -C ~/.local/bin  # Linux
 lip -v
 ```
 
-终端应当输出一个版本号，例如 `0.44.0`。如果终端提示找不到 `lip`，请关闭终端并重新打开一个新的窗口。
+终端应当输出 `lip` 的版本号。如果终端提示找不到 `lip`，请关闭终端并重新打开一个新的窗口。
 
 ## 更新
 

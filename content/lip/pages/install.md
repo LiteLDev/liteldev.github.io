@@ -7,6 +7,7 @@
 - Windows 10, Windows 11, or Windows Server 2019 or later (x64 or ARM64); macOS (Apple silicon or Intel); or Linux (x64). `lip` is not available for Linux on ARM64. See [Where lip runs](index.md#where-lip-runs) for what a server can do on each system.
 - A terminal: Windows Terminal or PowerShell on Windows, Terminal on macOS, or your desktop terminal on Linux.
 - An internet connection.
+- On Linux: glibc 2.27 or later, so not a musl system such as Alpine, and OpenSSL (`libssl`). To run the Windows server through Wine, also the GnuTLS library (`libgnutls.so.30`), and Fontconfig (`libfontconfig.so.1`) where FreeType is installed. Most desktop distributions have them; lip names any that is missing and the package that has it. See [Linux and macOS](guides/linux_macos.md#libraries-on-linux).
 
 ## Install
 
@@ -78,7 +79,7 @@ Open a **new** terminal window (already-open terminals will not have the updated
 lip -v
 ```
 
-You should see a version number, such as `0.44.0`. If the terminal cannot find `lip`, close it and open a new one.
+You should see the version number of `lip`. If the terminal cannot find `lip`, close it and open a new one.
 
 ## Update
 

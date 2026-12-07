@@ -2,16 +2,21 @@
 // from the real app on an Android emulator: see README.md in this folder for the emulator and how to run it.
 //
 //   node scripts/shots/levilauncher-android/capture.mjs [--apk <LeviLauncher.apk>] [--serial <adb serial>]
+//        [--captures <dir>] [--from-captures] [--python <python with skia-python>]
 //
 // It installs the release of LeviLauncher and a stand-in for the game (placeholder/, built here with the SDK's
 // build tools), resets the launcher, and goes through the tutorial once in English (en-US) and once in Simplified
 // Chinese (zh-CN; the app has no Traditional Chinese, so the zh-Hant pictures show the same screens with Traditional
 // labels). On each screen it reads the interface with `uiautomator dump`, checks its text with assertDesensitized,
-// takes the screen with `screencap`, and takes the targets of the notes from the bounds of the views (by resource id,
-// or by the text the app shows). It writes the captures and shots.json to captures/ (not committed), and the SVGs to
-// pages/play/images and pages/develop/images.
+// records what every window of the app draws as a Skia picture (an SKP, from hwui's own capture), takes the screen
+// with `screencap` (only to verify against), and takes the targets of the notes from the bounds of the views (by
+// resource id, or by the text the app shows). vectorize.py turns the pictures into one vector SVG per screen (paths,
+// glyphs as paths, the app's vector drawables from its APK, bitmaps as pixel rectangles: no raster image). It writes
+// all of that and shots.json to captures/ (not committed; `--captures <dir>` puts them elsewhere), and the pictures
+// to pages/play/images and pages/develop/images.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +24,7 @@ import { assertDesensitized, writeShots } from '../annotate.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const tutorials = path.resolve(here, '../../..');
-const LAUNCHER_VERSION = '1.7.1';
+const LAUNCHER_VERSION = '1.7.2';
 const LAUNCHER_URL = `https://github.com/LiteLDev/LeviLauncher-Android/releases/download/v${LAUNCHER_VERSION}/LeviLauncher-v${LAUNCHER_VERSION}-release.apk`;
 const PKG = 'org.levimc.launcher';
 const ID = `${PKG}:id/`;
@@ -43,10 +48,22 @@ const tool = (dir, name) => {
 const adbPath = tool('platform-tools', 'adb');
 const serial = opt('--serial');
 const run = (file, argv, options = {}) => execFileSync(file, argv, { maxBuffer: 1 << 28, ...options });
-const adb = (...a) => run(adbPath, [...(serial ? ['-s', serial] : []), ...a]);
-const sh = (...a) => adb('shell', ...a).toString();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+/** adb; when the emulator drops off for a moment ("device offline"), it waits for it and tries again. */
+const adb = (...a) => {
+  const argv = [...(serial ? ['-s', serial] : []), ...a];
+  for (let i = 0; ; i++) {
+    try {
+      return run(adbPath, argv, { stdio: ['ignore', 'pipe', 'pipe'] });
+    } catch (e) {
+      if (i >= 3 || !/device offline|no devices|device '.*' not found/.test(String(e.stderr ?? e.message))) throw e;
+      sleepSync(3000);
+      run(adbPath, [...(serial ? ['-s', serial] : []), 'wait-for-device']);
+    }
+  }
+};
+const sh = (...a) => adb('shell', ...a).toString();
 const java = (name) => (process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', name) : name);
 
 /** The newest stable build-tools (no "-rc"), compared by version numbers. */
@@ -161,6 +178,160 @@ const union = (...nodes) => {
   return { rect: [Math.min(...xs.map((r) => r[0])), Math.min(...xs.map((r) => r[1])), Math.max(...xs.map((r) => r[2])), Math.max(...xs.map((r) => r[3]))] };
 };
 
+// ------------------------------------------------------------------------------------------------ the Skia pictures
+
+// hwui records the drawing of a frame as an SKP when `debug.hwui.capture_skp_enabled` was set before the app started
+// (on a debuggable system image: google_apis, not google_apis_playstore) and `debug.hwui.skp_filename` changes: the
+// next frame of every window then goes to that file. The view server of the window manager (debuggable images only)
+// redraws one window at a time (INVALIDATE), so each window of the app gets its own file.
+const SKP_DIR = '/data/local/tmp/levi-skp';
+const VIEW_SERVER_PORT = 4939;
+let skpCount = 0;
+
+/** A command to the view server; its answer up to "DONE." (or until it closes). */
+function viewServer(command, { timeout = 5000, firstLine = false } = {}) {
+  return new Promise((resolve, reject) => {
+    const socket = net.createConnection({ host: '127.0.0.1', port: VIEW_SERVER_PORT });
+    let text = '';
+    const done = () => {
+      socket.destroy();
+      resolve(text);
+    };
+    const timer = setTimeout(done, timeout);
+    socket.on('connect', () => socket.write(`${command}\n`));
+    socket.on('data', (chunk) => {
+      text += chunk.toString();
+      if ((firstLine && text.includes('\n')) || /^DONE\.?\s*$/m.test(text)) {
+        clearTimeout(timer);
+        done();
+      }
+    });
+    socket.on('error', (e) => {
+      clearTimeout(timer);
+      reject(e);
+    });
+    socket.on('close', () => {
+      clearTimeout(timer);
+      resolve(text);
+    });
+  });
+}
+
+/**
+ * The visible windows of the launcher, from the bottom up: the hash the view server knows them by, where their
+ * surface is on the screen (the frame less the surface insets, which hold the shadow), and whether they dim what is
+ * behind them.
+ */
+function appWindows() {
+  const text = sh('dumpsys', 'window', 'windows');
+  const blocks = text.split(/\n(?= {2}Window #\d+ Window\{)/).slice(1);
+  const out = [];
+  for (const block of blocks) {
+    const head = /^ {2}Window #(\d+) Window\{([0-9a-f]+) u\d+ ([^}]*)\}/.exec(block);
+    if (!head || !block.includes(`package=${PKG} `)) continue;
+    if (!/mHasSurface=true/.test(block) || !/isVisible=true/.test(block)) continue;
+    const frame = /\bframe=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]/.exec(block);
+    const insets = /surfaceInsets=Rect\((\d+), (\d+) - (\d+), (\d+)\)/.exec(block);
+    const [l, t] = insets ? [Number(insets[1]), Number(insets[2])] : [0, 0];
+    out.push({
+      z: Number(head[1]),
+      hash: head[2],
+      title: head[3],
+      x: Number(frame?.[1] ?? 0) - l,
+      y: Number(frame?.[2] ?? 0) - t,
+      dimBehind: /\bfl=[^\n]*\bDIM_BEHIND\b/.test(block),
+    });
+  }
+  return out.sort((a, b) => b.z - a.z);
+}
+
+/** Starts the view server and the forwarding of its port; freezes System UI while `fn` runs (its frames race ours). */
+async function withViewServer(fn) {
+  sh('service', 'call', 'window', '1', 'i32', String(VIEW_SERVER_PORT));
+  adb('forward', `tcp:${VIEW_SERVER_PORT}`, `tcp:${VIEW_SERVER_PORT}`);
+  const systemUi = sh('pidof', 'com.android.systemui').trim();
+  if (systemUi) sh('kill', '-STOP', systemUi);
+  try {
+    return await fn();
+  } finally {
+    if (systemUi) sh('kill', '-CONT', systemUi);
+  }
+}
+
+/** The SKP of every window of the launcher, as it is now: [{ file, x, y, dimBehind }], from the bottom up. */
+async function grabPictures(dir, name) {
+  return withViewServer(async () => {
+    const out = [];
+    const windows = appWindows();
+    for (const [i, w] of windows.entries()) {
+      const root = (await viewServer(`DUMP ${w.hash}`, { firstLine: true })).split(/\s/)[0];
+      if (!root) throw new Error(`the view server does not know the window ${w.title}`);
+      let pulled = '';
+      for (let attempt = 0; attempt < 5 && !pulled; attempt++) {
+        const remote = `${SKP_DIR}/${name}-${i}-${++skpCount}.skp`;
+        sh('setprop', 'debug.hwui.skp_filename', remote);
+        await viewServer(`INVALIDATE ${w.hash} ${root}`, { timeout: 800 });
+        let last = -1;
+        for (let wait = 0; wait < 30 && !pulled; wait++) {
+          await sleep(300);
+          // Written by a thread of the app once the frame is serialized: done when its size holds.
+          const [owner, size] = sh('stat', '-c', '%U:%s', remote, '2>/dev/null', '||', 'true').trim().split(':');
+          const ready = owner === appUser && Number(size) > 0 && Number(size) === last;
+          last = owner === appUser ? Number(size) : -1;
+          if (ready) {
+            const bytes = adb('exec-out', 'cat', remote);
+            if (bytes.length !== Number(size)) continue;
+            const file = path.join(dir, `${name}.w${i}.skp`);
+            writeFileSync(file, bytes);
+            pulled = file;
+          }
+        }
+        sh('rm', '-f', remote);
+      }
+      if (!pulled) throw new Error(`no picture of the window ${w.title}`);
+      out.push({ file: path.basename(pulled), x: w.x, y: w.y, dimBehind: w.dimBehind, title: w.title });
+    }
+    return out;
+  });
+}
+let appUser = '';
+
+/**
+ * A capture of two frames of the bottom window of the launcher (a multi-picture document, .mskp): on its first frame
+ * hwui records every layer of the window as drawing commands, before the frame (which draws the layers as bitmaps).
+ */
+async function grabLayers(dir, name) {
+  return withViewServer(async () => {
+    const [w] = appWindows();
+    const root = (await viewServer(`DUMP ${w.hash}`, { firstLine: true })).split(/\s/)[0];
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const remote = `${SKP_DIR}/${name}-layers-${++skpCount}.mskp`;
+      sh('setprop', 'debug.hwui.capture_skp_frames', '2');
+      sh('setprop', 'debug.hwui.skp_filename', remote);
+      let last = -1;
+      for (let wait = 0; wait < 40; wait++) {
+        await viewServer(`INVALIDATE ${w.hash} ${root}`, { timeout: 500 });
+        await sleep(300);
+        const [owner, size] = sh('stat', '-c', '%U:%s', remote, '2>/dev/null', '||', 'true').trim().split(':');
+        // The document is written when its last frame ends, on another thread: done when its size holds.
+        if (owner === appUser && Number(size) > 0 && Number(size) === last) {
+          sh('setprop', 'debug.hwui.capture_skp_frames', '1');
+          const bytes = adb('exec-out', 'cat', remote);
+          if (bytes.length !== Number(size)) continue;
+          const file = path.join(dir, `${name}.w0.mskp`);
+          writeFileSync(file, bytes);
+          sh('rm', '-f', remote);
+          return path.basename(file);
+        }
+        last = owner === appUser ? Number(size) : -1;
+      }
+      sh('setprop', 'debug.hwui.capture_skp_frames', '1');
+      sh('rm', '-f', remote);
+    }
+    throw new Error(`no layers of the window behind ${name}`);
+  });
+}
+
 // ------------------------------------------------------------------------------------------------------- the device
 
 /** The keyboard and its first layout (`<ime>;<layout>`), as the system set it up before the tours. */
@@ -186,6 +357,21 @@ function prepareDevice(apk, placeholder) {
   const model = sh('getprop', 'ro.product.model').trim();
   const abis = sh('getprop', 'ro.product.cpu.abilist').trim();
   if (!abis.split(',').includes('arm64-v8a')) throw new Error(`the device cannot run arm64-v8a code (${abis})`);
+  // The SKPs: hwui records them only on a debuggable image, into a directory the app may write (root, permissive).
+  if (sh('getprop', 'ro.debuggable').trim() !== '1') throw new Error('the system image is not debuggable: use a google_apis image, not google_apis_playstore');
+  adb('root');
+  sleepSync(2000);
+  adb('wait-for-device');
+  sh('setenforce', '0');
+  sh('rm', '-rf', SKP_DIR);
+  sh('mkdir', '-p', SKP_DIR);
+  sh('chmod', '777', SKP_DIR);
+  sh('setprop', 'debug.hwui.capture_skp_enabled', 'true');
+  sh('setprop', 'debug.hwui.capture_skp_frames', '1');
+  // System UI is paused while the windows are recorded: never leave it paused from a run that stopped.
+  const systemUi = sh('pidof', 'com.android.systemui').trim();
+  if (systemUi) sh('kill', '-CONT', systemUi);
+  sh('am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS');
   // No animations (stable dumps), landscape, no "Viewing full screen" hint, the status bar in demo mode.
   for (const k of ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale']) sh('settings', 'put', 'global', k, '0');
   sh('settings', 'put', 'system', 'accelerometer_rotation', '0');
@@ -209,6 +395,7 @@ function prepareDevice(apk, placeholder) {
     // it was not installed
   }
   adb('install', placeholder);
+  appUser = sh('stat', '-c', '%U', `/data/data/${PKG}`).trim();
   return [model, serial ?? '', sh('settings', 'get', 'global', 'device_name').trim()].filter((s) => s && s !== 'null');
 }
 
@@ -222,25 +409,29 @@ const L = {
 
 /**
  * Goes through the tutorial in a locale and returns, for each screen, its capture and the views to point at.
- * @returns {Promise<Record<string, { file: string, at: Record<string, object> }>>}
+ * @returns {Promise<Record<string, { screen: string, windows: object[], at: Record<string, object> }>>}
  */
 async function tour(locale, key, sensitive) {
   const t = L[key];
-  /** @type {Record<string, { file: string, at: Record<string, object> }>} */
+  /** @type {Record<string, { screen: string, windows: object[], at: Record<string, object> }>} */
   const out = {};
-  const dir = path.join(here, 'captures', key);
+  const dir = path.join(capturesDir, key);
   mkdirSync(dir, { recursive: true });
-  const capture = (name, pick) => {
+  /**
+   * One screen: its views (checked), the picture of every window of the app, the screen itself (to verify the vector
+   * screen against, never shown), and the targets of the notes. `layers`: the bottom window is blurred behind a
+   * dialog, and its layers are recorded too.
+   */
+  const capture = async (name, pick, { layers = false } = {}) => {
     const nodes = dump();
     assertDesensitized(nodes.map((n) => `${n.text}\n${n.desc}`).join('\n'), sensitive);
-    const png = path.join(dir, `${name}.png`);
-    writeFileSync(png, adb('exec-out', 'screencap', '-p'));
-    // WebP keeps every picture well under the annotator's 600 KB and the text sharp.
-    const webp = path.join(dir, `${name}.webp`);
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, '-c:v', 'libwebp', '-quality', '90', '-compression_level', '6', webp]);
-    rmSync(png);
-    out[name] = { file: path.relative(path.join(here, 'captures'), webp).replaceAll('\\', '/'), at: pick((q, pad) => rect(find(nodes, q), pad), nodes) };
-    console.log(`  ${key}/${name}`);
+    writeFileSync(path.join(dir, `${name}.png`), adb('exec-out', 'screencap', '-p'));
+    const windows = await grabPictures(dir, name);
+    // Behind a dialog the launcher blurs its window: hwui draws it from a layer, which only a capture of several
+    // frames records as drawing commands (on its first frame).
+    if (layers) windows[0].layers = await grabLayers(dir, name);
+    out[name] = { screen: `${key}/${name}.png`, windows, at: pick((q, pad) => rect(find(nodes, q), pad), nodes) };
+    console.log(`  ${key}/${name} (${windows.length} window${windows.length > 1 ? 's' : ''})`);
   };
 
   sh('am', 'force-stop', PKG);
@@ -249,7 +440,7 @@ async function tour(locale, key, sensitive) {
   sh('am', 'start', '-W', '-n', `${PKG}/.ui.activities.SplashActivity`);
 
   await waitFor('#btn_positive', { timeout: 60000 });
-  capture('license', (r) => ({ accept: r('#btn_positive', 6), dialog: r('#dialog_shell') }));
+  await capture('license', (r) => ({ accept: r('#btn_positive', 6), dialog: r('#dialog_shell') }), { layers: true });
   await tap('#btn_positive');
 
   // Then, sometimes, "What's new" of the release: "Continue".
@@ -261,7 +452,7 @@ async function tour(locale, key, sensitive) {
     await sleep(700);
   }
   await sleep(1500);
-  capture('home', (r) => ({
+  await capture('home', (r) => ({
     instance: r('#select_version_button', 4),
     launch: r('#home_launch_group', 4),
     mods: r('#mod_card'),
@@ -270,20 +461,20 @@ async function tour(locale, key, sensitive) {
 
   await tap('#select_version_button');
   await waitFor('#instance_item_root');
-  capture('instances', (r) => ({ item: r('#instance_item_root', 4) }));
+  await capture('instances', (r) => ({ item: r('#instance_item_root', 4) }));
   sh('input', 'keyevent', 'KEYCODE_BACK');
   await waitFor('#instance_item_root', { gone: true });
 
   await tap('#launch_button');
   await waitFor('#btn_negative');
-  capture('play-store', (r) => ({ dialog: r('#dialog_shell'), get: r('#btn_positive', 6) }));
+  await capture('play-store', (r) => ({ dialog: r('#dialog_shell'), get: r('#btn_positive', 6) }), { layers: true });
   await tap('#btn_negative');
 
   await tap('#nav_tab_download');
   const notice = await waitFor(t.okay, { timeout: 15000 }).catch(() => null);
   if (notice) await tap(t.okay);
   await waitFor('#game_download_import_apk');
-  capture('download', (r) => ({ importApk: r('#game_download_import_apk', 4), signIn: r('#game_download_account', 4) }));
+  await capture('download', (r) => ({ importApk: r('#game_download_import_apk', 4), signIn: r('#game_download_account', 4) }));
 
   await tap('#nav_tab_launch');
   await tap('#misc_external_mods_row');
@@ -302,20 +493,20 @@ async function tour(locale, key, sensitive) {
     if (i > 30) throw new Error('AppleSkin is not the only mod found in External Mods');
     await sleep(1000);
   }
-  capture('external-mods', (r) => ({ card: r('#external_mod_card'), install: r('#external_mod_action', 4), compatible: r('#external_mods_compatible_filter', 4) }));
+  await capture('external-mods', (r) => ({ card: r('#external_mod_card'), install: r('#external_mod_action', 4), compatible: r('#external_mods_compatible_filter', 4) }));
   await tap('#external_mod_action');
-  for (let i = 0; find(dump(), '#external_mod_action').text !== t.installed; i++) {
+  for (let i = 0; find(dump(), '#external_mod_action', { required: false })?.text !== t.installed; i++) {
     if (i > 90) throw new Error('AppleSkin did not install');
     await sleep(1000);
   }
 
   await tap('#nav_tab_launch');
   await waitFor('AppleSkin');
-  capture('home-with-mod', (r) => ({ mod: r('AppleSkin', 8), launch: r('#home_launch_group', 4) }));
+  await capture('home-with-mod', (r) => ({ mod: r('AppleSkin', 8), launch: r('#home_launch_group', 4) }));
 
   await tap('#manage_mods_button');
   await waitFor('#mod_switch');
-  capture('mods', (r, nodes) => ({
+  await capture('mods', (r, nodes) => ({
     addMod: r('#add_mod_fullscreen_button', 4),
     getMods: r('#mods_get_button', 4),
     row: rect(union(find(nodes, '#drag_handle'), find(nodes, '#mod_more')), 8),
@@ -326,7 +517,7 @@ async function tour(locale, key, sensitive) {
   await tap('#home_instance_settings_button');
   await tap(t.launchOptions);
   await waitFor('#switch_instance_mod_menu');
-  capture('mod-menu', (r, nodes) => {
+  await capture('mod-menu', (r, nodes) => {
     const sw = find(nodes, '#switch_instance_mod_menu');
     // The row: from the left of the section to the switch, from the title to the description.
     const section = find(nodes, '#section_launch_options');
@@ -338,13 +529,13 @@ async function tour(locale, key, sensitive) {
   await tap('#pkg_loader_action');
   await tap('#btn_positive');
   await waitFor('#pkg_task_btn_main');
-  for (let i = 0; find(dump(), '#pkg_task_btn_main').text !== t.close; i++) {
+  for (let i = 0; find(dump(), '#pkg_task_btn_main', { required: false })?.text !== t.close; i++) {
     if (i > 120) throw new Error('the LeviLamina task did not end');
     await sleep(1000);
   }
   await tap('#pkg_task_btn_main');
   await waitFor(t.noAndroid);
-  capture('loader', (r) => ({ tab: r(t.loader), notice: r(t.noAndroid, 6) }));
+  await capture('loader', (r) => ({ tab: r(t.loader), notice: r(t.noAndroid, 6) }));
 
   sh('am', 'force-stop', PKG);
   return out;
@@ -358,10 +549,17 @@ const CAPTURE_OF = { en: 'en', 'zh-Hans': 'zh', 'zh-Hant': 'zh' };
 /** Builds the specs from what the tour saw: `per(lang => value)` gives a value per language. */
 function specs(seen) {
   const per = (f) => Object.fromEntries(LANGS.map((lang) => [lang, f(lang)]));
-  const image = (screen) => per((lang) => seen[CAPTURE_OF[lang]][screen].file);
+  const vector = (screen) => per((lang) => `${CAPTURE_OF[lang]}/${screen}.svg`);
   const at = (screen, key) => per((lang) => seen[CAPTURE_OF[lang]][screen].at[key]);
-  const shot = (name, screen, title, notes, out = '../../../../pages/play/images') => ({ name, title, image: image(screen), scale: SCALE, frame: 'android', out, notes });
+  const pages = (section) => path.relative(capturesDir, path.join(tutorials, 'pages', section, 'images')).replaceAll('\\', '/');
+  const shot = (name, screen, title, notes, out = pages('play')) => ({ name, title, vector: vector(screen), frame: 'android', out, notes });
   const label = (en, hans, hant) => ({ en, 'zh-Hans': hans, 'zh-Hant': hant });
+  // An arrow from above to "Add Mod" comes down between the dark mode (moon) and notification (bell) buttons of the
+  // toolbar: it points at the right part of the button, whose middle lies between them, not at its middle.
+  const addModArrow = per((lang) => {
+    const b = seen[CAPTURE_OF[lang]].mods.at.addMod;
+    return { ...b, x: Math.round((b.x + b.width * 0.3) * 100) / 100, width: Math.round(b.width * 0.7 * 100) / 100 };
+  });
 
   return [
     shot('play-with-mods-android-01-license', 'license',
@@ -390,7 +588,8 @@ function specs(seen) {
         { kind: 'box', target: at('download', 'importApk') },
         { kind: 'box', target: at('download', 'signIn') },
         { kind: 'callout', n: 1, side: 'bottom', target: at('download', 'importApk'), label: label('Add another version from an APK file.', '从 APK 文件添加其他版本。', '從 APK 檔案新增其他版本。') },
-        { kind: 'callout', n: 2, side: 'bottom', target: at('download', 'signIn'), label: label('Or download versions with the Google account that bought Minecraft.', '或者用购买了 Minecraft 的 Google 账号下载版本。', '或者用購買了 Minecraft 的 Google 帳號下載版本。') },
+        // At the right: below "Sign in" the circle would lie on the "Filters" button.
+        { kind: 'callout', n: 2, side: 'right', target: at('download', 'signIn'), label: label('Or download versions with the Google account that bought Minecraft.', '或者用购买了 Minecraft 的 Google 账号下载版本。', '或者用購買了 Minecraft 的 Google 帳號下載版本。') },
       ]),
     shot('play-with-mods-android-05-play-store', 'play-store',
       label('The "Play Store Version Required" dialog, shown when Minecraft was not installed from Google Play.', '“需要 Play 商店版本”对话框：Minecraft 不是从 Google Play 安装时出现。', '「需要 Play 商店版本」對話框：Minecraft 不是從 Google Play 安裝時出現。'),
@@ -411,7 +610,7 @@ function specs(seen) {
         { kind: 'box', target: at('mods', 'row') },
         { kind: 'arrow', side: 'bottom', target: at('mods', 'switch'), label: label('On: loaded with the game', '打开：随游戏加载', '開啟：隨遊戲載入') },
         { kind: 'callout', n: 1, side: 'left', target: at('mods', 'getMods'), label: label('Get mods: LeviMC Mods or External Mods.', '获取模组：LeviMC 模组或外部模组。', '獲取模組：LeviMC 模組或外部模組。') },
-        { kind: 'arrow', side: 'top', target: at('mods', 'addMod'), label: label('A mod file, such as a .levipack', '模组文件，例如 .levipack', '模組檔案，例如 .levipack') },
+        { kind: 'arrow', side: 'top', target: addModArrow, label: label('A mod file, such as a .levipack', '模组文件，例如 .levipack', '模組檔案，例如 .levipack') },
       ]),
     shot('play-with-mods-android-08-home-with-mod', 'home-with-mod',
       label('The Launch page with AppleSkin in the "Mods" card, ready to launch.', '“启动”页面，“模组”卡片中列出了 AppleSkin，可以启动了。', '「啟動」頁面，「模組」卡片中列出了 AppleSkin，可以啟動了。'),
@@ -424,7 +623,8 @@ function specs(seen) {
       [
         { kind: 'box', target: at('mod-menu', 'tab') },
         { kind: 'box', target: at('mod-menu', 'row') },
-        { kind: 'arrow', side: 'bottom', target: at('mod-menu', 'switch'), label: label('The mod menu inside the game', '游戏内的模组菜单', '遊戲內的模組選單') },
+        // At the right: from below, the line would run through the switches above it.
+        { kind: 'arrow', side: 'right', target: at('mod-menu', 'switch'), label: label('The mod menu inside the game', '游戏内的模组菜单', '遊戲內的模組選單') },
       ]),
     shot('play-with-mods-android-10-loader', 'loader',
       label('Instance Settings, Loader tab: LeviLamina has no Android build yet.', '实例设置的“加载器”标签页：LeviLamina 暂无 Android 版本。', '實例設定的「加載器」分頁：LeviLamina 暫無 Android 版本。'),
@@ -437,32 +637,44 @@ function specs(seen) {
       label('The Mods page of LeviLauncher, with the "Add Mod" button that imports a .levipack file.', 'LeviLauncher 的“模组”页面，“添加模组”按钮用来导入 .levipack 文件。', 'LeviLauncher 的「模組」頁面，「添加模組」按鈕用來匯入 .levipack 檔案。'),
       [
         { kind: 'box', target: at('mods', 'addMod') },
-        { kind: 'arrow', side: 'bottom', target: at('mods', 'addMod'), label: label('Pick your .levipack', '选择你的 .levipack', '選擇你的 .levipack') },
-      ], '../../../../pages/develop/images'),
+        { kind: 'arrow', side: 'top', target: addModArrow, label: label('Pick your .levipack', '选择你的 .levipack', '選擇你的 .levipack') },
+      ], pages('develop')),
   ];
 }
 
 // ---------------------------------------------------------------------------------------------------------------- run
 
-const capturesDir = path.join(here, 'captures');
+const capturesDir = path.resolve(opt('--captures') ?? path.join(here, 'captures'));
+const python = opt('--python') ?? process.env.PYTHON ?? (win ? 'python' : 'python3');
+
 const seenFile = path.join(capturesDir, 'seen.json');
 const tmp = mkdtempSync(path.join(os.tmpdir(), 'levi-shots-'));
 try {
+  mkdirSync(capturesDir, { recursive: true });
   let seen = {};
+  let apk = null;
   if (args.includes('--from-captures')) {
-    // Only the notes changed: the last captures and the views they saw, without a device.
+    // Only the notes or the vectorizing changed: the last pictures and the views they saw, without a device.
     seen = JSON.parse(readFileSync(seenFile, 'utf8'));
+    const apkOpt = opt('--apk');
+    apk = apkOpt ? path.resolve(apkOpt) : null;
   } else {
-    const apk = await launcherApk(tmp);
+    apk = await launcherApk(tmp);
     const placeholder = buildPlaceholder(tmp);
     adb('wait-for-device');
     const sensitive = prepareDevice(apk, placeholder);
+    const [width, height] = (sh('wm', 'size').match(/(\d+)x(\d+)\s*$/) ?? []).slice(1).map(Number);
+    seen.device = { density: Number(/(\d+)\s*$/.exec(sh('wm', 'density').trim())?.[1]) / 160, width: Math.max(width, height), height: Math.min(width, height), scale: SCALE };
     for (const [locale, key] of [['en-US', 'en'], ['zh-CN', 'zh']]) {
       console.log(`${locale}:`);
       seen[key] = await tour(locale, key, sensitive);
     }
     writeFileSync(seenFile, JSON.stringify(seen, null, 2) + '\n');
   }
+  // The vector screens: vectorize.py (skia-python) draws every SKP as SVG, with the vector drawables of the APK.
+  const vectorizeArgs = [path.join(here, 'vectorize.py'), capturesDir];
+  if (apk) vectorizeArgs.push('--apk', apk, '--aapt2', path.join(buildTools(), win ? 'aapt2.exe' : 'aapt2'));
+  run(python, vectorizeArgs, { stdio: 'inherit' });
   const all = specs(seen);
   writeFileSync(path.join(capturesDir, 'shots.json'), JSON.stringify(all, null, 2) + '\n');
   for (const spec of all) {

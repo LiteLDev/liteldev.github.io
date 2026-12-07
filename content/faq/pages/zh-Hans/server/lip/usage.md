@@ -18,6 +18,7 @@
 
 - `zip` 资源需再用 `place` 指定把 ZIP 中的哪些文件放到哪里，例如 `place = [{ src = "my-mod/", dest = "mods/my-mod/" }]`。
 - `mcmod` 则要求 ZIP 根目录下有 `manifest.json`，解压后会整体放入 `mods/<模组名>/`。
+- 基岩版附加包、资源包或世界可使用 `type = "mcpack"`、`"mcaddon"` 或 `"mcworld"`（lip 0.45 及以上）：lip 会安装 `urls` 处压缩包中的包或世界，并启用其中的包。这几种类型不能写 `place`。
 - LeviLamina、LSE 及 levilamina-mod-template 都采用 `zip` 配合 Release 附件的方式，模板的发布工作流会自动构建并上传 `<仓库名>-server-windows-x64.zip` 等 ZIP。
 
 国内用户访问 GitHub 较慢时，可执行 `lip config set github_proxy <URL>` 设置 GitHub 代理，或使用 `HTTPS_PROXY` 等系统代理环境变量。
@@ -75,7 +76,7 @@ curl.exe -s -o NUL -w "%{http_code}" "https://v4.gh-proxy.org/https://github.com
 
 此外，`id` 必须与实际仓库地址一致。模组图标写在 `[info]` 下的 `logo` 字段中（必须以 `https://` 开头），例如 `logo = "https://raw.githubusercontent.com/<owner>/<repo>/refs/heads/main/.../pack_icon.png"`。旧 `tooth.json` 中对应的是 `dependencies` 和 `info.avatar_url`，迁移时 `avatar_url` 会变为 `info.logo`。
 
-补充：客户端条目（`side = "client"`）依赖的同样是不带 `#client` 的 LeviLamina，官方模板写作 `">26.60.6 <26.61.0"`（因为 26.60.6 及以前的 `tooth.json` 版本默认变体是服务端构建）。
+补充：客户端条目（`side = "client"`）依赖的同样是不带 `#client` 的 LeviLamina，官方模板中客户端的版本范围从 26.60.6 之后开始（因为 26.60.6 及以前的 `tooth.json` 版本默认变体是服务端构建）。
 
 *适用版本：lip.toml 格式 4（当前）；LeviLauncher 1.1.0+ 内置包管理器；旧 tooth.json 包对应 `dependencies`/`avatar_url`*
 
@@ -89,9 +90,9 @@ lip 的包 ID 即仓库路径（如 `github.com/user/repo`）。虽然一个仓�
 
 ### lip 能否像 npm 一样在当前目录维护依赖清单，lip install 时自动写入，从而通过分享清单实现“整合包”？
 
-不能。`lip install` 只会将包安装进服务器文件夹并记录在 `.lip/state.json` 中，从不写入 `lip.toml`，lip 也没有类似 `package.json` 的工作区清单。若想一次安装一组包（整合包），可以自己制作一个包，在其 `lip.toml` 的 `deps` 里写上所需的所有包（类似 LegacyScriptEngine 默认变体依赖 quickjs 与 lua 两个引擎变体的做法）。发布后，别人只需运行 `lip install <你的包>` 即可一并装好。发布教程见 <https://levimc.org/tutorials/develop/publish-a-package/>。此外，lip 只管理服务端；`lip.toml` 的条目通过 `side = "server"`/`"client"` 区分两端，客户端模组由 LeviLauncher 等启动器读取同样的包来完成安装。
+不能。`lip install` 只会将包安装进服务器文件夹并记录在 `.lip/state.json` 中，从不写入 `lip.toml`，lip 也没有类似 `package.json` 的工作区清单。若想分享一组包，请发布一个整合包：自己制作一个包，在其 `lip.toml` 的 `deps` 里写上所需的所有包，再加上虚拟依赖 `"@modpack" = "*"` 和对 `github.com/LiteLDev/bds` 的依赖（服务器需要加载器时，再加上对 `github.com/LiteLDev/LeviLamina` 的依赖）。别人运行 `lip install <你的整合包>` 时，lip 会像 `lip setup` 一样装好整合包要求的游戏版本和 LeviLamina，再装好其余的包，无需另外运行 `lip setup`。整合包还可以替换它所依赖的包中的文件；被替换的文件由 lip 保存在 `.lip/overrides/` 下，卸载整合包时会放回原处。自 lip 0.46.0 起，只有 `@modpack` 才会让一个包成为整合包。见[整合包](https://levimc.org/zh-Hans/lip/concepts/lip_toml.html#整合包)。发布教程见 <https://levimc.org/tutorials/develop/publish-a-package/>。此外，lip 只管理服务端；`lip.toml` 的条目通过 `side = "server"`/`"client"` 区分两端，客户端模组由 LeviLauncher 等启动器读取同样的包来完成安装。
 
-*适用版本：当前 lip（lip.toml 时代）*
+*适用版本：lip 0.46 及以上（整合包自 0.45 起；自 0.46.0 起只有 `@modpack` 才构成整合包）*
 
 ### lip 可以用来下载 BDS 吗？
 
@@ -127,10 +128,10 @@ lip 只把名称恰好为 `v` 加 SemVer 2.0.0 版本号的标签当作版本，
 
 ### lip 能安装本地的包吗？开发时能否不发布就在本地测试自己的包？
 
-可以。把根目录含有 `lip.toml` 的 ZIP 文件或文件夹路径传给 `lip install` 即可，例如 `lip install ./my-mod.zip` 或 `lip install ../MyTool`（也支持 `https://` 上的 ZIP）。ZIP 只按内容识别，扩展名无所谓，以前改名为 `.tth` 的做法已不再需要。打包时将文件夹压缩成 ZIP，确保 `lip.toml` 位于压缩包根目录即可。你可以用 `lip install <文件夹> --dry-run` 检查 lip 能否正常读取。
+可以。把根目录含有 `lip.toml` 的 ZIP 文件或文件夹路径传给 `lip install` 即可，例如 `lip install ./my-mod.zip` 或 `lip install ../MyTool`（也支持 `https://` 上的 ZIP）。自 lip 0.45 起，如果包的所有文件都从 `urls` 下载（没有 `self` 资源），也可以直接传入文件名以 `.toml` 结尾的包文件：`lip install ./my-mod.toml`。ZIP 只按内容识别，扩展名无所谓，以前改名为 `.tth` 的做法已不再需要。打包时将文件夹压缩成 ZIP，确保 `lip.toml` 位于压缩包根目录即可。你可以用 `lip install <文件夹> --dry-run` 检查 lip 能否正常读取。
 
 另外，在推送标签前，也可以用 `lip install github.com/user/repo@branch:main` 或 `@rev:<40位提交>` 来测试。
 
 建议尽量都用 lip 管理（包括 LeviLamina 本身）。手动放入的文件不在 lip 的状态记录中，lip 无法据此解析依赖关系。
 
-*适用版本：lip 0.40 及以上（`lip pkg` 系列命令需 lip 0.41+）*
+*适用版本：lip 0.40 及以上（`.toml` 包文件需 lip 0.45+）*

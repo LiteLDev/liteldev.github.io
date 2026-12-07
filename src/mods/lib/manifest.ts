@@ -375,7 +375,7 @@ export const versionFormat = (file: "lip.toml" | "tooth.json" | undefined): { fo
 /**
  * The variant to install for a side (and a platform, when one is forced),
  * among those with an entry for it — rule A2 of the catalogue contract, shared
- * with LeviLauncher (internal/lipindex, frontend/src/utils/lipCatalog.ts) and
+ * with LeviLauncher (internal/modindex, frontend/src/utils/modCatalog.ts) and
  * LeviLauncher-Android (core/packages/Catalog.java):
  *
  * - a native `lip.toml` version ({@link isNativeFormat4}): the default `""`,

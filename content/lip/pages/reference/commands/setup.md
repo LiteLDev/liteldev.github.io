@@ -34,12 +34,12 @@ In order:
    - Dependencies that are no longer needed by any explicitly installed package are uninstalled.
 4. It asks about [left-out packages](#left-out-packages), if there are any.
 5. It asks you to accept [the license](#the-license), if it installs a game.
-6. For the `windows` build, it installs any missing system requirements for the Windows server: Wine on Linux and macOS, and the Microsoft Visual C++ runtime, which lip installs for you on Windows without administrator privileges. See [System dependencies](../../concepts/internals.md#system-dependencies) and [Linux and macOS](../../guides/linux_macos.md).
+6. For the `windows` build, it installs any missing system requirements for the Windows server: Wine on Linux and macOS (on Linux, after checking that the system has the [libraries Wine needs](../../guides/linux_macos.md#libraries-on-linux)), and the Microsoft Visual C++ runtime, which lip installs for you on Windows without administrator privileges. See [System dependencies](../../concepts/internals.md#system-dependencies) and [Linux and macOS](../../guides/linux_macos.md).
 7. It installs the packages as a single [workspace operation](../cli.md#workspace-operations).
 
 If the workspace already has the requested game and loader with the same builds and versions, `lip setup` neither installs nor uninstalls them.
 
-The game and loader are installed explicitly and pinned to their versions. [`lip install`](install.md) and [`lip update`](update.md) never change them afterwards; run `lip setup` again to change them. [`lip uninstall`](uninstall.md) removes them like any other package.
+The game and loader are installed explicitly and pinned to their versions. Afterwards, [`lip install`](install.md) changes them only when it runs as a setup, that is when an argument names the game or LeviLamina or is a pack (see [Setting up with install](install.md#setting-up-with-install)), and [`lip update`](update.md) only when it updates a pack whose new version needs another game, build or LeviLamina (see [Updating a pack](update.md#updating-a-pack)). Otherwise, run `lip setup` again to change them. [`lip uninstall`](uninstall.md) removes them like any other package.
 
 ### The loader
 

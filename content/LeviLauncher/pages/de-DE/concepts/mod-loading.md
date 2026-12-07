@@ -30,19 +30,24 @@ Beim Spielstart geht der native Loader die Ordner in `mods\` alphabetisch durch 
 
 [LeviLamina](https://levimc.org/LeviLamina/) ist der Mod-Loader von LeviMC. Die meisten Mods auf dem [Marktplatz](https://levimc.org/mods/) sind LeviLamina-Mods: Sie setzen LeviLamina in einer Version voraus, die zur Spielversion der Instanz passt. Auf GDK-Instanzen unterstützter Versionen installiert LeviLauncher LeviLamina über den integrierten Paketmanager (über den Schalter **LeviLamina installieren** beim Installieren einer Version oder im Tab **Loader** der **Instanz-Einstellungen**).
 
-## Drei Wege, einen Mod hinzuzufügen <Badge platform="windows" />
+## Vier Wege, einen Mod hinzuzufügen <Badge platform="windows" />
 
 | Du fügst hinzu | Was LeviLauncher tut |
 | --- | --- |
 | Einen Mod aus dem **Ressourcenmarkt** (oder `mod install owner/repo`) | Installiert ihn über den integrierten, [lip](https://github.com/LiteLDev/lip)-kompatiblen Paketmanager: LeviLauncher lädt das Release für diese Plattform herunter, installiert alle benötigten Abhängigkeiten und trägt das Paket in die `.lip\state.json` der Instanz ein. Benötigt der Mod LeviLamina und ist noch keine oder keine passende Version installiert, wird zuerst eine kompatible LeviLamina-Version eingerichtet. Solche Mods lassen sich als Pakete aktualisieren und entfernen. |
-| Ein `.mcmod`-Paket (oder eine `.zip`) | Entpackt das Archiv in einen neuen Ordner unter `mods\`. Es muss eine `manifest.json` enthalten. |
-| Eine einzelne `.dll` | Legt sie in einen neuen Ordner unter `mods\` und erzeugt eine passende `manifest.json` (standardmäßig mit dem Dateinamen als Name, `preload-native` als Typ und `0.0.0` als Version). |
+| Ein `.mcmod`-Paket oder eine `.zip` bzw. ein Ordner mit einer Mod-`manifest.json` | Entpackt es (einen Ordner kopiert er) in einen neuen Ordner unter `mods\`. |
+| Eine einzelne `.dll` | Fragt in einem Formular nach ihrem Manifest (**Name**, **Version**, **Typ** und optional **Autor**) und legt die `.dll` dann mit dieser `manifest.json` in einen neuen Ordner unter `mods\`. In der Befehlszeile (`import` oder `mod import`) sind standardmäßig der Dateiname als Name, `preload-native` als Typ und `0.0.0` als Version gesetzt. |
+| Ein LeviMC-Paket: eine `.zip` oder ein Ordner mit `lip.toml` im Stammverzeichnis oder eine `.toml`-Paketdatei | Installiert es als Paket mit den Paketen, die es braucht, genau wie einen Mod aus dem **Ressourcenmarkt**. Eine `.toml`-Datei allein installiert ein Paket, dessen Dateien alle heruntergeladen werden. |
 
 Ein Paket gibt in seiner `lip.toml` sowie in `.lip\state.json` mit `side` (`client` oder `server`) und `platform` (etwa `win-x64`) an, wo es läuft. Für den Client installiert LeviLauncher die `client`-Variante eines Mods, sofern vorhanden, andernfalls die Standardvariante. Einzelheiten, auch zur Migration älterer Pakete, findest du unter [Mods & Integrationen](../guide/mods-integrations).
 
 ## Android <Badge platform="android" />
 
-Die Android-Version lädt native Mods – `.so`-Bibliotheken, die direkt im Spielprozess laufen. Nutze für gemoddete Umgebungen isolierte Versionen und installiere Mods nur aus vertrauenswürdigen Quellen. Wenn du selbst einen Mod entwickeln möchtest, folge der Anleitung [Android native mods](https://levimc.org/LeviLamina/developer_guides/android/) in der LeviLamina-Dokumentation.
+Die Android-Version lädt native Mods – `.so`-Bibliotheken, die direkt im Spielprozess laufen. Du kannst sie als `.so`-Dateien, `.zip`-Mod-Pakete oder `.levipack`- / `.mcmod`-Pakete importieren oder über die Seiten **LeviMC Mods** und **External Mods** installieren; LeviMC-Pakete installiert der integrierte, lip-kompatible Paketmanager. Nutze für gemoddete Umgebungen isolierte Versionen und installiere Mods nur aus vertrauenswürdigen Quellen. Wenn du selbst einen Mod entwickeln möchtest, folge dem Tutorial [Your first Android native mod](https://levimc.org/tutorials/develop/first-android-mod/) (auf Englisch).
+
+## macOS <Badge platform="macos" />
+
+Unter macOS führt LeviLauncher das Windows-Spiel (GDK) über Wine aus, und Mods funktionieren wie unter Windows: Der native Loader und LeviLamina laden in Wine die Mods aus dem Ordner `mods\` der Instanz. LeviWineBridge, ein Mod, der das Spiel an macOS anpasst, wird beim Installieren einer Version zusammen mit LeviLamina angeboten (**LeviWineBridge mitinstallieren**) und unter **Instanz-Einstellungen → Loader**. UWP-Instanzen gibt es unter macOS nicht.
 
 ## Verwandte Seiten
 

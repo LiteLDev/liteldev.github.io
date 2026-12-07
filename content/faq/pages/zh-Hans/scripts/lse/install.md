@@ -14,9 +14,11 @@
 
 如果装错或漏装，启动日志也会提示缺少哪个依赖。
 
+注意：如果 LSE 某个标签处 `lip.toml` 声明的版本与标签不一致（例如标签 `v0.23.2` 处的 `lip.toml` 声明的是 `0.23.1`），lip 会跳过这个标签。此时 `lip install LegacyScriptEngine` 安装的是 lip 认可的最新版本，用 `@` 指定被跳过的版本则会失败。
+
 注意：使用 Python 引擎需要本机安装对应版本的 Python（LSE >=0.16.2 为 3.12.10）。
 
-*适用版本：当前所有版本（LSE 0.10.0 起为变体式包名；最新 0.23.1）*
+*适用版本：当前所有版本（LSE 0.10.0 起为变体式包名）*
 
 ### LSE 文档里说的插件目录 `/path/to/bedrock_dedicated_server/plugins` 指的是哪里？
 
@@ -24,13 +26,13 @@
 
 注意：如果服务器根目录下已经存在真实的 `plugins` 文件夹（例如旧版本遗留），LSE 无法创建链接，并会报错 `a file or directory with the same name already exists`。此时需要将里面的插件移至 `mods/`，然后删除该 `plugins` 文件夹。
 
-*适用版本：LSE 0.23.0 及以上（当前 0.23.x）*
+*适用版本：LSE 0.23.0 及以上*
 
 ### LeviLamina 下如何安装 LSE 的 Python 引擎？
 
 在服务器根目录下使用 lip 安装 LSE 的 python 变体：`lip install github.com/LiteLDev/LegacyScriptEngine#python`（客户端请使用 LeviLauncher 安装）。此外，Python 引擎要求本机安装对应版本的 Python（LSE >=0.16.2 需要 Python 3.12.10）。由于 Python 插件较少，非必要可以不安装。
 
-*适用版本：LSE 0.16.2 及以上（当前 0.23.x）*
+*适用版本：LSE 0.16.2 及以上*
 
 ### 为了使用 SimpleTPS 这类 LSE 插件安装 LSE 时，必须安装 Python 版 LSE（并要求特定 C++/Python 版本）吗？
 
@@ -58,7 +60,7 @@
 
 也可以手动下载安装，但需要自行补齐所有依赖（LegacyRemoteCall、LegacyMoney、iListenAttentively、7-zip、node-prebuilt 等）。
 
-*适用版本：lip 0.41.x；LeviLamina 26.x；LSE 0.23.x*
+*适用版本：lip 0.41 及以上；LeviLamina 26.x；LSE 0.23.0 及以上*
 
 ### 跳过 lip、手动安装 LSE 的 NodeJS 引擎后，加载（`.llplugin`）插件时提示解码/解压失败，怎么办？
 
@@ -72,7 +74,7 @@
 
 Python 引擎要求在运行机器上安装对应版本的 Python：LSE >=0.16.2 需使用 3.12.10，>=0.9.0 \<0.16.2 需使用 3.12.8，\<0.9.0 需使用 3.10.11。由于引擎会从环境变量 `PATH` 中名称包含 Python 的目录里查找 `Lib`、`DLLs` 和 `site-packages`，安装 Python 时必须将其加入 `PATH`。
 
-*适用版本：LSE 0.23.x（Python 版本对应表适用于所有版本）*
+*适用版本：LSE 当前版本（Python 版本对应表适用于所有版本）*
 
 ## 配置
 
@@ -84,13 +86,13 @@ Python 引擎要求在运行机器上安装对应版本的 Python：LSE >=0.16.2
 
 但 LegacyMoney 不能删除。在当前版本中，LegacyMoney 是 LSE 的必需依赖（`manifest.json` 的 `dependencies` 列出了 LegacyMoney、LegacyRemoteCall 和 iListenAttentively），删掉后 LeviLamina 会因为缺少依赖（`MissingDependency`）拒绝加载所有 LSE 引擎。
 
-*适用版本：LegacyScriptEngine 0.23.x（LeviLamina 26.60.x）及当前版本*
+*适用版本：LegacyScriptEngine 当前版本*
 
 ## 版本与兼容性
 
 ### BDS 26.20（LeviLamina 26.20.x）上装了最新版 LSE 后不工作、LSE 插件不加载，该装哪个版本的 LSE？
 
-LSE 的每个版本只对应一个 LeviLamina 小版本系列，不能跨版本使用。最新的 LSE 0.23.x 面向 LeviLamina 26.60.*（BDS 26.60），无法在 26.20 上运行。LeviLamina 26.20.x 对应 LSE 0.19.x，请安装该系列的最后一个版本 LSE 0.19.7。
+LSE 的每个版本只对应一个 LeviLamina 小版本系列，不能跨版本使用。最新版 LSE 面向最新的 LeviLamina 系列，无法在 26.20 上运行。LeviLamina 26.20.x 对应 LSE 0.19.x，请安装该系列的最后一个版本 LSE 0.19.7。
 
 版本对应关系：
 
@@ -100,12 +102,12 @@ LSE 的每个版本只对应一个 LeviLamina 小版本系列，不能跨版本�
 - 0.22.x → LL 26.51.*
 - 0.23.x → LL 26.60.*
 
-查看 LSE CHANGELOG 中“Adapted to LeviLamina xx”的条目，即可确认各版本适配的 LL 版本。
+查看 LSE CHANGELOG（也见 <https://github.com/LiteLDev/LegacyScriptEngine/releases> 中各版本的发布说明）中“Adapted to LeviLamina xx”的条目，即可确认各版本（包括比上表更新的版本）适配的 LL 版本。
 
-*适用版本：LeviLamina 26.20.x；LSE 0.19.x～0.23.x（版本对应原则适用于当前版本）*
+*适用版本：LeviLamina 26.20.x；版本对应原则适用于所有 LSE 版本*
 
 ### LegacyScriptEngine 的 NodeJS 引擎（`legacy-script-engine-nodejs`）内置的是哪个版本的 Node.js？
 
 Node.js v22.12.0。通过 lip 安装 LSE 的 nodejs 变体时，会一并下载 LiteLDev/node 的 v22.12.0 预编译包（`node-prebuilt.zip`），ScriptX 的 V8 后端也是基于 node v22.12.0 构建的。
 
-*适用版本：LSE 0.9.0 及以上（当前 v0.23.1）*
+*适用版本：LSE 0.9.0 及以上*

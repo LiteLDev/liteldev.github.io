@@ -22,8 +22,8 @@
 | 属性              | 含义                         | 类型      |
 | ----------------- | ---------------------------- | --------- |
 | dv.ip             | 玩家设备的IP地址             | `String`  |
-| dv.avgPing        | 玩家的平均网络延迟时间（ms） | `Integer` |
-| dv.avgPacketLoss  | 玩家的平均网络丢包率（%）    | `Float`   |
+| dv.avgPing        | 玩家的网络延迟时间（ms），与`dv.lastPing`相同（见下文） | `Integer` |
+| dv.avgPacketLoss  | 玩家的网络丢包率（%），与`dv.lastPacketLoss`相同（见下文） | `Float`   |
 | dv.lastPing       | 玩家的网络延迟时间（ms）     | `Integer` |
 | dv.lastPacketLoss | 玩家的网络丢包率（%）        | `Float`   |
 | dv.os             | 玩家设备的操作系统类型       | `String`  |
@@ -31,7 +31,9 @@
 | dv.serverAddress  | 玩家连接的地址               | `String`  |
 | dv.clientId       | 玩家客户端的识别码ID         | `String`  |
 
-以上属性均为只读，不可修改。 
+以上属性均为只读，不可修改。
+
+自 0.23.2 起，`dv.avgPing`和`dv.avgPacketLoss`返回当前值，与`dv.lastPing`和`dv.lastPacketLoss`相同：游戏的网络层（NetherNet）不再保存平均值。
 
 其中，操作系统类型属性返回表示玩家设备操作系统的字符串，可能的返回值如下：
 

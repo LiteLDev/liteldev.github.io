@@ -169,6 +169,8 @@ Both URLs and local paths may end with `#<variant>`. The ref of a remote reposit
 | `@tag:<name>` | The commit the tag points to. |
 | `@rev:<commit>` | The commit with that full 40-digit hexadecimal ID. |
 
+Two remote repositories are not Git repositories. `github.com/LiteLDev/bds` names the game; see [`lip setup`](commands/setup.md#game-versions-and-builds). `curseforge.com/<project ID>` names the files of a Bedrock add-on, pack or world on CurseForge, such as `curseforge.com/1564118`: with no ref, its `.mcaddon`, `.mcpack` and `.mcworld` files, newest first; with `@<version>`, such as `@9757437.0.0`, the file with that ID; any other ref names nothing. See [Packages of CurseForge](../concepts/lip_toml.md#packages-of-curseforge).
+
 If any package argument is invalid, the command fails before making any changes. See [`lip install`](commands/install.md) for examples of each form.
 
 ## Environment

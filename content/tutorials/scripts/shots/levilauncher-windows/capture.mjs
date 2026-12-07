@@ -4,9 +4,15 @@
 // It checks out LeviLauncher at TAG, starts its own UI preview (the React interface in Vite, every Go binding mocked by
 // LeviLauncher's e2e fixture) with the data of this folder (fixture.js, data/), drives it in Chromium with Playwright
 // in each language, checks every screen with assertDesensitized, reads the rectangles to point at from the live page,
-// and writes captures/<lang>/<name>.webp, shots.json and pages/play/images/<lang>/<name>.svg.
+// draws what the window shows as a vector SVG (../dom-to-svg.mjs: shapes, icons as paths, text as the outlines of
+// LeviLauncher's own font; no screenshot), and writes screens/<lang>/<name>.svg, shots.json and
+// pages/play/images/<lang>/<name>.svg.
 //
-//   node scripts/shots/levilauncher-windows/capture.mjs [--only <name>,...]
+//   node scripts/shots/levilauncher-windows/capture.mjs [--only <name>,...] [--lang <lang>,...]
+//
+// LEVIMC_SHOTS_REFERENCE=<dir> also writes, outside the repository, real captures of the same states
+// (<dir>/<lang>/<name>@1x.png and @2x.png), to compare the vector screens with (see README.md): they are never part of
+// the pictures.
 import { spawn, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -14,12 +20,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertDesensitized, writeShots } from '../annotate.mjs';
+import { domToSvg } from '../dom-to-svg.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const tutorials = path.resolve(here, '../../..');
 const OUT = path.join(tutorials, 'pages/play/images');
 const REPO = 'https://github.com/LiteLDev/LeviLauncher.git';
-const TAG = 'v1.1.0';
+const TAG = 'v1.2.0-beta.5';
 const PORT = Number(process.env.LEVIMC_SHOTS_PORT || 5179);
 const BASE = `http://127.0.0.1:${PORT}/`;
 /** The languages of the pictures, and the locale of LeviLauncher each is captured in (zh_HK: its Traditional UI). */
@@ -28,16 +35,21 @@ const BROWSER_LOCALES = { en: 'en-US', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-HK' };
 /** The window of LeviLauncher (frameless, 1024 × 640 CSS pixels), captured at 2×. */
 const WINDOW = { width: 1024, height: 640 };
 const SCALE = 2;
-/** Lossy WebP at this quality is a third of the size of the PNG, without a difference one can see at 2×. */
-const WEBP_QUALITY = 0.95;
 /** The instance of the pictures: the newest GDK release that LeviLamina supports in data/catalogues.json. */
-const INSTANCE = { name: 'Survival', gameVersion: '1.26.60.05', leviLamina: '26.60.7' };
+const INSTANCE = { name: 'Survival', gameVersion: '1.26.60.05', leviLamina: '26.60.13' };
 const MOD_ID = 'github.com/LiteLDev/LeviOptimize';
 
-const only = (() => {
-  const i = process.argv.indexOf('--only');
+const option = (name) => {
+  const i = process.argv.indexOf(name);
   return i > 0 ? new Set(String(process.argv[i + 1] || '').split(',').filter(Boolean)) : null;
-})();
+};
+const only = option('--only');
+const onlyLangs = option('--lang');
+const REFERENCE = process.env.LEVIMC_SHOTS_REFERENCE ? path.resolve(process.env.LEVIMC_SHOTS_REFERENCE) : null;
+/** fontkit (MIT), which reads the font of the interface for dom-to-svg; installed into the checkout, not the site. */
+const FONTKIT = 'fontkit@2.0.4';
+/** LeviLauncher's only font (frontend/src/style.css: --font-sans), MiSans Medium; the interface has no other face. */
+const FONT_FILE = 'frontend/src/assets/fonts/MiSans-Medium.woff2';
 const TYPES = { '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -67,9 +79,14 @@ function prepareLauncher() {
   }
   const tags = spawnSync('git', ['-C', dir, 'tag', '--points-at', 'HEAD'], { encoding: 'utf8' }).stdout || '';
   if (!tags.split(/\s+/).includes(TAG)) console.warn(`warning: ${dir} is not at ${TAG}; the pictures are of ${TAG}.`);
-  // The Go packages embed files that a fresh checkout lacks (built by LeviLauncher's own build); the bindings need
-  // the packages to load, not the files.
-  for (const file of ['internal/leviloader/LeviLauncher.dll', 'frontend/dist/index.html']) {
+  // The Go packages embed files that a fresh checkout lacks (built or fetched by LeviLauncher's own build); the
+  // bindings need the packages to load, not the files.
+  for (const file of [
+    'internal/leviloader/LeviLauncher.dll', 'frontend/dist/index.html', 'build/windows/icon.ico', 'build/config.yml',
+    'internal/curseforge/apikey.bin', 'internal/uwpdownload/versions.json', 'internal/gameinput/GameInputRedist.msi',
+    'internal/gameruntime/compat/xgameruntime.dll', 'internal/gameruntime/compat/mcwinrt.dll',
+    'internal/gameruntime/compat/winrt.reg',
+  ]) {
     const target = path.join(dir, file);
     if (!existsSync(target)) {
       mkdirSync(path.dirname(target), { recursive: true });
@@ -78,8 +95,14 @@ function prepareLauncher() {
   }
   const frontend = path.join(dir, 'frontend');
   // frontend/bindings is generated, and not in the repository (LeviLauncher's build/Taskfile.yml: generate:bindings).
-  if (!existsSync(path.join(frontend, 'bindings'))) run('wails3', ['generate', 'bindings', '-clean=true'], { cwd: dir });
+  // The bindings of the Windows build (GOOS=windows: LeviLauncher is a Windows app), from any OS.
+  if (!existsSync(path.join(frontend, 'bindings'))) {
+    run('wails3', ['generate', 'bindings', '-clean=true'], { cwd: dir, env: { ...process.env, GOOS: 'windows' } });
+  }
   if (!existsSync(path.join(frontend, 'node_modules'))) run('npm', ['ci', '--no-audit', '--no-fund'], { cwd: frontend });
+  if (!existsSync(path.join(frontend, 'node_modules/fontkit'))) {
+    run('npm', ['install', '--no-save', '--no-audit', '--no-fund', FONTKIT], { cwd: frontend });
+  }
   const support = path.join(frontend, 'e2e/support');
   copyFileSync(path.join(here, 'preview.config.mjs'), path.join(support, 'levimc-shots.config.mjs'));
   copyFileSync(path.join(here, 'fixture.js'), path.join(support, 'levimc-shots-fixture.js'));
@@ -272,24 +295,6 @@ const shownText = (page) =>
     [document.title, document.body.innerText, ...[.../** @type {NodeListOf<HTMLInputElement | HTMLTextAreaElement>} */ (document.querySelectorAll('input, textarea'))].map((el) => el.value)].join('\n'),
   );
 
-/** Encodes a PNG as WebP in Chromium (the canvas of a blank page). */
-async function toWebP(encoder, png) {
-  const dataUrl = await encoder.evaluate(
-    async ([base64, quality]) => {
-      const image = new Image();
-      image.src = `data:image/png;base64,${base64}`;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d')).drawImage(image, 0, 0);
-      return canvas.toDataURL('image/webp', quality);
-    },
-    [png.toString('base64'), WEBP_QUALITY],
-  );
-  return Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64');
-}
-
 // ---------------------------------------------------------------------------------------------------------------------
 // The pictures
 //
@@ -299,10 +304,10 @@ async function toWebP(encoder, png) {
 
 const L = (en, zhHans, zhHant) => ({ en, 'zh-Hans': zhHans, 'zh-Hant': zhHant });
 
-/** Opens the LeviMC Mods page from the Content Download card of the Launch page, and searches for LeviOptimize. */
+/** Opens the LeviMC Mods page from "LeviMC" on the Resource Market card of the Launch page, and searches for LeviOptimize. */
 async function searchMods(page, t) {
-  await page.getByText(t('lip.title'), { exact: true }).first().click();
-  await page.getByPlaceholder(t('lip.search_placeholder')).fill('LeviOptimize');
+  await page.getByText('LeviMC', { exact: true }).first().click();
+  await page.getByPlaceholder(t('catalog.search_placeholder')).fill('LeviOptimize');
   await page.keyboard.press('Enter');
   await page.getByText('LeviOptimize', { exact: true }).first().waitFor();
 }
@@ -311,7 +316,7 @@ async function searchMods(page, t) {
 async function modVersions(page, t, version) {
   await searchMods(page, t);
   await page.getByText('LeviOptimize', { exact: true }).first().click();
-  await page.getByRole('button', { name: t('lip.files.install'), exact: true }).first().click();
+  await page.getByRole('button', { name: t('catalog.files.install'), exact: true }).first().click();
   await page.locator(`button[aria-label*="LeviOptimize ${version}"]`).waitFor();
 }
 
@@ -345,9 +350,9 @@ const SHOTS = [
   {
     name: 'play-with-mods-02-download',
     title: L(
-      'The "Download" page of LeviLauncher with "GDK" and the "Release" type: version 1.26.60.05 shows "LeviLamina" in the "Loader" column.',
-      'LeviLauncher 的“下载”页面，选了“GDK”和“正式版”类型：版本 1.26.60.05 的“加载器”一栏显示“LeviLamina”。',
-      'LeviLauncher 的「下載」頁面，選了「GDK」和「正式版」類型：版本 1.26.60.05 的「載入器」一欄顯示「LeviLamina」。',
+      'The "Download" page of LeviLauncher with "GDK" and the "Release" type, under the banner "Not signed in" and its "Sign in with Microsoft": version 1.26.60.05 shows "LeviLamina" in the "Loader" column.',
+      'LeviLauncher 的“下载”页面，选了“GDK”和“正式版”类型，上方是“未登录”横幅和“登录微软账户”按钮：版本 1.26.60.05 的“加载器”一栏显示“LeviLamina”。',
+      'LeviLauncher 的「下載」頁面，選了「GDK」和「正式版」類型，上方是「未登入」橫幅和「登入 Microsoft 帳戶」按鈕：版本 1.26.60.05 的「載入器」一欄顯示「LeviLamina」。',
     ),
     scene: 'fresh',
     hash: '/download',
@@ -361,6 +366,8 @@ const SHOTS = [
         ),
         row: await box(row),
         download: await box(row.getByRole('button')),
+        // The "Sign in with Microsoft" of the banner "Not signed in" (a window with no Microsoft account).
+        signIn: await box(page.getByRole('status').getByRole('button', { name: t('useravatar.sign_in'), exact: true })),
       };
     },
     notes: (r) => [
@@ -371,6 +378,15 @@ const SHOTS = [
           'The package type "GDK", and "Release" under "Types": both are already chosen when you open the page.',
           '包类型“GDK”，以及“类型”中的“正式版”：打开页面时就已经选好了。',
           '套件類型「GDK」，以及「類型」中的「正式版」：開啟頁面時就已經選好了。',
+        ),
+      },
+      { kind: 'box', target: r('signIn') },
+      {
+        kind: 'callout', n: 2, side: 'left', target: r('signIn'),
+        label: L(
+          '"Not signed in": first "Sign in with Microsoft", with the account that owns Minecraft.',
+          '“未登录”：先点“登录微软账户”，登录拥有 Minecraft 的账户。',
+          '「未登入」：先按「登入 Microsoft 帳戶」，登入擁有 Minecraft 的帳戶。',
         ),
       },
       { kind: 'box', target: r('row') },
@@ -545,7 +561,8 @@ const SHOTS = [
     hash: '/',
     steps: searchMods,
     targets: async (page, t) => ({
-      search: await box(page.getByPlaceholder(t('lip.search_placeholder'))),
+      // The whole search box (its InputGroup: the magnifier and the field), not only the field.
+      search: await box(page.getByPlaceholder(t('catalog.search_placeholder')).locator('xpath=..')),
       mod: await around(page, 'LeviOptimize', { minWidth: 800 }),
     }),
     notes: (r) => [
@@ -593,13 +610,13 @@ const SHOTS = [
     steps: async (page, t, data) => {
       await modVersions(page, t, data.mod.version);
       await page.locator(`button[aria-label*="LeviOptimize ${data.mod.version}"]`).click();
-      await page.getByRole('dialog').getByText(t('lip.files.select_instance_title')).waitFor();
+      await page.getByRole('dialog').getByText(t('catalog.files.select_instance_title')).waitFor();
     },
     targets: async (page, t) => {
       const dialog = page.getByRole('dialog');
       return {
         instance: await box(dialog.getByRole('button', { name: new RegExp(INSTANCE.name) })),
-        install: await box(dialog.getByRole('button', { name: t('lip.files.install'), exact: true })),
+        install: await box(dialog.getByRole('button', { name: t('catalog.files.install'), exact: true })),
       };
     },
     notes: (r) => [
@@ -610,9 +627,9 @@ const SHOTS = [
   {
     name: 'play-with-mods-11-manage-mods',
     title: L(
-      'The "Mods" page of the instance "Survival": LeviOptimize 0.18.0 is installed and on; "Import .mcmod" adds a mod from a file.',
-      '实例“Survival”的“模组”页面：LeviOptimize 0.18.0 已安装并启用；“导入 .mcmod”从文件添加模组。',
-      '實例「Survival」的「模組」頁面：LeviOptimize 0.18.0 已安裝並啟用；「匯入 .mcmod」從檔案加入模組。',
+      'The "Mods" page of the instance "Survival": LeviOptimize 0.18.0 is installed and on; "Import" adds a mod from a file.',
+      '实例“Survival”的“模组”页面：LeviOptimize 0.18.0 已安装并启用；“导入资源”从文件添加模组。',
+      '實例「Survival」的「模組」頁面：LeviOptimize 0.18.0 已安裝並啟用；「匯入資源」從檔案加入模組。',
     ),
     scene: 'mod',
     hash: '/',
@@ -623,7 +640,7 @@ const SHOTS = [
     targets: async (page, t) => ({
       mod: await around(page, 'LeviOptimize', { minWidth: 800 }),
       toggle: await box(page.getByRole('switch'), { visible: true }),
-      import: await box(page.getByRole('button', { name: t('mods.import_button') })),
+      import: await box(page.getByRole('button', { name: t('common.import_resources') })),
     }),
     notes: (r) => [
       { kind: 'box', target: r('mod') },
@@ -637,9 +654,9 @@ const SHOTS = [
   {
     name: 'play-with-mods-12-loader',
     title: L(
-      'The "Loader" tab of the "Instance Settings" of Survival: LeviLamina 26.60.7 is installed, with the buttons "Remove" and "Reinstall".',
-      'Survival 的“实例设置”中的“加载器”标签页：已安装 LeviLamina 26.60.7，有“移除”和“重装”按钮。',
-      'Survival 的「實例設定」中的「載入器」分頁：已安裝 LeviLamina 26.60.7，有「移除」和「重裝」按鈕。',
+      'The "Loader" tab of the "Instance Settings" of Survival: LeviLamina 26.60.13 is installed, with the buttons "Remove" and "Reinstall".',
+      'Survival 的“实例设置”中的“加载器”标签页：已安装 LeviLamina 26.60.13，有“移除”和“重装”按钮。',
+      'Survival 的「實例設定」中的「載入器」分頁：已安裝 LeviLamina 26.60.13，有「移除」和「重裝」按鈕。',
     ),
     scene: 'installed',
     hash: '/',
@@ -672,39 +689,72 @@ const SHOTS = [
 
 const round = (r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v * 100) / 100]));
 
-async function captureShot(browser, encoder, shot, lang, t, data) {
+/**
+ * How the pictures of the interface are traced (dom-to-svg, vectorize.mjs): at 2 cells a CSS pixel, as the browser
+ * draws them at 2× and, a pixel of the screen at 1× being 2 × 2 cells, as it draws them at 1×; the logo of LeviLauncher,
+ * a few greens, with 256 colours, the icons (painted art) with enough colours that their gradients do not band; the
+ * darkest layers last (the browser draws the dark strokes of a picture shown small darker at 1× than at 2×).
+ */
+function traceOptions(image) {
+  if (/ic_leaf_logo/.test(image.src)) return { scale: 2, colors: 256, order: 'darkness' };
+  return { scale: 2, colors: 512, order: 'darkness' };
+}
+
+/** Opens the launcher in the scene of a shot, at a pixel density, and runs its steps. */
+async function openShot(browser, shot, lang, t, data, scale) {
   const context = await browser.newContext({
     viewport: WINDOW,
-    deviceScaleFactor: SCALE,
+    deviceScaleFactor: scale,
     colorScheme: 'light',
     reducedMotion: 'reduce',
     locale: BROWSER_LOCALES[lang],
     timezoneId: 'UTC',
   });
+  await context.addInitScript((d) => {
+    /** @type {Window & { __levimcShotsData?: unknown }} */ (window).__levimcShotsData = d;
+  }, data);
+  await routeNetwork(context);
+  await useWindowsMono(context);
+  const page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const query = new URLSearchParams({ scenario: 'normal', lang: LOCALES[lang], scene: shot.scene });
+  await page.goto(`${BASE}?${query}#${shot.hash}`);
+  await page.locator('#main-content').waitFor();
+  await settle(page);
+  const tl = (key) => t(lang, key);
+  if (shot.steps) await shot.steps(page, tl, data);
+  if (shot.height) await page.setViewportSize({ width: WINDOW.width, height: Math.ceil(await shot.height(page)) });
+  await settle(page);
+  if (errors.length) throw new Error(`${shot.name} (${lang}): ${errors.join('; ')}`);
+  return { context, page, tl };
+}
+
+async function captureShot(browser, shot, lang, t, data, fonts) {
+  const { context, page, tl } = await openShot(browser, shot, lang, t, data, SCALE);
   try {
-    await context.addInitScript((d) => {
-      /** @type {Window & { __levimcShotsData?: unknown }} */ (window).__levimcShotsData = d;
-    }, data);
-    await routeNetwork(context);
-    const page = await context.newPage();
-    page.setDefaultTimeout(15000);
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    const query = new URLSearchParams({ scenario: 'normal', lang: LOCALES[lang], scene: shot.scene });
-    await page.goto(`${BASE}?${query}#${shot.hash}`);
-    await page.locator('#main-content').waitFor();
-    await settle(page);
-    const tl = (key) => t(lang, key);
-    if (shot.steps) await shot.steps(page, tl, data);
-    if (shot.height) await page.setViewportSize({ width: WINDOW.width, height: Math.ceil(await shot.height(page)) });
-    await settle(page);
     assertDesensitized(await shownText(page));
     const targets = Object.fromEntries(Object.entries(await shot.targets(page, tl, data)).map(([k, r]) => [k, round(r)]));
-    const png = await page.screenshot();
-    if (errors.length) throw new Error(`${shot.name} (${lang}): ${errors.join('; ')}`);
-    const file = path.join(here, 'captures', lang, `${shot.name}.webp`);
+    const warnings = [];
+    let drawn = '';
+    const svg = await domToSvg(page, {
+      ...fonts, prefix: 'll-', images: traceOptions, onWarning: (m) => warnings.push(m), onText: (text) => (drawn = text),
+    });
+    for (const w of warnings) console.warn(`  ${shot.name} (${lang}): ${w}`);
+    assertDesensitized(drawn); // what the vector screen draws, character by character
+    const file = path.join(here, 'screens', lang, `${shot.name}.svg`);
     mkdirSync(path.dirname(file), { recursive: true });
-    writeFileSync(file, await toWebP(encoder, png));
+    writeFileSync(file, svg);
+    if (REFERENCE) {
+      // The real window in the same state, to compare the vector screen with: at 2× here, at 1× in a window of its own.
+      const ref = path.join(REFERENCE, lang);
+      mkdirSync(ref, { recursive: true });
+      writeFileSync(path.join(ref, `${shot.name}@2x.png`), await page.screenshot());
+      const one = await openShot(browser, shot, lang, t, data, 1);
+      writeFileSync(path.join(ref, `${shot.name}@1x.png`), await one.page.screenshot());
+      await one.context.close();
+    }
     return targets;
   } finally {
     await context.close();
@@ -718,11 +768,40 @@ async function save(spec) {
   const specs = [...(existsSync(file) ? json(file) : []).filter((s) => s.name !== spec.name), spec]
     .filter((s) => order.includes(s.name))
     .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
-  writeFileSync(file, `${JSON.stringify(specs, null, 2)}
-`);
+  writeFileSync(file, `${JSON.stringify(specs, null, 2)}\n`);
   for (const result of await writeShots(spec, OUT, { baseDir: here })) {
     console.log(`${result.changed ? 'wrote    ' : 'unchanged'} ${path.relative(tutorials, result.file)}`);
   }
+}
+
+/**
+ * Consolas, the monospace font of Windows, for the few texts of the interface in font-mono. Its stack ("ui-monospace,
+ * SFMono-Regular, Menlo, Monaco, Consolas, …") gives Consolas in LeviLauncher's WebView2 on Windows, which does not
+ * know ui-monospace; elsewhere the browser would take the font of its OS. So every window of the pictures is given
+ * Consolas, from the folder of the fonts of Windows (LEVIMC_SHOTS_WINDOWS_FONTS on another OS: a copy of
+ * consola.ttf and consolab.ttf, which are not part of the repository).
+ */
+const WINDOWS_FONTS = process.env.LEVIMC_SHOTS_WINDOWS_FONTS || 'C:/Windows/Fonts';
+const MONO = { 400: 'consola.ttf', 700: 'consolab.ttf' };
+function monoFonts() {
+  const files = Object.fromEntries(Object.entries(MONO).map(([w, f]) => [w, path.join(WINDOWS_FONTS, f)]));
+  const missing = Object.values(files).filter((f) => !existsSync(f));
+  if (missing.length) throw new Error(`Consolas is not found (${missing.join(', ')}): set LEVIMC_SHOTS_WINDOWS_FONTS.`);
+  return { Consolas: files };
+}
+
+/** Serves Consolas to the window and makes font-mono use it, as on Windows. */
+async function useWindowsMono(context) {
+  await context.route('http://levimc-shots.fonts/**', (route) =>
+    route.fulfill({ body: readFileSync(path.join(WINDOWS_FONTS, path.basename(new URL(route.request().url()).pathname))), headers: { 'content-type': 'font/ttf' } }),
+  );
+  await context.addInitScript((mono) => {
+    const style = document.createElement('style');
+    style.textContent =
+      Object.entries(mono).map(([w, f]) => `@font-face{font-family:Consolas;src:url(http://levimc-shots.fonts/${f});font-weight:${w}}`).join('') +
+      ':root{--font-mono:Consolas,"Liberation Mono","Courier New","MiSans",sans-serif !important}';
+    document.addEventListener('DOMContentLoaded', () => document.head.append(style));
+  }, MONO);
 }
 
 async function main() {
@@ -731,25 +810,27 @@ async function main() {
   const dir = prepareLauncher();
   const t = translator(dir);
   const data = pageData(dir);
+  const fontkit = createRequire(path.join(dir, 'frontend/package.json'))('fontkit');
+  const fonts = { fontkit, fonts: { MiSans: { 500: path.join(dir, FONT_FILE) }, ...monoFonts() } };
+  const langs = Object.keys(LOCALES).filter((lang) => !onlyLangs || onlyLangs.has(lang));
   const stop = await startPreview(dir);
   try {
     const { chromium } = await loadPlaywright();
     const browser = await chromium.launch();
     try {
-      const encoder = await browser.newPage();
       for (const shot of SHOTS) {
         if (only && !only.has(shot.name)) continue;
         const at = {};
-        for (const lang of Object.keys(LOCALES)) {
-          at[lang] = await captureShot(browser, encoder, shot, lang, t, data);
+        for (const lang of langs) {
+          at[lang] = await captureShot(browser, shot, lang, t, data, fonts);
           console.log(`captured ${lang}/${shot.name}`);
         }
+        if (onlyLangs) continue; // a picture is written with all its languages
         const r = (key) => Object.fromEntries(Object.keys(LOCALES).map((lang) => [lang, at[lang][key]]));
         await save({
           name: shot.name,
           title: shot.title,
-          image: Object.fromEntries(Object.keys(LOCALES).map((lang) => [lang, `captures/${lang}/${shot.name}.webp`])),
-          scale: SCALE,
+          vector: Object.fromEntries(Object.keys(LOCALES).map((lang) => [lang, `screens/${lang}/${shot.name}.svg`])),
           frame: 'windows',
           out: '../../../pages/play/images',
           notes: shot.notes(r),

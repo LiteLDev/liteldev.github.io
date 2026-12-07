@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, android, macos]
 ---
 # 설정 및 개인화
 
@@ -12,10 +12,13 @@ LeviLauncher는 경로, 외관, 패키지 관리, 개인정보 보호 설정, �
 - 일반 설정
 - 개인화
 - 패키지 관리
+- Wine(macOS 전용)
 - 기타
 - 개인정보
 - 업데이트
 - 정보
+
+Android 버전에는 **Wine**을 제외한 같은 탭이 있습니다. **패키지 관리** 탭에는 **캐시 정리**와 미러 및 GitHub 프록시 프리셋(기본값은 `gh-proxy.org`)이 있으며, **포그라운드 서비스** 설정은 앱을 전환해도 Minecraft가 계속 실행되게 합니다(휴대폰이 더 빨리 뜨거워지고 배터리를 더 쓸 수 있습니다).
 
 ## 무엇을 조정할 수 있나요?
 
@@ -55,6 +58,18 @@ LeviLauncher는 경로, 외관, 패키지 관리, 개인정보 보호 설정, �
 - 내장 패키지 관리자([lip](https://github.com/LiteLDev/lip) 호환, 별도 설치나 업데이트 불필요): 패키지 다운로드에 실패하면 **캐시 지우기**로 다운로드한 패키지 파일 삭제
 - **미러 소스 사용**: 런처 업데이트, 패키지, 버전 목록을 중국 본토 미러에서 다운로드(중국 본토 사용자는 기본으로 켜짐)
 - 패키지 다운로드에 사용할 **GitHub 프록시**(**미러 소스 사용**을 켰을 때 표시): 프리셋을 선택하거나 **사용자 지정**을 골라 직접 URL 입력, 비워 두면 기본값으로 복원
+
+### Wine <Badge platform="macos" />
+
+- MetalSharp Wine 런타임 설치, 업데이트, 전환(macOS 15와 Rosetta 2 필요) 또는 Sikarugir에서 업그레이드
+- 그래픽: 백엔드(D3DMetal, Mullion, VKD3D-Proton), 프레임 속도 제한, VSync, MetalFX 업스케일링, Retina 해상도, Metal 성능 HUD
+- 유지 관리: 셰이더 캐시와 백그라운드 Wine 프로세스
+
+모든 Wine 설정은 [모든 설정](../reference/settings#wine)에 있습니다.
+
+### 문제 해결
+
+- **기타 → Troubleshooting → Run diagnostics**는 아무것도 바꾸지 않고 런처가 의존하는 환경(런타임, 시스템 설정, 네트워크, 프록시, 계정 라이선스, macOS에서는 Wine과 Rosetta도)을 확인하고, 발견한 문제의 해결 방법을 제안합니다. [업데이트 및 문제 해결](./update-troubleshooting)을 참조하세요.
 
 ### 개인정보
 

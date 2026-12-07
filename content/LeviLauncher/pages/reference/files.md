@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # Folders & Files
 
-Every file and folder that the Windows version of LeviLauncher reads and writes, as of LeviLauncher 1.1.0. The launcher writes nothing to the system temporary folder (`%TEMP%`).
+Every file and folder that the Windows version of LeviLauncher reads and writes, as of the [latest release](https://github.com/LiteLDev/LeviLauncher/releases). The launcher writes nothing to the system temporary folder (`%TEMP%`).
 
 ## Overview
 
@@ -31,6 +31,8 @@ Every file and folder that the Windows version of LeviLauncher reads and writes,
     Updates\                       launcher updates; deleted once installed
     Downloads\                     files downloaded for an import; cleaned at startup after 1 day
     Imports\                       files handed over for an import; cleaned at startup after 1 day
+    Upgrades\                      stages the new build and the replaced game files while a UWP instance changes version; deleted afterwards
+    Packages\                      the package manager's download cache (archives and git objects); emptied by Clean Cache
     gdk-pending-versions.json
     gamertags.json                 the gamertags of player profiles the launcher has seen
 ```
@@ -48,6 +50,7 @@ Instances\<instance>\
     icon.ico                       the icon of the instance, made from the game's LargeLogo.png
     xbox-auth-key-v1               a marker of UWP instances for the Xbox sign-in
   .lip\                            the state of the packages installed in the instance (lip's format)
+    overrides\                     the files of other packages that a package overrides; restored when it is uninstalled
   mods\                            the mods (see How Mods Are Loaded)
   Minecraft Bedrock\               the game data, when isolation is on (Preview: Minecraft Bedrock Preview)
 ```
@@ -59,10 +62,18 @@ See [Instance Isolation](../concepts/isolation) for the game data folders of ins
 | Path | What it is |
 | --- | --- |
 | `Minecraft - <instance>.lnk` on your desktop | The desktop shortcut for an instance (**Create Desktop Shortcut**, or `instance shortcut`). It opens the launcher with `--launch=<instance>`. It is written only to your own desktop, not the public one. |
-| `%APPDATA%\lip\` | lip's settings (`config.toml`, such as its `github_proxy`), which the built-in package manager also reads. |
-| `%LOCALAPPDATA%\lip\Cache\` | The package cache of the built-in package manager, shared with lip. **Clean Cache** in **Settings → Package Management** empties it. |
 | `%APPDATA%\Minecraft Bedrock\`, `%APPDATA%\Minecraft Bedrock Preview\` | The shared game data of GDK instances without isolation. |
 | `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\` (Preview: `Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`) | The shared game data of UWP instances without isolation. |
+
+## macOS <Badge platform="macos" />
+
+The macOS version uses the same layout, in the folders macOS provides for applications:
+
+| Folder | Location |
+| --- | --- |
+| Settings folder and local folder (also the default data root) | `~/Library/Application Support/LeviLauncher/` |
+| Logs | `~/Library/Logs/LeviLauncher/` |
+| Cache | `~/Library/Caches/LeviLauncher/` |
 
 ## How files are written
 

@@ -4,7 +4,7 @@
 
 Yes. LegacyMoney reworked the commands. Instead of LLMoney's `money_s`, append `s` to the subcommand to use target selectors: `/money adds <selector> <amount>`, `/money reduces <selector> <amount>`, `/money sets <selector> <amount>`, and `/money querys <selector>` (for example, `/money adds @s 10`). The forms without `s` (`/money add`/`reduce`/`set`/`query`) take a player name and also work on offline players. These operations require OP (GameDirectors or higher) permission. See the repository README for usage details.
 
-*Applies to: LegacyMoney 0.x to current (v0.23.0)*
+*Applies to: LegacyMoney 0.x to the current version*
 
 ## Does LeviLamina still have a built-in economy system like LiteLoaderBDS? Which economy plugin do I use on LeviLamina, and how do I install and use it?
 
@@ -14,16 +14,16 @@ When you install LegacyScriptEngine with lip (for example, `lip install github.c
 
 In game, use the `/money` command (`query`/`pay`/`add`/`reduce`/`set`/`hist`/`top`, and so on). The configuration file is `money.json` in the mod directory (`currency_symbol`, `def_money`, `enable_commands`, `pay_tax`).
 
-*Applies to: all LeviLamina versions (currently LegacyMoney v0.23.0 / LSE v0.23.1)*
+*Applies to: all LeviLamina versions*
 
 ## The `/money` command of LegacyMoney "does not work": operating on a player says the player is not found or does nothing, or it says you lack permission. How do I fix it?
 
 There are two common causes:
 
-1. You get `Player not found`, or operations on a player have no effect: `/money add/set/reduce/query/hist <player name>` looks up the player by name through LeviLamina's PlayerInfo service (a player database that records uuid, xuid, and name). By default, this service is lazy-loaded and only starts recording joining players after it is first called, so players who joined earlier and were never recorded cannot be found. In LeviLamina's `Config.json`, set `alwaysLaunch` under `playerInfo` to `true` so that player info recording starts with the server (the resource cost is minimal). Players will then be recorded the next time they join.
+1. You get `Player not found`, or operations on a player have no effect: `/money add/set/reduce/query/hist <player name>` looks up the player by name through LeviLamina's PlayerInfo service (a player database that records uuid, xuid, and name). By default, this service is lazy-loaded and only starts recording joining players after it is first called, so players who joined earlier and were never recorded cannot be found. In LeviLamina's `Config.json`, set `targeted.playerInfo.alwaysLaunch` to `true` so that player info recording starts with the server (the resource cost is minimal). Players will then be recorded the next time they join.
 2. You get `You don't have permission to do this`: the `/money` command itself is visible to everyone (its registered permission is Any), but add/reduce/set, querying another player's balance, `hist <player name>`, and purge require OP (GameDirectors) or higher at execution time, so ordinary players are rejected. The console has the highest permission and is not rejected for this reason, but pay and hist without a player name can only be run by a player; running them from the console returns `Console is not allowed to use this command`.
 
-*Applies to: LeviLamina current version; LegacyMoney 0.23.0*
+*Applies to: LeviLamina current version; LegacyMoney current version*
 
 ## How do I change a player's LegacyMoney balance while they are offline? Why do some offline players succeed and others fail?
 
@@ -34,9 +34,9 @@ Operating by name relies on LeviLamina's PlayerInfo records to resolve the name 
 - If PlayerInfo has never recorded the player (for example, the PlayerInfo service was not enabled at startup and the player has not joined since), the command reports `Player not found`.
 - If the player's xuid is empty (for example, the player is in offline mode or not signed in to Xbox), LegacyMoney immediately returns a failure (`Failed to add money`).
 
-You can set `playerInfo.alwaysLaunch` to `true` in LeviLamina's `Config.json` and have the player join the server once more to write the record. In script plugins, you can also operate on offline players directly by xuid, for example with `money.add(xuid, value)`.
+You can set `targeted.playerInfo.alwaysLaunch` to `true` in LeviLamina's `Config.json` and have the player join the server once more to write the record. In script plugins, you can also operate on offline players directly by xuid, for example with `money.add(xuid, value)`.
 
-*Applies to: LegacyMoney v0.23.0; current LeviLamina version*
+*Applies to: LegacyMoney current version; current LeviLamina version*
 
 ## An LSE land claim plugin (or similar) requires spending "currency/coins" in its configuration. Where does this currency come from? What is LLMoney, and do I need to install it separately?
 
@@ -76,7 +76,7 @@ Usually, `online-mode` is turned off in `server.properties`. LegacyMoney uses th
 
 ## Can I just include `LLMoney.h` to call the LegacyMoney (LLMoney) API from a C++ plugin?
 
-No. In `xmake.lua`, first add the `legacymoney` package from levimc-repo (for example, `add_requires("legacymoney 0.23.*")`) and call `add_packages("legacymoney")` in your target. You can then `#include "LLMoney.h"` and call functions such as `LLMoney_Get` and `LLMoney_Add` (you must link its import library). LegacyMoney must also be installed on the server at runtime, so declare it as a dependency of your mod.
+No. In `xmake.lua`, first add the `legacymoney` package from levimc-repo (for example, `add_requires("legacymoney")`, with the version that matches your LeviLamina) and call `add_packages("legacymoney")` in your target. You can then `#include "LLMoney.h"` and call functions such as `LLMoney_Get` and `LLMoney_Add` (you must link its import library). LegacyMoney must also be installed on the server at runtime, so declare it as a dependency of your mod.
 
 *Applies to: LegacyMoney, all current versions*
 

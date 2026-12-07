@@ -23,7 +23,7 @@ N 号槽位对应克隆 `<gameVersion>-<N>`（见[克隆](/zh/guide/installs#克
 
 ## 管理窗口
 
-游戏仅在管理窗口内显示：窗口本身位于屏幕外，没有任务栏图标，也不会出现在 Alt+Tab 列表中；管理窗口从不抢占焦点。可双击 `BeDD.exe` 打开，或由 `launch` 自动拉起；后续运行会自动复用该窗口。
+游戏仅在管理窗口内显示：窗口本身位于屏幕外，没有任务栏图标，也不会出现在 Alt+Tab 列表中；管理窗口从不抢占焦点。可双击 `BeDD.exe`（或运行 `BeDD.exe manager open`）打开，或由 `launch` 自动拉起；后续运行会自动复用该窗口。
 
 ![看标题栏：只有终端是激活的](/showcase/desktop-poster.webp)
 
@@ -31,6 +31,6 @@ N 号槽位对应克隆 `<gameVersion>-<N>`（见[克隆](/zh/guide/installs#克
 - 单击游戏画面即可像操作虚拟机一样**控制它**：键盘、鼠标、滚轮和视角都会交给该游戏，鼠标指针也会限制在画面内，连 Windows 键和 Alt+Tab 也会一并传入游戏。按 **Ctrl+左 Alt**（AltGr 仍可照常输入）或切换到其他窗口即可释放控制。控制期间 Alt+F4 无效。
 - **在本机播放它的声音**（右键菜单）：勾选后，该游戏的声音会通过扬声器播放，直到取消勾选或关闭窗口为止。其余时间所有游戏均保持静音。
 - 关闭管理窗口（需先确认）或将其强制结束，会一并关闭所有游戏。
-- 命令行操作：`BeDD.exe ps`、`stop --pid <pid>`、`manager status`、`manager stop --yes`（跳过确认，直接全部关闭）。
+- 命令行操作：`BeDD.exe ps`、`stop --pid <pid>`、`manager open`（打开窗口或将其调到最前；`--preview-fps`/`--preview-width` 用于 [Android](/zh/guide/android) 的帧流预览）、`manager status`、`manager stop --yes`（跳过确认，直接全部关闭）。
 
 如果游戏在 30 秒内未被管理窗口接管，或中途失去管理窗口，就会自动关闭（原因会记录在 `latest.log` 中）。在无头 CI 环境中，可配置 `manager=false`（见[配置](/zh/guide/configuration#配置项)）；此时游戏会保持隐藏且从不自行关闭，需使用 `BeDD.exe stop` 手动停止。

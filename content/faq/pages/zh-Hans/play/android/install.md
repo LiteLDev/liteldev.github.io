@@ -4,7 +4,7 @@
 
 有。官网和文档里的 exe 是 Windows 版（仓库 `LiteLDev/LeviLauncher`）。安卓版在单独的仓库 `LiteLDev/LeviLauncher-Android`（原名 LeviLaunchroid，旧链接会自动跳转），请在 GitHub Releases 下载 APK：<https://github.com/LiteLDev/LeviLauncher-Android/releases/latest>。两端共用同一份文档：<https://levimc.org/LeviLauncher/?platform=android>（在下载页选择 Android 标签）。安卓版的问题请提交到 <https://github.com/LiteLDev/LeviLauncher-Android/issues>，并附上 Android 版本、设备型号和启动日志。运行要求：Android 9.0+ 的 ARM64 设备，且已从 Google Play 安装正版 Minecraft 基岩版 1.21.80 或更高版本。
 
-*适用版本：LeviLauncher-Android 当前所有版本（最新 v1.7.1）*
+*适用版本：LeviLauncher-Android 当前所有版本*
 
 ## LeviLauncher Android 中如何导入 .so 模组？
 
@@ -15,7 +15,7 @@
 
 注意：模组必须是为 Android（`arm64-v8a`）编译的原生模组，不能把 Windows 的 `.dll` 直接改后缀为 `.so`。
 
-*适用版本：LeviLauncher-Android 当前所有版本（最新 v1.7.1）*
+*适用版本：LeviLauncher-Android 当前所有版本*
 
 ## 安卓上从网盘/QQ 群/论坛/版本库等非官方渠道下载的 LeviLauncher 或 MC 安装包，启动黑屏、闪退（如生成 `tombstone_xxx_org.levimc.launcher...xcrash`）、或导入安装包失败，怎么办？
 
@@ -24,4 +24,4 @@
 3. 从 v1.7.0 起，可以在启动器“下载”页面登录已购买该游戏的 Google 账号，直接从 Google Play 下载 Minecraft，无需自行寻找安装包。
 4. 导入的游戏版本通常需要在实例设置中启用“版本隔离”才能启动。
 
-*适用版本：LeviLauncher-Android 当前版本（v1.7.x）；Google Play 下载功能需 v1.7.0+*
+*适用版本：LeviLauncher-Android 当前版本；Google Play 下载功能需 v1.7.0+*

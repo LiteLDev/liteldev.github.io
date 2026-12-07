@@ -16,7 +16,7 @@ LeviLauncher est disponible sur Windows, sur Android et, en version bêta, sur m
 
 === "macOS"
 
-    - macOS 14.6 ou version ultérieure sur un Mac avec puce Apple.
+    - macOS 15 ou version ultérieure sur un Mac avec puce Apple, avec Rosetta 2. LeviLauncher lui-même s'ouvre dès macOS 14.6, mais l'environnement Wine qu'il installe pour exécuter le jeu nécessite macOS 15 et Rosetta 2.
     - Une copie sous licence de Minecraft Bedrock Edition. LeviLauncher exécute la version Windows du jeu (GDK) via Wine.
 
 ::: info iOS
@@ -48,6 +48,9 @@ Il n'existe pas de version iOS de LeviLauncher, et nous ne prévoyons pas d'en c
 
     1. Ouvrez la page des [versions de LeviLauncher](https://github.com/LiteLDev/LeviLauncher/releases) et cherchez la plus récente contenant `LeviLauncher-macos-arm64-installer.dmg`.
     2. Téléchargez ce fichier, ouvrez-le et faites glisser **LeviLauncher** dans **Applications**.
+    3. Lancez LeviLauncher et configurez Wine lorsqu'il le demande : lors de la première installation, ou dans **Paramètres → Wine**, choisissez **Install MetalSharp Wine**. Si votre Mac n'a pas encore Rosetta, le lanceur propose d'abord **Install Rosetta**. Un Mac qui utilise déjà l'environnement Sikarugir continue de fonctionner, et **Upgrade to MetalSharp Wine** le fait passer au nouvel environnement. (Ces textes de Wine s'affichent en anglais dans le lanceur.)
+
+    Le jeu, LeviLamina et les mods s'exécutent via Wine. Lorsque vous installez une version du jeu avec LeviLamina, l'interrupteur **Installer LeviWineBridge** (**Recommandé**) installe aussi LeviWineBridge, qui améliore Minecraft sur macOS : connexion Xbox depuis le lanceur, corrections de la saisie et des raccourcis Cmd, console de terminal native et polices CJK de secours. Vous pouvez l'installer, l'activer ou le mettre à jour plus tard dans **Paramètres de l'instance → Chargeur**. Lorsque le jeu demande de vous connecter à Xbox, LeviLauncher affiche **Minecraft sign-in** avec un code de connexion Microsoft : confirmez votre compte sur la page de vérification Microsoft ouverte dans le navigateur.
 
     Les instances UWP sont réservées à Windows.
 
@@ -67,7 +70,7 @@ Lancez LeviLauncher. Sa fenêtre s'ouvre ; au premier lancement, elle affiche la
 
 === "macOS"
 
-    LeviLauncher recherche une version plus récente au démarrage et propose de l'installer.
+    LeviLauncher recherche une version plus récente au démarrage et propose de l'installer. Il télécharge l'image disque de cette version et l'ouvre dans le Finder : quittez LeviLauncher et faites glisser la nouvelle application dans **Applications** pour terminer la mise à jour.
 
 ## Versions bêta et anciennes versions
 

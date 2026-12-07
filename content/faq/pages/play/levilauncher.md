@@ -26,7 +26,7 @@ Yes, though mod workflows are an advanced feature. Start with a clean, isolated 
 
 ## Can I use LeviLauncher from the command line?
 
-Yes, on Windows. Running `LeviLauncher.exe` without arguments opens the window; passing a command such as `install latest`, `play`, `instance list`, or `mod install <mod>` runs it in the terminal and exits. Run `LeviLauncher.exe help` to list all commands, and `LeviLauncher.exe help <command>` to see flags and examples for a specific command.
+Yes, on Windows, and on macOS (Apple silicon) since the 1.2.0-beta.1 prerelease, where the command is `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher` instead of `LeviLauncher.exe`. Running `LeviLauncher.exe` without arguments opens the window; passing a command such as `install latest`, `play`, `instance list`, or `mod install <mod>` runs it in the terminal and exits. Run `LeviLauncher.exe help` to list all commands, and `LeviLauncher.exe help <command>` to see flags and examples for a specific command.
 
 ## What does the Android version need?
 

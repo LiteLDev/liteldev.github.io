@@ -9,7 +9,7 @@
 // | Game version | `gv`         | any of them (OR), on `gameVersions`                            |
 // | Side         | `side`/`env` | any of them (OR)                                               |
 // | Platform     | `platform`   | any of them (OR); only RIDs some mod has                       |
-// | Tags         | `tags`       | every one (AND), none of the `-tag` ones; featured groups whole |
+// | Tags         | `tags`       | every one (AND), none of the `-tag` ones; that very tag        |
 // | License      | `license`    | any family or SPDX id (OR)                                     |
 // | Dependencies | `dep`        | every bare id (AND), any case                                  |
 // | Author       | `author`     | any owner (OR), any case                                       |
@@ -276,7 +276,7 @@ const time = (iso: string | undefined) => {
 };
 
 /**
- * The order of the listing, as every Marketplace client sorts (ties last by
+ * The order of the listing, as the site, lip and LeviLauncher sort (ties last by
  * the lower-case id):
  *
  * - relevance: the search score or, without a search, the default-order score

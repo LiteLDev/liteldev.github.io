@@ -139,7 +139,7 @@ interface ProjectRowProps {
 
 /**
  * One result: icon, name and "By owner", description, chips and stats
- * (downloads · heat · updated, as in every Marketplace client). The name
+ * (downloads · heat · updated, as lip and LeviLauncher show them). The name
  * is the link and covers the whole row; the owner link (to the owner on
  * GitHub) and the "+N" chip sit above it. List rows and grid cards are the same markup (see styles.css).
  */

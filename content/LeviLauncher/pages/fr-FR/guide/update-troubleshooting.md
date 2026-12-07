@@ -4,6 +4,14 @@ Si l'installation, la mise à jour ou le lancement de LeviLauncher ne se déroul
 
 ## Problèmes courants <Badge platform="windows" />
 
+### Trouver la cause avec le diagnostic
+
+En cas d'échec, la boîte de dialogue d'erreur, la console des tâches de paquets ou le gestionnaire de téléchargement expliquent les causes probables et les étapes pour y remédier, avec un lien vers la question correspondante de la [FAQ LeviMC](https://levimc.org/faq/play/levilauncher/) (en anglais). **Run diagnostics** (dans ces boîtes de dialogue, ou dans **Paramètres → Autres → Troubleshooting**) vérifie les runtimes, les paramètres Windows, le disque, le compte et le réseau, et liste les problèmes trouvés avec des boutons pour les corriger. Depuis un terminal, `LeviLauncher.exe doctor` lance les vérifications et `doctor --fix` répare ce qu'il peut.
+
+### Xbox Live est injoignable
+
+Si le lanceur ne peut pas joindre Xbox Live, la page de téléchargement, le menu du compte et le diagnostic l'indiquent au lieu de vous demander de vous reconnecter. L'avatar affiche un avertissement, avec des boutons pour lancer le diagnostic, réessayer ou se connecter.
+
 ### Le lanceur indique que la version Release n'est pas autorisée
 
 Un compte Microsoft ne peut se connecter au Microsoft Store que sur 10 appareils au maximum, et le lanceur compte comme un appareil à part entière.  
@@ -60,6 +68,16 @@ Ouvrez le journal de lancement depuis l'écran d'erreur pour identifier la cause
 
 Le lanceur peut migrer d'anciens répertoires de données avant de continuer. Ne supprimez pas l'ancien répertoire tant que la migration n'est pas terminée et que vous n'avez pas vérifié la présence de vos mondes, packs et paramètres.
 
+## Problèmes courants sous macOS <Badge platform="macos" />
+
+### Wine n'est pas configuré, ou Minecraft ne démarre pas
+
+Ouvrez **Paramètres → Wine** et installez l'environnement avec **Install MetalSharp Wine**, ou relancez une configuration qui a échoué. Il nécessite macOS 15 ou version ultérieure et Rosetta 2, que le lanceur propose d'installer. **Paramètres → Autres → Troubleshooting → Run diagnostics** vérifie Wine, Rosetta, les runtimes du jeu, l'accès au réseau et vos licences. Dans un terminal, `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine` configure Wine.
+
+### Où se trouvent les journaux
+
+Les journaux du lanceur se trouvent dans `~/Library/Logs/LeviLauncher/`. Joignez-les lorsque vous ouvrez une Issue.
+
 ## Étapes de récupération plus sûres
 
 1. Sauvegardez d'abord vos mondes importants.
@@ -81,7 +99,7 @@ Ouvrez un ticket sur GitHub si toutes les conditions suivantes sont réunies :
 
 Dans votre signalement, indiquez autant que possible :
 
-- La version de Windows
+- La version du système d'exploitation (Windows ou macOS)
 - La version de LeviLauncher
 - Les étapes exactes permettant de reproduire le problème
 - Des captures d'écran ou les journaux (logs), le cas échéant

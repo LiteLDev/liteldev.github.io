@@ -11,9 +11,9 @@ This page explains how lip finds package versions, talks to git repositories wit
 3. **Environment.** Select packages for the `server` side and the `win-x64` platform, regardless of the host system.
 4. **Resolve.** Turn each source into a sequence of candidates: the versions it names, from newest to oldest, each paired with the entry of the requested variant for the environment.
 5. **Solve.** Choose one candidate for each request and each dependency so that every package appears only once and no two mods share a name.
-6. **Plan.** Plan to uninstall packages leaving the set (in reverse installation order), then install packages entering it (dependencies first). Planning downloads every archive and asset to be written and checks everything that could fail: file ownership, `preserve`, paths, the `src` of each placement, each mod's name in its `manifest.json`, and whether `mods` is a link.
+6. **Plan.** Plan to uninstall packages leaving the set (in reverse installation order), then install packages entering it (dependencies first). Planning downloads every archive and asset to be written and checks everything that could fail: file ownership (a package may only [override](lip_toml.md#overriding-the-files-of-a-dependency) a file of a package it depends on), `preserve`, paths, the `src` of each placement, each mod's name in its `manifest.json`, and whether `mods` is a link.
 7. **Prepare the system**, when Windows programs will run. See [System dependencies](#system-dependencies).
-8. **Apply.** Create `mods` if it is missing, then run the planned hook commands and file changes, recording each in the journal first.
+8. **Apply.** Create `mods` if it is missing, then run the planned hook commands and file changes, then activate the Bedrock packs that the operation installs (see [Bedrock content](lip_toml.md#bedrock-content)), recording each change in the journal first.
 9. **State file.** Save the state file once after every step succeeds.
 
 A failure before step 8 leaves the workspace untouched. If step 8 fails or is interrupted with Ctrl+C, lip undoes every change made during the operation, except for changes made by hook commands.
@@ -46,7 +46,7 @@ lip has no central registry or module proxy. A package ID such as `github.com/us
 - **What makes a candidate.** A version is a valid candidate only if its `lip.toml` is valid, its `id` matches the repository path, its `version` matches the tag version, and the requested variant has an entry for the target environment. Otherwise, lip moves on to the next version and records the reason in case no candidate matches.
 - **Without a tag version.** For a branch, a commit, or a non-version tag, the package version is taken from the `version` field in its `lip.toml`.
 - **The game** is the one exception. `github.com/LiteLDev/bds` is not a repository; lip generates its packages from the list of server builds at `https://levimc.org/api/v4/mc/versions/` and downloads the server from minecraft.net. Likewise, `curseforge.com/<project ID>` is not a repository; lip generates its packages from the files of the project that the CurseForge API lists, and downloads them from CurseForge.
-- **Other sources.** A URL points to a single ZIP archive downloaded over HTTPS. A local path points to a single ZIP file or folder. Each produces one candidate.
+- **Other sources.** A URL points to a single ZIP archive downloaded over HTTPS. A local path points to a single ZIP file, folder, or local package file: a file whose name ends in `.toml` is read as the `lip.toml` of an archive that holds only that file, so it works only for packages without a `self` asset. Each produces one candidate.
 
 A version can be installed only while its tag exists in the repository. Only public repositories reachable over HTTPS are supported. Package IDs are compared case-insensitively for ASCII letters.
 
@@ -81,7 +81,7 @@ Solving selects which candidate to install for each requested package and depend
 - **Pinning.** Installed packages are initially locked to their current versions, reconstructed from the state file without network access. If the request cannot be satisfied, lip solves again while holding only the explicitly requested packages in place, allowing dependencies to change versions. It tries the installed versions of those dependencies first, so only the ones that must change do.
 - **Updating.** `lip update` uses this second pass from the start, ensuring that an installed dependency never holds back the newest version of a package being updated.
 - **Preference.** Earlier candidates take precedence, favoring the newest version in a repository.
-- **The game and the loader are fixed.** `lip install` and `lip update` solve around the installed game and loader. If no solution fits, the error reports their versions and points to `lip setup`. Running setup solves against the new game and loader, dropping a mod only if no version of it is compatible with them.
+- **The game and the loader are fixed.** `lip install` and `lip update` solve around the installed game and loader, except when they run as a setup: a `lip install` that names the game or LeviLamina or installs a [modpack](lip_toml.md#modpacks), and a `lip update` of a modpack whose new version needs another game, build or LeviLamina. If no solution fits, the error reports their versions and points to `lip setup`. Running setup solves against the new game and loader, dropping a mod only if no version of it is compatible with them.
 - **Order.** Dependencies are installed before the packages that depend on them. Packages in a dependency cycle are ordered by identity.
 - **Clean-up.** Dependencies no longer needed by any explicitly requested package are uninstalled.
 - **Same package.** An installed package is replaced only if the resolved candidate differs in identity, version, or commit. Packages from a URL or local path have no commit.
@@ -91,14 +91,14 @@ Solving selects which candidate to install for each requested package and depend
 
 [`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/lip.schema.toml) describes `lip.toml`, [`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/config.schema.toml) describes the user settings, [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/workspace-config.schema.toml) describes the workspace settings, and [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/protocol/state.schema.json) describes the state file.
 
-- **Beyond the schema**, lip checks the requirements in [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/protocol/lip.toml.md): a valid package ID and version, valid dependency keys and ranges, valid sides and platforms, no two entries of a variant for the same side and platform, at most one `mcmod` asset per entry, and valid globs. An archive with an invalid `lip.toml` is not a package. It produces no candidate, and lip reports why.
+- **Beyond the schema**, lip checks the requirements in [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/protocol/lip.toml.md): a valid package ID and version, valid dependency keys and ranges, valid sides and platforms, no two entries of a variant for the same side and platform, at most one `mcmod` asset per entry (and any number of `mcpack`, `mcaddon` and `mcworld` assets), and valid globs. An archive with an invalid `lip.toml` is not a package. It produces no candidate, and lip reports why.
 - **Files of lip v0.x.** If an archive has no `lip.toml`, lip reads its `tooth.json` (format 1, 2, or 3) and converts it completely into a package file during resolution. The same installer therefore handles every package. A `tooth.json` at a version tag is installed with the tag's version, regardless of what its own `version` field says. The first time lip works with `tooth_lock.json` or `liprc.json`, it automatically converts them to `.lip/state.json` and `config.toml`. See [lip-compatibility(7)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-compatibility.md).
 
 For the file format, see [lip.toml](lip_toml.md).
 
 ## Workspace state and the journal
 
-For each installed package, the [state file](state_file.md) (`.lip/state.json`) records whether you requested it, the package file it was installed with, its source, its commit (if it came from a repository), and the files it owns.
+For each installed package, the [state file](state_file.md) (`.lip/state.json`) records whether you requested it, the package file it was installed with, its source, its commit (if it came from a repository), and the files it owns. It also records each file that a package overrides, with the copy of the old file that lip keeps in `.lip/overrides/`, named by its SHA-256; lip deletes the copies that the state file no longer names when an operation completes.
 
 Three kinds of files make each operation all-or-nothing:
 
@@ -118,7 +118,7 @@ If lip is killed, the journal remains on disk. The next operation or `lip run` r
 
 The programs in a workspace—package hook commands and the Windows server—have two system dependencies, both of which lip installs itself:
 
-- **Wine**, on Linux and macOS. Each version of lip pins one Wine build for Linux on x64 from [Kron4ek/Wine-Builds](https://github.com/Kron4ek/Wine-Builds) and one for macOS from [Gcenx/macOS_Wine_builds](https://github.com/Gcenx/macOS_Wine_builds), which runs under Rosetta 2 on arm64. lip downloads the build once and extracts it into `wine/` in the data directory, where all workspaces share it. lip never runs any other `wine`.
+- **Wine**, on Linux and macOS. Each version of lip pins one Wine build for Linux on x64 from [Kron4ek/Wine-Builds](https://github.com/Kron4ek/Wine-Builds) and one for macOS from [Gcenx/macOS_Wine_builds](https://github.com/Gcenx/macOS_Wine_builds), which runs under Rosetta 2 on arm64. lip downloads the build once and extracts it into `wine/` in the data directory, where all workspaces share it. lip never runs any other `wine`. On Linux, Wine needs the system's GnuTLS library (`libgnutls.so.30`), and Fontconfig (`libfontconfig.so.1`) where FreeType (`libfreetype.so.6`) can be loaded. lip does not install them; it checks that the dynamic linker can load them, and otherwise fails, naming each missing library and the package of the distribution that has it. See [Libraries on Linux](../guides/linux_macos.md#libraries-on-linux).
 - **The Microsoft Visual C++ runtime** for x64 (the Visual C++ Redistributable), on Windows. It counts as installed system-wide when the registry has `Installed` = 1 under `HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64`. On Windows, it also counts as installed for the current user when its files—the runtime DLLs that Microsoft lets an application bundle (`msvcp140*.dll`, `vcruntime140*.dll`, `concrt140.dll`, and `vccorlib140.dll`)—have been fully extracted into `vc-runtime\14.44.35211` in the data directory. If it is installed neither way, lip on Windows downloads `Microsoft.VC.14.44.17.14.CRT.Redist.X64.base.vsix` from Microsoft and extracts those DLLs into that directory as the user running lip, without administrator privileges or a User Account Control prompt. When the runtime is installed for the user rather than system-wide, lip puts that directory first in the `PATH` for the server and hook commands. On Linux and macOS, lip does not install it: Wine includes its own Visual C++ runtime, which runs the server.
 
 How lip keeps this safe:
@@ -128,7 +128,7 @@ How lip keeps this safe:
 - **One at a time.** Concurrent lip processes that install dependencies wait for each other using the `lock` file in the data directory.
 - **Before the workspace changes.** lip prepares the system before any operation that runs hook commands starts modifying the workspace, during `lip setup` of a Windows build, and before `lip run` starts a Windows server. A failure at this stage leaves the workspace unchanged.
 
-The Linux server needs neither dependency. Once everything is installed, preparing the system takes only a check of the Wine directory, or on Windows a single registry lookup and a check of the runtime directory.
+The Linux server needs neither dependency. Once everything is installed, preparing the system takes only a check of the Wine directory (on Linux, also of the libraries above), or on Windows a single registry lookup and a check of the runtime directory.
 
 Through Wine, lip runs a hook command as `wine cmd /s /c <command>` and the server as `wine` with the absolute path to the server file. Unless you set them yourself, lip sets `WINEPREFIX` to `.lip/wine` in the workspace, `WINEDEBUG` to `-all`, and `WINEDLLOVERRIDES` to `mscoree,mshtml=;winemac.drv,winex11.drv=d`. See [Linux and macOS](../guides/linux_macos.md).
 

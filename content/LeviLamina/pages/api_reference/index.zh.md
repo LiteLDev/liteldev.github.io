@@ -64,9 +64,9 @@ LeviLamina 的 API 按以下模块组织：
 
 ## 适用范围说明
 
-- **通用** — 在服务端和客户端构建中均可使用。头文件位于 `src/ll/api/`。
-- **服务端** — 服务端特有的扩展。头文件位于 `src-server/ll/api/`。
-- **客户端** — 客户端特有的扩展。头文件位于 `src-client/ll/api/`。
+- **通用** — 在服务端和客户端构建中均可使用。头文件位于 `src/common/common/ll/api/`。
+- **服务端** — 服务端特有的扩展。头文件位于 `src/server/common/ll/api/`。
+- **客户端** — 客户端特有的扩展。头文件位于 `src/client/common/ll/api/`。
 
 ## 约定
 

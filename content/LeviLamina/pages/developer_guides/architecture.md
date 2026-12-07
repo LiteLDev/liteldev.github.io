@@ -8,24 +8,27 @@ This document outlines LeviLamina's project structure, design principles, and ar
 
 ```
 LeviLamina/
-├── src/              # Common + Server code
-├── src-client/       # Client-specific code
-├── src-server/       # Server-specific code
-├── src-test/         # Test code
-├── docs/             # Documentation
-├── scripts/          # Build and utility scripts
-├── builder/          # Header generation scripts
-└── bin/              # Build output
+├── src/              # Sources and headers, by side and platform
+│   ├── common/common/   # Common to the server and the client
+│   ├── server/common/   # Server only
+│   └── client/common/   # Client only
+├── test/             # Tests, by side and platform (test/<side>/common)
+├── docs/contributing/  # Contributor guides (building, C++ style)
+├── scripts/          # Release and utility scripts
+├── xmake.lua         # Build script
+└── lip.toml          # Package manifest
 ```
+
+Each directory under `src/` is `src/<side>/<platform>` and holds an `ll/` tree and an `mc/` tree. A build compiles `src/common/common` and the directory of its own side (`xmake.lua`, `source_roots()`); include paths such as `ll/api/...` and `mc/...` are the same on both sides.
 
 ### Source Directory Organization
 
-#### `src/` — Common + Server
+#### `src/common/common/` — Common
 
-Contains code shared between the server and client, as well as server-only implementations:
+Code shared by the server and the client:
 
 ```
-src/
+src/common/common/
 ├── ll/
 │   ├── api/          # Public API (174 headers)
 │   │   ├── base/     # Foundation types
@@ -47,41 +50,41 @@ src/
     └── ...
 ```
 
-#### `src-client/` — Client-Only
+#### `src/client/common/` — Client-Only
 
-Client-specific extensions and overrides (42 files):
+Client-specific extensions and overrides (42 files in `ll/`):
 
 ```
-src-client/
+src/client/common/
 ├── ll/
 │   ├── api/
 │   │   ├── input/
 │   │   │   ├── KeyRegistry.h  # Input binding
 │   │   │   └── KeyHandle.h
-│   │   └── event/
-│   │       ├── input/         # Input events
-│   │       ├── render/        # Render events
-│   │       └── client/        # Client lifecycle
+│   │   ├── event/
+│   │   │   ├── input/         # Input events
+│   │   │   ├── render/        # Render events
+│   │   │   └── client/        # Client lifecycle
+│   │   ├── service/
+│   │   └── thread/            # Client thread executor
 │   └── core/
 │       └── (6 files)          # Client implementations
-└── mc/
-    └── client/                # Client-specific BDS headers
+└── mc/                        # Client-specific Bedrock headers
 ```
 
-#### `src-server/` — Server-Only
+#### `src/server/common/` — Server-Only
 
-Server-specific extensions (18 files):
+Server-specific extensions (18 files in `ll/`):
 
 ```
-src-server/
+src/server/common/
 ├── ll/
 │   ├── api/
-│   │   ├── event/server/      # Server events
+│   │   ├── event/             # Server events
 │   │   └── service/           # Server services
 │   └── core/
 │       └── (13 files)         # Server implementations
-└── mc/
-    └── server/                # Server-specific BDS headers
+└── mc/                        # Server-specific Bedrock headers
 ```
 
 ## Layered Architecture
@@ -179,7 +182,7 @@ option("target_type")
 
 | Aspect           | Server Build              | Client Build              |
 | ---------------- | ------------------------- | ------------------------- |
-| **Source Files** | `src/` + `src-server/`    | `src/` + `src-client/`    |
+| **Source Files** | `src/common/common` + `src/server/common` | `src/common/common` + `src/client/common` |
 | **MC Headers**   | `bedrockdata:server`      | `bedrockdata:client`      |
 | **Entry Point**  | `DllMain` (server)        | `DllMain` (client)        |
 | **API Surface**  | Common + Server           | Common + Client           |

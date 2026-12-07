@@ -33,9 +33,9 @@ xmake --version
 
 ## 2. 从模板创建仓库
 
-1. 打开 [LiteLDev/levilamina-mod-template](https://github.com/LiteLDev/levilamina-mod-template)，点击 **Use this template** → **Create a new repository**。输入仓库名称（例如 `my-mod`）；如果日后打算发布，请将仓库设为公开（public）。
+1. 先登录 GitHub，然后打开 [LiteLDev/levilamina-mod-template](https://github.com/LiteLDev/levilamina-mod-template)，点击 **Use this template** → **Create a new repository**。输入仓库名称（例如 `my-mod`）；如果日后打算发布，请将仓库设为公开（public）。
 
-   ![levilamina-mod-template 的 GitHub 页面，右上角是绿色的“Use this template”按钮。](../../develop/images/levilamina-mod-template.png)
+   ![LiteLDev/levilamina-mod-template 的 GitHub 页面（未登录）：右上角是“Sign in”；登录后，“Use this template”按钮在“Notifications”“Fork”“Star”旁边。](../../develop/images/zh-Hans/first-levilamina-mod-01-template.svg)
 
 2. 将仓库克隆到本地项目目录：
 
@@ -58,7 +58,7 @@ xmake --version
 
    本教程保留默认的 `my-mod`。
 
-2. 在同一文件中，固定构建所用的 LeviLamina 版本。其前两段版本号必须与服务器上的 LeviLamina 一致。要查看服务器的版本，可在服务器目录中运行 `lip list`，输出中会有一行形如 `github.com/LiteLDev/LeviLamina@26.60.3`。然后写入：
+2. 在同一文件中，固定构建所用的 LeviLamina 版本。其前两段版本号必须与服务器上的 LeviLamina 一致。要查看服务器的版本，可在服务器目录中运行 `lip list`，输出中会有一行形如 `github.com/LiteLDev/LeviLamina@<版本>`。然后写入下面的版本范围，并把其中的 `26.60` 换成该版本的前两段：
 
    ```lua
    add_requires("levilamina 26.60.*", {configs = {target_type = get_config("target_type")}})

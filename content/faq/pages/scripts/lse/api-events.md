@@ -75,13 +75,13 @@ mc.listen('onUseItemOn', (player, item, block) => {
 
 You can remove the check for the held item (the bucket) if you do not need it. Note: a right-click on the Win10 client may trigger this event several times in a row on the server.
 
-*Applies to: all current LSE versions (including v0.23.1)*
+*Applies to: all current LSE versions*
 
 ## How do I block a player from using an item such as fireworks on a block, from an LSE plugin?
 
 Listen to the `onUseItemOn` event (`mc.listen("onUseItemOn", (player, item, block, side, pos) => {...})`), check `item.type` in the callback (for example, `"minecraft:firework_rocket"`), and return `false` to block it.
 
-*Applies to: all current LSE versions (including v0.23.1)*
+*Applies to: all current LSE versions*
 
 ## Can LSE's `onBlockChanged` (block changed) event be intercepted with `return false`? What about LeviLamina in C++?
 
@@ -135,7 +135,7 @@ Alternatively, you can write a native mod that removes liquid ticks.
 
 Listen to the container-open event `mc.listen("onOpenContainer", (player, block) => ...)` (or the block interaction event `onUseItemOn`) and `return false` to intercept it when the player is not the owner. You must also prevent hoppers and hopper minecarts from pulling items out of the chest by listening to `onHopperSearchItem` (callback parameters `pos, isMinecart, item`; `return false` prevents the pickup). Otherwise, players can bypass the lock with a hopper.
 
-*Applies to: LegacyScriptEngine 0.23.x*
+*Applies to: LegacyScriptEngine current version*
 
 ## An LSE JS plugin calls `mc.explode` inside an `onBlockExplode` listener (or adds experience inside the experience-gain event) and the server crashes or freezes. Why?
 

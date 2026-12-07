@@ -269,3 +269,20 @@ test('assertDesensitized catches the user, the home directory, e-mail addresses 
   assert.throws(() => assertDesensitized('Contact: someone@example.com'), /e-mail/);
   assert.throws(() => assertDesensitized('Xbox: RealGamer42', ['realgamer42']), /RealGamer42|realgamer42/);
 });
+
+test('a vector screen is drawn as it is, and refuses a raster image', () => {
+  const screen = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect id="v-bg" width="200" height="100" fill="#fff"/><text x="4" y="20">Launch</text></svg>';
+  /** @type {Record<string, unknown>} */
+  const spec = { ...base(), vector: screen };
+  delete spec.image;
+  const svg = renderShot(spec, 'en');
+  assert.match(svg, /<svg x="10" y="10" width="200" height="100" viewBox="0 0 200 100" preserveAspectRatio="none" overflow="hidden">/);
+  assert.match(svg, /<text x="4" y="20">Launch<\/text>/);
+  assert.ok(!/<image\b/.test(svg), 'no raster');
+  const raster = { ...spec, vector: screen.replace('</svg>', '<image href="data:image/png;base64,AA"/></svg>') };
+  assert.throws(() => renderShot(raster, 'en'), /must not embed a raster image/);
+  const html = { ...spec, vector: screen.replace('</svg>', '<foreignObject width="1" height="1"/></svg>') };
+  assert.throws(() => renderShot(html, 'en'), /must not embed a raster image/);
+  const css = { ...spec, vector: screen.replace('</svg>', '<rect style="fill:url(shot.png)"/></svg>') };
+  assert.throws(() => renderShot(css, 'en'), /must not embed a raster image/);
+});

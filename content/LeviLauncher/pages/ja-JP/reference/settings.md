@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # すべての設定
 
-Windows 版の **設定** ページにあるすべての設定を、タブごとにまとめています（LeviLauncher 1.1.0 時点）。[コマンドライン](./command-line)から変更できる設定には、対応する `config` のキーも併記しています。ページ上部の検索欄で設定名から探せます。設定の選び方は[設定とカスタマイズ](../guide/settings-personalization)を参照してください。
+Windows 版の **設定** ページにあるすべての設定を、タブごとにまとめています（[最新リリース](https://github.com/LiteLDev/LeviLauncher/releases)時点。macOS 版にだけある **Wine** タブも含みます）。[コマンドライン](./command-line)から変更できる設定には、対応する `config` のキーも併記しています。ページ上部の検索欄で設定名から探せます。設定の選び方は[設定とカスタマイズ](../guide/settings-personalization)を参照してください。
 
 ## 基本設定
 
@@ -63,12 +63,23 @@ Windows 版の **設定** ページにあるすべての設定を、タブごと
 | **ミラーソースを使用** | ランチャーの更新、パッケージ、バージョン一覧を中国本土のミラーからダウンロードします。中国本土のユーザーは既定でオン。 | `mirror` |
 | **GitHub プロキシ** | パッケージのダウンロードに使う GitHub プロキシ。**ミラーソースを使用** がオンのときに表示されます。プリセットから選ぶか、**カスタム** で URL を入力します。空欄にすると既定値（`https://gh-proxy.org/https://github.com`）に戻ります。 | `github-proxy` |
 
+## Wine <Badge platform="macos" />
+
+macOS 版のみ。LeviLauncher は Windows 版のゲームを Wine で実行します。このタブで Wine をセットアップし、調整します（表示は英語です）。
+
+| 設定 | 内容 |
+| --- | --- |
+| **Wine runtime** | MetalSharp Wine をインストール（**Install MetalSharp Wine**）、更新、またはインストール済みのバージョン間で切り替えます。Mac に Rosetta がない場合は、先に **Install Rosetta** が提案されます。まだ Sikarugir を使っている Mac では、**Upgrade to MetalSharp Wine** で別の Wine プレフィックスが作成され、その後は古いランタイムを削除して、ワールドや Mod に影響を与えずに容量を空けられます。ランタイムのダウンロード元もここで設定します。 |
+| **Graphics & display** | グラフィックバックエンド（D3DMetal、Mullion、VKD3D-Proton）と D3DMetal のバージョン、フレームレート上限、VSync の強制オン／オフ、1.33×〜4× の MetalFX アップスケーリング、Retina 解像度、Metal パフォーマンス HUD、MetalFX テンポラルアップスケーリングを伴うレイトレーシング（RTX / DXR）、左 Command キーの Ctrl への割り当て。 |
+| **Advanced & maintenance** | Metal 3 互換モード、同期方式、CPU スレッドのスケジューリング、Rosetta の AVX/AVX2 高速化、互換性デバッグログ、シェーダーキャッシュ、バックグラウンドの Wine プロセスの停止。 |
+
 ## その他
 
 | 設定 | 内容 |
 | --- | --- |
 | **プロセス管理 → プロセスをスキャン** | 実行中の Minecraft のプロセスを一覧表示します。**終了** で 1 つ、**すべてのプロセスを終了** ですべてのプロセスを終了します。保存していないゲームの進行状況は失われることがあります。 |
 | **実験的機能 → インスタンスバックアップ（実験的）** | **インスタンス設定** にバックアップと復元の操作を追加します。オンにすると、最初に警告が表示されます。 |
+| **Troubleshooting → Run diagnostics** | 何も変更せずにランチャーが依存する環境を確認し、見つかった問題を修正ボタンとともに表示します。Windows ではランタイム、Windows の設定、ネットワーク、プロキシ、アカウントのライセンス、macOS では Wine、Rosetta、ゲームのランタイム、ネットワーク接続、アカウントのライセンスを確認します。コマンドラインでは `LeviLauncher.exe doctor` が Minecraft と Mod に必要なものを確認します（ランチャーでは英語で表示されます）。 |
 
 ## プライバシー
 
@@ -89,7 +100,7 @@ Windows 版の **設定** ページにあるすべての設定を、タブごと
 
 ## コマンドラインのキー {#command-line-keys}
 
-`LeviLauncher.exe config list` は、各キーの値とその設定元を表示します：`set`（保存済み）、`default`（既定）、`auto`（自動検出）、`lip`（lip 自身の `config.toml`）。`config set <key> <value>` でキーの値を変更し、`config unset <key>` で既定値に戻します。
+`LeviLauncher.exe config list` は、各キーの値とその設定元を表示します：`set`（保存済み）、`default`（既定）、`auto`（自動検出）、`path`（下記の、ランチャーの読み取り専用のフォルダーやファイル）。lip 自身の `config.toml` はランチャーでは読み込まれません。`config set <key> <value>` でキーの値を変更し、`config unset <key>` で既定値に戻します。
 
 | キー | 値 | 意味 |
 | --- | --- | --- |

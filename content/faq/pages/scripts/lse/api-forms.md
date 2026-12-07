@@ -41,7 +41,7 @@ CustomForm includes a built-in submit button, so you do not need to add one. The
 
 If you are unsure, `log` all the callback parameters to inspect them.
 
-*Applies to: LSE 0.23.x*
+*Applies to: LSE current version*
 
 ## Can LSE form callbacks such as `player.sendForm` now tell why the player cancelled the form?
 
@@ -53,4 +53,4 @@ Yes. Starting in LSE 0.9.0, form callbacks pass an extra `reason` parameter (an 
 
 The callback signature is `function(player, result, reason)`. `result` is `true` if the player clicks confirm (the upper button, button 1) and `false` if they click cancel (the lower button, button 2). If the player closes the form with X, `result` has no value (the documentation says Null, but JS actually receives `undefined`). You can usually handle this the same way as cancel—for example, with `if (result) {...} else {...}`—without a separate `else if` check for `null`. To tell why the form was closed, check the third parameter, `reason`, which gives the cancellation reason and is set only on cancellation.
 
-*Applies to: LSE 0.9 and later; still applies to current 0.23.x*
+*Applies to: LSE 0.9 and later, up to the current version*

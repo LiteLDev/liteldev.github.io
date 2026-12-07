@@ -1,8 +1,11 @@
-// Tags as the listing shows and filters them (the shared contract's A4: the
-// launchers mirror these tables and functions). The JSON carries a mod's tags
-// as its manifest has them; only frontends normalise them, hide the loader and
-// kind tags, and put the featured tags first, each drawn with a sprite and a
-// localised name.
+// Tags as the listing shows and filters them (the shared contract's A4). The
+// JSON carries a mod's tags as its manifest has them; only frontends normalise
+// them, hide the loader and kind tags, and put the featured tags first, each
+// drawn with a sprite and a localised name. The clients do not all agree yet:
+// lip v0.46.0 and LeviLauncher v1.2.0-beta.5 still count aliases as a featured
+// tag (`money` as `economy`, `tp` as `transportation` …), LeviLauncher still
+// drops a `category:` prefix, and LeviLauncher-Android v1.7.2 has the former
+// featured tags.
 import type { Labels, SpriteName } from "./sprites.ts";
 
 export interface FeaturedTag {

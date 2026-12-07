@@ -58,6 +58,23 @@ lip runs the server with Wine <version>, which it installs once for every worksp
 
 若想腾出空间，可以在 lip 未运行时删除数据目录。这不会丢失任何内容：lip 下次需要时会重新安装 Wine。
 
+### Linux 上需要的库
+
+lip 需要 glibc 2.27 或更高版本，因此不能在 Alpine 等基于 musl 的系统上运行。它用 OpenSSL（`libssl.so.3` 或 `libssl.so.1.1`）建立 HTTPS 连接。Wine 还需要系统里的两个库，lip 会在更改工作区之前检查：
+
+| 库 | 用途 | 软件包 |
+| --- | --- | --- |
+| GnuTLS（`libgnutls.so.30`） | Wine 用它建立 TLS 连接。缺少它，服务器就连不上 Minecraft 的服务。 | `libgnutls30`（apt、zypper），`gnutls`（dnf、pacman） |
+| Fontconfig（`libfontconfig.so.1`），仅当系统装有 FreeType（`libfreetype.so.6`）时 | Wine 找到 FreeType 后也需要 Fontconfig。缺少它，Wine 会不停地启动进程，直到系统内存耗尽。 | `libfontconfig1`（apt），`fontconfig`（dnf、zypper、pacman） |
+
+缺少其中一个时，命令会失败且不做任何更改，消息类似：
+
+```text
+lip runs the server with Wine, which needs libraries that this system does not have. GnuTLS (libgnutls.so.30): … Install it as root, with 'apt-get install libgnutls30', then run lip again.
+```
+
+在 Debian、Ubuntu、Fedora、RHEL、openSUSE、Arch 及基于它们的发行版上，消息会给出安装命令；在其他系统上，它只会提示用系统的包管理器安装。安装软件包通常需要 root 权限。
+
 ### Wine 前缀
 
 Wine 将其“Windows”环境（注册表和 `C:` 盘）放在一个称为“前缀”的文件夹里。lip 为每个工作区分配独立的前缀，位于服务器文件夹下的 `.lip/wine`。Wine 首次在该工作区运行时会创建它，因此首次运行会稍慢一些。

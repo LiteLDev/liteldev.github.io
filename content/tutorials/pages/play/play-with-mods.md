@@ -10,7 +10,7 @@ By the end of this tutorial, you will be playing Minecraft Bedrock Edition on Wi
 
 ## 1. Install LeviLauncher
 
-1. Open the [latest release of LeviLauncher](https://github.com/LiteLDev/LeviLauncher/releases/latest) and download `LeviLauncher-amd64-installer.exe`.
+1. Open the [releases of LeviLauncher](https://github.com/LiteLDev/LeviLauncher/releases) and download `LeviLauncher-amd64-installer.exe` from the newest release. This tutorial follows LeviLauncher 1.2.0 beta or later, which may be marked **Pre-release**; releases before 1.2.0 name some buttons differently.
 2. Run the installer and finish the setup wizard. If it asks to install WebView2 or another component, let it continue.
 3. Start LeviLauncher. You should see its window, with a column of icons on the left: **Launch**, **Download**, **Instances**, **About**, and **Settings** (hover over an icon to see its name). On the first run, it opens to **First Launch Setup**.
 
@@ -30,26 +30,26 @@ You are done with this step when the **Launch** page appears. Its main button sa
 
 ## 3. Install a game version with LeviLamina
 
-1. Open **Download** in the sidebar.
+1. Open **Download** in the sidebar. If it shows **Not signed in** at the top, click **Sign in with Microsoft** there and sign in with the Microsoft account that owns Minecraft: you cannot download or install game versions without it.
 2. You should see the GDK versions of Minecraft's standard releases: **GDK** (the package type) and **Release** (under **Types**) are selected by default. LeviLamina can be installed automatically only on supported GDK versions.
 3. Find the newest version that lists LeviLamina in the **Loader** column and click its **Download** button. Because new game versions often come out before LeviLamina supports them, this is not always the top row.
 
-   ![The "Download" page of LeviLauncher with "GDK" and the "Release" type: version 1.26.60.05 shows "LeviLamina" in the "Loader" column.](./images/en/play-with-mods-02-download.svg)
+   ![The "Download" page of LeviLauncher with "GDK" and the "Release" type, under the banner "Not signed in" and its "Sign in with Microsoft": the newest version with "LeviLamina" in the "Loader" column.](./images/en/play-with-mods-02-download.svg)
 
 4. In **Select Download Mirror**, LeviLauncher tests the mirrors and selects the fastest one. Click **Download from Selected Mirror**.
 
-   ![The dialog "Select Download Mirror" for Release 1.26.60.05: the fastest mirror is selected, and "Download from Selected Mirror" starts the download.](./images/en/play-with-mods-03-mirror.svg)
+   ![The dialog "Select Download Mirror" for the release: the fastest mirror is selected, and "Download from Selected Mirror" starts the download.](./images/en/play-with-mods-03-mirror.svg)
 
 5. Wait for the download (a few GB) to finish. When it completes, you should see **Download complete**. Click **Install now**. (Later, this version's row will show **Downloaded**, and its **Install** button will do the same thing.)
 
-   ![The dialog "Download complete" for "Release 1.26.60.05.msixvc", with the buttons "Later" and "Install now".](./images/en/play-with-mods-04-download-complete.svg)
+   ![The dialog "Download complete" for the release's ".msixvc" file, with the buttons "Later" and "Install now".](./images/en/play-with-mods-04-download-complete.svg)
 
 6. On the **Install Instance** page:
    - Enter a name for the instance under **Instance Name**, such as `Survival`.
    - Leave **Install LeviLamina** enabled, with the newest **LeviLamina Version** selected.
    - Leave **Instance isolation** enabled so that this instance keeps its worlds, settings, and caches in its own folder.
 
-   ![The page "Install Instance" for Release 1.26.60.05: the name "Survival", "Install LeviLamina" on with the newest "LeviLamina Version", "Instance isolation" on, and the button "Install".](./images/en/play-with-mods-05-install.svg)
+   ![The page "Install Instance" for the release: the name "Survival", "Install LeviLamina" on with the newest "LeviLamina Version", "Instance isolation" on, and the button "Install".](./images/en/play-with-mods-05-install.svg)
 
 7. Click **Install** at the top of the page and wait. You should see **Install Complete** and "Installation completed successfully." Click **Select and go to launch**.
 
@@ -74,24 +74,24 @@ Launching without mods first confirms that the instance itself works. If somethi
 
 ## 5. Install a mod
 
-1. On the **Launch** page, click **LeviMC** on the **Marketplace** card. The **Marketplace** page opens: it lists the mods of [levimc.org](https://levimc.org/mods/) that have a Windows client build for your instance's LeviLamina version.
-2. Type `LeviOptimize` in **Search resources…** and open LeviOptimize.
+1. On the **Launch** page, click **LeviMC** on the **Resource Market** card (**Marketplace** in newer versions). The **LeviMC Mods** page opens: it lists the mods of [levimc.org](https://levimc.org/mods/) that have a Windows client build for your instance's LeviLamina version.
+2. Type `LeviOptimize` in **Search mods…** and open LeviOptimize.
 
-   ![The Marketplace page of LeviLauncher (called LeviMC Mods in older versions), searched for LeviOptimize: one result, by LiteLDev.](./images/en/play-with-mods-08-levimc-mods.svg)
+   ![The page "LeviMC Mods" in LeviLauncher, searched for LeviOptimize: one result, by LiteLDev.](./images/en/play-with-mods-08-levimc-mods.svg)
 
 3. Click **Install**. LeviLauncher shows the mod's **Versions** with the `client` variant (the build for the game). Click **Install** on the latest version for your game version.
 
-   ![The "Versions" tab of LeviOptimize in LeviLauncher: the "client" variant, and version 0.18.0 for Minecraft 1.26.60.05 with its "Install" button.](./images/en/play-with-mods-09-mod-versions.svg)
+   ![The "Versions" tab of LeviOptimize in LeviLauncher: the "client" variant, and the latest version for the game version with its "Install" button.](./images/en/play-with-mods-09-mod-versions.svg)
 
 4. In **Select Target Instance**, confirm that your instance is selected and click **Install**. LeviLauncher installs the mod and its dependencies.
 
-   ![The dialog "Select Target Instance": the instance "Survival" (1.26.60.05), the variant "client", version 0.18.0, and the button "Install".](./images/en/play-with-mods-10-target-instance.svg)
+   ![The dialog "Select Target Instance": the instance "Survival" with its game version, the variant "client", the mod version, and the button "Install".](./images/en/play-with-mods-10-target-instance.svg)
 
 5. You should see "Installation completed successfully". Back on the **Launch** page, the instance's **Mods** card now lists LeviOptimize.
 
-To add a mod from a file, click **Manage Mods** on the **Mods** card, then click **Import .mcmod**. To import a `.zip` or a standalone `.dll`, select **All files (\*.\*)** in the file picker.
+To add a mod from a file, click **Manage Mods** on the **Mods** card, then click **Import** and choose the file. The file picker shows **Importable files** (`.mcmod`, `.zip`, `.dll`, packs, add-ons, and worlds); to import a folder, open the menu next to **Import** and select **Choose folders…**. You can also drop files on the page. For a standalone `.dll`, LeviLauncher asks you to **Fill in the DLL mod manifest** (name, version, type, and author).
 
-![The "Mods" page of the instance "Survival": LeviOptimize 0.18.0 is installed and on; "Import .mcmod" adds a mod from a file.](./images/en/play-with-mods-11-manage-mods.svg)
+![The "Mods" page of the instance "Survival": LeviOptimize is installed and on; "Import" adds a mod from a file.](./images/en/play-with-mods-11-manage-mods.svg)
 
 ## 6. Play with the mod
 
@@ -103,7 +103,7 @@ Add further mods one at a time, launching the game after each one. If the game f
 ::: tip Change LeviLamina later
 To install, update, or remove LeviLamina in an existing instance, click the gear button (quick actions) next to the instance picker on the **Launch** page, select **Instance Settings**, and open the **Loader** tab. If LeviLamina does not support the instance's game version, the tab displays "LeviLamina is not supported for this game version".
 
-![The "Loader" tab of the "Instance Settings" of Survival: LeviLamina 26.60.7 is installed, with the buttons "Remove" and "Reinstall".](./images/en/play-with-mods-12-loader.svg)
+![The "Loader" tab of the "Instance Settings" of Survival: LeviLamina is installed, with the buttons "Remove" and "Reinstall".](./images/en/play-with-mods-12-loader.svg)
 :::
 
 ## What you have now

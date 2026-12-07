@@ -6,7 +6,7 @@ import { isDependencyKey, OLD_KEYS_MESSAGE, parseLipToml, readToml } from "./lip
 import { renderTemplate, TemplateNumber, TemplateObject, type TemplateValue } from "./scriban.ts";
 
 // testdata/templates.jsonl and testdata/tomlparse.jsonl.gz are LeviLauncher's
-// (internal/lipcore/migrate/testdata/golden, internal/lipcore/doc/testdata):
+// (internal/pkgcore/migrate/testdata/golden, internal/pkgcore/doc/testdata):
 // Scriban 7.5.0's renderings, and what lip's TOML reader (Tomlyn) accepts.
 const testdata = (file: string) => new URL(`./testdata/${file}`, import.meta.url);
 
@@ -137,7 +137,7 @@ test("lip.toml: read with every string rendered against the whole document", () 
   assert.deepEqual(parseLipToml(`\uFEFFformat = 4\nid = "github.com/o/M"\nversion = "0.1.0-rc.1"\nvariants = {}\n`).doc?.info, { name: "", description: "", tags: [] });
 });
 
-test("lip.toml: what lip v0.40 does not read", () => {
+test("lip.toml: what lip v0.46 does not read", () => {
   const error = (text: string) => parseLipToml(text).error ?? "";
   const swap = (from: string, to: string) => error(FILE.replace(from, to));
   // the keys of lip before v0.40, before anything else of the entry is read
@@ -158,13 +158,34 @@ test("lip.toml: what lip v0.40 does not read", () => {
   assert.match(swap('id = "github.com/o/Mod"', 'id = "Mod"'), /is not a valid Go module path/);
   assert.match(swap("logo = \"https://", 'logo = "http://'), /does not start with "https:\/\/"/);
   assert.match(swap("[[variants.client]]", "[[variants.Client]]"), /'Client' is not a variant/);
-  assert.match(swap('platform = "win-x64"\nassets = [{ type = "mcmod"', 'platform = "win-x64"\nassets = [{ type = "tar"'), /must be "self", "zip" or "mcmod"/);
+  assert.match(swap('platform = "win-x64"\nassets = [{ type = "mcmod"', 'platform = "win-x64"\nassets = [{ type = "tar"'), /must be "self", "zip", "mcmod", "mcpack", "mcaddon" or "mcworld"/);
   assert.match(swap("[[variants.client]]\nside = \"client\"", '[[variants.""]]\nside = "server"').replace(/\n/g, " "), /has the side and the platform of/);
   // what is not TOML, or not a value lip reads; a template it cannot render
   assert.match(error("format = "), /not a valid TOML file/);
   assert.match(swap('version = "1.2.0"', 'version = "1.2.0"\nreleased = 2026-01-01'), /a date or a time/);
   assert.match(swap("{{ info.tags[0] }}", "{{ info.tags | array.first }}"), /cannot be rendered/);
   assert.match(swap("{{ info.tags[0] }}", "{{ info.missing.deep }}"), /cannot be rendered/);
+});
+
+test("lip.toml: mcpack, mcaddon and mcworld assets write add-on content, any number of them", () => {
+  const entry = (assets: string) =>
+    parseLipToml(`format = 4\nid = "github.com/o/Pack"\nversion = "1.0.0"\n[[variants.""]]\nside = "server"\nplatform = "win-x64"\nassets = [${assets}]\n`);
+  const dests = (assets: string) => entry(assets).doc?.variants[""]![0]!.dests;
+  assert.deepEqual(dests('{ type = "mcpack", urls = ["https://x/a.mcpack"] }'), ["behavior_packs/", "resource_packs/"]);
+  assert.deepEqual(dests('{ type = "mcaddon", urls = ["https://x/a.mcaddon"] }'), ["behavior_packs/", "resource_packs/"]);
+  assert.deepEqual(dests('{ type = "mcworld", urls = ["https://x/a.mcworld"] }'), ["worlds/"]);
+  assert.deepEqual(
+    dests('{ type = "mcpack", urls = ["https://x/a.mcpack"] }, { type = "mcpack", urls = ["https://x/b.mcpack"] }, { type = "mcworld", urls = ["https://x/w.mcworld"] }'),
+    ["behavior_packs/", "resource_packs/", "behavior_packs/", "resource_packs/", "worlds/"],
+  );
+  for (const type of ["mcmod", "mcpack", "mcaddon", "mcworld"]) {
+    assert.match(entry(`{ type = "${type}", urls = ["https://x/a"], place = [] }`).error ?? "", new RegExp(`\\.place: is not allowed for an asset of type "${type}"`));
+    assert.match(entry(`{ type = "${type}" }`).error ?? "", /\.urls: is required/);
+    assert.match(entry(`{ type = "${type}", urls = [] }`).error ?? "", /\.urls: must not be empty/);
+  }
+  // at most one mcmod
+  assert.match(entry('{ type = "mcmod", urls = ["https://x/a"] }, { type = "mcmod", urls = ["https://x/b"] }').error ?? "", /has more than one asset of type "mcmod"/);
+  assert.equal(entry('{ type = "mcmod", urls = ["https://x/a"] }, { type = "mcpack", urls = ["https://x/b"] }').error, undefined);
 });
 
 test("lip.toml: the virtual dependency @modpack marks a modpack and names no package", () => {

@@ -30,19 +30,24 @@ LeviLauncher 安裝或準備實例時，會將自帶的載入器 `LeviLauncher.d
 
 [LeviLamina](https://levimc.org/zh-Hant/LeviLamina/) 是 LeviMC 的模組載入器。[資源市場](https://levimc.org/zh-Hant/mods/)上的模組大多是 LeviLamina 模組，需要搭配支援該實例遊戲版本的 LeviLamina。只要實例的遊戲版本受支援，LeviLauncher 就能在 GDK 實例上透過內置套件管理器安裝 LeviLamina（可在安裝版本時開啟 **安裝 LeviLamina**，或前往 **實例設定** 的 **載入器** 分頁安裝）。
 
-## 加入模組的三種方式 <Badge platform="windows" />
+## 加入模組的四種方式 <Badge platform="windows" />
 
 | 加入項目 | LeviLauncher 的做法 |
 | --- | --- |
 | **資源市場** 中的模組（或 `mod install owner/repo`） | 透過內置且相容於 [lip](https://github.com/LiteLDev/lip) 的套件管理器安裝：下載適用於當前平台的發佈版本，安裝相依套件，並記錄於實例的 `.lip\state.json`。若模組需要 LeviLamina，但目前尚未安裝或已安裝的版本不相容，則會先安裝相容的 LeviLamina。以此方式安裝的模組可作為套件更新與移除。 |
-| `.mcmod` 模組包（或 `.zip`） | 解壓縮到 `mods\` 下的新資料夾。壓縮檔內必須包含 `manifest.json`。 |
-| 單個 `.dll` | 放進 `mods\` 下的新資料夾，並自動產生 `manifest.json`：預設以檔案名稱為名稱，類型設為 `preload-native`，版本設為 `0.0.0`。 |
+| `.mcmod` 模組包，或含有模組 `manifest.json` 的 `.zip` 或資料夾 | 解壓縮（資料夾則複製）到 `mods\` 下的新資料夾。 |
+| 單個 `.dll` | 先在表單中填寫它的清單（**名稱**、**版本**、**類型**，**作者** 可選填），再把 `.dll` 連同該 `manifest.json` 放進 `mods\` 下的新資料夾。在命令列（`import` 或 `mod import`）中，名稱預設為檔案名稱，類型預設為 `preload-native`，版本預設為 `0.0.0`。 |
+| LeviMC 套件：根目錄有 `lip.toml` 的 `.zip` 或資料夾，或 `.toml` 套件檔 | 與 **資源市場** 中的模組一樣，作為套件連同所需的套件一起安裝。單獨的 `.toml` 檔會安裝一個所有檔案都需下載的套件。 |
 
 套件會在 `lip.toml` 和 `.lip\state.json` 中透過 `side`（`client` 或 `server`）與 `platform`（例如 `win-x64`）記錄執行環境。在用戶端上，LeviLauncher 會優先安裝模組的 `client` 變體（如有），否則安裝預設變體。詳情（包含舊套件的遷移方式）見[模組與整合](../guide/mods-integrations)。
 
 ## Android <Badge platform="android" />
 
-Android 版支援載入原生模組，即在遊戲程序中執行的 `.so` 函式庫。建議在獨立隔離的版本中使用模組，並只安裝來源可信的模組。如需自行開發，請參閱 LeviLamina 文件中的 [Android 原生模組](https://levimc.org/zh-Hant/LeviLamina/developer_guides/android/)。
+Android 版支援載入原生模組，即在遊戲程序中執行的 `.so` 函式庫。你可以匯入 `.so` 檔案、`.zip` 模組包或 `.levipack` / `.mcmod` 套件，也可以從 **LeviMC Mods** 與 **External Mods** 頁面安裝；LeviMC 套件由相容 lip 的內建套件管理器安裝。建議在獨立隔離的版本中使用模組，並只安裝來源可信的模組。如需自行開發，請跟隨教學[你的第一個 Android 原生模組](https://levimc.org/zh-Hant/tutorials/develop/first-android-mod/)。
+
+## macOS <Badge platform="macos" />
+
+在 macOS 上，LeviLauncher 透過 Wine 執行 Windows（GDK）版遊戲，模組的運作方式與 Windows 相同：原生載入器與 LeviLamina 在 Wine 中載入實例 `mods\` 資料夾裡的模組。LeviWineBridge 是一個讓遊戲適配 macOS 的模組，安裝版本時會隨 LeviLamina 一併提供（**同時安裝 LeviWineBridge**），也可以在**實例設定 → 載入器**中安裝。macOS 上沒有 UWP 實例。
 
 ## 相關頁面
 

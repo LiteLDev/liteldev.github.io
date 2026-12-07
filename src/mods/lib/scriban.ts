@@ -1,7 +1,7 @@
 // The Scriban templates of a package file, rendered as lip renders them
 // (protocol/package.md §3): every string of the document is a template whose
 // variables are the document's top-level members as written. A port of
-// LeviLauncher's `internal/lipcore/migrate/{render_doc,template}.go`, which
+// LeviLauncher's `internal/pkgcore/migrate/{render_doc,template}.go`, which
 // implements the subset of Scriban 7.5 manifests use — variable references
 // with member and index access — and rejects everything else, so a template
 // lip would render differently is never rendered wrong here: it fails.

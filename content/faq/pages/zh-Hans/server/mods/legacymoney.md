@@ -4,7 +4,7 @@
 
 可以。LegacyMoney 重写了命令，将旧版 LLMoney 的 `money_s` 改为在子命令后加 `s` 的形式来支持目标选择器：`/money adds <选择器> <数量>`、`/money reduces <选择器> <数量>`、`/money sets <选择器> <数量>`、`/money querys <选择器>`，例如 `/money adds @s 10`。不带 `s` 的 `/money add`/`reduce`/`set`/`query` 则接受玩家名，可对离线玩家操作。这些操作需要 OP（GameDirectors 及以上）权限。具体用法见仓库 README。
 
-*适用版本：LegacyMoney 0.x 至当前（v0.23.0）*
+*适用版本：LegacyMoney 0.x 至当前版本*
 
 ## LeviLamina 还像 LiteLoaderBDS 那样内置经济系统吗？LeviLamina 下用什么经济插件，怎么安装和使用？
 
@@ -14,16 +14,16 @@ LeviLamina 不再内置经济系统。原 LiteLoaderBDS 的 LLMoney 已移植为
 
 游戏内通过 `/money` 命令使用（`query`/`pay`/`add`/`reduce`/`set`/`hist`/`top` 等），配置文件为模组目录下的 `money.json`（包含 `currency_symbol`、`def_money`、`enable_commands`、`pay_tax`）。
 
-*适用版本：LeviLamina 全部版本（当前 LegacyMoney v0.23.0 / LSE v0.23.1）*
+*适用版本：LeviLamina 全部版本*
 
 ## LegacyMoney 的 `/money` 命令“没法用”：对玩家操作提示找不到玩家/没反应，或提示没有权限，怎么解决？
 
 通常有以下两类原因：
 
-1. 提示 `Player not found` 或对玩家操作无效：`/money add/set/reduce/query/hist <玩家名>` 通过 LeviLamina 的 PlayerInfo 服务（记录 uuid、xuid、name 的玩家数据库）按名字查找玩家。该服务默认懒加载，只有在首次被调用后才开始记录进服玩家，此前进服但未被记录的玩家就会找不到。解决方法是在 LeviLamina 配置文件 `Config.json` 中将 `playerInfo` 的 `alwaysLaunch` 设为 `true`，让服务器启动时即启用玩家信息记录（占用资源极小），之后玩家重新进服一次即可被记录。
+1. 提示 `Player not found` 或对玩家操作无效：`/money add/set/reduce/query/hist <玩家名>` 通过 LeviLamina 的 PlayerInfo 服务（记录 uuid、xuid、name 的玩家数据库）按名字查找玩家。该服务默认懒加载，只有在首次被调用后才开始记录进服玩家，此前进服但未被记录的玩家就会找不到。解决方法是在 LeviLamina 配置文件 `Config.json` 中将 `targeted.playerInfo.alwaysLaunch` 设为 `true`，让服务器启动时即启用玩家信息记录（占用资源极小），之后玩家重新进服一次即可被记录。
 2. 提示 `You don't have permission to do this`：`/money` 命令本身对所有人可见（注册权限为 Any），但 add/reduce/set、查询他人余额、`hist <玩家名>` 和 purge 在执行时要求 OP（GameDirectors）及以上权限，普通玩家执行会被拒绝。控制台拥有最高权限，不会因权限不足被拒；但 pay 和不带玩家名的 hist 只能由玩家执行，在控制台执行会提示 `Console is not allowed to use this command`。
 
-*适用版本：LeviLamina 当前版本；LegacyMoney 0.23.0*
+*适用版本：LeviLamina 当前版本；LegacyMoney 当前版本*
 
 ## 如何在玩家离线时修改其 LegacyMoney 余额？为什么有的离线玩家能改成功、有的会失败？
 
@@ -34,9 +34,9 @@ LeviLamina 不再内置经济系统。原 LiteLoaderBDS 的 LLMoney 已移植为
 - 如果该玩家从未被 PlayerInfo 记录（例如 PlayerInfo 服务未在启动时开启，且玩家之后未再进过服），会提示 `Player not found`。
 - 如果玩家 xuid 为空（如离线模式或未登录 Xbox 的玩家），LegacyMoney 会直接返回失败（`Failed to add money`）。
 
-可在 LeviLamina 的 `Config.json` 中将 `playerInfo.alwaysLaunch` 设为 `true`，并让玩家重新进服一次以写入记录。在脚本插件中，也可直接调用 `money.add(xuid, value)` 等接口按 xuid 操作离线玩家。
+可在 LeviLamina 的 `Config.json` 中将 `targeted.playerInfo.alwaysLaunch` 设为 `true`，并让玩家重新进服一次以写入记录。在脚本插件中，也可直接调用 `money.add(xuid, value)` 等接口按 xuid 操作离线玩家。
 
-*适用版本：LegacyMoney v0.23.0；LeviLamina 当前版本*
+*适用版本：LegacyMoney 当前版本；LeviLamina 当前版本*
 
 ## LSE 领地等插件配置里要求花费“货币/硬币”，这个货币从哪来？LLMoney 是什么，需要单独装吗？
 
@@ -76,7 +76,7 @@ LegacyMoney 支持查询排行榜（`/money top [number]`，默认显示前 10 �
 
 ## C++ 插件中要调用 LegacyMoney（LLMoney）的 API，直接 include `LLMoney.h` 就行吗？
 
-不行。需要先在 `xmake.lua` 中引入 levimc-repo 里的 `legacymoney` 包（例如 `add_requires("legacymoney 0.23.*")`），并在 target 中添加 `add_packages("legacymoney")` 以链接其导入库，之后才能 `#include "LLMoney.h"` 并调用 `LLMoney_Get`、`LLMoney_Add` 等函数。运行时服务器上也必须安装 LegacyMoney，建议在 mod 的依赖中声明它。
+不行。需要先在 `xmake.lua` 中引入 levimc-repo 里的 `legacymoney` 包（例如 `add_requires("legacymoney")`，版本需与 LeviLamina 对应），并在 target 中添加 `add_packages("legacymoney")` 以链接其导入库，之后才能 `#include "LLMoney.h"` 并调用 `LLMoney_Get`、`LLMoney_Add` 等函数。运行时服务器上也必须安装 LegacyMoney，建议在 mod 的依赖中声明它。
 
 *适用版本：LegacyMoney 当前所有版本*
 

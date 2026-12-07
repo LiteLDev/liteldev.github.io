@@ -17,7 +17,7 @@ LeviLauncher installiert jede Kopie von Minecraft als **Instanz**: eine Spielver
 
 === "Android"
 
-    Eine Instanz ist eine offizielle Minecraft-APK, die du in LeviLauncher importierst. Sie läuft direkt im Launcher, ohne im System installiert zu werden. Die Minecraft-App aus Google Play (1.21.80 oder neuer) muss trotzdem auf dem Gerät installiert sein; LeviLauncher führt sie neben den importierten Versionen auf.
+    Eine Instanz ist eine Minecraft-Version, die LeviLauncher aus Google Play heruntergeladen hat (angemeldet mit einem Google-Konto, dem das Spiel gehört), oder eine offizielle Minecraft-APK, die du importiert hast. Sie läuft direkt im Launcher, ohne im System installiert zu werden. Die Minecraft-App aus Google Play (1.21.80 oder neuer) muss trotzdem auf dem Gerät installiert sein; LeviLauncher führt sie neben den importierten Versionen auf.
 
     Die Versionsisolierung trennt Welten, Pakete und Einstellungen einer importierten Version von der installierten Google-Play-Version. Importierte Versionen setzen die Isolierung oft voraus, um zu starten.
 
@@ -46,6 +46,7 @@ Minecraft für Windows wurde in zwei Paketformaten veröffentlicht; LeviLauncher
 | Isolierung | Alle Versionen | x64-Versionen ab 1.19.70.2 |
 | LeviLamina | Wird von LeviLauncher auf unterstützten Versionen installiert | Wird von LeviLauncher nicht installiert |
 | Startargumente und Umgebungsvariablen | Ja | Nein |
+| Version direkt wechseln | Nein: Installiere die neue Version als neue Instanz | Ja (**Change version** unter **Instanz-Einstellungen → Verwaltung**) |
 
 Importierst du ein lokales Installationspaket (`.msixvc`, `.appx`, `.msix`, `.appxbundle` oder `.msixbundle`), installiert LeviLauncher es anhand der Dateiendung als GDK- oder UWP-Build.
 

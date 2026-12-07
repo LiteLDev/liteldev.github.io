@@ -43,7 +43,7 @@ map to mineflayer's events. Observed on BDS 1.26.51.1 (protocol 2193) with bedro
     (`POST /v1/join/<network id>` with the SDP offer, answered with the signed SDP answer), over LAN discovery on
     UDP 7551, or through Xbox services.
   - **RakNet** (`transport=raknet`): the transport used by every Bedrock version so far. BDS prints a
-    `TRANSPORT TYPE ERROR` banner when it is selected, and Mojang has announced its removal (BDS 1.26.60 to 1.26.63.1
+    `TRANSPORT TYPE ERROR` banner when it is selected, and Mojang has announced its removal (the supported BDS builds
     still offer it).
 
   A NetherNet server does not open its RakNet ports, and vice versa.

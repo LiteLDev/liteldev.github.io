@@ -13,7 +13,10 @@ A **workspace** is the directory for a single server. It is either the current d
 | `.lip/` | lip's records for the workspace. See [The .lip directory](#the-lip-directory). | lip |
 | `mods/` | The directory from which LeviLamina loads mods. Each mod is in `mods/<mod name>/`. | lip, and the mods themselves |
 | `bedrock_server_mod.exe`, `bedrock_server.exe`, `bedrock_server` | The server executable that [`lip run`](commands/run.md) starts. See [The server files](#the-server-files). | lip |
-| Everything else | Files from the game and file packages, plus files created by the running server, such as `worlds/`. | lip and the server |
+| `behavior_packs/<pack ID>/`, `resource_packs/<pack ID>/` | The Bedrock packs that packages install (assets of type `mcpack` and `mcaddon`). The package owns them. See [Bedrock content](../concepts/lip_toml.md#bedrock-content). | lip |
+| `worlds/<world name>/` | The worlds of the server. lip writes one from an `mcworld` asset only when that directory does not exist yet; no package owns it, so uninstalling never deletes it. | lip and the server |
+| `world_behavior_packs.json`, `world_resource_packs.json` in a world | The packs that are active in the world. lip adds the packs of the packages it installs, and removes those of the packages it uninstalls, in the world named by `level-name` in `server.properties` and in the worlds it installs. No package owns them. | lip and you |
+| Everything else | Files from the game and file packages, plus files created by the running server. | lip and the server |
 | `lip.toml`, `tooth.json` | In the directory of a package you are developing: its [package file](../concepts/lip_toml.md), and the package file from lip v0.x. | [`lip pkg init`](commands/pkg_init.md), [`lip pkg migrate`](commands/pkg_migrate.md) (which deletes `tooth.json`), and the [Develop Tools](../interface/tools.md) page |
 | `<name>-<version>.zip` | By default, the modpack archive of the workspace. | [`lip pkg export`](commands/pkg_export.md) |
 | `tooth_lock.json` | The workspace state from lip v0.x. See [State file](../concepts/state_file.md#workspaces-of-lip-v0-x). | lip v0.x |
@@ -36,6 +39,7 @@ On Windows, `.lip` has the hidden attribute.
 | `config.toml` | The [workspace configuration](configuration.md#workspace-configuration). | `restart` resets to `never`. |
 | `logs/` | The [failure reports](#failure-reports). | You lose the reports. Safe to delete at any time. |
 | `wine/` | On Linux and macOS: the Wine prefix in which the Windows server and hook commands run. | Wine recreates it. Stop the server first. |
+| `overrides/` | Saved copies of the files that installed packages [override](../concepts/lip_toml.md#overriding-the-files-of-a-dependency), each named by the SHA-256 of its content. Copies that the state file no longer names are removed when an operation completes. | lip can no longer restore the overridden files when it uninstalls the packages that override them. Do not delete it. |
 
 lip may store other entries in `.lip`. Do not rely on them.
 
@@ -74,7 +78,7 @@ Changing the game version with [`lip setup`](commands/setup.md) uninstalls the o
 | `.lip/` | |
 
 ::: warning
-Packs that you copied into `behavior_packs/`, `resource_packs/`, or a `development_*` directory are deleted along with those directories. Back them up outside the workspace before changing the game.
+Packs that you copied into `behavior_packs/`, `resource_packs/`, or a `development_*` directory are deleted along with those directories. Back them up outside the workspace before changing the game. Packs that installed packages own are kept.
 :::
 
 ### File names

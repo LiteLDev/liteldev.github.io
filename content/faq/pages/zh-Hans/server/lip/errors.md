@@ -6,7 +6,7 @@
 
 排查失败原因时，请查看命令输出的 error/hint 以及服务端目录 `.lip/logs/` 下的完整报告。配置项可用 `lip config set <键> <值>` 设置、`lip config list` 查看（如 GitHub 代理 `github_proxy`）。
 
-*适用版本：lip 0.41.x*
+*适用版本：lip 0.41 及以上*
 
 ## `lip install` 时包名带 `https://` 前缀（如 `https://github.com/...`）安装失败，怎么办？
 
@@ -14,9 +14,9 @@ Git 仓库形式的包标识不要带协议前缀。请去掉 `https://`，并�
 
 ## 在 LeviLauncher 中右键更新已安装的 mod（显示有新版本）时报 `ERR_NO_UPDATE_SOURCE`（没有可用的更新源），怎么办？
 
-`ERR_NO_UPDATE_SOURCE` 是 LeviLauncher 自身报出的错误：启动器无法将该已安装的 mod 唯一对应到模组目录中的某个 lip 包（未匹配到，或按名称匹配到了多个包），或者没有可用的目标版本，因此不知道从哪里更新。可先将 LeviLauncher 更新到最新版本；临时办法是在启动器的 LeviMC 模组（模组目录）页面中找到该 mod，直接重新安装新版本。
+`ERR_NO_UPDATE_SOURCE` 是 LeviLauncher 自身报出的错误：启动器无法将该已安装的 mod 唯一对应到模组目录中的某个 lip 包（未匹配到，或按名称匹配到了多个包），或者没有可用的目标版本，因此不知道从哪里更新。可先将 LeviLauncher 更新到最新版本；临时办法是在启动器的 **资源市场** 页面中找到该 mod，直接重新安装新版本。
 
-*适用版本：LeviLauncher（含 1.1.0 内置 lip 兼容包管理器）*
+*适用版本：LeviLauncher（含 1.1.0 及以上版本内置的 lip 兼容包管理器）*
 
 ## 用 lip 安装 LeviLamina 时报错无法获取依赖（如获取不到 PreLoader 等依赖包）怎么办？
 

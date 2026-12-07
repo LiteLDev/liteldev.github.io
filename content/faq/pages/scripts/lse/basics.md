@@ -26,7 +26,7 @@ Yes. LegacyScriptEngine provides both Python and Node.js engines (early LSE vers
 
 As another option, you can write Endstone Python plugins and use LeviStone (EndstoneRuntime) to run them on LeviLamina.
 
-*Applies to: LegacyScriptEngine 0.23.x*
+*Applies to: LegacyScriptEngine current version*
 
 ## How do I show server data (such as a leaderboard) on a web page in real time?
 
@@ -50,13 +50,13 @@ Not directly. In LSE, `mc.listen` event callbacks can only read the arguments or
 
 As a workaround in scripts, you can intercept the original event and re-apply the effect yourself through the relevant API (for example, cancel the original damage and call `hurt` on the entity to deal the new damage), though this is not the same as modifying the event itself.
 
-*Applies to: LegacyScriptEngine all current versions (up to v0.23.1)*
+*Applies to: LegacyScriptEngine all current versions*
 
 ## Does LegacyScriptEngine have a `nodejsdebug` command?
 
 There is no usable `nodejsdebug` command. The source defines the name `nodejsdebug` for the Node.js backend, but the Node.js engine does not support a debug engine and never registers the command. The available debug commands are `jsdebug` for QuickJS, `luadebug` for Lua, and `pydebug` for Python (console only).
 
-*Applies to: LSE current version (v0.23.1)*
+*Applies to: LSE current version*
 
 ## Why can't I find a LeviLamina C++ event for some of the events LSE provides, and how can a C++ plugin listen for the same things?
 
@@ -92,7 +92,7 @@ This is expected behavior. Because most LSE plugins hard-code the `plugins` path
 
 Because the directory link uses an absolute path, copying the server folder to another machine breaks it. Delete the broken link and let LSE regenerate it automatically. Note that if an ordinary file or folder named `plugins` already exists and does not point to `mods`, LSE reports an error instead of overwriting it.
 
-*Applies to: LSE 0.23.0 or later (LeviLamina 26.60)*
+*Applies to: LSE 0.23.0 or later*
 
 ## Do I have to install Node.js / the `nodejs` engine to write JS plugins with LSE?
 
@@ -100,7 +100,7 @@ No. Standard JS plugins run on the QuickJS engine (`lip install github.com/LiteL
 
 You only need the `#nodejs` engine if your plugin uses the Node.js API or npm packages, in which case the manifest `type` is `lse-nodejs`.
 
-*Applies to: LSE current version (0.23.x)*
+*Applies to: LSE current version*
 
 ## When writing an LSE (LLSE) JS plugin, the comment at the top of the file that references type definitions (`/// <reference ...>`) shows a red squiggle in the editor. Do I need to fix it? Does it affect the plugin?
 
@@ -114,7 +114,7 @@ If the plugin throws runtime errors in the console, this comment is not the caus
 
 No, and it is not recommended. LSE's NativeAPI was removed completely in 0.8.19, so script plugins cannot hook game functions. If you need hooks, write a LeviLamina mod directly in C++ (you can start from levilamina-mod-template).
 
-*Applies to: LSE 0.8.19 or later (current 0.23.x)*
+*Applies to: LSE 0.8.19 or later*
 
 ## Developing native LeviLamina mods in C++ has too high a barrier. Is there an easier way to develop?
 

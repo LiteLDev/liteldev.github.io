@@ -1,10 +1,10 @@
 # 操作模式
 
-三种模式同时开启，共用同一条 [WebSocket](/zh/guide/usage)。`ping` 会报告 `defaultMode` 以及本版本中每种模式的操作（`modes`）。
+三种模式同时开启，共用同一条 [WebSocket](/zh/guide/usage)。`ping` 会报告 `defaultMode`（Windows 游戏为 `bedboo`，[Android](/zh/guide/android) 目标为 `input`）以及本版本中每种模式的操作（`modes`）。
 
 | 模式 | 用于 | 操作 |
 |---|---|---|
-| **bedboo**（默认） | 玩法：移动、战斗、建造、背包、聊天、命令 | `world` `look` `input` `slot` `action` `button` `settings` `send` `stack` `timescale` `join` `tap` |
+| **bedboo**（Windows 上的默认） | 玩法：移动、战斗、建造、背包、聊天、命令 | `world` `look` `input` `slot` `action` `button` `settings` `send` `stack` `timescale` `join` `tap` |
 | **UI 树** | bedboo 覆盖不到的菜单和界面 | `ui`；`oreui`（原始 Ore UI DOM，调试用） |
 | **模拟输入** | 其余一切 | `key` `text` `mouse` `raw` `release` `flush` `focus` `window` `screenshot` |
 

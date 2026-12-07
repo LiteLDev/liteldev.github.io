@@ -3,9 +3,15 @@
 The Marketplace (资源市场 / 資源市場; it was LeviMC Mods, and pkg.levimc.org before that) is the catalogue of
 resources for Minecraft Bedrock — LeviLamina mods and plugins, script engines and their plugins — served at
 <https://levimc.org/mods/>. Every resource in it can be installed with [lip](https://github.com/LiteLDev/lip), and
-lip, LeviLauncher and LeviLauncher-Android browse the same catalogue. All four follow one set of rules — the words
-(a "resource", 资源 / 資源, never a "project"; "By {name}" / "作者：{name}"), the sorts, the popularity value, the
-pre-release rule, and how rows show numbers and dates — see [Popularity](#popularity-and-what-rows-show).
+lip, LeviLauncher and LeviLauncher-Android browse the same catalogue. The site, lip and LeviLauncher follow one set
+of rules — the words (a "resource", 资源 / 資源, never a "project"; "By {name}" / "作者：{name}"), the sorts, the
+popularity value, the pre-release rule, and how rows show numbers and dates — see
+[Popularity](#popularity-and-what-rows-show). Where they still differ: lip v0.46.0 names the license families
+宽松许可 / 弱 Copyleft / Copyleft (寬鬆授權 / 弱 Copyleft / Copyleft) where the site says 宽松 / 弱著佐权 / 著佐权, and lip
+and LeviLauncher still count a few common tags as a featured one (see [Tags](#tags)). LeviLauncher-Android (v1.7.2)
+keeps the older rules: its page is LeviMC Mods (LeviMC 模组), it sorts by relevance, stars, updated and newest, with
+no popularity or heat, and its featured tags are the former ones (Library / API, Server management, Visual & HUD,
+Teleport, Anti-cheat, Bug fixes, Protocol & multi-version …).
 
 It is a static site built from the mods' own repositories — the ones
 [`content/mods/repos.txt`](../../content/mods/repos.txt) names, see [Registry](#registry) — with the LeviMC web
@@ -71,7 +77,7 @@ The listing's state is its query string, written in this order:
 | `gv` | Game version | any of them (OR), on the versions a mod runs on |
 | `side` | Side: `server`, `client` | any of them (OR) |
 | `platform` | Platform: .NET RIDs such as `win-x64`, `linux-arm64`, `android-arm64` | any of them (OR); only RIDs some mod has |
-| `tags` | Tags | every one (AND); `-tag` excludes. A featured tag stands for its whole group (see [Tags](#tags)) |
+| `tags` | Tags | every one (AND); `-tag` excludes. A featured tag matches only that very tag (see [Tags](#tags)) |
 | `license` | License: a family (`permissive`, `weak-copyleft`, `copyleft`, `other`, `none`) or an SPDX id | any of them (OR), e.g. `license=permissive,GPL-3.0` |
 | `dep` | Dependencies (no sidebar group: only links and the active filter's chip) | every one (AND), on the ids the latest version depends on, in any case |
 | `author` | author (set by "More by …" on a mod page) | any owner (OR), in any case |
@@ -149,9 +155,12 @@ replaces [lipr](https://github.com/LiteLDev/lipr) (lip's registry, which the sit
 repositories of every package lipr had.
 
 - **Versions.** `src/mods/server/registry.ts` lists each repository's tags (`git ls-remote`); every `v<semver>` tag is a
-  version, read the way lip v0.40 reads a package: the `lip.toml` at that tag (`src/mods/lib/lipfile.ts`: format 4, its
-  Scriban templates rendered, checked like lip checks it — one that lip cannot read makes the tag no version), else,
-  only when the tag has none, its `tooth.json`, read as lip reads one (`src/mods/lib/manifest.ts` `toothToV4`: each
+  version, read the way lip v0.46 reads a package: the `lip.toml` at that tag (`src/mods/lib/lipfile.ts`: format 4, its
+  Scriban templates rendered, checked like lip's lip.toml(5) as far as the site uses the file — info, each entry's side,
+  platform and dependencies, and its assets of every type: `self`, `zip`, `mcmod`, and `mcpack`, `mcaddon` and
+  `mcworld` (lip v0.45 and later), which write into the pack directories and `worlds/` — one that lip cannot read
+  makes the tag no version), else, only when the tag has none, its `tooth.json`, read as lip reads one
+  (`src/mods/lib/manifest.ts` `toothToV4`: each
   variant's entries for the sides its LeviLamina dependency implies, followed through the mods it depends on, and
   for every platform a launcher can force when it names none). It also makes the repairs lipr's maintainers made by
   hand: the tag is the version (a manifest saying `v1.2.0`, or not bumped), and a `tooth.json` is filed under the
@@ -259,12 +268,12 @@ supporting the next version. The build log prints the fitted model.
 
 ### Popularity, and what rows show
 
-**Popularity** (the Popularity sort and the heat value, `src/mods/lib/popularity.ts`) is lip's rule, the same in
-every Marketplace client, worked out over the whole listing (`index.json`, never a search's or filter's result),
-N mods: `aboveS` and `aboveD` are how many mods have more stars and more release downloads (unknown downloads
+**Popularity** (the Popularity sort and the heat value, `src/mods/lib/popularity.ts`) is lip's rule, the same on
+the site, in lip and in LeviLauncher (LeviLauncher-Android v1.7.2 has none), worked out over the whole listing
+(`index.json`, never a search's or filter's result), N mods: `aboveS` and `aboveD` are how many mods have more stars and more release downloads (unknown downloads
 count as 0), `k = max(aboveS, aboveD)`, and the percentile `p = k / N` (lower is more popular). The **heat** rows
 show is `round(sqrt((S[k] + 1) × (D[k] + 1))) − 1`, S and D being every mod's stars and downloads from most to
-least. [`src/mods/lib/testdata/heat.json`](lib/testdata/heat.json) is the fixture the other clients check
+least. [`src/mods/lib/testdata/heat.json`](lib/testdata/heat.json) is the fixture lip and LeviLauncher check
 themselves against.
 
 The sorts (no ascending toggle; the last tie-break is the lower-case id):
@@ -285,7 +294,7 @@ the update relative ("3 days ago"), the tooltip both exactly; the mod page gives
 ### Tags
 
 Nothing is curated by hand beyond `repos.txt`: a mod's tags are its package file's `info.tags`, and the JSON carries
-them untouched. Only the pages (and LeviLauncher) read them, through `src/mods/data/featured-tags.ts`:
+them untouched. The pages read them through `src/mods/data/featured-tags.ts`:
 
 - a tag is compared in lower case (`Utility` is `utility`); a `namespace:` prefix stays part of it (`category:utility` is a
   tag of its own);
@@ -293,6 +302,12 @@ them untouched. Only the pages (and LeviLauncher) read them, through `src/mods/d
   `type:*`, `levilamina`, `ll`, `mod`, `plugin`, `native`, `client`, `server`, `minecraft-bedrock`;
 - the featured tags below come first, with an icon, a translated name and the tag itself in grey beside it. A mod is
   under one only when it has that very tag: there are no aliases, so `tp` or `money` is a plain tag of its own.
+
+lip v0.46.0 (`CatalogQuery.FeaturedTags`) and LeviLauncher v1.2.0-beta.5 (`internal/modindex/featured.go`) read tags
+the older way: they still count aliases as a featured tag (`money` as `economy`; `teleport`, `tp` and `waystones` as
+`transportation`; `chat` as `social`; `visual`, `hud`, `bugfix`, `protocol` … as `utility`; `land`, `anticheat` …
+as `management`), and LeviLauncher still drops a `category:` prefix. So a mod with only such a tag is under a
+featured tag there and not here.
 
 To be found under a featured tag, give the mod that tag — lip's [recommended tags](https://levimc.org/lip/concepts/lip_toml.html#recommended-tags)
 are the same list. They are [Modrinth's mod categories](https://api.modrinth.com/v2/tag/category), with its ids and in its

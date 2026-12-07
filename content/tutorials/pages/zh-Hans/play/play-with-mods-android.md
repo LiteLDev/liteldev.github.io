@@ -34,9 +34,9 @@ Android 上的模组是为 Android 制作的原生模组。LeviLamina 和为 Win
 实例是带有独立模组的一个游戏版本。LeviLauncher 会找到你从 Google Play 安装的 Minecraft，显示为实例 **Minecraft**。
 
 1. 在**启动**页面查看**当前实例**，上面显示 **Minecraft**。
-2. 点击它。列表中会列出你的游戏和版本号（例如 `1.26.60.5`），旁边带有勾号。点击列表外部关闭列表。
+2. 点击它。列表中会列出你的游戏和版本号，旁边带有勾号。点击列表外部关闭列表。
 
-   ![“当前实例”下的实例列表，选中了实例“Minecraft” 1.26.60.5。](../../play/images/zh-Hans/play-with-mods-android-03-instances.svg)
+   ![“当前实例”下的实例列表，选中了实例“Minecraft”及其游戏版本。](../../play/images/zh-Hans/play-with-mods-android-03-instances.svg)
 
 如果列表是空的，说明还没有安装 Minecraft：请从 Google Play 安装，然后重新打开 LeviLauncher。
 

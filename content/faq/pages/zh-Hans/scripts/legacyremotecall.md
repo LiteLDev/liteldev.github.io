@@ -8,7 +8,7 @@ RemoteCall 的参数和返回值仅支持一组固定类型，包括 `bool`、`s
 
 此外，数字传给 JS 时会按 double 转换（LSE 中使用 `Number::newNumber(v.get<double>())`），`long long` 等大整数可能会丢失精度，必要时请改用字符串传递。
 
-*适用版本：LegacyRemoteCall 当前所有版本（至 0.23.x）*
+*适用版本：LegacyRemoteCall 当前所有版本*
 
 ## LSE 中用 `ll.exports` 导出的异步函数，别的插件通过 `ll.imports` 导入后能否 await 拿到异步返回值？
 
@@ -36,7 +36,7 @@ RemoteCall 的参数和返回值仅支持一组固定类型，包括 `bool`、`s
 
 ## 升级后 LSE 的 nodejs 等支持库装不上/加载报错，提示 LegacyRemoteCall 相关问题怎么办？
 
-这是因为 LegacyRemoteCall、LegacyScriptEngine 与 LeviLamina 的版本不匹配，需要让三者版本配套。当前 LSE 的 `lip.toml` 已将 LegacyRemoteCall 声明为依赖（例如 LSE 0.23.x 依赖 LegacyRemoteCall 0.23.* 与 LeviLamina 26.60.*），使用 lip 安装或更新时会自动拉取匹配版本：可执行 `lip update`（或 `lip update github.com/LiteLDev/LegacyScriptEngine`）更新包；如需更换 LeviLamina 本体版本，请使用 `lip setup`。如果采用手动安装，请务必同时替换 LegacyRemoteCall。具体命令以当前版本的 lip 为准。
+这是因为 LegacyRemoteCall、LegacyScriptEngine 与 LeviLamina 的版本不匹配，需要让三者版本配套。当前 LSE 的 `lip.toml` 已将 LegacyRemoteCall 声明为依赖（每个 LSE 版本都写明了与之配套的 LegacyRemoteCall 和 LeviLamina 版本范围），使用 lip 安装或更新时会自动拉取匹配版本：可执行 `lip update`（或 `lip update github.com/LiteLDev/LegacyScriptEngine`）更新包；如需更换 LeviLamina 本体版本，请使用 `lip setup`。如果采用手动安装，请务必同时替换 LegacyRemoteCall。具体命令以当前版本的 lip 为准。
 
 ## 用 RemoteCall 导出函数/事件给 LSE 调用时，能调用但报错 `bad variant access`，是什么原因？
 

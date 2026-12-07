@@ -21,6 +21,10 @@ LeviLauncher incluye selección de servidor espejo (mirror), seguimiento del pro
 4. Inicia la instalación.
 5. Para ver el progreso en detalle, abre la vista de gestión de tareas o de descargas.
 
+## La cola de descargas
+
+Las descargas se ponen en cola, como máximo dos a la vez. En el centro de tareas puedes pausarlas y reanudarlas, y su progreso aparece en la barra de título de todas las páginas.
+
 ## Cuándo deberías cambiar de mirror
 
 Conviene cambiar de fuente en los siguientes casos:

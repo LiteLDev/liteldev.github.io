@@ -8,9 +8,9 @@ In the BDS directory where LeviLamina is installed, run:
 pip install levistone --target mods/EndstoneRuntime
 ```
 
-To install a specific version, run `pip install levistone==0.11.15 --target mods/EndstoneRuntime` (see PyPI for available versions). Versions earlier than 0.11.15 must be installed to `plugins/EndstoneRuntime`. The LeviStone version must match the LeviLamina version (check the CHANGELOG for the LeviLamina version required by each release). Place the `.whl` files for Endstone plugins into the server's `plugins/` directory. (Starting in 0.11.15, LeviStone automatically creates a `plugins` directory link pointing to `mods` when it loads. If a `plugins` folder already exists in the server directory, LeviStone logs an error and does not create the link, so move any existing `plugins` folder out of the way first.) Only Endstone's Python plugins are supported, not C++ (native) plugins.
+To install a specific version, run `pip install levistone==<version> --target mods/EndstoneRuntime` (see PyPI for available versions). Versions earlier than 0.11.15 must be installed to `plugins/EndstoneRuntime`. The LeviStone version must match the LeviLamina version (check the CHANGELOG for the LeviLamina version required by each release). Place the `.whl` files for Endstone plugins into the server's `plugins/` directory. (Starting in 0.11.15, LeviStone automatically creates a `plugins` directory link pointing to `mods` when it loads. If a `plugins` folder already exists in the server directory, LeviStone logs an error and does not create the link, so move any existing `plugins` folder out of the way first.) Only Endstone's Python plugins are supported, not C++ (native) plugins.
 
-*Applies to: LeviStone 0.11.15 and later; LeviLamina `>=26.60.4 <26.70.0`; earlier versions install to `plugins/EndstoneRuntime`*
+*Applies to: LeviStone 0.11.15 and later, with the matching LeviLamina version; earlier versions install to `plugins/EndstoneRuntime`*
 
 ## When LeviStone starts, EndstoneRuntime hangs for a long time and then suddenly starts downloading, so the server starts very slowly or not at all. How do I fix it?
 

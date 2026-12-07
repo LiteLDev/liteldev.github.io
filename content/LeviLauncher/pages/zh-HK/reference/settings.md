@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # 全部設定
 
-本頁按分頁列出 Windows 版 **設定** 頁面的每一項設定（以 LeviLauncher 1.1.0 為準）；可在[命令列](./command-line)中修改的項目，會一併列出對應的 `config` 鍵。你可以用頁面頂部的搜尋框按名稱尋找設定。至於應如何調整，請參閱[設定與個人化](../guide/settings-personalization)。
+本頁按分頁列出 Windows 版 **設定** 頁面的每一項設定（以[最新發行版](https://github.com/LiteLDev/LeviLauncher/releases)為準，另含僅 macOS 版才有的 **Wine** 分頁）；可在[命令列](./command-line)中修改的項目，會一併列出對應的 `config` 鍵。你可以用頁面頂部的搜尋框按名稱尋找設定。至於應如何調整，請參閱[設定與個人化](../guide/settings-personalization)。
 
 ## 基礎設定
 
@@ -63,12 +63,23 @@ platforms: [windows]
 | **使用鏡像來源** | 從中國內地的鏡像下載啟動器更新、套件和版本列表。中國內地用戶預設開啟。 | `mirror` |
 | **GitHub 代理** | 下載套件時使用的 GitHub 代理，在開啟 **使用鏡像來源** 時顯示：可選擇預設項目，或選擇 **自訂** 輸入 URL。留空則恢復預設值（`https://gh-proxy.org/https://github.com`）。 | `github-proxy` |
 
+## Wine <Badge platform="macos" />
+
+僅 macOS 版提供。LeviLauncher 透過 Wine 執行 Windows 版遊戲，此分頁用來安裝與調整 Wine。
+
+| 設定 | 作用 |
+| --- | --- |
+| **Wine 執行環境** | 安裝 MetalSharp Wine（**安裝 MetalSharp Wine**）、更新它，或在已安裝的版本之間切換。若 Mac 尚未安裝 Rosetta，安裝前會先提示 **安裝 Rosetta**。仍在使用 Sikarugir 的 Mac 可透過 **升級至 MetalSharp Wine** 建立獨立的 Wine 前綴，之後可移除舊執行環境以釋放空間，不會影響世界與模組。執行環境的下載來源也在這裏設定。 |
+| **圖形與畫質** | 圖形後端（D3DMetal、Mullion 或 VKD3D-Proton）與 D3DMetal 版本、影格率上限、強制開啟或關閉垂直同步、1.33× 至 4× 的 MetalFX 超解析度、Retina 解析度、Metal 效能 HUD、光線追蹤（RTX / DXR）與 MetalFX 時域超分，以及將左側 Command 映射為 Ctrl。 |
+| **進階與維護** | Metal 3 相容模式、同步方式、CPU 執行緒排程、Rosetta AVX/AVX2 加速、相容性除錯記錄、著色器快取（**清理快取**），以及結束背景 Wine 程序。 |
+
 ## 其他設定
 
 | 設定 | 作用 |
 | --- | --- |
 | **進程管理 → 掃描進程** | 列出正在執行的 Minecraft 程序；按 **結束** 結束單一程序，按 **結束所有進程** 結束全部。未儲存的遊戲進度可能會遺失。 |
 | **實驗性功能 → 實例備份（實驗性）** | 在 **實例設定** 中加入備份與還原功能。開啟時會先顯示警告。 |
+| **故障排查 → 執行診斷** | 在不作任何變更的情況下檢查啟動器所依賴的環境，列出發現的問題並提供修復按鈕：Windows 上檢查執行階段、Windows 設定、網絡、代理與帳號授權；macOS 上檢查 Wine、Rosetta、遊戲執行階段、網絡存取與帳號授權。在命令列中，`LeviLauncher.exe doctor` 會檢查 Minecraft 與模組所需的環境。 |
 
 ## 私隱
 
@@ -89,7 +100,7 @@ platforms: [windows]
 
 ## 命令列鍵 {#command-line-keys}
 
-`LeviLauncher.exe config list` 會顯示每個鍵的值及其來源：`set`（已儲存）、`default`（預設）、`auto`（自動偵測）或 `lip`（來自 lip 本身的 `config.toml`）。使用 `config set <key> <value>` 修改鍵值，使用 `config unset <key>` 則將其還原為預設值。
+`LeviLauncher.exe config list` 會顯示每個鍵的值及其來源：`set`（已儲存）、`default`（預設）、`auto`（自動偵測）或 `path`（下方列出的啟動器唯讀資料夾與檔案）。啟動器不會讀取 lip 本身的 `config.toml`。使用 `config set <key> <value>` 修改鍵值，使用 `config unset <key>` 則將其還原為預設值。
 
 | 鍵 | 取值 | 含義 |
 | --- | --- | --- |

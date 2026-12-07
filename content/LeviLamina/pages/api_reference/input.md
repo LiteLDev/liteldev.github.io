@@ -1,6 +1,6 @@
 # Input (Client)
 
-`ll/api/input/`, `ll/api/event/input/` (`src-client/`) · **Client Only**
+`ll/api/input/`, `ll/api/event/input/` (`src/client/common/`) · **Client Only**
 
 ## Overview
 

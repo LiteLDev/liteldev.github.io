@@ -22,8 +22,8 @@ Every device information object has a fixed set of properties. A specific entity
 | Property          | Description                                   | Data Type  |
 | ----------------- | --------------------------------------------- | ---------- |
 | dv.ip             | IP address of the player's device             | `String`   |
-| dv.avgPing        | Player's average network latency (ms)         | `Integer`  |
-| dv.avgPacketLoss  | Player's average network packet loss rate (%) | `Float`    |
+| dv.avgPing        | Player's network latency (ms), the same as `dv.lastPing` (see below) | `Integer`  |
+| dv.avgPacketLoss  | Player's network packet loss rate (%), the same as `dv.lastPacketLoss` (see below) | `Float`    |
 | dv.lastPing       | Player's network latency (ms)                 | `Integer`  |
 | dv.lastPacketLoss | Player's network packet loss rate (%)         | `Float`    |
 | dv.os             | OS type of the player's device                | `String`   |
@@ -32,6 +32,9 @@ Every device information object has a fixed set of properties. A specific entity
 | dv.clientId       | ID of the player client                       | `String`   |
 
 These object properties are read-only and cannot be modified.
+
+Since 0.23.2, `dv.avgPing` and `dv.avgPacketLoss` return the current values, the same as `dv.lastPing` and
+`dv.lastPacketLoss`: the game's network layer (NetherNet) no longer keeps averages.
 
 The operating system type property returns a string identifying the operating system of the player's device. The possible return values are:
 

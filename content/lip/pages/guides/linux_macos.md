@@ -58,6 +58,23 @@ This does not require root access.
 
 To free up space, delete the data directory when lip is not running. Nothing is lost: lip will reinstall Wine the next time it needs it.
 
+### Libraries on Linux
+
+lip needs glibc 2.27 or later, so it does not run on a musl system such as Alpine. It makes its HTTPS connections with OpenSSL (`libssl.so.3` or `libssl.so.1.1`). Wine needs two libraries of the system, which lip checks before it changes the workspace:
+
+| Library | Why | Package |
+| --- | --- | --- |
+| GnuTLS (`libgnutls.so.30`) | Wine makes TLS connections with it. Without it, the server cannot connect to the services of Minecraft. | `libgnutls30` (apt, zypper), `gnutls` (dnf, pacman) |
+| Fontconfig (`libfontconfig.so.1`), only where FreeType (`libfreetype.so.6`) is installed | Wine finds FreeType and then needs Fontconfig too. Without it, Wine starts processes without end until the system runs out of memory. | `libfontconfig1` (apt), `fontconfig` (dnf, zypper, pacman) |
+
+When one is missing, the command fails without changing anything, with a message such as:
+
+```text
+lip runs the server with Wine, which needs libraries that this system does not have. GnuTLS (libgnutls.so.30): … Install it as root, with 'apt-get install libgnutls30', then run lip again.
+```
+
+On Debian, Ubuntu, Fedora, RHEL, openSUSE and Arch and the distributions based on them, the message gives the command; elsewhere it says to install the library with the system's package manager. Installing a package usually needs root.
+
 ### The Wine prefix
 
 Wine keeps its simulated "Windows" environment—a registry and a `C:` drive—in a folder called the prefix. lip gives each workspace its own prefix at `.lip/wine` inside the server folder. Wine creates this folder the first time it runs there, which makes that first run slower.

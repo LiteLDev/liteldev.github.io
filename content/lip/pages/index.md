@@ -9,7 +9,7 @@ Set up a Minecraft Bedrock server, add mods, and run it from one screen in your 
 With `lip` you can:
 
 - **Set up a server.** `lip` downloads compatible versions of the game and LeviLamina and puts them in a folder.
-- **Add and remove mods.** `lip` installs a mod along with all its dependencies, updates it, and removes it. Mods on the [Marketplace on levimc.org](https://levimc.org/mods/) also appear on lip's own Marketplace page, and each mod's page on levimc.org gives its `lip install` command. Unlisted mods install the same way from a Git repository, a URL, or a file.
+- **Add and remove mods.** `lip` installs a mod along with all its dependencies, updates it, and removes it. Mods on the [Marketplace on levimc.org](https://levimc.org/mods/) also appear on lip's own Marketplace page, and each mod's page on levimc.org gives its `lip install` command. Unlisted mods install the same way from a Git repository, a URL, or a file. Add-ons, packs and worlds of [CurseForge](https://www.curseforge.com/minecraft-bedrock) install by their project ID, and the Marketplace page can list them as a second source.
 - **Run the server.** `lip` starts the server, shows its output, forwards the commands you type, and can restart it after a crash.
 - **Edit the configuration.** `lip` displays and lets you edit `server.properties`, the allowlist, permissions, and mod configuration files.
 
@@ -22,7 +22,7 @@ Both do the same work. Use whichever suits your task.
 | | The interface | The commands |
 | --- | --- | --- |
 | How you start it | Type `lip` and press `Enter`. | Type `lip` and a command, such as `lip install`. |
-| What it is | A full-screen terminal program with an eight-page sidebar. Navigate with the arrow keys and `Enter`. | One line per action. `lip` runs the command and exits. |
+| What it is | A full-screen terminal program with a seven-page sidebar. Navigate with the arrow keys and `Enter`. | One line per action. `lip` runs the command and exits. |
 | Good for | Getting started, browsing mods, watching the server, editing configuration. | Scripts, automation, servers reached over SSH. |
 | Where to read on | [A tour of the interface](interface/tour.md) | The [command line reference](reference/cli.md) |
 
@@ -43,7 +43,7 @@ LeviMC's step-by-step tutorials take you from scratch to a finished task:
 - A **workspace** is a folder that holds one server. `lip` works in one workspace at a time: either the folder where you start it or one you pick in the interface. `lip` stores its data for a workspace in its `.lip` folder.
 - The **game** is a specific version of the Minecraft Bedrock Dedicated Server, such as 1.26.60. A workspace has one game.
 - The **loader** is LeviLamina. It lets the server run mods. A server without a loader is a plain Minecraft server.
-- A **mod** adds features to the server. To `lip`, a mod is a **package**: a versioned item with dependencies that it can install from a Git repository, a URL, or a file on your disk. The game and the loader are packages too.
+- A **mod** adds features to the server. To `lip`, a mod is a **package**: a versioned item with dependencies that it can install from a Git repository, CurseForge, a URL, or a file on your disk. The game and the loader are packages too.
 - The **daemon** is a `lip` process that runs in the background. It carries out actions from the interface and the command line, and it keeps a server running after you close the interface. `lip` starts it when needed, and it exits automatically when idle.
 
 [How lip works](concepts/how_lip_works.md) explains each of these in depth.

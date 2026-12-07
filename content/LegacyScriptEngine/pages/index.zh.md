@@ -58,7 +58,7 @@ mc.listen("onJoin", (player) => {
 
 关于如何安装特定变体，以及 Python 引擎所需的 Python 版本，请参见[安装](install.md)。
 
-在客户端上，0.23.1 及更早版本的变体名为 `#client_lua`、`#client_quickjs`、`#client_nodejs` 和 `#client_python`；LeviLauncher 会自动为你选择正确的版本。
+自 0.23.2 起，客户端使用与服务端相同的变体。在客户端上，0.23.1 及更早版本的变体名为 `#client`（QuickJS 和 Lua）、`#client_lua`、`#client_quickjs`、`#client_nodejs` 和 `#client_python`。LeviLauncher 会自动为你选择正确的版本。
 
 ## 从这里开始
 

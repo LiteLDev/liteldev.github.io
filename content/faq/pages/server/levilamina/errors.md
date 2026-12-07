@@ -4,9 +4,9 @@
 
 ### LeviLamina reports an error at startup because the `bedrock-runtime-data` version is too old. How do I fix it, and do I need to upgrade BDS?
 
-The `bedrock_runtime_data` data in the server root directory does not match the current LeviLamina. This is not a problem with BDS itself (the BDS version only needs to match what LeviLamina requires). `bedrock-runtime-data` is a lip dependency of LeviLamina with an exact pinned version. Set up the game and loader again with lip to install the matching version automatically—for example, `lip setup --game 1.26.60 --loader levilamina@26.60.8` (note that in current lip versions, `lip update` refuses to operate on LeviLamina/BDS and tells you to use `lip setup` instead). You can also download the version required by LeviLamina's `lip.toml` from the releases at <https://github.com/LiteLDev/bedrock-runtime-data> and replace the `bedrock_runtime_data` folder in the root directory.
+The `bedrock_runtime_data` data in the server root directory does not match the current LeviLamina. This is not a problem with BDS itself (the BDS version only needs to match what LeviLamina requires). `bedrock-runtime-data` is a lip dependency of LeviLamina with an exact pinned version. Set up the game and loader again with lip to install the matching version automatically—for example, `lip setup --game <game version> --loader levilamina@<LeviLamina version>` (note that in current lip versions, `lip update` refuses to operate on LeviLamina/BDS and tells you to use `lip setup` instead). You can also download the version required by LeviLamina's `lip.toml` from the releases at <https://github.com/LiteLDev/bedrock-runtime-data> and replace the `bedrock_runtime_data` folder in the root directory.
 
-*Applies to: All current versions (LeviLamina 26.60.8 depends on bedrock-runtime-data 26.60.6-server.16)*
+*Applies to: All current versions (each LeviLamina release pins one bedrock-runtime-data version in its `lip.toml`)*
 
 ### A mod cannot load when LeviLamina starts and reports a missing dependency (`... is missing` / `missing module`). What does it mean?
 

@@ -8,7 +8,7 @@ No. LeviOptimize only optimizes server-side logic (chunk publishing, entity broa
 
 ## My LeviLamina server lags when many players are online. How do I install and configure the optimization plugin LeviOptimize?
 
-Install it with lip: `lip install github.com/LiteLDev/LeviOptimize` (the current version is 0.18.0, which requires LeviLamina 26.60.x). The first launch generates `mods/LeviOptimize/config/config.json` with all optimizations enabled by default. You can disable or adjust them under `features` (such as the sub-options of `push_entity_opt`). After editing the file, run `/lo reload` to apply the changes without restarting, or use `/lo enable <feature>` and `/lo disable <feature>` to toggle a feature and save the change directly.
+Install it with lip: `lip install github.com/LiteLDev/LeviOptimize` (each release requires a specific LeviLamina version; see <https://github.com/LiteLDev/LeviOptimize/releases>). The first launch generates `mods/LeviOptimize/config/config.json` with all optimizations enabled by default. You can disable or adjust them under `features` (such as the sub-options of `push_entity_opt`). After editing the file, run `/lo reload` to apply the changes without restarting, or use `/lo enable <feature>` and `/lo disable <feature>` to toggle a feature and save the change directly.
 
 *Applies to: LeviOptimize 0.17.1 and later*
 
@@ -20,4 +20,4 @@ Use LeviOptimize (LO for short, <https://github.com/LiteLDev/LeviOptimize>), a p
 
 Install LeviOptimize (`lip install github.com/LiteLDev/LeviOptimize`) and run `/lo profile`. It prints the current and average full-frame MSPT and the corresponding TPS from the `full_frame_timing` diagnostics (over the last 20 samples). The command requires the GameDirectors permission (OP) and can also be run from the server console. Make sure `diagnostics.full_frame_timing` and `commands.server_feature_manage_command` in `config.json` are set to `true` (the default).
 
-*Applies to: LeviOptimize 0.17.1 and later; LeviLamina 26.60.x*
+*Applies to: LeviOptimize 0.17.1 and later*

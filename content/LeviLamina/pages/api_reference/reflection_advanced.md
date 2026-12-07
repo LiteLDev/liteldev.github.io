@@ -10,7 +10,7 @@ If you only want to store a plain struct as JSON or give a type a string form, r
 - understand how the framework picks a specialization, and why one you wrote appears to do nothing;
 - look up reference details while writing code: the full signature table, the return-type rules, and the compile-time error table.
 
-Every complex example below comes from the test suite (`src-test/server/ReflectionTest.cpp`) and includes the name of its gtest case so you can grep for it and run it.
+Every complex example below comes from the test suite (`test/server/common/ReflectionTest.cpp`) and includes the name of its gtest case so you can grep for it and run it.
 
 ## Dispatch Model and Terminology
 
@@ -152,6 +152,37 @@ Additional semantics:
 - writing: an empty `std::optional<T>` member omits the key instead of writing `null`;
 - argument order differs: serialization is "json first, value second", while deserialization is the other way around;
 - the member pointer form derives the field name from the reflected member name; use the fixed key form when the two differ.
+
+### `MemberSerializer`
+
+`MemberSerializer<T, &T::a, &T::b, ...>` (in `ll/api/reflection/Serializer.h`, since 26.60.8) is a ready-made value specialization that writes or reads the listed members, in order, through `member<>`. A specialization can inherit it:
+
+```cpp
+template <>
+struct ll::reflection::Serializer<mce::Color>
+: MemberSerializer<mce::Color, &mce::Color::r, &mce::Color::g, &mce::Color::b, &mce::Color::a> {};
+```
+
+or keep it as a member type and call it from its own `serialize` / `deserialize`, for example to add a `to_string` / `from_string` pair beside the object form:
+
+```cpp
+template <>
+struct ll::reflection::Serializer<TestVersion> {
+    using Members = MemberSerializer<TestVersion, &TestVersion::mMajor, &TestVersion::mMinor, &TestVersion::mPatch>;
+
+    template <typename J>
+    static ll::Expected<J> serialize(TestVersion const& value) {
+        return Members::template serialize<J>(value, detail::default_key_formatter);
+    }
+
+    template <typename J>
+    static ll::Expected<TestVersion> deserialize(J const& json) {
+        return Members::deserialize(json, detail::default_key_formatter);
+    }
+};
+```
+
+`Members::serialize<J>(value, keyFormatter)` starts from `J::object()` and stops at the first member that fails; `Members::deserialize(json, keyFormatter)` value-initializes a `T`, so `T` must be default constructible. `IsKeyFormatter` and `detail::default_key_formatter` are also declared in `Serializer.h`.
 
 ## Complex Examples (From the Tests)
 
@@ -396,7 +427,7 @@ The reference returned by `get_ref` must point to **storage**: with a `T const&`
 
 ### Implementation and Tests
 
-`JsonValueNode` in `src-test/server/ReflectionTest.cpp` implements this adapter contract for Bedrock's `Json::Value`. It is also a writable view: copying a node is shallow (both copies share one `Json::Value`), assigning to a node **writes through** to the underlying `Json::Value`, and element access returns references into a cache of child views, which enables the framework's lvalue path. Here are the tests:
+`JsonValueNode` in `test/server/common/ReflectionTest.cpp` implements this adapter contract for Bedrock's `Json::Value`. It is also a writable view: copying a node is shallow (both copies share one `Json::Value`), assigning to a node **writes through** to the underlying `Json::Value`, and element access returns references into a cache of child views, which enables the framework's lvalue path. Here are the tests:
 
 | Test | Coverage |
 | --- | --- |

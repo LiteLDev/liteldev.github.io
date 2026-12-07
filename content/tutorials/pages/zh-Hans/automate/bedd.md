@@ -17,23 +17,7 @@
 
 不需要安装 PowerShell 模块、`lip` 或 .NET 运行时。
 
-## 1. 安装基础实例
-
-Be.D.D. 0.4 用于驱动装有 LeviLamina **26.60.x** 的 Minecraft **1.26.60**（GDK 正式版）。它会复制 LeviLauncher 中的这个实例，而绝不会修改或启动原实例。这个原实例称为**基础实例**。
-
-在终端中运行以下 LeviLauncher 命令（如果 `LeviLauncher.exe` 不在 `PATH` 中，请替换为完整路径）：
-
-```powershell
-LeviLauncher.exe account login              # 每台电脑一次：登录拥有 Minecraft 的账号
-LeviLauncher.exe install 1.26.60 --loader   # 1.26.60 GDK 正式版，带 LeviLamina
-LeviLauncher.exe instance list              # 检查结果
-```
-
-你应该会在列表中看到一个游戏版本为 `1.26.60.xx`、加载器为 `26.60.x` 的实例。
-
-如果你习惯用图形界面，也可以按照[在 Windows 上玩模组](../play/play-with-mods.md)的第 3 步，在 LeviLauncher 窗口中添加带 LeviLamina 的 1.26.60 版本，效果相同。
-
-## 2. 安装 Be.D.D.
+## 1. 安装 Be.D.D.
 
 1. 从[最新发布](https://github.com/LiteLDev/BeDD/releases/latest)页面下载并运行 `bedd-windows-x64-setup.exe`。安装无需管理员权限，默认按当前用户安装到 `%LOCALAPPDATA%\Programs\BeDD`，在开始菜单中添加 **BeDD**，并将安装目录加入 `PATH`。
 2. 打开一个**新的**终端，运行：
@@ -42,9 +26,25 @@ LeviLauncher.exe instance list              # 检查结果
    BeDD.exe version
    ```
 
-   终端应输出 `Be.D.D. 0.4.0`（或更高版本），以及它所支持的 Minecraft 和 LeviLamina 版本。
+   终端应输出 Be.D.D. 的版本、它驱动的游戏和 LeviLamina 版本，以及它支持的 Minecraft 版本。记下它驱动的游戏版本，下一步要安装的就是这个版本。
 
 如需免安装压缩包或供 CI 使用的静默安装方式，请参见[安装 Be.D.D.](https://levimc.org/zh-Hans/BeDD/install)。
+
+## 2. 安装基础实例
+
+Be.D.D. 驱动的是 `BeDD.exe version` 所列游戏版本的 Minecraft（GDK 正式版），并装有对应该游戏版本的 LeviLamina。它会复制 LeviLauncher 中的这个实例，而绝不会修改或启动原实例。这个原实例称为**基础实例**。
+
+在终端中运行以下 LeviLauncher 命令（如果 `LeviLauncher.exe` 不在 `PATH` 中，请替换为完整路径），并把 `<游戏版本>` 替换为第 1 步记下的游戏版本：
+
+```powershell
+LeviLauncher.exe account login                  # 每台电脑一次：登录拥有 Minecraft 的账号
+LeviLauncher.exe install <游戏版本> --loader    # 该版本的 GDK 正式版，带 LeviLamina
+LeviLauncher.exe instance list                  # 检查结果
+```
+
+你应该会在列表中看到一个该游戏版本、加载器为 LeviLamina 的实例。
+
+如果你习惯用图形界面，也可以按照[在 Windows 上玩模组](../play/play-with-mods.md)的第 3 步，在 LeviLauncher 窗口中添加带 LeviLamina 的该游戏版本，效果相同。
 
 ## 3. 在后台启动游戏
 
@@ -54,14 +54,14 @@ BeDD.exe launch --slot 1 --json
 
 `launch` 命令会一次性完成以下操作：
 
-1. 为基础实例创建一个**克隆**，命名为 `<游戏版本>-<槽位>`（例如 `1.26.60.05-1`）。克隆拥有独立的 `mods\`、存档、设置和日志；而游戏本体文件则通过硬链接指向基础实例，几乎不占用额外磁盘空间。
+1. 为基础实例创建一个**克隆**，命名为 `<游戏版本>-<槽位>`。克隆拥有独立的 `mods\`、存档、设置和日志；而游戏本体文件则通过硬链接指向基础实例，几乎不占用额外磁盘空间。
 2. 将 Be.D.D. 模组装入该克隆。
 3. 在后台启动游戏并打开**管理窗口**；待游戏就绪后，向终端输出一行 JSON 并退出命令，游戏则继续在后台运行。
 
 终端会输出类似下面的一行内容：
 
 ```json
-{"pid":12345,"instance":"1.26.60.05-1","instanceDir":"…","url":"ws://127.0.0.1:53021/v1","token":"9f3c…","label":"…"}
+{"pid":12345,"instance":"<游戏版本>-1","instanceDir":"…","url":"ws://127.0.0.1:53021/v1","token":"9f3c…","label":"…"}
 ```
 
 同时屏幕上会弹出显示游戏画面的管理窗口。脚本通过返回结果中的 `url` 和 `token` 与游戏通信：每个游戏实例都在 `127.0.0.1` 上开放一个 WebSocket 端口，且每次启动都会生成新的访问令牌。
@@ -126,7 +126,7 @@ node hello-bedd.mjs
 screen start_screen
 - button "Play" [e1]
 - button "Settings" [e2]
-- text "v26.60/LeviLamina-26.60.5"
+- text "v…/LeviLamina-…"
 ```
 
 同时，脚本所在目录下会生成一张名为 `screen.png` 的标题界面截图。文字输出中控件后面的 `[e1]` 是它的 **ref**（引用标识），调用 `call('ui', { action: 'click', ref: 'e1' })` 即可点击 **Play** 按钮。
@@ -134,16 +134,16 @@ screen start_screen
 ## 5. 停止游戏
 
 ```powershell
-BeDD.exe stop 1.26.60.05-1
+BeDD.exe stop <实例名>
 ```
 
-请将命令中的实例名替换为 `launch` 实际输出的名称。执行后终端会显示 `stopped 1.26.60.05-1 (pid …)`，游戏画面也会从管理窗口中消失。你也可以直接在管理窗口中关闭游戏。
+请将 `<实例名>` 替换为 `launch` 实际输出的实例名称。执行后终端会显示 `stopped <实例名> (pid …)`，游戏画面也会从管理窗口中消失。你也可以直接在管理窗口中关闭游戏。
 
 克隆实例会保留在磁盘上：下次运行 `BeDD.exe launch --slot 1`，只需几秒钟就能重新启动。若指定 `--slot 2`，则会创建第二个克隆，让两个游戏实例同时运行。
 
 ## 你现在有了什么
 
-- 已安装好的 Be.D.D.，以及一个可在后台运行的 Minecraft 1.26.60 克隆实例。
+- 已安装好的 Be.D.D.，以及一个可在后台运行的 Minecraft 克隆实例。
 - 一个能够自动发现运行中的游戏、通过 WebSocket 与其通信、读取界面结构并保存截图的脚本。
 
 ## 下一步

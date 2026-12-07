@@ -6,7 +6,7 @@
 
 ## 列表
 
-![装了四个模组的服务器的模组页面。编号标出操作行、用户安装的模组和没有方框的行。](/screenshots/zh-Hans/mods-01-list.svg)
+![装了四个模组和两个依赖的服务器的模组页面。编号标出操作行、用户安装的模组和没有方框的行。](/screenshots/zh-Hans/mods-01-list.svg)
 
 1. **操作行**针对整个工作区。
 2. **你的模组**：你自己安装的模组，每个前面都有一个方框 `[ ]`。
@@ -127,8 +127,8 @@
 
 | 输入的内容 | 安装内容 |
 | --- | --- |
-| `github.com/engsr6982/PLand` | 该仓库中与服务器兼容的最新版本。 |
-| `github.com/engsr6982/PLand@0.19.0` | 指定的版本。 |
+| `github.com/IceBlcokMC/PLand` | 该仓库中与服务器兼容的最新版本。 |
+| `github.com/IceBlcokMC/PLand@0.26.1` | 指定的版本。 |
 | `github.com/LiteLDev/LegacyScriptEngine#lua` | 模组的 `lua` 变体。 |
 | `github.com/owner/repo@branch:main` | `main` 分支。`tag:` 和 `rev:` 可按同样方式指定标签和提交。 |
 | `https://example.com/mod.zip` | 该网址上的 `.zip` 文件。 |
@@ -136,11 +136,11 @@
 
 要一次安装多个模组，请用空格将它们隔开。
 
-![同一个对话框，文本框里已输入“github.com/engsr6982/PLand@0.19.0”。](/screenshots/zh-Hans/mods-18-type-source.svg)
+![同一个对话框，文本框里已输入 github.com/IceBlcokMC/PLand、“@”和一个版本号。](/screenshots/zh-Hans/mods-18-type-source.svg)
 
 按 `Enter`。lip 会显示计划，选择**应用**开始安装。
 
-![安装的计划：“Dry run: would install github.com/engsr6982/PLand 0.19.0 (3 files)”。](/screenshots/zh-Hans/mods-19-install-plan.svg)
+![安装的计划：“Dry run: would install github.com/IceBlcokMC/PLand”，后面是版本号和文件数。](/screenshots/zh-Hans/mods-19-install-plan.svg)
 
 如果该模组还需要其他模组，计划中也会一并列出，lip 会同时安装它们。来源的各种写法详见[用命令管理包](../guides/managing_packages.md)。
 
@@ -152,7 +152,7 @@
 
 模组菜单中的**更新**会将该模组更新到与服务器游戏和 LeviLamina 兼容的最新版本。
 
-![更新的计划：“would uninstall LegacyScriptEngine#lua 0.13.1”和“would install LegacyScriptEngine#lua 0.13.2”。](/screenshots/zh-Hans/mods-26-update-plan.svg)
+![更新的计划：带旧版本号的“would uninstall LegacyScriptEngine#lua”和带新版本号的“would install LegacyScriptEngine#lua”。](/screenshots/zh-Hans/mods-26-update-plan.svg)
 
 更新即移除旧版本并安装新版本。选择**应用**：
 
@@ -160,7 +160,7 @@
 
 随后列表会显示新版本：
 
-![更新之后的列表。这个模组的版本变成了 0.13.2。](/screenshots/zh-Hans/mods-28-updated.svg)
+![更新之后的列表。这个模组的版本变成了新版本。](/screenshots/zh-Hans/mods-28-updated.svg)
 
 ### 更新到指定版本…
 
@@ -170,9 +170,9 @@
 
    ![模组的菜单，“更新到指定版本…”处于高亮。](/screenshots/zh-Hans/mods-22-update-to-menu.svg)
 
-2. 输入 `@` 后面的部分：填一个版本号（如 `0.13.0`），或者填 `branch:`、`tag:`、`rev:` 加上名称。
+2. 输入 `@` 后面的部分：填一个版本号（如 `0.23.0`），或者填 `branch:`、`tag:`、`rev:` 加上名称。
 
-   ![“更新到指定版本”对话框。标签以“@”结尾，文本框里是“0.13.0”。](/screenshots/zh-Hans/mods-24-update-to.svg)
+   ![“更新到指定版本”对话框。标签以“@”结尾，文本框里是一个版本号。](/screenshots/zh-Hans/mods-24-update-to.svg)
 
    如果 lip 无法识别输入的内容，对话框不会关闭，而是提示所需的格式。
 
@@ -180,7 +180,7 @@
 
 3. 按 `Enter`，查看计划，然后选择**应用**。
 
-   ![计划：“would uninstall LegacyScriptEngine#lua 0.13.1”和“would install LegacyScriptEngine#lua 0.13.0”。](/screenshots/zh-Hans/mods-25-update-to-plan.svg)
+   ![计划：带已安装版本号的“would uninstall LegacyScriptEngine#lua”和带所输入的旧版本号的“would install LegacyScriptEngine#lua”。](/screenshots/zh-Hans/mods-25-update-to-plan.svg)
 
 从网上的 `.zip` 文件或本地磁盘安装的模组没有其他版本可选。这类模组的该选项呈灰色，菜单中也会说明原因：
 
@@ -208,11 +208,11 @@
 | 一个分支，比如 `branch:main` | 留在该分支上，获取其最新状态。 |
 | 一个标签或提交 | 留在原处。提交永远不变；标签仅在作者移动它时才会改变。 |
 | 网上的 `.zip` 文件 | 重新下载该文件，并安装其中的当前内容。 |
-| 磁盘上的 `.zip` 文件或文件夹 | 重新读取，并安装其中的当前内容。 |
+| 磁盘上的 `.zip` 文件、`.toml` 文件或文件夹 | 重新读取，并安装其中的当前内容。 |
 
 下图中，“更新”重新下载了某个模组的网络文件，并发现其中是更新的版本：
 
-![更新一个来自网址的模组的计划：旧版本将被卸载，并从同一个网址安装 1.2.1 版本。](/screenshots/zh-Hans/mods-13-update-url-plan.svg)
+![更新一个来自网址的模组的计划：旧版本将被卸载，并从同一个网址安装新版本。](/screenshots/zh-Hans/mods-13-update-url-plan.svg)
 
 而“更新到指定版本…”无论模组原先来自哪里，都会将其替换为你指定的内容。对分支上的模组指定版本号后，它就会脱离该分支。
 
@@ -230,7 +230,7 @@
 
 第二种：对某个依赖按“更新”。此后 lip 会将该依赖算作你的模组：它会移入“你的模组”，前面出现方框，也可以卸载了。
 
-![计划：“would mark LegacyRemoteCall 0.13.0 as explicitly installed.”和“只会更新 lip 的安装记录。”](/screenshots/zh-Hans/plan-03-record-only.svg)
+![计划：“would mark LegacyRemoteCall”及其版本号“as explicitly installed.”和“只会更新 lip 的安装记录。”](/screenshots/zh-Hans/plan-03-record-only.svg)
 
 ## 卸载
 
@@ -241,11 +241,11 @@
 
 3. 查看计划。其中会列出该模组，以及所有不再被其他模组需要的依赖。
 
-   ![卸载的计划：这个模组和一个依赖将被卸载。](/screenshots/zh-Hans/plan-01-changes.svg)
+   ![卸载的计划：这个模组和两个依赖将被卸载。](/screenshots/zh-Hans/plan-01-changes.svg)
 
 4. 选择**应用**。
 
-   ![结果：“Uninstalling LegacyMoney 0.16.1”，然后是“✓ 完成。”](/screenshots/zh-Hans/mods-35-uninstall-result.svg)
+   ![结果：“Uninstalling” iListenAttentively、LegacyRemoteCall 和 LegacyScriptEngine#lua，各带版本号，然后是“✓ 完成。”](/screenshots/zh-Hans/mods-35-uninstall-result.svg)
 
 卸载会移除模组安装的文件。模组在服务器运行期间自行生成的文件（如配置和数据）可能会保留在 `mods` 下对应的文件夹中。
 
@@ -255,7 +255,7 @@
 
 1. 高亮一个模组，按 `Space`，前方的方框会变成 `[x]`。对其余模组重复此操作。
 
-   ![两个模组已勾选。列表的表头写着“已安装（5） · 已勾选 2 个”。](/screenshots/zh-Hans/mods-07-checked.svg)
+   ![两个模组已勾选。列表的表头写着“已安装（6） · 已勾选 2 个”。](/screenshots/zh-Hans/mods-07-checked.svg)
 
    1. 按 `Space` 勾选或取消勾选高亮的模组。
    2. 表头会显示已勾选的数量。

@@ -1,0 +1,62 @@
+{
+  "name": "first-levilamina-mod-01-template",
+  "title": {
+    "en": "The GitHub page of LiteLDev/levilamina-mod-template, signed out: \"Sign in\" at the top right; signed in, \"Use this template\" is next to \"Notifications\", \"Fork\" and \"Star\".",
+    "zh-Hans": "LiteLDev/levilamina-mod-template 的 GitHub 页面（未登录）：右上角是“Sign in”；登录后，“Use this template”按钮在“Notifications”“Fork”“Star”旁边。",
+    "zh-Hant": "LiteLDev/levilamina-mod-template 的 GitHub 頁面（未登入）：右上角是「Sign in」；登入後，「Use this template」按鈕在「Notifications」「Fork」「Star」旁邊。"
+  },
+  "vector": "screens/first-levilamina-mod-01-template.svg",
+  "frame": "windows",
+  "out": "../../../pages/develop/images",
+  "notes": [
+    {
+      "kind": "box",
+      "target": {
+        "x": 56,
+        "y": 188,
+        "width": 230.63,
+        "height": 27
+      }
+    },
+    {
+      "kind": "arrow",
+      "side": "top",
+      "target": {
+        "x": 1069.16,
+        "y": 18,
+        "width": 71.03,
+        "height": 32
+      },
+      "label": {
+        "en": "Sign in first",
+        "zh-Hans": "先登录",
+        "zh-Hant": "先登入"
+      }
+    },
+    {
+      "kind": "box",
+      "target": {
+        "x": 941.88,
+        "y": 184,
+        "width": 306.13,
+        "height": 36
+      }
+    },
+    {
+      "kind": "callout",
+      "n": 1,
+      "side": "bottom",
+      "target": {
+        "x": 941.88,
+        "y": 184,
+        "width": 306.13,
+        "height": 36
+      },
+      "label": {
+        "en": "Signed in, \"Use this template\" appears here, before these buttons: choose \"Create a new repository\".",
+        "zh-Hans": "登录后，这些按钮前面会出现“Use this template”：选择“Create a new repository”。",
+        "zh-Hant": "登入後，這些按鈕前面會出現「Use this template」：選擇「Create a new repository」。"
+      }
+    }
+  ]
+}

@@ -69,7 +69,7 @@ log("MyPlugin is running!");
 
 `log` writes a line to the server console. You do not need to import or define it: LSE provides `log`, `mc`, and the rest of its API objects to every script.
 
-Start the server (using **Start the server** in `lip`, or `lip run`). You should see a line with `MyPlugin is running!` while LeviLamina loads the mods. If the plugin has an error, the console prints it there instead, along with the line number.
+Start the server (select **Start** on the **Server** page of `lip`, or run `lip run`). You should see a line with `MyPlugin is running!` while LeviLamina loads the mods. If the plugin has an error, the console prints it there instead, along with the line number.
 
 Stop the server again before the next step.
 

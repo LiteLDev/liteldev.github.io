@@ -4,7 +4,7 @@
 
 A `.dll` file is a Windows mod (used by LeviLamina on PC and the Windows version of LeviLauncher) and does not work on Android. LeviLauncher on Android only accepts native mods compiled for Android: `.so` files, or `.levipack` / `.mcmod` / `.zip` mod packs, which are loaded by the built-in Preloader (`preloader-android`) rather than by LeviLamina. To use a `.dll` mod, run the PC version of LeviLauncher with LeviLamina on a computer. On Android, you need mods built specifically for Android.
 
-*Applies to: LeviLauncher-Android all current versions (latest v1.7.1)*
+*Applies to: LeviLauncher-Android all current versions*
 
 ## After importing an MC version (such as 26.10) into LeviLauncher on Android, it crashes or says 64-bit is required. What is the cause?
 

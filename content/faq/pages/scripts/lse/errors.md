@@ -10,7 +10,7 @@ The new script engine loads JS as an ES Module (strict mode), so using an undecl
 
 At startup, LSE migrates single-file legacy plugins (such as `XXX.js`) from the root of `plugins/` (a link to `mods/` since 0.23.0) to `mods/XXX/XXX.js` and generates a `manifest.json`. If `mods/XXX/XXX.js` already exists—because the plugin was previously migrated and you placed another single file with the same name in the root—the migration fails with this error. To fix it, delete the duplicate `XXX.js` in the root directory. If you want to replace the existing plugin with the new file, delete or empty the old `mods/XXX` directory first, then restart the server. After the migration completes, you must restart the server once more for the plugin to load.
 
-*Applies to: LSE 0.x up to current (0.23.x); since 0.23.0, `plugins/` is a link to `mods/`*
+*Applies to: LSE 0.x up to the current version; since 0.23.0, `plugins/` is a link to `mods/`*
 
 ## LSE reports `Fail to import! Function [LLSEGlobal::LoginAPI] has not been exported!` when the server starts. What causes this?
 

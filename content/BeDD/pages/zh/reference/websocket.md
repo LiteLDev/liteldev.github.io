@@ -8,7 +8,7 @@
 
 ```json
 {"protocol": 2, "kind": "client", "pid": 23116, "url": "ws://127.0.0.1:53021/v1", "token": "9c1f…(64 hex)",
- "instance": "1.26.60.05-2", "instanceDir": "…\\instances\\1.26.60.05-2", "label": "smoke test", "modVersion": "0.4.0", "startedAt": "2026-11-13T09:41:07Z"}
+ "instance": "1.26.60.05-2", "instanceDir": "…\\instances\\1.26.60.05-2", "label": "smoke test", "modVersion": "0.5.0", "startedAt": "2026-11-13T09:41:07Z"}
 ```
 
 | 项 | |
@@ -54,6 +54,8 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
  "hwnd": 4589122, "managed": true, "client": {"w": 1280, "h": 720}, "cursor": {"x": 640, "y": 360}, "realForeground": false}
 ```
 
+`defaultMode` 是推荐的模式：Windows 游戏为 `bedboo`，[Android](#android) 目标为 `input`。
+
 ## bedboo 操作
 
 对应配置键为 `false` 时返回 `disabled`。
@@ -64,9 +66,9 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
 | `look` | `gameHooks` | `inLevel, yaw, pitch, tick` | `yaw`、`pitch`、`timeoutMs`（1000\*，≤60000） |
 | `input` | `gameHooks` | `active`、`via` hooks\|keys、`hooks{raw,state}`、`tick`、`applied`、`ticksLeft` | `move{x,z}`、`jump`、`sneak`、`sprint`、`ttlMs`（300）或 `ttlTicks` |
 | `slot` | `gameHooks` | `slot`（null：无世界） | `slot` 0..8、`timeoutMs`（1000\*） |
-| `action` | `gameHooks` | `names` | `name` drop\|dropAll\|inventory\|perspective\|pause\|swing；`hand` main\|off（swing）；`timeoutMs`（1000\*） |
+| `action` | `gameHooks` | `names` | `name` drop\|dropAll\|inventory\|perspective\|pause\|swing；`hand` main\|off（swing；1.26.51+†）；`timeoutMs`（1000\*） |
 | `button` | `gameHooks` | `held` | `button` attack\|use\|pick；`action` down\|up\|click（click）；`holdTicks`（click：2）；`releaseOn` blockChange；`timeoutMs`（1000\*） |
-| `settings` | `gameHooks` | `renderDistance`（区块；首次进入世界前为 null）、`inLevel` | `renderDistance`（区块，1..255） |
+| `settings` | `gameHooks` | `renderDistance`（区块；首次进入世界前为 null）、`inLevel` | `renderDistance`（区块，1..255；1.26.51+†） |
 | `send` | `allowSend` | `allow`（`sendAllow` 中的 id；配置为 `"*"` 时逐个列出）、`allowAll` | `buf`、`timeoutMs`（2000\*，≤10000） |
 | `stack` | `allowStack` | `enabled, via:"raw", stats{sent, answered, rejected, failed, resyncs}` | `buf`、`timeoutMs`（2000\*）；或 `view:true` |
 | `tap` | `tap` | `enabled`、`attached`、`link{state up\|down, type remote\|local, address}`、`journal{frames, bytes, complete}`、`lastReplay`、`replay`、`counters{in, out, dropped, sent, readers}`、`hooks` | `action:"subscribe"` → [tap 流](/zh/reference/tap) |
@@ -74,6 +76,8 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
 | `join` | 无 | `mode`、`connection` none\|local\|remote、`host`、`port`、`inLevel`、`joining`、`last` | `host`（null：离开世界）、`port`（19132）、`wait`、`timeoutMs`（60000） |
 
 \* 指 ≥20 tick/s 时的数值；更慢时，默认值按“tick 间隔 / 50 ms”比例放大（不超过上限）。`not_in_level`：20 个 tick 间隔（≥1 s）内没有客户端 tick。
+
+† 仅在具备该功能的[游戏版本线](/zh/guide/installs#其他游戏版本)的模组构建中可用；发行版的（默认版本线）模组全部具备。1.26.51 之前，设置 `renderDistance` 会返回 `unavailable`（"setting renderDistance requires Minecraft 1.26.51 or newer"；读取仍然可用），`action swing` 忽略 `hand`（回复 `hand:"main"`）；1.26.20 的构建中，`world` 和 `settings` 不含 `renderDistance`。
 
 | 操作 | 行为 | 错误 |
 |---|---|---|
@@ -129,7 +133,7 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
 
 | 操作 | 字段（默认） | |
 |---|---|---|
-| `key` | `key` 或 `vk`（1..254）；`action` press\|down\|up（press）；`holdMs`（60） | 字母、数字、ESC、ENTER、BACK、TAB、SPACE、SHIFT、CTRL、ALT、LEFT/UP/RIGHT/DOWN、HOME、END、PGUP、PGDN、INSERT、DELETE、F1..F24、SLASH、GRAVE、MINUS、EQUALS |
+| `key` | `key` 或 `vk`（1..254 的整数，且不能是鼠标按键，否则报 `key: bad vk N` / `key: vk must be an integer`）；`action` press\|down\|up（press）；`holdMs`（60） | 字母、数字、ESC、ENTER、BACK、TAB、SPACE、SHIFT、CTRL、ALT、LEFT/UP/RIGHT/DOWN、HOME、END、PGUP、PGDN、INSERT、DELETE、F1..F24、SLASH、GRAVE、MINUS、EQUALS |
 | `text` | `text`、`delayMs`（0） | 每个 UTF-16 单元发送一条 `WM_CHAR` |
 | `mouse` | `action` move\|down\|up\|click\|wheel（move）；`x`、`y`（客户区像素）或 `rx`、`ry`（比例）或 [`ref`](/zh/reference/ui#引用上的-mouse)；`button` left\|right\|middle（left）；`notches`（1）；`holdMs`（80，≥50）；`settleMs`（50，先悬停）；`afterMs`（50） | 先移动虚拟光标，再发送 GameInput 按键/滚轮事件 |
 | `raw` | 同 `mouse`，另支持 `dx`、`dy`（计数）、`steps`（1，分摊到多帧） | 鼠标被捕获时转动视角 |
@@ -137,7 +141,7 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
 | `focus` | | 重发“获得焦点”事件 |
 | `window` | `clientWidth`、`clientHeight` | 调整窗口大小；回复 `result` + 窗口字段；从不激活窗口 |
 | `flush` | | 等待所有已投递的输入派发完成 |
-| `screenshot` | `format` png\|jpeg、`quality`、`maxWidth`（960）、`region{x,y,w,h}` | `{width, height, format, data}`（base64） |
+| `screenshot` | `format` png\|jpeg、`quality`、`maxWidth`（960）、`region{x,y,w,h}`；Android：`preferNative`、`source`（见[下文](#android)） | `{width, height, format, data}`（base64）、`bytes`；Android 另有 `source` egl\|adb |
 
 ## 系统操作
 
@@ -145,8 +149,9 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
 |---|---|
 | `ping` | 见[示例](#选择模式)；窗口出现前 `hwnd` 为 0，`managed` 表示已有管理器附加，`audio` 表示声音已开启，`grabbed` 表示游戏已捕获鼠标 |
 | `state` | 窗口字段、`stats{synthetic, swallowedInput, swallowedFocus, passed, realForegroundSeen, api, gameInput, loopbackRebinds, serverQueriesRefused, audio, tapLoopback, send, journal, sendsRefused}`、`clients`、`held[{vk, client}]`、`hooks{name: installed}`、`mode` ClientOnly\|ClientServer\|Remote、`connection{connection none\|local\|remote, inLevel, host, port}` |
-| `manager` | `action:"attach"`：将当前连接设为管理器；窗口保持在屏幕外，不显示在任务栏和 Alt+Tab 中。配置 `manager` 为 true（默认）时，若窗口出现后 30 s 内无管理器附加，或已附加的管理器断开，游戏即关闭；设为 `false` 时，仅隐藏窗口，从不自动关闭。标签取自环境变量 `BEDD_LABEL`。回复包含 `audio`。以下操作仅限已附加的管理器调用：`action:"audio"`，`on` true\|false（在本机播放游戏声音，管理器断开即关闭）；`action:"input"`，`events[]` 为 `{t:"key", vk, down}`、`{t:"char", c}`、`{t:"move", x, y}`、`{t:"raw", dx, dy}`、`{t:"button", button, down}`（left\|right\|middle\|x1\|x2）、`{t:"wheel", notches}`、`{t:"release"}`（用于转发用户在管理窗口中控制游戏时的输入，不等待派发，直接回复 `{grabbed, audio}`） |
-| `close` | 回复 `{ok}`，随后关闭游戏 |
+| `manager` | `action:"attach"`：将当前连接设为管理器（`detach` 撤销；`status` 返回附加状态和声音状态）；窗口保持在屏幕外，不显示在任务栏和 Alt+Tab 中。配置 `manager` 为 true（默认）时，若窗口出现后 30 s 内无管理器附加，或已附加的管理器断开，游戏即关闭；设为 `false` 时，仅隐藏窗口，从不自动关闭。标签取自环境变量 `BEDD_LABEL`。回复包含 `audio`。以下操作仅限已附加的管理器调用：`action:"audio"`，`on` true\|false（在本机播放游戏声音，管理器断开即关闭）；`action:"input"`，`events[]` 为 `{t:"key", vk, down, repeat?}`、`{t:"char", c}`、`{t:"move", x, y}`、`{t:"raw", dx, dy}`、`{t:"button", button, down, x?, y?}`（left\|right\|middle\|x1\|x2）、`{t:"wheel", notches, x?, y?}`、`{t:"release"}`（用于转发用户在管理窗口中控制游戏时的输入，不等待派发，直接回复 `{grabbed, audio}`）。按键事件必须带 `vk`，校验方式与 `key` 操作相同（`input: bad vk N`、`input: key event needs 'vk'`） |
+| `close` | 回复 `{ok}`，随后关闭游戏（Android 代理：`proxyOnly:true` 只停止代理） |
+| `symbols` | Android hybrid 诊断：`libraries`、`minecraftpe`、`anchors`（见 [Android](#android)） |
 
 ## 错误
 
@@ -168,8 +173,9 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
 | `remote` | 世界运行在非本机托管的服务器上 |
 | `server_led` | 游戏速度由 BeDD 服务端主导 |
 | `stale_ref`、`occluded`、`not_ready`、`unsupported` | 见 [UI 树错误](/zh/reference/ui#错误) |
+| `upstream_unavailable` | Android：代理未连接到游戏内的模组 |
 
-无 `code` 的情况：未知操作、消息不是 JSON 对象、输入未能及时派发、名称无效（key、button）。
+无 `code` 的情况：未知操作、消息不是 JSON 对象、输入未能及时派发、名称（key、button）或 `vk` 值无效。
 
 ## 多个客户端
 
@@ -194,6 +200,31 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
 - tap：作用于整个会话。
 
 请关闭不需要的 `allowSend`、`allowStack` 和 `tap`；切勿分享令牌。
+
+## Android
+
+[Android](/zh/guide/android) 目标通过 `BeDD.exe` 在电脑上运行的代理应答。本页其余内容同样适用，另有以下补充（Windows 游戏的应答不变）：
+
+| | |
+|---|---|
+| `ping`、`state` | 另有 `platform` windows\|android、`androidMode` vm\|device、`previewMode` thumbnail\|frame、`bridgeMode` adb（仅 ADB）\| hybrid（游戏内运行着模组）、`upstreamConnected`、`serial`、`avd`；`defaultMode` 为 `input`；`client` 可能用 `width`/`height` 代替 `w`/`h` |
+| `manager` | `audio` 还接受 `muted`（与 `on` 相反） |
+| `close` | `proxyOnly:true`：只停止代理，不关闭游戏或模拟器 |
+| `screenshot` | 默认使用 ADB `screencap`；`preferNative:true` 或 `source:"egl"`（auto\|egl\|adb）：使用游戏自身的画面（hybrid） |
+| `stream` | hybrid 预览帧：`action` start\|stop\|status（status；别名 subscribe/unsubscribe）；`start` 时可带 `fps` 1..60（30）、`maxWidth` 160..1920（640）、`quality` 20..95（75）；帧均为 JPEG。回复 `streaming`、`fps`、`maxWidth`、`quality`、`format`、`subscribers`（status 另有 `framesSent`、`pboActive`） |
+| `symbols` | hybrid 诊断：游戏的原生库、`libminecraftpe.so` 的动态符号和钩子锚点 |
+
+`stream` `start` 之后，连接每帧收到一条二进制消息：16 字节小端序头部，后接图像。
+
+| 字节 | |
+|---|---|
+| 0..3 | `BDFR` |
+| 4 | 版本（`1`） |
+| 5 | 格式：`1` JPEG（`2` PNG 为保留值；目前只发送 JPEG） |
+| 6..9 | 宽、高（各为 `u16`） |
+| 10..13 | 原始帧的宽、高（各为 `u16`） |
+| 14..15 | 标志（`0`） |
+| 16.. | JPEG 或 PNG 数据 |
 
 ## 服务端目标
 

@@ -12,9 +12,11 @@ LeviLauncher treats each installed setup as an independent version. In the app, 
     - remove versions you no longer need
     - open version-specific settings
     - create a desktop shortcut for a version
+    - change a UWP instance to another build of its channel in place (**Change version**)
 
 === "Android"
 
+    - download Minecraft from Google Play by signing in with a Google account that owns the game (**Sign in with Google**)
     - import official Minecraft APKs and run them inside the launcher without installing each version on the system
     - keep multiple versions and their data separate
     - choose which version the launch screen starts
@@ -61,6 +63,10 @@ Remove versions you no longer need, such as outdated Minecraft Preview test inst
 ::: warning Be careful before deleting
 Deleting a version can remove the managed environment for that setup. Back up important worlds first.
 :::
+
+### Change a UWP instance's version
+
+In **Instance Settings → Management**, **Change version** upgrades or downgrades a UWP instance in place to another build of its channel, keeping its worlds, packs, mods, and settings, so you do not need to set up a new instance. You can back up the whole instance first, and if the upgrade fails, the previous build is restored. A build that is not downloaded yet downloads in the background. The launcher downloads only what changed: the new build is assembled from the instance's unchanged files and the changed 64 KiB blocks fetched from Windows Update (for example, 57 MB instead of 930 MB). GDK instances do not offer this: install the new version as a new instance, which can import the old one's data.
 
 ### Create a desktop shortcut
 

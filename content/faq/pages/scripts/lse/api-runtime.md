@@ -64,7 +64,7 @@ When the LSE QuickJS module loader loads the entry module specified in `manifest
 
 This applies only to the entry module. `import` statements between submodules follow standard ES module resolution, relative to the importing module's own location. Inside a submodule, write paths relative to that submodule rather than starting from `./plugins` again.
 
-*Applies to: LSE QuickJS engine 0.23.x*
+*Applies to: LSE QuickJS engine, current version*
 
 ## In LSE, how do I exit JS debug mode after entering it with `jsdebug`? And how do I get a player's IP?
 

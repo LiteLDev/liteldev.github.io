@@ -21,7 +21,7 @@ New to bedboo? The [Your first bedboo bot](https://levimc.org/tutorials/automate
 
 - **The mineflayer API.** `createBot()`, every `bot.*` property, method, and event, and the TypeScript types of mineflayer 4.39.0, with the same arguments, errors, and event order ([API](reference/api.md)).
 - **Plugins run unchanged.** mineflayer-pathfinder, -pvp, -collectblock, -tool, -armor-manager, and -auto-eat load with `bot.loadPlugin()` and work on Bedrock ([Ecosystem plugins](guide/plugins.md)).
-- **RakNet and NetherNet.** Connects to every stable BDS from 1.26.42.1 to 1.26.63.1 (four protocol families) over RakNet or NetherNet, either offline or with a Microsoft account ([Connecting to a server](guide/connecting.md)).
+- **RakNet and NetherNet.** Connects to every stable BDS of the [supported versions](reference/versions/index.md) over RakNet or NetherNet, either offline or with a Microsoft account ([Connecting to a server](guide/connecting.md)).
 - **Every difference documented.** Every inherent difference between Java and Bedrock—such as Bedrock block names and server-authoritative inventory, digging, and movement—is documented ([Bedrock differences](reference/differences/index.md)).
 - **Drive a real client.** With `transport: 'bedd'`, the same script drives a real Minecraft Bedrock client hosted by Be.D.D. ([Driving a real client](guide/bedd.md)).
 - **A survival agent included.** `@bedboo/agent` plays survival from wood to diamonds, builds, and fights, all through the public API ([Survival agent](guide/agent.md)).
@@ -40,7 +40,7 @@ The only differences are those inherent to Java and Bedrock: Bedrock block and i
 
 ## What is supported
 
-- **Servers:** every stable BDS from 1.26.42.1 (August 7, 2026) to 1.26.63.1 (November 6, 2026), across four protocol families: 1.26.40 (protocol 2168), 1.26.45 (2169), 1.26.51 (2193, the default), and 1.26.60 (2225). `createBot({ version })` accepts the family or the BDS build; `bot.version` holds the family. See [Supported versions](reference/versions/index.md).
+- **Servers:** every stable BDS build of the supported protocol families; [Supported versions](reference/versions/index.md) lists the families, their builds and protocol numbers, and the default. `createBot({ version })` accepts the family or the BDS build; `bot.version` holds the family.
 - **Transports:** RakNet by default; NetherNet (the default BDS transport) with `transport: 'nethernet'` ([Connecting to a server](guide/connecting.md#transports)).
 - **Auth:** `auth: 'offline'` (default) for `online-mode=false` servers, or `auth: 'microsoft'` for Xbox Live.
 - **Real client:** `transport: 'bedd'` drives a real Bedrock client hosted by [Be.D.D.](guide/bedd.md) instead.

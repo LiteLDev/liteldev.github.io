@@ -31,7 +31,7 @@ lip run [--managed [--detach]] [--accept-rosetta-license] [-h | --help]
 | 没有加载器，构建为 `windows` | `bedrock_server.exe` | 同上。 |
 | 没有加载器，构建为 `linux` | `bedrock_server` | 由 lip 直接运行，仅限 x64 的 Linux。 |
 
-对 Linux 版服务器，如果环境变量 `LD_LIBRARY_PATH` 未设置或为空，lip 会将它设为 `.`，以便服务器找到同目录下的库。
+对 Linux 版服务器，如果环境变量 `LD_LIBRARY_PATH` 未设置或为空，lip 会将它设为 `.`，以便服务器找到同目录下的库。如果 `SSL_CERT_FILE` 未设置或为空，lip 还会把它设为下列文件中第一个存在的，以便在把证书放在别处的发行版上，服务器也能登录 Minecraft 的服务：`/etc/ssl/certs/ca-certificates.crt`、`/etc/pki/tls/certs/ca-bundle.crt`、`/etc/ssl/ca-bundle.pem`、`/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem`、`/etc/ssl/cert.pem`。
 
 在 Windows 上，如果 Visual C++ 运行库仅为用户安装在[数据目录](../files.md#数据目录)中、而未为系统安装，lip 在运行 Windows 版服务器时会把该目录放到 `PATH` 最前面，以便服务器找到它。
 

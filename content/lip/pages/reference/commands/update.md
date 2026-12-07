@@ -21,8 +21,10 @@ lip update [<PACKAGES>...] [--accept-rosetta-license] [-n | --dry-run] [-h | --h
 | `<repo>@branch:<name>` | The commit the branch points to now. |
 | `<repo>@tag:<name>` | The commit the tag points to now. |
 | `<repo>@rev:<commit>` | The same commit: nothing changes. |
+| `curseforge.com/<project ID>` | The newest file that fits the game. |
+| `curseforge.com/<project ID>@<version>` | The same file: nothing changes. |
 | An `https://` URL | The ZIP archive, downloaded again. |
-| A local ZIP file or directory | The same path, read again. If the path no longer exists, the package is kept as is. |
+| A local ZIP file, `.toml` package file, or directory | The same path, read again. If the path no longer exists, the package is kept as is. |
 
 **With operands**, each item in `<PACKAGES>` is a [package argument](../cli.md#package-arguments) in any form accepted by [`lip install`](install.md). Only the specified packages are re-requested, using the sources you provide. Use this to change a package's source:
 
@@ -34,7 +36,7 @@ The requested packages are marked as explicitly installed.
 In both cases:
 
 - A package is replaced only if the fetched package differs from the installed one in identity, version, or commit. Because a package from a URL or local path has no commit, it is replaced only when its version changes.
-- Replacing a package uninstalls the old one and then installs the new one.
+- Replacing a package uninstalls the old one and then installs the new one. A package that [overrides](../../concepts/lip_toml.md#overriding-the-files-of-a-dependency) files of the replaced one is uninstalled before it and installed again after it, so that it overrides the files of the new version.
 - Dependency packages are updated only as needed to satisfy the new packages.
 
 The command refuses the following before making any changes:

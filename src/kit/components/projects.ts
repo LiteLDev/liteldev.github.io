@@ -155,7 +155,7 @@ export const SOCIAL: readonly SocialLink[] = [
   { id: 'discord', label: 'Discord', url: 'https://discord.gg/v5R5P4vRZk' },
   { id: 'telegram', label: 'Telegram', url: 'https://t.me/LiteLoader' },
   { id: 'x', label: 'X', url: 'https://x.com/levimc_org' },
-  { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@LeviLamina' },
+  { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@LeviMC_Org' },
   { id: 'email', label: 'contact@levimc.org', url: 'mailto:contact@levimc.org' },
 ];
 

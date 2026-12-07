@@ -40,7 +40,7 @@
 
 随后状态变为 `●` **运行中**。只要服务器程序启动，哪怕还在加载世界和模组，状态都算作运行中。
 
-![刚按下“启动”的服务器页面。状态是“运行中 · 00:00:00”，按钮变成“停止”，输出区有一行灰色文字，输入行出现了。](/screenshots/zh-Hans/server-05-just-started.svg)
+![刚按下“启动”的服务器页面。状态是“运行中 · 00:00:01”，按钮变成“停止”，输出区有一行灰色文字，输入行出现了。](/screenshots/zh-Hans/server-05-just-started.svg)
 
 1. `● 运行中`，后面跟着服务器已运行的时间（时:分:秒）。
 2. 按钮变为**停止**。
@@ -120,11 +120,11 @@
 
 lip 会获取可下载的游戏版本（需要一点时间）并列出：先按从新到旧的顺序排列正式版，随后是标有**预览版**的预览版本。
 
-![“游戏版本”对话框列出 1.26.60 到 1.21.130。大多数行显示“LeviLamina ✓”，第一行标着“最新”。](/screenshots/zh-Hans/new-server-04-game-version.svg)
+![“游戏版本”对话框从新到旧列出游戏版本。大多数行显示“LeviLamina ✓”，第一行标着“最新”。](/screenshots/zh-Hans/new-server-04-game-version.svg)
 
 版本号后面的一栏说明该版本能否安装模组：
 
-![同一个列表，选中的是显示“无 LeviLamina”的 1.26.30。下面一行写着“模组需要 LeviLamina，而此版本没有。”](/screenshots/zh-Hans/new-server-12-no-levilamina.svg)
+![同一个列表，选中的一行显示“无 LeviLamina”。下面一行写着“模组需要 LeviLamina，而此版本没有。”](/screenshots/zh-Hans/new-server-12-no-levilamina.svg)
 
 1. **LeviLamina ✓**：有支持此版本的 LeviLamina。如果要装模组，请选带有此标记的版本。
 2. **无 LeviLamina**：没有适配此版本的 LeviLamina。这类版本只能作为纯净服务器运行。
@@ -144,7 +144,7 @@ lip 会获取可下载的游戏版本（需要一点时间）并列出：先按�
 
 只有在两种构建都能运行的系统上（即 x64 处理器上的 Linux），且所选游戏版本同时提供这两种构建时，lip 才会询问构建类型。其他情况下构建固定为 `windows`，你不会看到这一步。在 Linux 上，如果某个版本只提供一种构建，版本列表中会直接注明：
 
-![Linux 上的游戏版本列表。1.26.30 一行在“无 LeviLamina”后面标着“仅 windows”。](/screenshots/zh-Hans/new-server-16-linux-games.svg)
+![Linux 上的游戏版本列表。有一行在“无 LeviLamina”后面标着“仅 windows”。](/screenshots/zh-Hans/new-server-16-linux-games.svg)
 
 1. 没有提供 Linux 服务器的版本：选中它时，lip 不会询问构建类型。
 
@@ -159,7 +159,7 @@ lip 会获取可下载的游戏版本（需要一点时间）并列出：先按�
 
 lip 会查找适配所选游戏版本的 LeviLamina 版本（可能需要一点时间），并按从新到旧的顺序列出，最后一项是**不安装加载器**。
 
-![“加载器”对话框列出标着“最新”的 LeviLamina 26.60.3 到 26.60.0，然后是“不安装加载器”。下面一行写着“让服务器可以运行模组。”](/screenshots/zh-Hans/new-server-05-loader.svg)
+![“加载器”对话框列出所选游戏的 LeviLamina 版本，第一行标着“最新”，然后是“不安装加载器”。下面一行写着“让服务器可以运行模组。”](/screenshots/zh-Hans/new-server-05-loader.svg)
 
 如果要安装模组，请在第一行（最新的 LeviLamina）上按 `Enter`。
 
@@ -218,10 +218,10 @@ lip 开始下载并安装游戏和 LeviLamina。按 `Esc` 可取消安装，已�
 在**启动**上按 `Enter` 即可启动服务器，你也可以先去[资源市场](get_mods.md)。
 
 ::: details 用命令做同样的事
-这一过程会在当前工作区中根据你的选择执行 [`lip setup`](../reference/commands/setup.md)，例如：
+这一过程会在当前工作区中根据你的选择执行 [`lip setup`](../reference/commands/setup.md)，形如：
 
 ```shell
-lip setup --game 1.26.60 --loader levilamina@26.60.3
+lip setup --game <game-version> --loader levilamina@<levilamina-version>
 ```
 
 选择**不安装加载器**对应 `--no-loader`，选择 Linux 服务器对应 `--build linux`。
@@ -237,15 +237,15 @@ lip setup --game 1.26.60 --loader levilamina@26.60.3
 
 2. 选择游戏版本。服务器当前的版本标有**已安装**，并处于默认选中状态。
 
-   ![“游戏版本”对话框，选中的 1.26.60 标着“最新”和“已安装”。](/screenshots/zh-Hans/workspaces-14-change-game-version.svg)
+   ![“游戏版本”对话框，选中的是服务器的游戏版本，标着“最新”和“已安装”。](/screenshots/zh-Hans/workspaces-14-change-game-version.svg)
 
 3. 选择加载器。对话框默认选中服务器当前的 LeviLamina 版本；如果未安装加载器，则默认选中**不安装加载器**。
 
-   ![“加载器”对话框，选中的是最新版本下面一行的 LeviLamina 26.60.2。](/screenshots/zh-Hans/workspaces-15-change-loader.svg)
+   ![“加载器”对话框，选中的是最新版本下面一行的 LeviLamina 版本。](/screenshots/zh-Hans/workspaces-15-change-loader.svg)
 
 4. 查看计划，然后选择**应用**。
 
-   ![“安装服务器”对话框写着 lip 将卸载 LeviLamina 26.60.3 并安装 LeviLamina 26.60.2，有“应用”和“取消”两个按钮。](/screenshots/zh-Hans/workspaces-16-change-plan.svg)
+   ![“安装服务器”对话框写着 lip 将卸载已安装的 LeviLamina 并安装所选的版本，有“应用”和“取消”两个按钮。](/screenshots/zh-Hans/workspaces-16-change-plan.svg)
 
    1. lip 将要移除和安装的内容（命令的原始输出）。
    2. 选择**应用**之前不会执行任何更改。

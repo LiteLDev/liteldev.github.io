@@ -16,7 +16,7 @@ LeviLauncher 提供 Windows 版和 Android 版，另有一个处于测试阶段�
 
 === "macOS"
 
-    - 搭载 Apple 芯片的 Mac，运行 macOS 14.6 或更高版本。
+    - 搭载 Apple 芯片的 Mac，运行 macOS 15 或更高版本，并装有 Rosetta 2。LeviLauncher 本身在 macOS 14.6 上即可打开，但它为运行游戏而安装的 Wine 运行时需要 macOS 15 和 Rosetta 2。
     - 正版 Minecraft 基岩版。LeviLauncher 通过 Wine 运行 Windows（GDK）版游戏。
 
 ::: info iOS
@@ -48,6 +48,9 @@ LeviLauncher 没有 iOS 版，我们也没有开发 iOS 版的计划。
 
     1. 打开 [LeviLauncher 的发行版列表](https://github.com/LiteLDev/LeviLauncher/releases)，找到包含 `LeviLauncher-macos-arm64-installer.dmg` 的最新发行版。
     2. 下载并打开该文件，将 **LeviLauncher** 拖入**应用程序**文件夹。
+    3. 启动 LeviLauncher，并在它提示时配置 Wine：首次安装时，或在**设置 → Wine** 中，选择**安装 MetalSharp Wine**。如果 Mac 尚未安装 Rosetta，启动器会先提示**安装 Rosetta**。已在使用 Sikarugir 运行时的 Mac 可以继续使用，**升级到 MetalSharp Wine** 会切换到新的运行时。
+
+    游戏、LeviLamina 和模组都通过 Wine 运行。安装带 LeviLamina 的游戏版本时，**同时安装 LeviWineBridge** 开关（**推荐**）会一并安装 LeviWineBridge，用于优化 macOS 上的游玩体验：启动器内 Xbox 登录、输入与 Cmd 快捷键修复、原生终端控制台和中文字体修复。之后也可以在**实例设置 → 加载器**中安装、启用或更新它。游戏要求登录 Xbox 时，LeviLauncher 会显示 **Minecraft 登录**和一个微软登录代码：在浏览器打开的微软验证页面中确认你的账号即可。
 
     UWP 实例仅支持 Windows。
 
@@ -67,7 +70,7 @@ LeviLauncher 没有 iOS 版，我们也没有开发 iOS 版的计划。
 
 === "macOS"
 
-    LeviLauncher 启动时会自动检查新版本并提示安装。
+    LeviLauncher 启动时会自动检查新版本并提示安装。它会下载该版本的磁盘映像并在访达中打开：退出 LeviLauncher，再把新的应用拖入**应用程序**，即可完成更新。
 
 ## 测试版与历史版本
 

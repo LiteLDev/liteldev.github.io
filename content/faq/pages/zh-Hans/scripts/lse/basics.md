@@ -26,7 +26,7 @@ LSE 的 `mc.listen` 没有优先级参数。如需控制执行先后，可在插
 
 另一种可选方案是编写 Endstone 的 Python 插件：通过 LeviStone（EndstoneRuntime）即可在 LeviLamina 上运行 Endstone 插件。
 
-*适用版本：LegacyScriptEngine 0.23.x*
+*适用版本：LegacyScriptEngine 当前版本*
 
 ## 怎样把服务器数据（比如排行榜）实时显示到网页上？
 
@@ -50,13 +50,13 @@ LSE 的 `mc.listen` 没有优先级参数。如需控制执行先后，可在插
 
 在脚本中的变通办法是：先拦截原事件，再调用相应 API 重新施加效果（例如取消原伤害后对实体调用 `hurt` 造成新伤害），但这并不等同于真正修改事件。
 
-*适用版本：LegacyScriptEngine 当前所有版本（至 v0.23.1）*
+*适用版本：LegacyScriptEngine 当前所有版本*
 
 ## LegacyScriptEngine 里有 `nodejsdebug` 命令吗？
 
 没有可用的 `nodejsdebug`。源码中虽然为 Node.js 后端定义了 `nodejsdebug` 这一名称，但 Node.js 引擎不支持调试引擎，不会注册该命令。可用的调试命令包括 QuickJS 的 `jsdebug`、Lua 的 `luadebug`，以及 Python 的 `pydebug`（仅限控制台）。
 
-*适用版本：LSE 当前版本（v0.23.1）*
+*适用版本：LSE 当前版本*
 
 ## 为什么 LSE 提供的一些事件在 LeviLamina C++ 中找不到对应的事件，C++ 插件要怎么实现同样的监听？
 
@@ -92,7 +92,7 @@ LSE 的脚本语言支持由底层的 ScriptX 提供。新增语言需要 Script
 
 由于目录链接使用绝对路径，将整个服务端文件夹复制到其他机器会导致链接损坏，直接删掉它让 LSE 重新自动生成即可。注意：如果 `plugins` 位置已存在同名普通文件或文件夹且不指向 `mods`，LSE 会报错而不会将其覆盖。
 
-*适用版本：LSE 0.23.0 及以上（LeviLamina 26.60）*
+*适用版本：LSE 0.23.0 及以上*
 
 ## 用 LSE 写 JS 插件是否必须安装 Node.js / `nodejs` 引擎？
 
@@ -100,7 +100,7 @@ LSE 的脚本语言支持由底层的 ScriptX 提供。新增语言需要 Script
 
 只有需要 Node.js API 或 npm 包时，才需要安装 `#nodejs` 引擎，此时 manifest 的 `type` 为 `lse-nodejs`。
 
-*适用版本：LSE 当前版本（0.23.x）*
+*适用版本：LSE 当前版本*
 
 ## 编写 LSE（LLSE）JS 插件时，文件开头那行引用类型定义的注释（`/// <reference ...>`）在编辑器里报红线，需要修复吗？会影响插件运行吗？
 
@@ -114,7 +114,7 @@ LSE 的脚本语言支持由底层的 ScriptX 提供。新增语言需要 Script
 
 不能，也不建议。LSE 的 NativeAPI 已在 0.8.19 完全移除，脚本插件无法 hook 游戏函数。如需 hook，请直接用 C++ 编写 LeviLamina 模组（可基于 levilamina-mod-template）。
 
-*适用版本：LSE 0.8.19 及以上（当前 0.23.x）*
+*适用版本：LSE 0.8.19 及以上*
 
 ## 觉得用 C++ 开发 LeviLamina 原生 mod 门槛太高，有没有更简单的开发方式？
 

@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # Alle Einstellungen
 
-Hier findest du jede Einstellung auf der Seite **Einstellungen** der Windows-Version (Stand LeviLauncher 1.1.0), Tab für Tab, samt zugehörigem `config`-Schlüssel für die [Befehlszeile](./command-line), sofern vorhanden. Über das Suchfeld oben auf der Seite lässt sich jede Einstellung direkt über ihren Namen finden. Tipps dazu, was du anpassen solltest, gibt es unter [Einstellungen & Personalisierung](../guide/settings-personalization).
+Hier findest du jede Einstellung auf der Seite **Einstellungen** der Windows-Version (Stand: [neuestes Release](https://github.com/LiteLDev/LeviLauncher/releases), dazu der Tab **Wine**, den nur die macOS-Version hat), Tab für Tab, samt zugehörigem `config`-Schlüssel für die [Befehlszeile](./command-line), sofern vorhanden. Über das Suchfeld oben auf der Seite lässt sich jede Einstellung direkt über ihren Namen finden. Tipps dazu, was du anpassen solltest, gibt es unter [Einstellungen & Personalisierung](../guide/settings-personalization).
 
 ## Allgemeine Einstellungen
 
@@ -63,12 +63,23 @@ Unter [Einstellungen & Personalisierung](../guide/settings-personalization#hinte
 | **Mirror-Quellen verwenden** | Lädt Launcher-Updates, Pakete und Versionslisten über Spiegelserver in Festlandchina herunter. Für Nutzer in Festlandchina standardmäßig aktiviert. | `mirror` |
 | **GitHub-Proxy** | Der GitHub-Proxy für Paket-Downloads (nur sichtbar, solange **Mirror-Quellen verwenden** aktiviert ist): Wähle eine Voreinstellung oder **Benutzerdefiniert**, um eine eigene URL einzugeben. Ein leeres Feld stellt den Standard wieder her (`https://gh-proxy.org/https://github.com`). | `github-proxy` |
 
+## Wine <Badge platform="macos" />
+
+Nur in der macOS-Version. LeviLauncher führt das Windows-Spiel über Wine aus; dieser Tab richtet Wine ein und stimmt es ab. Seine Texte zeigt der Launcher auf Englisch.
+
+| Einstellung | Funktion |
+| --- | --- |
+| **Wine runtime** | Installiert MetalSharp Wine (**Install MetalSharp Wine**), aktualisiert es oder wechselt zwischen installierten Versionen. Fehlt Rosetta auf dem Mac, wird zuerst **Install Rosetta** angeboten. Auf einem Mac, der noch Sikarugir nutzt, legt **Upgrade to MetalSharp Wine** ein eigenes Wine-Präfix an; danach lässt sich die alte Laufzeitumgebung entfernen, um Platz zu schaffen, ohne Welten oder Mods zu berühren. Auch die Downloadquelle der Laufzeitumgebung wird hier gewählt. |
+| **Graphics & display** | Das Grafik-Backend (D3DMetal, Mullion oder VKD3D-Proton) und die D3DMetal-Version, ein Bildratenlimit, erzwungenes Ein- oder Ausschalten von VSync, MetalFX-Hochskalierung von 1,33× bis 4×, Retina-Auflösung, das Metal-Leistungs-HUD, Raytracing (RTX / DXR) mit zeitlicher MetalFX-Hochskalierung und die Belegung der linken Befehlstaste mit Strg. |
+| **Advanced & maintenance** | Metal-3-Kompatibilitätsmodus, Synchronisierung, CPU-Thread-Planung, Rosetta-AVX/AVX2-Beschleunigung, Kompatibilitäts-Debugprotokoll, der Shader-Cache und das Beenden von Wine-Hintergrundprozessen. |
+
 ## Sonstiges
 
 | Einstellung | Funktion |
 | --- | --- |
 | **Prozess-Manager → Prozesse scannen** | Listet die laufenden Minecraft-Prozesse auf; **Task beenden** beendet einen einzelnen Prozess, **Alle Prozesse beenden** alle. Nicht gespeicherter Spielfortschritt kann dabei verloren gehen. |
 | **Experimentelle Funktionen → Instanz-Backup (Experimentell)** | Fügt den **Instanz-Einstellungen** Aktionen zum Sichern und Wiederherstellen hinzu. Beim Einschalten wird zuerst eine Warnung angezeigt. |
+| **Troubleshooting → Run diagnostics** | Prüft, ohne etwas zu ändern, was der Launcher braucht, und listet gefundene Probleme mit Schaltflächen zum Beheben: unter Windows Laufzeitumgebungen, Windows-Einstellungen, Netzwerk, Proxy und Kontolizenzen, unter macOS Wine, Rosetta, die Laufzeitumgebungen des Spiels, Netzwerkzugriff und Kontolizenzen. In der Befehlszeile prüft `LeviLauncher.exe doctor`, was Minecraft und Mods brauchen. (Der Launcher zeigt diesen Text auf Englisch.) |
 
 ## Datenschutz
 
@@ -89,7 +100,7 @@ Die Credits des Launchers sowie Links zu LiteLDev auf GitHub und zur Discord-Com
 
 ## Schlüssel der Befehlszeile {#command-line-keys}
 
-`LeviLauncher.exe config list` zeigt jeden Schlüssel samt Wert und dessen Herkunft an: `set` (gespeichert), `default` (Standard), `auto` (erkannt) oder `lip` (aus der eigenen `config.toml` von lip). `config set <key> <value>` ändert einen Schlüssel, `config unset <key>` setzt ihn auf den Standard zurück.
+`LeviLauncher.exe config list` zeigt jeden Schlüssel samt Wert und dessen Herkunft an: `set` (gespeichert), `default` (Standard), `auto` (erkannt) oder `path` (einer der schreibgeschützten Ordner und Dateien des Launchers, siehe unten). Die eigene `config.toml` von lip liest der Launcher nicht. `config set <key> <value>` ändert einen Schlüssel, `config unset <key>` setzt ihn auf den Standard zurück.
 
 | Schlüssel | Werte | Bedeutung |
 | --- | --- | --- |

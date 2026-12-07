@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # 文件夹与文件
 
-以下列出 Windows 版 LeviLauncher 读写的所有文件和文件夹（以 LeviLauncher 1.1.0 为准）。启动器不会向系统临时文件夹（`%TEMP%`）写入任何内容。
+以下列出 Windows 版 LeviLauncher 读写的所有文件和文件夹（以[最新发行版](https://github.com/LiteLDev/LeviLauncher/releases)为准）。启动器不会向系统临时文件夹（`%TEMP%`）写入任何内容。
 
 ## 概览
 
@@ -31,6 +31,8 @@ platforms: [windows]
     Updates\                       启动器更新包，安装后删除
     Downloads\                     为导入而下载的文件，超过 1 天后在启动时清理
     Imports\                       交给导入处理的文件，超过 1 天后在启动时清理
+    Upgrades\                      UWP 实例更换版本时暂放新版本和换下的游戏文件，完成后删除
+    Packages\                      包管理器的下载缓存（归档与 git 对象），点击“清理缓存”即可清空
     gdk-pending-versions.json
     gamertags.json                 启动器见过的玩家档案的玩家代号
 ```
@@ -48,6 +50,7 @@ Instances\<实例>\
     icon.ico                       实例图标，由游戏的 LargeLogo.png 生成
     xbox-auth-key-v1               UWP 实例用于 Xbox 登录的标记
   .lip\                            实例中已安装软件包的状态（lip 的格式）
+    overrides\                     被该包覆盖的其他包的文件，卸载该包时恢复
   mods\                            模组（见“模组如何加载”）
   Minecraft Bedrock\               开启隔离时的游戏数据（预览版：Minecraft Bedrock Preview）
 ```
@@ -59,10 +62,18 @@ Instances\<实例>\
 | 路径 | 说明 |
 | --- | --- |
 | 桌面上的 `Minecraft - <实例>.lnk` | 实例的桌面快捷方式（通过 **创建桌面快捷方式** 或 `instance shortcut` 创建）。它会以 `--launch=<实例>` 参数打开启动器，且只写入当前用户的桌面，不写入公共桌面。 |
-| `%APPDATA%\lip\` | lip 的设置文件 `config.toml`（例如其中的 `github_proxy`），内置包管理器也会读取。 |
-| `%LOCALAPPDATA%\lip\Cache\` | 内置包管理器的软件包缓存，与 lip 共用。点击 **设置 → 包管理** 中的 **清理缓存** 会清空此文件夹。 |
 | `%APPDATA%\Minecraft Bedrock\`、`%APPDATA%\Minecraft Bedrock Preview\` | 未开启隔离的 GDK 实例共用的游戏数据。 |
 | `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\`（预览版：`Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`） | 未开启隔离的 UWP 实例共用的游戏数据。 |
+
+## macOS <Badge platform="macos" />
+
+macOS 版使用相同的布局，放在 macOS 为应用提供的文件夹中：
+
+| 文件夹 | 位置 |
+| --- | --- |
+| 设置文件夹和本机文件夹（也是默认数据根目录） | `~/Library/Application Support/LeviLauncher/` |
+| 日志 | `~/Library/Logs/LeviLauncher/` |
+| 缓存 | `~/Library/Caches/LeviLauncher/` |
 
 ## 文件如何写入
 

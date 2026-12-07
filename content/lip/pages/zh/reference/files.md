@@ -13,7 +13,10 @@ lip 只向三个地方写入：它操作的工作区、它的用户级目录，�
 | `.lip/` | lip 为该工作区保存的记录。参见 [.lip 目录](#lip-目录)。 | lip |
 | `mods/` | LeviLamina 加载模组的目录。每个模组位于 `mods/<模组名>/`。 | lip 和模组自身 |
 | `bedrock_server_mod.exe`、`bedrock_server.exe`、`bedrock_server` | [`lip run`](commands/run.md) 启动的服务器程序。参见[服务器文件](#服务器文件)。 | lip |
-| 其余所有文件 | 游戏和文件包的文件，以及服务器运行时生成的内容（例如 `worlds/`）。 | lip 和服务器 |
+| `behavior_packs/<基岩版包 ID>/`、`resource_packs/<基岩版包 ID>/` | 包所安装的基岩版包（类型为 `mcpack` 和 `mcaddon` 的资源），归该包所有。参见[基岩版内容](../concepts/lip_toml.md#基岩版内容)。 | lip |
+| `worlds/<世界名>/` | 服务器的世界。只有当该目录尚不存在时，lip 才会从 `mcworld` 资源写入一个世界；它不归任何包所有，因此卸载时从不删除。 | lip 和服务器 |
+| 世界中的 `world_behavior_packs.json`、`world_resource_packs.json` | 在该世界中启用的基岩版包。lip 会在 `server.properties` 的 `level-name` 所指的世界以及它所安装的世界中，添加所安装的包的基岩版包，并移除所卸载的包的基岩版包。它们不归任何包所有。 | lip 和你 |
+| 其余所有文件 | 游戏和文件包的文件，以及服务器运行时生成的内容。 | lip 和服务器 |
 | `lip.toml`、`tooth.json` | 在你开发的包目录中：包的[包文件](../concepts/lip_toml.md)，以及 lip v0.x 的包文件。 | [`lip pkg init`](commands/pkg_init.md)、[`lip pkg migrate`](commands/pkg_migrate.md)（会删除 `tooth.json`），以及[开发工具](../interface/tools.md)页 |
 | `<name>-<version>.zip` | 默认情况下，工作区的整合包归档。 | [`lip pkg export`](commands/pkg_export.md) |
 | `tooth_lock.json` | lip v0.x 工作区的状态。参见[状态文件](../concepts/state_file.md#lip-v0-x-的工作区)。 | lip v0.x |
@@ -36,6 +39,7 @@ lip 只向三个地方写入：它操作的工作区、它的用户级目录，�
 | `config.toml` | [工作区配置](configuration.md#工作区配置)。 | `restart` 恢复为 `never`。 |
 | `logs/` | [失败报告](#失败报告)。 | 丢失这些报告。随时可以删除。 |
 | `wine/` | 在 Linux 和 macOS 上：运行 Windows 版服务器和钩子命令所用的 Wine 前缀。 | Wine 会重新创建它。删除前请先停止服务器。 |
+| `overrides/` | 已安装的包所[覆盖](../concepts/lip_toml.md#覆盖依赖的文件)的文件的保存副本，各以其内容的 SHA-256 命名。状态文件不再提到的副本会在操作完成时删除。 | 卸载覆盖了这些文件的包时，lip 将无法恢复被覆盖的文件。请勿删除。 |
 
 lip 可能在 `.lip` 中保存其他条目，请勿依赖它们。
 
@@ -74,7 +78,7 @@ lip 可能在 `.lip` 中保存其他条目，请勿依赖它们。
 | `.lip/` | |
 
 ::: warning
-你手动复制到 `behavior_packs/`、`resource_packs/` 或任一 `development_*` 目录中的包，都会随这些目录一起被删除。更换游戏前，请在工作区之外备份这些文件。
+你手动复制到 `behavior_packs/`、`resource_packs/` 或任一 `development_*` 目录中的包，都会随这些目录一起被删除。更换游戏前，请在工作区之外备份这些文件。已安装的包所拥有的基岩版包会被保留。
 :::
 
 ### 文件名

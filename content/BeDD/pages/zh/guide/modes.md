@@ -24,13 +24,15 @@ BeDD.exe server stop s1                     # sends stop (saves); kills after 30
 
 ### 准备服务器
 
-`server init` 使用 lip（下载至 `tools`）安装 LeviLamina 服务端包（含 BDS 1.26.60，约 100 MB）及 BeDD 服务端模组（位于 `mods\BeDD-server`）。该命令具有幂等性，每台电脑同一时间仅执行一个初始化任务，且全程无需交互。
+`server init` 使用 lip（下载至 `tools`）安装 LeviLamina 服务端包 `github.com/LiteLDev/LeviLamina@<version>`（含该游戏版本线的 BDS，约 100 MB；默认为默认游戏版本线及其 LeviLamina 版本，见[其他游戏版本](/zh/guide/installs#其他游戏版本)）及 BeDD 服务端模组（位于 `mods\BeDD-server`）。游戏版本线依次取 `--mc-version`、`--ll-version` 所属版本线、服务器中已装 LeviLamina 的版本线（`mods\LeviLamina\manifest.json`），都没有则为默认版本线；其他版本线需要为其构建的服务端模组（见[其他游戏版本](/zh/guide/installs#其他游戏版本)）。该命令具有幂等性，每台电脑同一时间仅执行一个初始化任务，且全程无需交互。
 
 | 参数 | 默认 / 含义 |
 |---|---|
 | `<name>` | 必填；`servers`（`BEDD_SERVERS_DIR`）下的目录名，仅限字母、数字、`.`、`_`、`-` |
 | `--port N` | IPv4 端口，IPv6 端口为 N+1；默认为服务器现有端口，若无则取自 19140/19141 起的第一对空闲端口（从不使用 19132） |
-| `--from <dir>` | 服务端模组路径；默认依次查找 `BEDD_SERVER_MOD_DIR`、`BeDD.exe` 同级的 `mod\BeDD-server`、最近的 `bin\BeDD-server` |
+| `--mc-version <ver>` | 游戏版本线，例如 `1.26.40` 或 `26.40`（默认见上文） |
+| `--ll-version <ver>` | LeviLamina 包版本，例如 `26.60.9`（默认为该版本线的版本） |
+| `--from <dir>` | 服务端模组路径；默认依次查找 `BEDD_SERVER_MOD_DIR`（优先其中的 `versions\<line>\BeDD-server` 或 `<line>\BeDD-server`）、`BeDD.exe` 同级的 `mod\versions\<line>\BeDD-server` 或 `mod\BeDD-server`（仅默认版本线）、最近的 `bin\versions\<line>\BeDD-server` 或 `bin\BeDD-server`（仅默认版本线） |
 | `--set key=value` | 设置任意 `server.properties` 键值，可重复指定 |
 
 新服务器的默认配置如下：`transport=nethernet`（设为 `raknet` 会报错：“Terracotta”），使用 TCP `server-port` 进行信令传输，UDP 为 `127.0.0.1:<port>`（`server-udp-ports`），首次加入时会询问“信任此服务器吗？”；`server-ip=127.0.0.1`（仅限本机加入；若需监听所有网卡，请传入 `--set server-ip=`）；`online-mode=false`（设为 `true` 则需要 Xbox 登录）；`gamemode=creative`、`difficulty=peaceful`、`allow-cheats=true`。服务端模组自身的配置项（如 `timeScale`、`trace` 等）位于 `mods\BeDD-server\config\config.json`。

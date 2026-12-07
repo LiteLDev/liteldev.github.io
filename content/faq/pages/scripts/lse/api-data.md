@@ -4,7 +4,7 @@
 
 This is an LSE implementation issue: the `NbtByteArray` constructor (and `set`) writes the buffer you pass in character by character as a string (`describeUtf8`), so the array `[15,7,8]` is treated as the text `"15,7,8"` and converted to ASCII codes. Instead, parse SNBT at the C++ level: `NBT.parseSNBT("{FireworkFade:[B;15b,7b,8b]}")` parses a compound, from which you can extract the byte array and write it back. In the current version, `parseSNBT` is based on `CompoundTagVariant::parse` and can also parse `"[B;15b,7b,8b]"` directly to return an `NbtByteArray` (older versions only supported compounds, so you must wrap the value in one). For existing data, you can also convert it to text with `toSNBT()`, edit it, and write it back with `parseSNBT`.
 
-*Applies to: current LSE version (the NbtByteArray constructor issue still exists in the 0.23.1 source)*
+*Applies to: current LSE version (the NbtByteArray constructor issue still exists in the current source)*
 
 ## In LSE, why is a path starting with `/`, such as `new JsonConfigFile("/plugins/xxx/config.json")`, not found or written to the wrong place?
 
@@ -42,4 +42,4 @@ At the C++ level, LeviLamina provides default directories for mods: `config`, `d
 
 This is a lifetime issue in the LSE NBT binding: the child NBT object returned by `getTag` holds only a raw pointer into the parent NBT's internal data and does not hold a reference to the parent (root) NBT. Once the parent object `a` is garbage collected, the data that child `b` points to is destroyed with it. To avoid this, keep the root NBT object alive in your script (for example, in a global variable), or convert it to another form first (such as `toSNBT()`/`toObject()`), store that, and convert it back when needed with `NBT.parseSNBT` or similar.
 
-*Applies to: all current versions (up to LSE 0.23.1)*
+*Applies to: all current versions*

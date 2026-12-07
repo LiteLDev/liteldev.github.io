@@ -48,11 +48,11 @@ On a server, run `lip list`. It shows `github.com/LiteLDev/LegacyScriptEngine` a
 lip update LegacyScriptEngine#quickjs
 ```
 
-Specify the variant you installed. Running `lip update` without a name updates every package you requested. To switch to a specific version or roll back to an older one, specify the version: `lip update LegacyScriptEngine#quickjs@0.23.1`.
+Specify the variant you installed. Running `lip update` without a name updates every package you requested. To switch to a specific version or roll back to an older one, specify the version: `lip update LegacyScriptEngine#quickjs@<version>`.
 
 ## Other versions
 
-Every release is listed on the [releases page](https://github.com/LiteLDev/LegacyScriptEngine/releases). Each LSE version is built for one LeviLamina version, and lip offers only those that match your server. To install one of them, append it after `@`: `lip install LegacyScriptEngine#quickjs@0.23.1`.
+Every release is listed on the [releases page](https://github.com/LiteLDev/LegacyScriptEngine/releases). Each LSE version is built for one LeviLamina version, and lip offers only those that match your server. To install one of them, append it after `@`: `lip install LegacyScriptEngine#quickjs@<version>`.
 
 ## Next steps
 

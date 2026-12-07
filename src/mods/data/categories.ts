@@ -1,7 +1,7 @@
 // What a listed resource is (the listing's Category filter, `category=`): a
 // modpack — its latest version has the virtual dependency `@modpack` (the
 // index's `modpack`, see `lib/virtual-deps.ts`) — or a mod. Mods first, as
-// every Marketplace client lists them.
+// lip v0.46.0 lists them (CatalogQuery.Categories).
 import type { Category } from "../lib/catalog-query.ts";
 import type { Labels, SpriteName } from "./sprites.ts";
 

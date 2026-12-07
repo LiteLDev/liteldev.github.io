@@ -34,7 +34,7 @@ auto tag = item.save(*SaveContextFactory::createCloneSaveContext());
 
 BDS 原版已具备完整的 NBT 读写接口，不再需要 LL2 那种层层封装的 NBT API。以上方法自 `save` 需要 `SaveContext` 的 BDS 版本起适用。
 
-## LeviLamina 源码中的 `src/ll/api/reflection/Dispatcher.h` 是做什么用的？
+## LeviLamina 源码中的 `src/common/common/ll/api/reflection/Dispatcher.h` 是做什么用的？
 
 `ll::reflection::Dispatcher<Storage, Listener, CallInit>` 是观察者模式的封装，主要用于配置文件。将配置字段包装为 `Dispatcher` 后，每次对该字段赋值（包括反序列化读取配置时）都会调用 `listener.call(storage)`，从而在配置变更时自动执行相应逻辑；当 `CallInit=true` 时，构造期间也会调用一次。反射的序列化与反序列化对 `Dispatcher` 提供了专门支持。LeviLamina 自身的配置中就有以下用例：
 
@@ -70,7 +70,7 @@ ll::reflection::Dispatcher<bool, ForceEnableCheatCommands> forceEnableCheatComma
 
 在 `std::format` / `fmt::format` 中，大括号是占位符，字面量 `{` 和 `}` 必须转义为 `{{` 和 `}}`。未转义会导致拼出的 SNBT 不合法，使 `fromSnbt` 解析失败并返回空（`fromSnbt` 返回 optional/Expected，应检查结果）。
 
-建议直接用原始字符串字面量 `R"(...)"` 编写 SNBT，或直接用 `CompoundTag` 的 API 按键值构造 NBT，不要用 format 拼接 SNBT。NBT 用法可参考 LeviLamina 仓库的 `src-test/server/TestNbt.cpp`。`toSnbt` 支持多种 `SnbtFormat` 输出选项（如 `PrettyFilePrint`、`Jsonify` 等）。
+建议直接用原始字符串字面量 `R"(...)"` 编写 SNBT，或直接用 `CompoundTag` 的 API 按键值构造 NBT，不要用 format 拼接 SNBT。NBT 用法可参考 LeviLamina 仓库的 `test/server/common/TestNbt.cpp`。`toSnbt` 支持多种 `SnbtFormat` 输出选项（如 `PrettyFilePrint`、`Jsonify` 等）。
 
 *适用版本：当前所有 LeviLamina 版本*
 

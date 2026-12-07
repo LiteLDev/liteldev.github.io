@@ -105,7 +105,7 @@ In versions earlier than 0.19.1, keeping your own records is the only option.
 
 Running `title` or `say` via `mc.runcmd` is not recommended because LSE provides built-in APIs for both. Use `pl.setTitle(content[, type[, fadeInTime, stayTime, fadeOutTime]])` to show a title to a player, and `mc.broadcast(msg[, type])` to send a server-wide message. Prefer dedicated APIs whenever they exist.
 
-*Applies to: all current LSE versions (including v0.23.1)*
+*Applies to: all current LSE versions*
 
 ## Does LSE have an API to check whether a player is crawling / swimming?
 

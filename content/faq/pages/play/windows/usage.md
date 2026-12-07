@@ -7,52 +7,54 @@ By default, the launcher uses the system account selector to sign in, and the sy
 
 ## A new LeviLauncher version has been released on GitHub. Why does "Check for updates" in the launcher not find it?
 
-Versions marked as Pre-release on GitHub (such as `1.1.0-beta.x`) are delivered only if you turn on "Receive beta updates" under "Settings → Software update" in the launcher. Stable releases (the latest is currently v1.1.0) are delivered by default. You can also download any release manually from <https://github.com/LiteLDev/LeviLauncher/releases>.
+Versions marked as Pre-release on GitHub (such as `1.2.0-beta.x`) are delivered only if you turn on **Receive Beta Updates** under **Settings → Updates** in the launcher. Stable releases are delivered by default. You can see the latest stable release and the latest pre-release, and download any release manually, at <https://github.com/LiteLDev/LeviLauncher/releases>.
 
 *Applies to: LeviLauncher 1.x (Windows)*
 
 ## LeviLauncher shows no progress when downloading a game version and nothing happens for a long time. Is it stuck?
 
-Download progress is shown under the cloud-shaped download icon in the top right of the "Download" page; click it to open the "Download manager" page, where you can view and manage active downloads. While a download is running, the icon is highlighted and shows a red dot. If no error appears, the download is usually still running, just slowly. If it is too slow or fails repeatedly, run a speed test and switch the mirror source when downloading, or enable "Use mirror source" in the settings. You can also try again later or import a local installation package instead.
+Since 1.2.0-beta.3, downloads run in a queue, at most two at a time. While a download is running, queued, or paused, a ring-shaped download indicator in the title bar shows their combined progress on every page; point at it to see how many are running, queued, and paused, and click it to open the **Download Manager** page, where you can pause, resume, and manage downloads. The cloud-shaped download icon in the top right of the **Download** page opens the same page; while a download is running, it is highlighted and shows a red dot (in 1.1.0, this icon is the only place that shows downloads). If no error appears, the download is usually still running, just slowly. If it is too slow or fails repeatedly, run a speed test and switch the mirror source when downloading, or enable "Use mirror source" in the settings. You can also try again later or import a local installation package instead.
 
-*Applies to: LeviLauncher 1.x (Windows)*
+*Applies to: LeviLauncher 1.x (Windows); the title-bar indicator, the queue, and pause/resume since 1.2.0-beta.3*
 
 ## If I click "Delete instance / Delete version" in LeviLauncher on a version without version isolation, will it delete all game data such as worlds?
 
-No. Deleting an instance removes only that instance's folder in the launcher's instance directory (`%LOCALAPPDATA%\LeviLauncher\Instances\<instance name>` by default in 1.1.0, or under your custom data directory if you set one; older versions use the `versions` directory). For a UWP instance, the package is unregistered first, and deletion is blocked while the game is running. Deleting an instance does not remove the default game data shared by non-isolated versions (worlds, resource packs, and so on). Note: if version isolation is enabled for an instance, its data is stored in the instance's own workspace and is deleted along with the instance, so back up important worlds first.
+No. Deleting an instance removes only that instance's folder in the launcher's instance directory (`%LOCALAPPDATA%\LeviLauncher\Instances\<instance name>` by default since 1.1.0, or under your custom data directory if you set one; older versions use the `versions` directory). For a UWP instance, the package is unregistered first, and deletion is blocked while the game is running. Deleting an instance does not remove the default game data shared by non-isolated versions (worlds, resource packs, and so on). Note: if version isolation is enabled for an instance, its data is stored in the instance's own workspace and is deleted along with the instance, so back up important worlds first.
 
 *Applies to: all current versions (since LeviLauncher 1.1.0, the instance directory is `%LOCALAPPDATA%\LeviLauncher\Instances`)*
 
 ## How do I delete a downloaded version installation package in LeviLauncher? I cannot find the delete button.
 
-On the "Download" page, a downloaded version shows an "Install" button group on the right. Click the drop-down arrow next to it, choose "Delete installation package", and confirm. You do not need to open the directory and delete the file manually.
+On the "Download" page, a downloaded version shows an "Install" button group on the right. Click the drop-down arrow next to it, choose **Delete installer**, and confirm. You do not need to open the directory and delete the file manually.
 
-*Applies to: all current versions (verified on LeviLauncher 1.1.0)*
+*Applies to: all current versions*
 
 ## Do I need a licensed Minecraft Bedrock Edition to use LeviLauncher? Can I use it offline or without buying the game?
 
 You must own a licensed copy. LeviLauncher supports only licensed Minecraft Bedrock Edition, cannot bypass license verification, and has no Java-style "offline mode".
 
-- Windows: when downloading or installing the game, the launcher must obtain the game license from Microsoft using a Microsoft account. Sign in through the launcher (click the avatar, or run `LeviLauncher.exe account login` from the command line) and select the account that purchased the game. If that account has not purchased the game, you will get `ERR_LICENSE_NOT_ENTITLED`; if it has only a trial license, you will get `ERR_LICENSE_FULL_REQUIRED` and the full version cannot be installed. Without a valid license, the game runs in trial mode. Xbox sign-in is still handled inside the game.
+- Windows: when downloading or installing the game, the launcher must obtain the game license from Microsoft using a Microsoft account. Sign in through the launcher (click the avatar, or run `LeviLauncher.exe account login` from the command line) and select the account that purchased the game. If that account has not purchased the game, you will get `ERR_LICENSE_NOT_ENTITLED`. Since 1.2.0-beta.4, an account that has only a trial license can install the game too, and the game runs as the trial; before 1.2.0-beta.4 (including 1.1.0), such an account gets `ERR_LICENSE_FULL_REQUIRED` and the game cannot be installed. Xbox sign-in is still handled inside the game.
 - Android: you must buy and install the licensed Bedrock Edition from Google Play.
 
 The project enforces license verification. Launchers from unofficial channels and installation packages from unknown sources are not supported, and the official community does not assist with piracy-related issues. Official downloads: <https://github.com/LiteLDev/LeviLauncher/releases> or the documentation site <https://levimc.org/LeviLauncher/>.
 
-*Applies to: all current versions (Windows v1.1.0, Android v1.7.1)*
+*Applies to: all current versions (Windows and Android)*
 
 ## Can LeviLauncher start BDS (Bedrock Dedicated Server)?
 
-No. LeviLauncher is a client launcher. It only installs, manages, and starts the Minecraft Bedrock Edition client (the GDK and UWP versions on Windows, and the Android version) and loads client mods; it cannot run a server. To run a BDS server, use the LeviLamina server setup (for example, install LeviLamina with lip, or use the docker-levilamina-server image).
+No. LeviLauncher is a client launcher. It only installs, manages, and starts the Minecraft Bedrock Edition client (the GDK and UWP versions on Windows, the Android version, and, since the 1.2.0-beta.1 prerelease, the Windows GDK version on macOS with Apple silicon through Wine) and loads client mods; it cannot run a server. To run a BDS server, use the LeviLamina server setup (for example, install LeviLamina with lip, or use the docker-levilamina-server image).
 
 ## How do I import `.mcpack` / `.mcaddon` / `.mcworld` resource packs, texture packs, skin packs or maps in LeviLauncher for Windows?
 
-- Method 1: On the "Launch" page, open "Content management" (or the matching resource pack, behavior pack, skin pack, or world page) and drag the `.mcpack` / `.mcaddon` / `.mcworld` file into the window to import it (the interface prompts "Drag in .mcworld/.mcpack/.mcaddon to import"). You will be asked to choose the target instance, and for worlds and per-player skin packs, you will also choose the player.
-- Method 2: On the content page, click the "Import" button in the top right and select the file.
-- Method 3: From the command line, run `LeviLauncher.exe pack import "D:\Downloads\xxx.mcpack"` (use `world import` for worlds); add `-i <instance>` to specify the instance.
+- Method 1: Drop the files onto a content page (open one from the **Resource Management** card on the home page, such as worlds or resource packs) or onto the **Mods** page; the page shows "Drop worlds, packs, add-ons, mods (.mcworld .mcpack .mcaddon .mcmod .zip .toml .dll) or folders to import". You will be asked to choose the target instance, and for worlds and per-player skin packs, you will also choose the player.
+- Method 2: Click **Import** on a content page or the **Mods** page and pick files, or a folder with **Choose folders…**. You can also open the file with LeviLauncher.
+- Method 3: From the command line, run `LeviLauncher.exe import "D:\Downloads\xxx.mcpack"`, which takes any of these files or a folder; add `-i <instance>` to specify the instance. `pack import` and `world import` still work.
 
-A pack's `manifest.json` determines its type (resource, behavior, or skin). Common formats from mobile devices, such as `.mcpack`, work as well, provided the pack is compatible with the game version. You can also click "Open directory" on the content page and place the files into the matching folder manually. Note: Mods (`.mcmod` / `.dll`) must be imported under the instance's "Manage mods" page, not dragged into the resource area.
+Every one of these ways takes any resource: `.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod`, `.zip`, `.toml`, `.dll`, or a folder. A `.zip` or folder is read, in this order, as a LeviMC package (`lip.toml` at its root), a mod (a mod `manifest.json`), a world (`level.dat`), or packs; importing a `.dll` asks for its mod manifest in a form. A pack's `manifest.json` determines its type (resource, behavior, or skin). Common formats from mobile devices, such as `.mcpack`, work as well, provided the pack is compatible with the game version. You can also click "Open directory" on the content page and place the files into the matching folder manually. The packages installed in an instance (LeviMC packages, including those imported this way, and CurseForge add-ons, packs, and worlds) are listed on **All Packages**, the first entry of **Resource Management**, with the mods, packs, and worlds each one installed; you can uninstall them there.
 
-*Applies to: LeviLauncher (Windows), current version*
+In 1.1.0, the home card is **Content Management**, the content pages take only `.mcworld` / `.mcpack` / `.mcaddon` ("Drag .mcworld/.mcpack/.mcaddon to import"), and mods (`.mcmod` / `.dll`) must be imported on the instance's **Manage Mods** page.
+
+*Applies to: LeviLauncher (Windows) 1.2.0-beta.5 and later; 1.1.0 as noted*
 
 ## Can a Minecraft instance installed by LeviLauncher be registered with the system so it appears in the Start menu and launches directly, or can I create a shortcut?
 
@@ -71,7 +73,7 @@ The list shows the player profiles that have signed in to this GDK instance on t
 
 ## How do I update the new LeviLauncher (v1, desktop) to a beta version or use automatic updates?
 
-Turn on "Receive beta updates" in the launcher settings. From then on, the launcher checks for updates at startup, prompts you when it finds a new beta, and—once you confirm—updates in place without uninstalling the old version.
+Turn on **Receive Beta Updates** under **Settings → Updates** in the launcher. From then on, the launcher checks for updates at startup, prompts you when it finds a new beta, and—once you confirm—updates in place without uninstalling the old version.
 
 *Applies to: LeviLauncher (Windows) v1.0.x and later*
 
@@ -93,7 +95,7 @@ The launcher's settings file, `config.json`, is corrupted (invalid JSON). Close 
 
 Without instance isolation, the GDK data root is `%APPDATA%\Minecraft Bedrock` (`%APPDATA%\Minecraft Bedrock Preview` for the Preview). Shared content, such as resource packs, is stored in `Users\Shared\games\com.mojang`, and each account's worlds are in `Users\<account ID>\games\com.mojang\minecraftWorlds`. If "Instance isolation" is enabled for an instance in LeviLauncher, its data is stored in the `Minecraft Bedrock` folder inside the instance directory (`<instance directory>\Minecraft Bedrock\Users\...`).
 
-*Applies to: Windows GDK edition of Bedrock Edition; LeviLauncher v1.1.0*
+*Applies to: Windows GDK edition of Bedrock Edition; LeviLauncher v1.1.0 and later*
 
 ## I can't find the "Microsoft GDK" option from the tutorial video in the settings of the new LeviLauncher. Is something missing?
 
@@ -105,13 +107,13 @@ Nothing is missing. Older versions used that option to register the game, and ne
 
 No, it doesn't overwrite them. If you don't select "Instance isolation" when installing an instance, that instance shares its game data (worlds, settings, and so on) with the Minecraft already on your system. If you select it, the data is stored separately in the instance directory, and you can choose to inherit a copy of the shared data. The launcher itself doesn't modify your worlds. If you want to uninstall the original game, back up the worlds under `%APPDATA%\Minecraft Bedrock\Users` first, then delete the game.
 
-*Applies to: LeviLauncher v1.1.0 (GDK edition of the game)*
+*Applies to: LeviLauncher v1.1.0 and later (GDK edition of the game)*
 
 ## A console window pops up every time I start the game with LeviLauncher (PC). Can I get rid of it?
 
 Yes. Open "Instance settings" for that instance and turn off "Enable console" under the launch options; the console window will no longer appear when you start that instance. This option is stored per instance, so you have to set it for each instance separately.
 
-*Applies to: LeviLauncher v1.1.0*
+*Applies to: LeviLauncher v1.1.0 and later*
 
 ## The LeviLauncher documentation site no longer opens. What is the new address?
 

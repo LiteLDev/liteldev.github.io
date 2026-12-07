@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # Befehlszeile
 
@@ -9,7 +9,7 @@ Ohne Argumente öffnet `LeviLauncher.exe` das Launcher-Fenster. Mit einem Befehl
 LeviLauncher.exe <command> [arguments] [flags]
 ```
 
-Diese Seite führt alle Befehle von LeviLauncher 1.1.0 auf. `LeviLauncher.exe help <command>` zeigt die Optionen und Beispiele für einen Befehl an, `LeviLauncher.exe help` die Gesamtübersicht. Die Ausgabe der Befehlszeile ist auf Englisch.
+Diese Seite führt alle Befehle des [neuesten Releases](https://github.com/LiteLDev/LeviLauncher/releases) von LeviLauncher auf. `LeviLauncher.exe help <command>` zeigt die Optionen und Beispiele für einen Befehl an, `LeviLauncher.exe help` die Gesamtübersicht. Die Ausgabe der Befehlszeile ist auf Englisch.
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -27,6 +27,8 @@ Da `LeviLauncher.exe` eine Fensteranwendung ist, warten Shells standardmäßig n
 - Leite in PowerShell die Ausgabe weiter (`LeviLauncher.exe instance list | Out-String`) oder verwende `Start-Process -Wait -NoNewWindow`.
 
 Ein Befehlszeilenaufruf öffnet kein Fenster und funktioniert auch, während das Launcher-Fenster geöffnet ist.
+
+Unter macOS führst du statt `LeviLauncher.exe` `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher` aus; die Befehle sind dieselben.
 
 ## Befehle
 
@@ -54,12 +56,13 @@ Ein Befehlszeilenaufruf öffnet kein Fenster und funktioniert auch, während das
 | `instance unregister [<instance>]` | Hebt die Windows-Registrierung der Instanz auf (Spieldaten bleiben erhalten) |
 | `instance shortcut [<instance>]` | Erstellt oder entfernt eine Desktop-Verknüpfung zum Starten der Instanz |
 | `instance path [<instance>] [<kind>]` | Gibt einen Ordner einer Instanz aus (und öffnet ihn auf Wunsch) |
+| `import <file\|folder>...` | Importiert Welten, Pakete, Add-ons, Mods und LeviMC-Pakete (`.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod`, `.zip`, `.toml`, `.dll` oder einen Ordner) |
 | `mod list [<filter>]` | Listet die Mods einer Instanz auf |
 | `mod show <package>` | Zeigt einen Mod aus dem Katalog |
 | `mod search [<words>]` | Durchsucht den LeviLamina-Mod-Katalog |
 | `mod install <package[@version]>...` | Installiert, aktualisiert oder downgradet Mods aus dem Katalog |
 | `mod update [<mod>...]` | Aktualisiert Katalog-Mods auf die neueste Version |
-| `mod import <file>...` | Fügt Mods aus `.mcmod`-, `.zip`- oder `.dll`-Dateien hinzu |
+| `mod import <file>...` | Fügt Mods aus `.mcmod`-, `.zip`-, `.dll`- oder Paketdateien hinzu |
 | `mod set <mod>` | Ändert das Manifest eines Mods |
 | `mod remove <mod>...` | Entfernt Mods aus einer Instanz |
 | `mod enable <mod>... \| --all` | Aktiviert Mods |
@@ -100,7 +103,7 @@ Ein Befehlszeilenaufruf öffnet kein Fenster und funktioniert auch, während das
 | `curseforge search [<words>]` | Durchsucht CurseForge nach Welten, Add-ons, Paketen und Skins (Alias für das Nomen: `cf`) |
 | `curseforge show <id>` | Zeigt ein CurseForge-Projekt |
 | `curseforge categories` | Listet die CurseForge-Klassen und -Kategorien zum Filtern auf |
-| `curseforge install <id>` | Lädt eine CurseForge-Datei herunter und importiert sie in eine Instanz |
+| `curseforge install <id>` | Installiert eine CurseForge-Datei in eine Instanz: auf einer isolierten GDK-Instanz als verfolgtes Paket `curseforge.com/<id>` mit den Dateien, die sie braucht, sonst durch Herunterladen und Importieren |
 
 ### Dieser PC und der Launcher
 
@@ -116,7 +119,7 @@ Ein Befehlszeilenaufruf öffnet kein Fenster und funktioniert auch, während das
 | `config set <key> <value>` | Ändert eine Einstellung |
 | `config unset <key>` | Setzt eine Einstellung auf ihren Standardwert zurück |
 | `cache clean [packages\|downloads\|partial]...` | Gibt durch Caches belegten Speicherplatz frei |
-| `doctor [--fix [<fix>...]]` | Prüft die Voraussetzungen für Minecraft und Mods auf diesem PC; `--fix` behebt Probleme (`vcruntime`, `gameinput`, `loader-migration`, `developer-mode`) |
+| `doctor [--fix [<fix>...]]` | Prüft die Voraussetzungen für Minecraft und Mods auf diesem PC; `--fix` behebt Probleme (`vcruntime`, `gameinput`, `loader-migration`, `developer-mode`; unter macOS: `wine`, `loader-migration`) |
 | `self-update` | Aktualisiert LeviLauncher selbst auf das neueste Release |
 | `version` | Gibt Versionsinformationen aus |
 | `help [<command>...]` | Zeigt die Hilfe zu jedem Befehl mit Beispielen an |
@@ -127,6 +130,7 @@ Für jedes `list`-Verb lässt sich auch `ls` verwenden, für jedes `remove`-Verb
 
 - `<version>` bei `install` und `installer` ist ein Build aus `installer search`: entweder exakt (`1.21.50.07`), als Präfix mit Punkten (`1.21.50` steht für das neueste `1.21.50.x`; `1.21.5` trifft darauf nicht zu) oder `latest`. `<file>` ist eine lokale Datei mit der Endung `.msixvc`, `.appx`, `.msix`, `.appxbundle` oder `.msixbundle`.
 - `<package>` bei `mod install` ist `owner/repo`, `github.com/owner/repo` oder eine URL, optional ergänzt um `#variant` und `@version`.
+- `import` erkennt eine `.zip` oder einen Ordner in dieser Reihenfolge als LeviMC-Paket (`lip.toml` im Stammverzeichnis), Mod (eine Mod-`manifest.json`), Welt (`level.dat`) oder Pakete. `--name`, `--type`, `--mod-version` und `--author` füllen das Manifest einer einzelnen `.dll` (Standard: der Dateiname, `preload-native` und `0.0.0`); `--overwrite` ersetzt bereits Installiertes, `--skip-existing` behält es.
 
 ## Globale Optionen
 
@@ -179,3 +183,4 @@ Diese Argumente öffnen das Programmfenster, statt einen Befehl auszuführen:
 | --- | --- |
 | `--launch=<instance>` | Öffnet den Launcher und startet die Instanz (wird von Desktop-Verknüpfungen verwendet). Läuft der Launcher bereits, wird die Instanz dort gestartet. |
 | `--debug` | Zeigt das Launcher-Protokoll zusätzlich in einem Konsolenfenster an (`debug`, `-debug` und `/debug` funktionieren ebenfalls). |
+| Eine `.mcworld`-, `.mcpack`-, `.mcaddon`- oder `.mcmod`-Datei oder ein Link `levilauncher://install/…` | Öffnet den Launcher beim Import dieser Datei oder bei der im Link genannten Mod, bereit zur Installation. Setup registriert diese Dateitypen und das Schema `levilauncher://`. |

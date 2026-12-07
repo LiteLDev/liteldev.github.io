@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # 폴더 및 파일
 
-LeviLauncher 1.1.0 기준 Windows 버전이 읽고 쓰는 모든 파일과 폴더입니다. 런처는 시스템 임시 폴더(`%TEMP%`)에 아무것도 쓰지 않습니다.
+LeviLauncher [최신 릴리스](https://github.com/LiteLDev/LeviLauncher/releases) 기준 Windows 버전이 읽고 쓰는 모든 파일과 폴더입니다. 런처는 시스템 임시 폴더(`%TEMP%`)에 아무것도 쓰지 않습니다.
 
 ## 개요
 
@@ -31,6 +31,8 @@ LeviLauncher 1.1.0 기준 Windows 버전이 읽고 쓰는 모든 파일과 폴�
     Updates\                       런처 업데이트. 설치 후 삭제됨
     Downloads\                     가져오기용으로 다운로드한 파일. 1일이 지나면 시작 시 정리됨
     Imports\                       가져오기에 넘겨진 파일. 1일이 지나면 시작 시 정리됨
+    Upgrades\                      UWP 인스턴스의 버전을 바꾸는 동안 새 빌드와 교체된 게임 파일을 보관. 끝나면 삭제됨
+    Packages\                      패키지 관리자의 다운로드 캐시(압축 파일과 git 개체). 캐시 지우기로 비워짐
     gdk-pending-versions.json
     gamertags.json                 런처가 본 플레이어 프로필의 게이머태그
 ```
@@ -48,6 +50,7 @@ Instances\<인스턴스>\
     icon.ico                       게임의 LargeLogo.png로 만든 인스턴스 아이콘
     xbox-auth-key-v1               Xbox 로그인을 위한 UWP 인스턴스의 표시
   .lip\                            인스턴스에 설치된 패키지의 상태(lip 형식)
+    overrides\                     패키지가 덮어쓴 다른 패키지의 파일. 그 패키지를 제거하면 복원됨
   mods\                            모드("모드 로드 방식" 참조)
   Minecraft Bedrock\               격리가 켜져 있을 때의 게임 데이터(프리뷰: Minecraft Bedrock Preview)
 ```
@@ -59,10 +62,18 @@ Instances\<인스턴스>\
 | 경로 | 설명 |
 | --- | --- |
 | 바탕 화면의 `Minecraft - <인스턴스>.lnk` | 인스턴스의 바탕 화면 바로 가기(**바탕 화면 바로 가기 만들기** 또는 `instance shortcut`). `--launch=<인스턴스>` 옵션으로 런처를 엽니다. 공용 바탕 화면이 아닌 현재 사용자의 바탕 화면에만 생성됩니다. |
-| `%APPDATA%\lip\` | lip 설정(`config.toml`). 내장 패키지 관리자도 읽는 `github_proxy` 등이 들어 있습니다. |
-| `%LOCALAPPDATA%\lip\Cache\` | 내장 패키지 관리자의 패키지 캐시(lip과 공유). **설정 → 패키지 관리**의 **캐시 지우기**로 비울 수 있습니다. |
 | `%APPDATA%\Minecraft Bedrock\`, `%APPDATA%\Minecraft Bedrock Preview\` | 격리하지 않은 GDK 인스턴스의 공유 게임 데이터. |
 | `%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\`(프리뷰: `Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe`) | 격리하지 않은 UWP 인스턴스의 공유 게임 데이터. |
+
+## macOS <Badge platform="macos" />
+
+macOS 버전도 같은 구조를 쓰며, macOS가 앱에 제공하는 폴더에 둡니다.
+
+| 폴더 | 위치 |
+| --- | --- |
+| 설정 폴더와 로컬 폴더(기본 데이터 루트이기도 함) | `~/Library/Application Support/LeviLauncher/` |
+| 로그 | `~/Library/Logs/LeviLauncher/` |
+| 캐시 | `~/Library/Caches/LeviLauncher/` |
 
 ## 파일을 쓰는 방식
 

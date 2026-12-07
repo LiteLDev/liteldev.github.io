@@ -1,11 +1,11 @@
 # Operation modes
 
-All three modes are active at once over the same [WebSocket](/guide/usage). `ping` reports `defaultMode` and each mode's
-ops in this build (`modes`).
+All three modes are active at once over the same [WebSocket](/guide/usage). `ping` reports `defaultMode` (`bedboo` for a Windows game,
+`input` for an [Android](/guide/android) target) and each mode's ops in this build (`modes`).
 
 | Mode | For | Ops |
 |---|---|---|
-| **bedboo** (default) | gameplay: moving, fighting, building, inventories, chat, commands | `world` `look` `input` `slot` `action` `button` `settings` `send` `stack` `timescale` `join` `tap` |
+| **bedboo** (default on Windows) | gameplay: moving, fighting, building, inventories, chat, commands | `world` `look` `input` `slot` `action` `button` `settings` `send` `stack` `timescale` `join` `tap` |
 | **UI tree** | menus and screens bedboo does not cover | `ui`; `oreui` (raw Ore UI DOM, debug) |
 | **Simulated input** | anything else | `key` `text` `mouse` `raw` `release` `flush` `focus` `window` `screenshot` |
 

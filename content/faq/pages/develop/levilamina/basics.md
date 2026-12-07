@@ -33,7 +33,7 @@ Yes. A Doxygen C++ reference generated automatically from the headers is availab
 
 ## In which language can I develop client mods used through LeviLauncher? Does the LeviLamina client have headers for client classes such as the camera?
 
-Client mods are written in C++ on top of LeviLamina (client). LeviLamina now includes headers for most commonly used client classes, such as `src/mc/client/camera/`, `src-client/mc/client/game/ClientInstance.h`, and `src-client/mc/client/gui/controls/renderers/HudCameraRenderer.h`.
+Client mods are written in C++ on top of LeviLamina (client). LeviLamina now includes headers for most commonly used client classes, such as `src/common/common/mc/client/camera/`, `src/client/common/mc/client/game/ClientInstance.h`, and `src/client/common/mc/client/gui/controls/renderers/HudCameraRenderer.h`.
 
 *Applies to: LeviLamina client edition (versions after March 2026)*
 
@@ -75,11 +75,11 @@ Once `sentryDsn` is set in `extraInfo` of the mod's `manifest.json`, LL's crash 
 
 ## Do I have to click through the LeviLamina API documentation on the website one page at a time? Is there an easier way to search it?
 
-In the website's C++ Reference (generated from the headers by Doxygen), press `Ctrl+K` or `/` to search for classes, functions, and files by name. A more efficient approach is to clone the LeviLamina repository and search the headers globally in a local editor such as VS Code (`src/ll/api` contains LL's own API, `src/mc` holds the public BDS headers, and `src-server` / `src-client` hold the server-only and client-only headers).
+In the website's C++ Reference (generated from the headers by Doxygen), press `Ctrl+K` or `/` to search for classes, functions, and files by name. A more efficient approach is to clone the LeviLamina repository and search the headers globally in a local editor such as VS Code (`src/common/common/ll/api` contains LL's own API, `src/common/common/mc` holds the public BDS headers, and `src/server/common` / `src/client/common` hold the server-only and client-only headers). Each of these directories is an include root, so `#include "ll/api/..."` and `#include "mc/..."` paths are the same on both sides.
 
 ## The LeviLamina API documentation lacks client-related content (such as `ClientInstance`), and finding headers is hard. What can I do?
 
-Client-related headers are in the `src-client` directory of the LeviLamina repository; for example, `ClientInstance` is at `src-client/mc/client/game/ClientInstance.h`. Clone the repository and search within `src-client`. In addition, the Doxygen input for the current website C++ Reference already includes `src-client/ll/api` and `src-client/mc`, so you can also search for client classes directly in the documentation.
+Client-related headers are in the `src/client/common` directory of the LeviLamina repository; for example, `ClientInstance` is at `src/client/common/mc/client/game/ClientInstance.h`. Clone the repository and search within `src/client/common`. In addition, the Doxygen input for the current website C++ Reference already includes `src/client/common/ll/api` and `src/client/common/mc`, so you can also search for client classes directly in the documentation.
 
 *Applies to: LeviLamina current version (including versions with client support)*
 

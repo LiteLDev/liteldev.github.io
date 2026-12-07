@@ -10,7 +10,7 @@
 
 LSE 启动时会把 `plugins/`（0.23.0 起为指向 `mods/` 的链接）根目录下的单文件旧插件（如 `XXX.js`）迁移到 `mods/XXX/XXX.js`，并生成 `manifest.json`。如果目标位置 `mods/XXX/XXX.js` 已经存在（例如插件之前已迁移过，之后又在根目录放了一份同名文件），迁移时就会报此错误。处理方法：直接删除根目录下重复的 `XXX.js`；如果要用新文件替换旧插件，请先删掉或清空旧的 `mods/XXX` 目录，再重启服务器。迁移完成后需再重启一次，插件才会加载。
 
-*适用版本：LSE 0.x 至当前（0.23.x）；0.23.0 起 `plugins/` 是指向 `mods/` 的链接*
+*适用版本：LSE 0.x 至当前版本；0.23.0 起 `plugins/` 是指向 `mods/` 的链接*
 
 ## 开服时 LSE 报错 `Fail to import! Function [LLSEGlobal::LoginAPI] has not been exported!`，这是什么原因？
 

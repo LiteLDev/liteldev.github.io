@@ -64,7 +64,7 @@ LSE 的 QuickJS 模块加载器在加载 `manifest.json` 指定的入口模块�
 
 这个问题只影响入口模块。被入口模块导入的其他模块之间相互 `import` 时，会按标准 ES Module 规则解析路径（即相对于当前模块自身的位置），因此子模块内应使用相对于自身的相对路径，不要再从 `./plugins` 写起。
 
-*适用版本：LSE QuickJS 引擎 0.23.x*
+*适用版本：LSE QuickJS 引擎当前版本*
 
 ## LSE 中用 `jsdebug` 进入 JS 调试模式后如何退出？以及如何获取玩家的 IP？
 

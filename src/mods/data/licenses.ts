@@ -1,6 +1,8 @@
 // License families (the shared contract's A5: the launchers mirror this table
 // and these functions). The JSON carries the SPDX id GitHub reports; only
-// frontends sort it into a family, after the overrides below.
+// frontends sort it into a family, after the overrides below. lip v0.46.0
+// names the families in Chinese its own way (宽松许可 / 弱 Copyleft / Copyleft,
+// 寬鬆授權 / 弱 Copyleft / Copyleft).
 import type { Labels } from "./sprites.ts";
 
 export type LicenseFamilyId = "permissive" | "weak-copyleft" | "copyleft" | "other" | "none";

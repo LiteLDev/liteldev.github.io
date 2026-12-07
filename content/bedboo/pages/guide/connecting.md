@@ -4,7 +4,7 @@ This page covers the server settings, versions, accounts, and transports needed 
 
 ## Server settings {#prepare-the-server}
 
-A supported BDS from [minecraft.net](https://www.minecraft.net/download/server/bedrock) (1.26.51.1 is the default version) needs these settings in `server.properties`:
+A supported BDS from [minecraft.net](https://www.minecraft.net/download/server/bedrock) ([Supported versions](../reference/versions/index.md) names the default) needs these settings in `server.properties`:
 
 ```properties
 # the bot joins over RakNet by default (BDS 1.26.51 and newer default to nethernet; see "Transports" below)
@@ -31,7 +31,7 @@ Start the server and wait for `Server started.` in the log. A `TRANSPORT TYPE ER
 
 ## Other versions {#versions}
 
-For a server version other than 1.26.51, pass its BDS build or protocol family to `createBot`:
+For a server version other than the default, pass its BDS build or protocol family to `createBot`:
 
 ```js
 const bot = bedboo.createBot({ host: '127.0.0.1', port: 19132, username: 'Bot', version: '1.26.62.1' })
@@ -66,7 +66,7 @@ The first run prints a device-code link (use `onMsaCode` to handle it yourself),
 
 ## Transports: RakNet or NetherNet {#transports}
 
-BDS 1.26.51 and newer use **NetherNet** (WebRTC data channels) by default and keep RakNet behind `transport=raknet`; 1.26.40 and 1.26.45 still default to RakNet. Mojang has stated that RakNet will be removed, though BDS 1.26.60 to 1.26.63.1 still offer it. Because bedrock-protocol has supported RakNet for years, bedboo connects over RakNet unless told otherwise. To use NetherNet, start BDS with `transport=nethernet` and pass the transport to `createBot`:
+BDS 1.26.51 and newer use **NetherNet** (WebRTC data channels) by default and keep RakNet behind `transport=raknet`; 1.26.40 and 1.26.45 still default to RakNet. Mojang has stated that RakNet will be removed, though the supported BDS builds still offer it. Because bedrock-protocol has supported RakNet for years, bedboo connects over RakNet unless told otherwise. To use NetherNet, start BDS with `transport=nethernet` and pass the transport to `createBot`:
 
 ```js
 const bot = bedboo.createBot({ host: '127.0.0.1', port: 19132, username: 'Bot', transport: 'nethernet' })

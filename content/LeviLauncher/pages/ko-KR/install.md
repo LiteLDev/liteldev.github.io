@@ -16,7 +16,7 @@ LeviLauncher는 Windows 버전과 Android 버전이 있으며, macOS 버전은 �
 
 === "macOS"
 
-    - Apple 실리콘 Mac의 macOS 14.6 이상.
+    - Apple 실리콘 Mac의 macOS 15 이상과 Rosetta 2. LeviLauncher 자체는 macOS 14.6에서도 열리지만, 게임을 실행하려고 설치하는 Wine 런타임에는 macOS 15와 Rosetta 2가 필요합니다.
     - 정품 Minecraft Bedrock Edition. LeviLauncher는 Windows(GDK) 버전 게임을 Wine으로 실행합니다.
 
 ::: info iOS
@@ -48,6 +48,9 @@ LeviLauncher의 iOS 버전은 없으며, 지원할 계획도 없습니다.
 
     1. [LeviLauncher 릴리스 목록](https://github.com/LiteLDev/LeviLauncher/releases)에서 `LeviLauncher-macos-arm64-installer.dmg`가 포함된 가장 최신 릴리스를 찾습니다.
     2. 파일을 다운로드해 열고 **LeviLauncher**를 **응용 프로그램**으로 드래그합니다.
+    3. LeviLauncher를 실행하고 요청이 오면 Wine을 설정합니다. 처음 설치할 때나 **설정 → Wine**에서 **Install MetalSharp Wine**을 선택하세요. Mac에 아직 Rosetta가 없으면 런처가 먼저 **Install Rosetta**를 제안합니다. 이미 Sikarugir 런타임을 쓰는 Mac은 계속 작동하며, **Upgrade to MetalSharp Wine**으로 새 런타임으로 옮길 수 있습니다(런처의 Wine 관련 문구는 영어로 표시됩니다).
+
+    게임, LeviLamina, 모드는 Wine으로 실행됩니다. LeviLamina와 함께 게임 버전을 설치할 때 **LeviWineBridge 함께 설치** 스위치(**권장**)를 켜면 LeviWineBridge도 설치됩니다. 이는 macOS에서 Minecraft를 개선합니다(런처 내 Xbox 로그인, 입력 및 Cmd 단축키 수정, 네이티브 터미널 콘솔, CJK 대체 글꼴). 나중에 **인스턴스 설정 → 로더**에서 설치, 활성화 또는 업데이트할 수도 있습니다. 게임이 Xbox 로그인을 요청하면 LeviLauncher가 **Minecraft sign-in**과 Microsoft 로그인 코드를 표시합니다. 브라우저에서 열리는 Microsoft 확인 페이지에서 계정을 확인하세요.
 
     UWP 인스턴스는 Windows 전용입니다.
 
@@ -67,7 +70,7 @@ LeviLauncher를 실행합니다. 창이 열리며, 처음 실행할 때는 초�
 
 === "macOS"
 
-    LeviLauncher는 시작할 때 새 버전을 확인하여 설치를 제안합니다.
+    LeviLauncher는 시작할 때 새 버전을 확인하여 설치를 제안합니다. 릴리스의 디스크 이미지를 다운로드해 Finder에서 열어 주므로, LeviLauncher를 종료하고 새 앱을 **응용 프로그램**으로 드래그하면 업데이트가 끝납니다.
 
 ## 베타 및 이전 버전
 

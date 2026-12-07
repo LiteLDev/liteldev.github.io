@@ -14,7 +14,7 @@
 
 在第一个资源上按 `↑`，焦点会依次移到筛选、排序和搜索。从这些位置按 `↓`，或者在搜索框里按 `Enter`，即可回到列表。按 `Tab` 也能在这些区域之间循环切换。
 
-lip 管理的是服务器，因此列表里只显示能在服务器上运行的资源。每次打开 lip 时，列表都会从 levimc.org 重新读取，不会保存到磁盘。
+lip 管理的是服务器，因此列表里只显示能在服务器上运行的资源。lip 在第一次用到列表时从 levimc.org 读取，并在内存中保留十分钟，各页面共用；超过十分钟后会重新读取。列表不会保存到磁盘。
 
 ### CurseForge
 
@@ -55,6 +55,7 @@ lip 的正式版本可以读取 CurseForge。没有 CurseForge 密钥的 lip 构
 | 最新版本 | 最新的非预发布版本；资源有变体时，`#` 后面是变体。 |
 | 平台 | 资源支持的系统。 |
 | 游戏 | 资源支持的游戏版本。 |
+| 类别 | 整合包显示**整合包**，即最新版本依赖 `@modpack` 的资源；其他资源不显示这一行。 |
 | 标签 | 资源的类型。 |
 | 许可证 | 资源的许可证。lip 不知道 CurseForge 项目的许可证，所以不显示这一行。 |
 | 依赖 | 资源所需的依赖项及可接受的版本范围。lip 会自动为你装好。 |
@@ -154,10 +155,10 @@ lip 的正式版本可以读取 CurseForge。没有 CurseForge 密钥的 lip 构
 
 选项右侧的数字表示符合该选项的资源数量。已选的选项即使列出的资源都不再带有它，也会保持选中，数字显示为 0，例如切换来源之后。
 
-![“许可证”和“依赖于”两个分类已展开。“LegacyRemoteCall”被包含，剩下两个模组。](/screenshots/zh-Hans/get-mods-15-filter-depends.svg)
+![“许可证”和“依赖于”两个分类已展开。“iListenAttentively”被包含，剩下两个模组。](/screenshots/zh-Hans/get-mods-15-filter-depends.svg)
 
 1. “许可证”下列出的是许可证类别，而非具体许可证名称。
-2. 只列出依赖 LegacyRemoteCall 的资源。
+2. 只列出依赖 iListenAttentively 的资源。
 3. 筛选后还剩两个资源。
 
 筛选条件会一直保留，直到你手动清除或退出 lip，且会与搜索同时生效。
@@ -195,16 +196,16 @@ lip 会调用系统浏览器打开该页面。在没有桌面环境的服务器�
 1. 高亮要安装的模组，按 `Enter`，选择**安装…**。
 2. 选择版本。匹配的最新非预发布版本默认已高亮，通常直接按 `Enter` 即可。
 
-   ![LegacyMoney 的版本：0.16.1 和 0.16.0，然后是“自定义…”。最后一行显示将要安装的模组和版本。](/screenshots/zh-Hans/get-mods-25-versions-simple.svg)
+   ![PLand 的版本。顶部的标签页是它的变体：“[默认]”和“headless”。下面是版本，从新到旧，然后是“自定义…”。最后一行显示将要安装的模组和版本：github.com/IceBlcokMC/PLand@0.26.1。](/screenshots/zh-Hans/get-mods-25-versions-simple.svg)
 
    1. 匹配的版本，按从新到旧排列，每个版本后面带有发布日期。版本号里带 `-` 的版本（例如 `1.0.0-rc.1`）是预发布版本，标有“预发布”；只有匹配的版本全是预发布版本时，才会高亮其中之一。
    2. 按 `Enter` 后 lip 即将安装的内容。
 
 3. 检查执行计划。计划中会列出该模组及其所需的其他依赖模组。
 
-   ![计划：“would install LegacyRemoteCall 0.13.0”和“would install LegacyMoney 0.16.1”。](/screenshots/zh-Hans/get-mods-26-install-plan.svg)
+   ![计划：“would install iListenAttentively”和“would install github.com/IceBlcokMC/PLand”，各带版本号。](/screenshots/zh-Hans/get-mods-26-install-plan.svg)
 
-   1. LegacyMoney 依赖的模组，lip 会一并安装。
+   1. PLand 依赖的模组，lip 会一并安装。
    2. 选择**应用**安装这两个模组，选择**取消**则不进行任何安装。
 
 4. 选择**应用**。执行完毕后，lip 会显示具体操作结果。
@@ -213,7 +214,7 @@ lip 会调用系统浏览器打开该页面。在没有桌面环境的服务器�
 
 5. 按 `Enter` 返回。该模组及一并安装的依赖模组旁都会标上 `✓`。
 
-   ![安装之后的列表。LegacyMoney 和 LegacyRemoteCall 前面有对勾。](/screenshots/zh-Hans/get-mods-28-installed.svg)
+   ![安装之后的列表。PLand 和 iListenAttentively 前面有对勾。](/screenshots/zh-Hans/get-mods-28-installed.svg)
 
 新安装的模组会在服务器下次启动时加载。关于执行计划、进度显示以及出错处理，请参阅[先预览再应用](./tour.md#先预览再应用)。
 
@@ -245,7 +246,7 @@ lip 会调用系统浏览器打开该页面。在没有桌面环境的服务器�
 
 所选变体没有任何相配的版本时，会有一行说明无法匹配的原因：
 
-![LeviLamina 为 26.40.1 的服务器里，LeviOptimize 的版本对话框。有一行写着“没有适用于 LeviLamina 26.40.1 的版本。”，只剩“自定义…”一行。](/screenshots/zh-Hans/get-mods-21-none-fits.svg)
+![LeviLamina 较旧的服务器里，LeviOptimize 的版本对话框。有一行说没有适用于这个 LeviLamina 的版本，只剩“自定义…”一行。](/screenshots/zh-Hans/get-mods-21-none-fits.svg)
 
 1. 没有版本与之相配的 LeviLamina（或游戏）。
 2. **自定义…** 仍然可用。
@@ -258,7 +259,7 @@ lip 会调用系统浏览器打开该页面。在没有桌面环境的服务器�
 
 ![“自定义版本”对话框。标签是模组名加“@”，灰色的“branch:main”是示例。](/screenshots/zh-Hans/get-mods-22-custom.svg)
 
-输入 `@` 后面的部分：版本号（比如 `1.8.0`），或者 `branch:main`、`tag:` 加标签名、`rev:` 加提交。按 `Enter` 查看计划，按 `Esc` 回到版本列表。
+输入 `@` 后面的部分：版本号（比如 `0.17.1`），或者 `branch:main`、`tag:` 加标签名、`rev:` 加提交。按 `Enter` 查看计划，按 `Esc` 回到版本列表。
 
 lip 不会事先检查你指定的内容是否与服务器相配。如果不相配，计划会失败并说明原因，不会改动任何内容。
 

@@ -1,5 +1,5 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # Command Line
 
@@ -9,7 +9,7 @@ Run `LeviLauncher.exe` without arguments to open the launcher window. Pass a com
 LeviLauncher.exe <command> [arguments] [flags]
 ```
 
-This page lists every command in LeviLauncher 1.1.0. Run `LeviLauncher.exe help <command>` to print the flags and examples for a command, or `LeviLauncher.exe help` for an overview.
+This page lists every command in the [latest release](https://github.com/LiteLDev/LeviLauncher/releases) of LeviLauncher. Run `LeviLauncher.exe help <command>` to print the flags and examples for a command, or `LeviLauncher.exe help` for an overview.
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -27,6 +27,8 @@ Because `LeviLauncher.exe` is a GUI application, shells do not wait for it by de
 - In PowerShell, pipe the output (`LeviLauncher.exe instance list | Out-String`) or use `Start-Process -Wait -NoNewWindow`.
 
 Running from the command line does not open the launcher window, and works even while the window is already open.
+
+On macOS, run `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher` in place of `LeviLauncher.exe`; the commands are the same.
 
 ## Commands
 
@@ -54,12 +56,13 @@ Running from the command line does not open the launcher window, and works even 
 | `instance unregister [<instance>]` | Release the instance's Windows registration (keeps game data) |
 | `instance shortcut [<instance>]` | Create or remove a desktop shortcut that starts the instance |
 | `instance path [<instance>] [<kind>]` | Print an instance folder path (and optionally open it) |
+| `import <file\|folder>...` | Import worlds, packs, add-ons, mods, and LeviMC packages (`.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod`, `.zip`, `.toml`, `.dll`, or a folder) |
 | `mod list [<filter>]` | List the mods in an instance |
 | `mod show <package>` | Show details for a mod in the catalogue |
 | `mod search [<words>]` | Search the LeviLamina mod catalogue |
 | `mod install <package[@version]>...` | Install, upgrade, or downgrade mods from the catalogue |
 | `mod update [<mod>...]` | Update catalogue mods to their newest version |
-| `mod import <file>...` | Add mods from `.mcmod`, `.zip`, or `.dll` files |
+| `mod import <file>...` | Add mods from `.mcmod`, `.zip`, `.dll`, or package files |
 | `mod set <mod>` | Change a mod's manifest |
 | `mod remove <mod>...` | Remove mods from an instance |
 | `mod enable <mod>... \| --all` | Turn mods on |
@@ -100,7 +103,7 @@ Running from the command line does not open the launcher window, and works even 
 | `curseforge search [<words>]` | Search CurseForge for worlds, add-ons, packs, and skins (alias for the noun: `cf`) |
 | `curseforge show <id>` | Show a CurseForge project |
 | `curseforge categories` | List the CurseForge classes and categories you can filter by |
-| `curseforge install <id>` | Download a CurseForge file and import it into an instance |
+| `curseforge install <id>` | Install a CurseForge file into an instance: on an isolated GDK instance as the tracked package `curseforge.com/<id>`, with the files it requires; otherwise by downloading and importing it |
 
 ### This PC and the launcher
 
@@ -116,7 +119,7 @@ Running from the command line does not open the launcher window, and works even 
 | `config set <key> <value>` | Change a setting |
 | `config unset <key>` | Reset a setting to its default |
 | `cache clean [packages\|downloads\|partial]...` | Free disk space used by caches |
-| `doctor [--fix [<fix>...]]` | Check what Minecraft and mods need on this PC; `--fix` repairs issues (`vcruntime`, `gameinput`, `loader-migration`, `developer-mode`) |
+| `doctor [--fix [<fix>...]]` | Check what Minecraft and mods need on this PC; `--fix` repairs issues (`vcruntime`, `gameinput`, `loader-migration`, `developer-mode`; on macOS: `wine`, `loader-migration`) |
 | `self-update` | Update LeviLauncher to the newest release |
 | `version` | Print version information |
 | `help [<command>...]` | Show help for any command, with examples |
@@ -127,6 +130,7 @@ Every `list` verb also accepts `ls`, and every `remove` verb accepts `rm`. The s
 
 - `<version>` for `install` and `installer` is a build from `installer search`: an exact version (`1.21.50.07`), a dotted prefix (`1.21.50` matches the newest `1.21.50.x`; `1.21.5` does not match it), or `latest`. `<file>` is a local `.msixvc`, `.appx`, `.msix`, `.appxbundle`, or `.msixbundle` file.
 - `<package>` for `mod install` is `owner/repo`, `github.com/owner/repo`, or a URL, optionally with `#variant` and `@version`.
+- `import` reads a `.zip` or folder as, in this order, a LeviMC package (`lip.toml` at its root), a mod (a mod `manifest.json`), a world (`level.dat`), or packs. `--name`, `--type`, `--mod-version`, and `--author` fill in the manifest of a single `.dll` (defaults: the file's name, `preload-native`, and `0.0.0`); `--overwrite` replaces what is already installed, and `--skip-existing` keeps it.
 
 ## Global flags
 
@@ -179,3 +183,4 @@ These arguments open the launcher window instead of running a command:
 | --- | --- |
 | `--launch=<instance>` | Open the launcher and start the instance (used by desktop shortcuts). If the launcher is already running, it starts the instance in the existing window. |
 | `--debug` | Also show the launcher log in a console window (`debug`, `-debug`, and `/debug` work too). |
+| A `.mcworld`, `.mcpack`, `.mcaddon`, or `.mcmod` file, or a `levilauncher://install/…` link | Opens the launcher on the import of that file, or on the mod the link names, ready to install. Setup registers these file types and the `levilauncher://` scheme. |

@@ -1,4 +1,4 @@
-// A repository's `lip.toml` (format 4, lip v0.40) as the site reads it:
+// A repository's `lip.toml` (format 4, lip.toml(5) of lip v0.46) as the site reads it:
 // parsed as TOML, every string rendered as a Scriban template with the whole
 // document as its scope (lib/scriban.ts), then validated the way lip's
 // PackageFileParser does, as far as the site uses the file — info, and each
@@ -111,33 +111,52 @@ function readInfo(v: TemplateValue, path: string): LipInfo {
   return info;
 }
 
-/** Where an entry's assets put files (an mcmod asset goes where the loader loads mods from). */
+/**
+ * The pack directories of an mcpack or mcaddon asset: those its packs' modules
+ * name, which only the archive tells; the site records both.
+ */
+const PACK_DIRS = ["behavior_packs/", "resource_packs/"];
+
+/** Where an asset that takes no `place` writes (lip.toml(5), lip-workspace(7) "Bedrock content"). */
+const WHOLE_ASSETS: Readonly<Record<string, readonly string[]>> = {
+  // where the loader loads mods from
+  mcmod: ["mods/"],
+  mcpack: PACK_DIRS,
+  mcaddon: PACK_DIRS,
+  mcworld: ["worlds/"],
+};
+
+/** Where an entry's assets put files. */
 function readDests(v: TemplateValue | undefined, path: string): string[] {
   if (v === undefined) return [];
   const dests: string[] = [];
   let mcmods = 0;
   array(v, path).forEach((a, i) => {
-    const asset = object(a, `${path}[${i}]`);
-    const type = string(required(asset, "type", `${path}[${i}]`), `${path}[${i}].type`);
-    if (type === "mcmod") {
-      if (asset.get("place") !== undefined) throw invalid(`${path}[${i}].place`, 'is not allowed for an asset of type "mcmod"');
-      if (++mcmods > 1) throw invalid(path, 'has more than one asset of type "mcmod"');
-      dests.push("mods/");
-    } else if (type === "self" || type === "zip") {
-      if (type === "zip") array(required(asset, "urls", `${path}[${i}]`), `${path}[${i}].urls`, true);
+    const at = `${path}[${i}]`;
+    const asset = object(a, at);
+    const type = string(required(asset, "type", at), `${at}.type`);
+    if (type === "self" || type === "zip") {
+      if (type === "zip") array(required(asset, "urls", at), `${at}.urls`, true);
       const place = asset.get("place");
       if (place !== undefined) {
-        array(place, `${path}[${i}].place`).forEach((p, j) => {
-          const at = `${path}[${i}].place[${j}]`;
-          const placement = object(p, at);
-          string(required(placement, "src", at), `${at}.src`);
-          dests.push(string(required(placement, "dest", at), `${at}.dest`));
+        array(place, `${at}.place`).forEach((p, j) => {
+          const pat = `${at}.place[${j}]`;
+          const placement = object(p, pat);
+          string(required(placement, "src", pat), `${pat}.src`);
+          dests.push(string(required(placement, "dest", pat), `${pat}.dest`));
         });
       }
+    } else if (Object.hasOwn(WHOLE_ASSETS, type)) {
+      if (asset.get("place") !== undefined) throw invalid(`${at}.place`, `is not allowed for an asset of type "${type}"`);
+      array(required(asset, "urls", at), `${at}.urls`, true);
+      if (type === "mcmod") mcmods++;
+      dests.push(...WHOLE_ASSETS[type]!);
     } else {
-      throw invalid(`${path}[${i}].type`, 'must be "self", "zip" or "mcmod"');
+      throw invalid(`${at}.type`, 'must be "self", "zip", "mcmod", "mcpack", "mcaddon" or "mcworld"');
     }
   });
+  // after every asset is read, as lip counts them
+  if (mcmods > 1) throw invalid(path, 'has more than one asset of type "mcmod"');
   return dests;
 }
 

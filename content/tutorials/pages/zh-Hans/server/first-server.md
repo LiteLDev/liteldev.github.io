@@ -15,7 +15,7 @@
 - 一个终端：Windows 用 Windows 终端或 PowerShell，macOS 用“终端”，Linux 用桌面自带的终端。窗口宽度最好不少于 80 个字符。
 - 网络连接。`lip` 会从 minecraft.net 下载游戏，从 GitHub 下载 LeviLamina。
 
-不需要事先安装别的东西：不用装 .NET、Git、Visual C++ 运行库，也不用装 Wine。服务器所需的组件都由 `lip` 安装。
+不需要事先安装别的东西：不用装 .NET、Git、Visual C++ 运行库，也不用装 Wine。服务器所需的组件都由 `lip` 安装。在精简的 Linux 系统上，`lip` 可能会停下来，要求你先安装它的 Wine 所需的 GnuTLS 或 Fontconfig，提示信息里会写出缺少的库。
 
 ## 1. 安装 lip
 
@@ -47,7 +47,7 @@ curl -fsSL https://levimc.org/lip/install.sh | sh
 lip -v
 ```
 
-你应该能看到一个版本号，例如 `0.44.0`。如果终端提示找不到 `lip`，关掉它重新打开一个。
+你应该能看到 `lip` 的版本号。如果终端提示找不到 `lip`，关掉它重新打开一个。
 
 如果想用压缩包手动安装、安装其他版本，或者遇到了安装失败，请参见[安装 lip](https://levimc.org/zh-Hans/lip/install.html)。
 
@@ -97,7 +97,7 @@ LeviLamina 需要从 GitHub 下载。如果 `lip` 连不上 GitHub，会询问�
 
 4. 侧边栏里的下一个页面「服务器」负责安装服务器。按 `Esc` 移到侧边栏，按 `↓` 选中**服务器**，按 `Enter`，再在**安装服务器…**上按 `Enter`。此时会弹出**游戏版本**列表，最新版本排在最上面。选中标有 **LeviLamina ✓** 的最新版本（标有**无 LeviLamina** 的版本无法运行模组），按 `Enter`。
 
-   ![服务器页面上的“游戏版本”对话框列出八个版本，大多数标有“LeviLamina ✓”。第一个 1.26.60 已被选中。](https://levimc.org/lip/screenshots/zh-Hans/first-server-05-game-version.svg)
+   ![服务器页面上的“游戏版本”对话框列出八个版本，大多数标有“LeviLamina ✓”。第一个，即最新的版本，已被选中。](https://levimc.org/lip/screenshots/zh-Hans/first-server-05-game-version.svg)
 
    在 Linux 上，如果所选版本同时提供 Linux 服务端，`lip` 接下来会询问**构建**：请选择 **windows**，只有它能运行 LeviLamina。
 
@@ -107,7 +107,7 @@ LeviLamina 需要从 GitHub 下载。如果 `lip` 连不上 GitHub，会询问�
    ![“安装服务器”对话框，有三行以“Dry run:”开头的文字，以及“应用”和“取消”两个按钮。](https://levimc.org/lip/screenshots/zh-Hans/first-server-07-plan.svg)
 
 7. 打开图中所示的网址，阅读《Minecraft 最终用户许可协议》和《Microsoft 隐私政策》。在**接受**上按 `Enter` 即表示同意；如果拒绝，则不会安装任何内容。
-8. 等待 `lip` 完成下载和安装。首次使用时，Windows 上可能还会安装 Microsoft Visual C++ 可再发行程序包（系统会弹窗请求权限），Linux 和 macOS 上则会安装 Wine。
+8. 等待 `lip` 完成下载和安装。首次使用时，Windows 上可能还会下载 Visual C++ 运行库（只为当前用户安装，不会弹出管理员授权），Linux 和 macOS 上则会下载 `lip` 自带的 Wine。
 9. 看到 **✓ 完成。** 后，在**确定**上按 `Enter`。「服务器」页面现在显示 **○ 未运行**，说明服务器已经装好，点按**启动**按钮即可运行。
 
    ![安装之后的服务器页面：“○ 未运行”，“启动”按钮、“自动重启”复选框、“更改版本…”按钮，还没有输出。顶栏显示 D:\servers\survival。](https://levimc.org/lip/screenshots/zh-Hans/first-server-11-workspace.svg)
@@ -116,7 +116,7 @@ LeviLamina 需要从 GitHub 下载。如果 `lip` 连不上 GitHub，会询问�
 
 1. 想看看文件夹里现在有什么，可以回到「工作区」页面：按 `Esc` 移到侧边栏，按 `↑` 选中**工作区**，再按 `Enter`。此时详情里已经显示出游戏和 LeviLamina。
 
-   ![D:\servers\survival 里的工作区页面：详情显示已安装游戏 1.26.60 和 LeviLamina 26.60.3。](https://levimc.org/lip/screenshots/zh-Hans/first-server-12-workspace-server.svg)
+   ![D:\servers\survival 里的工作区页面：详情显示已安装的游戏和 LeviLamina 及其版本。](https://levimc.org/lip/screenshots/zh-Hans/first-server-12-workspace-server.svg)
 
 2. 模组稍后再从「资源市场」页面安装。现在先启动服务器：按 `Esc`，按 `↓` 选中**服务器**，按 `Enter`，再在**启动**上按 `Enter`。
 3. `lip` 会启动服务器。等待输出中出现 `Server started.` 这一行。其中带有 `[LeviLamina]` 的几行日志说明加载器已经在工作了。
@@ -131,7 +131,7 @@ LeviLamina 需要从 GitHub 下载。如果 `lip` 连不上 GitHub，会询问�
 
 ## 5. 停止服务器
 
-1. 在「服务器」页面按 `Ctrl+C`。`lip` 会向服务器发送 `stop` 命令，并等待它保存好世界。
+1. 在「服务器」页面按 `Ctrl+C`。`lip` 会向服务器发送 `stop` 命令，并等待它保存好世界。如果服务器迟迟不退出，在第一次按下至少 10 秒后再按一次 `Ctrl+C`，`lip` 会立即结束它（不会保存世界）。
 2. 状态行会变为**已退出，退出码 0**，表示服务器已正常关闭。通过**启动**按钮可以随时再次启动它。
 3. 要退出 `lip`，请按 `Esc` 回到侧边栏，再按一次 `Esc`，然后选择**退出**。
 

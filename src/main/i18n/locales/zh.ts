@@ -82,7 +82,7 @@ const zh: typeof en = {
     badgeWhy: "缘由",
     members: {
       "OEOTYAN": { role: "团队负责人", bio: "领导 LeviMC 项目，把握项目方向。LeviLamina 维护者。" },
-      "dreamguxiang": { role: "启动器作者", bio: "LeviLauncher（Windows 版与 Android 版）的作者，LeviLamina 开发者。" },
+      "dreamguxiang": { role: "启动器作者", bio: "LeviLauncher（Windows 版、Android 版与 macOS 版）的作者，LeviLamina 开发者。" },
       "KawaiiNahida": { role: "头文件生成器维护者", bio: "维护头文件生成系统，确保头文件高效准确。LeviAntiCheat 作者。" },
       "RimuruChan": { role: "头文件生成器维护者", bio: "维护头文件生成系统，确保头文件高效准确。" },
       "Dofes": { role: "LeviOptimize 作者", bio: "开发并维护 LeviOptimize——为 LeviLamina 服务器和客户端提供性能优化的模组。LeviLamina 与 LegacyScriptEngine 开发者。" },
@@ -120,9 +120,9 @@ const zh: typeof en = {
     description:
       "玩家、服主和模组开发者共享同一套开源工具、同一个模组目录和同一个社区。",
     // Feature items
-    platforms: "Windows 与 Android",
+    platforms: "Windows、Android 与 macOS",
     platformsDesc:
-      "LeviLauncher 在电脑和手机上都能玩；LeviLamina 在 Windows 服务器和客户端上运行模组。",
+      "LeviLauncher 在电脑、手机和 Mac（测试版）上都能玩；LeviLamina 在 Windows 服务器和客户端上运行模组。",
     oneCommand: "一条命令安装",
     oneCommandDesc:
       "lip 会连同依赖一起安装模组，资源市场则收录了每个模组及其安装命令。",
@@ -190,7 +190,7 @@ const zh: typeof en = {
     LegacyScriptEngine: "脚本引擎",
     LeviStone: "插件运行时",
     lip: "服务器管理",
-    LeviLauncher: "Windows · Android",
+    LeviLauncher: "Windows · Android · macOS",
     BeDD: "测试",
     LeviOptimize: "性能",
     LeviAntiCheat: "安全",
@@ -201,12 +201,12 @@ const zh: typeof en = {
     levilamina: "轻量、模块化、多功能的 Minecraft 基岩版模组加载器。",
     legacyscriptengine: "在 LeviLamina 上运行用 JavaScript、Node.js、Lua 或 Python 编写的 LLSE 插件。",
     lip: "运行 LeviLamina 服务器并管理包：搭建并启动服务器、安装和更新模组。",
-    levilauncher: "适用于 Windows（GDK / UWP）与 Android 的 Minecraft 基岩版启动器。",
+    levilauncher: "适用于 Windows（GDK / UWP）、Android 与 macOS（Apple 芯片，测试版）的 Minecraft 基岩版启动器。",
     levioptimize: "优化 LeviLamina 服务端与客户端性能的模组。",
     levianticheat: "为 LeviLamina 服务器提供反作弊解决方案。",
-    moredimensions: "供 LeviLamina 模组向基岩版专用服务器添加自定义维度的 API。",
+    moredimensions: "供 LeviLamina 模组为 Minecraft 基岩版添加自定义维度的 API，支持基岩版专用服务器与客户端（Windows 版 Minecraft）。",
     levistone: "在 LeviLamina 上运行 Endstone 插件的运行时。",
-    bedd: "让 LeviLamina 客户端模组的端到端测试在后台运行：脚本或 AI 智能体同时操控多个游戏，键鼠照常归你使用。",
+    bedd: "让客户端模组的端到端测试在后台运行，包括 Windows 上的 LeviLamina 模组与 Android 模拟器和真机上的模组：脚本或 AI 智能体同时操控多个游戏，键鼠照常归你使用。",
     bedboo: "兼容 mineflayer API 的 Minecraft 基岩版机器人库：让机器人和 mineflayer 插件直接连上基岩版专用服务器（BDS）。",
   },
   // 博客

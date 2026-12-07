@@ -23,7 +23,7 @@ Slot N maps to the clone `<gameVersion>-<N>` ([Clones](/guide/installs#clones)).
 
 ## The manager window
 
-Games appear only inside the manager window—they run off-screen, have no taskbar button, and do not show up in Alt+Tab—and the manager window itself never takes focus. Double-click `BeDD.exe` to open it, or let `launch` open it automatically; later runs reuse the same window.
+Games appear only inside the manager window—they run off-screen, have no taskbar button, and do not show up in Alt+Tab—and the manager window itself never takes focus. Double-click `BeDD.exe` (or run `BeDD.exe manager open`) to open it, or let `launch` open it automatically; later runs reuse the same window.
 
 ![Look at the title bars: only the terminal is active](/showcase/desktop-poster.webp)
 
@@ -31,6 +31,6 @@ Games appear only inside the manager window—they run off-screen, have no taskb
 - Click a game's picture to **control it**, just as in a virtual machine: keyboard, mouse, scroll wheel, and camera input all go to that game, the pointer stays inside the picture, and the Windows key and Alt+Tab are sent to the game as well. Press **Ctrl+Left Alt** (AltGr still types) or switch to another window to release them. Meanwhile, Alt+F4 does nothing.
 - **Play its sound on this PC** (in the right-click menu) routes that game's sound to the speakers until you uncheck the option or close the window. Otherwise, games are silent.
 - Closing the manager window (which asks first) or killing it closes every game.
-- CLI: `BeDD.exe ps`, `stop --pid <pid>`, `manager status`, and `manager stop --yes` (closes all games without asking).
+- CLI: `BeDD.exe ps`, `stop --pid <pid>`, `manager open` (opens it or brings it to the front; `--preview-fps`/`--preview-width` for frame-streamed [Android](/guide/android) previews), `manager status`, and `manager stop --yes` (closes all games without asking).
 
 A game that has no manager attached within 30 s, or that loses its manager, closes automatically (logging the reason in `latest.log`). For headless CI, set `manager=false` in the config ([Configuration](/guide/configuration#keys)); the game stays hidden and never closes itself, so stop it with `BeDD.exe stop`.

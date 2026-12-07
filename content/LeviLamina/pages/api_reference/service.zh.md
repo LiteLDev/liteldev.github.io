@@ -416,11 +416,11 @@ optional_ref<ResourcePackRepository> getResourcePackRepository(bool isClientSide
 ```cpp
 #include "ll/api/service/TargetedBedrock.h"
 
-// 服务端构建（src-server/）
+// 服务端构建（src/server/common/）
 optional_ref<PropertiesSettings> getPropertiesSettings();
 optional_ref<DedicatedServer>    getDedicatedServer();
 
-// 客户端构建（src-client/）
+// 客户端构建（src/client/common/）
 optional_ref<ClientInstance> getClientInstance();
 optional_ref<Level>          getMultiPlayerLevel();
 optional_ref<AppPlatform>    getAppPlatform();

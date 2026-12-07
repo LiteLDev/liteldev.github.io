@@ -1,9 +1,9 @@
 ---
-platforms: [windows]
+platforms: [windows, macos]
 ---
 # Todos los ajustes
 
-Aquí se detallan todos los ajustes de la página **Configuración** en la versión para Windows (según LeviLauncher 1.1.0), ordenados por pestaña y con la clave de `config` correspondiente para cambiarlos desde la [línea de comandos](./command-line) cuando exista. Puedes usar el campo de búsqueda de la parte superior de la página para encontrar un ajuste por su nombre. Si buscas recomendaciones sobre qué configurar, consulta [Ajustes y personalización](../guide/settings-personalization).
+Aquí se detallan todos los ajustes de la página **Configuración** en la versión para Windows (según la [última versión](https://github.com/LiteLDev/LeviLauncher/releases), con la pestaña **Wine**, que solo tiene la versión para macOS), ordenados por pestaña y con la clave de `config` correspondiente para cambiarlos desde la [línea de comandos](./command-line) cuando exista. Puedes usar el campo de búsqueda de la parte superior de la página para encontrar un ajuste por su nombre. Si buscas recomendaciones sobre qué configurar, consulta [Ajustes y personalización](../guide/settings-personalization).
 
 ## Configuración básica
 
@@ -63,12 +63,23 @@ En [Ajustes y personalización](../guide/settings-personalization#fondo-de-panta
 | **Usar servidores espejo** | Descarga las actualizaciones del lanzador, los paquetes y las listas de versiones desde espejos alojados en China continental. Activado por defecto para usuarios de China continental. | `mirror` |
 | **Proxy de GitHub** | El proxy de GitHub para descargar paquetes, visible mientras **Usar servidores espejo** está activado: permite elegir un preajuste o **Personalizado** para escribir una URL. Si se deja vacío, restaura el valor predeterminado (`https://gh-proxy.org/https://github.com`). | `github-proxy` |
 
+## Wine <Badge platform="macos" />
+
+Solo en la versión para macOS. LeviLauncher ejecuta el juego de Windows mediante Wine; esta pestaña lo instala y lo ajusta. Sus textos aparecen en inglés en el lanzador.
+
+| Ajuste | Qué hace |
+| --- | --- |
+| **Wine runtime** | Instala MetalSharp Wine (**Install MetalSharp Wine**), lo actualiza o cambia entre las versiones instaladas. Si el Mac no tiene Rosetta, pide antes **Install Rosetta**. En un Mac que aún usa Sikarugir, **Upgrade to MetalSharp Wine** crea un prefijo de Wine aparte, y después se puede quitar el entorno antiguo para liberar espacio sin afectar a los mundos ni a los mods. Aquí también se elige el origen de descarga del entorno. |
+| **Graphics & display** | El backend gráfico (D3DMetal, Mullion o VKD3D-Proton) y la versión de D3DMetal, un límite de fotogramas, VSync forzado o desactivado, escalado MetalFX de 1,33× a 4×, resolución Retina, el HUD de rendimiento de Metal, el trazado de rayos (RTX / DXR) con escalado temporal MetalFX y la asignación de Comando izquierdo a Ctrl. |
+| **Advanced & maintenance** | Modo de compatibilidad Metal 3, sincronización, planificación de hilos de la CPU, aceleración AVX/AVX2 de Rosetta, registro de depuración de compatibilidad, la caché de sombreadores y la detención de los procesos de Wine en segundo plano. |
+
 ## Otros
 
 | Ajuste | Qué hace |
 | --- | --- |
 | **Gestor de procesos → Escanear procesos** | Lista los procesos de Minecraft en ejecución; **Finalizar tarea** termina uno y **Finalizar todos los procesos** los termina todos. Se puede perder el progreso no guardado. |
 | **Funciones experimentales → Copia de seguridad de instancia (Experimental)** | Añade opciones de copia de seguridad y restauración a **Configuración de instancia**. Al activarlo se muestra antes una advertencia. |
+| **Troubleshooting → Run diagnostics** | Comprueba, sin cambiar nada, aquello de lo que depende el lanzador y muestra los problemas encontrados con botones para solucionarlos: en Windows, los runtimes, los ajustes de Windows, la red, el proxy y las licencias de la cuenta; en macOS, Wine, Rosetta, los runtimes del juego, el acceso a la red y las licencias de la cuenta. En la línea de comandos, `LeviLauncher.exe doctor` comprueba lo que necesitan Minecraft y los mods. (Este texto aparece en inglés en el lanzador). |
 
 ## Privacidad
 
@@ -89,7 +100,7 @@ Muestra los créditos del lanzador y enlaces a LiteLDev en GitHub y a la comunid
 
 ## Claves de la línea de comandos {#command-line-keys}
 
-`LeviLauncher.exe config list` muestra cada clave, su valor y su origen: `set` (guardado), `default` (predeterminado), `auto` (detectado) o `lip` (el propio `config.toml` de lip). `config set <key> <value>` cambia una clave y `config unset <key>` la restaura a su valor predeterminado.
+`LeviLauncher.exe config list` muestra cada clave, su valor y su origen: `set` (guardado), `default` (predeterminado), `auto` (detectado) o `path` (una de las carpetas y archivos de solo lectura del lanzador, abajo). El lanzador no lee el `config.toml` propio de lip. `config set <key> <value>` cambia una clave y `config unset <key>` la restaura a su valor predeterminado.
 
 | Clave | Valores | Significado |
 | --- | --- | --- |

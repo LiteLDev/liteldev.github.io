@@ -208,10 +208,10 @@ void registerCallbacks(ll::mod::Mod& mod) {
 
 ### Directory Structure
 
-Mods live in the mods root (`getModsRoot()`): `plugins/` on the server and `mods/` on the client. (PreLoader uses `plugins/` when that directory exists, and `mods/` otherwise; `modsPath` in `PreLoaderConfig.json` overrides this.) Each mod has the following directory structure:
+Mods live in the mods root (`getModsRoot()`), `mods/`, on both the server and the client. Each mod has the following directory structure:
 
 ```
-plugins/                       # mods/ on the client
+mods/
 └── MyMod/
     ├── manifest.json          # Mod metadata
     ├── MyMod.dll              # Mod binary

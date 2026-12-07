@@ -339,7 +339,7 @@ void setupMulti() {
 ## Platform Notes
 
 - **Server events** (`ServerStartedEvent`, `ServerStoppingEvent`): Available in both server and client builds, but fire only on the server side.
-- **Client events** (`ClientJoinLevelEvent`, `KeyInputEvent`, `MouseInputEvent`, render events): Available only in client builds (`src-client/ll/api/event/`).
+- **Client events** (`ClientJoinLevelEvent`, `KeyInputEvent`, `MouseInputEvent`, render events): Available only in client builds (`src/client/common/ll/api/event/`).
 
 ## Related
 

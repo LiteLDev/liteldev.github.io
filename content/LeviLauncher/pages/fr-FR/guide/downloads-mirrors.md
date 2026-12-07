@@ -21,6 +21,10 @@ Pour assurer la stabilité de vos installations, LeviLauncher permet de choisir 
 4. Lancez l'installation.
 5. Pour suivre la progression en détail, consultez la vue des tâches ou le gestionnaire de téléchargements.
 
+## La file de téléchargement
+
+Les téléchargements passent par une file, deux au plus à la fois. Dans le centre des tâches, vous pouvez les mettre en pause et les reprendre, et leur progression s'affiche dans la barre de titre sur toutes les pages.
+
 ## Quand faut-il changer de miroir ?
 
 Il est conseillé de changer de source dans les cas suivants :

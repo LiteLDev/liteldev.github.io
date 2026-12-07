@@ -6,7 +6,7 @@ Run `lip cache clean` to delete lip's cache and then install again (the old comm
 
 To find the cause of a failure, check the error and hint in the command output and the full report under `.lip/logs/` in the server directory. Set configuration options with `lip config set <key> <value>` and list them with `lip config list` (for example, the GitHub proxy `github_proxy`).
 
-*Applies to: lip 0.41.x*
+*Applies to: lip 0.41 and later*
 
 ## `lip install` fails when the package name has an `https://` prefix (such as `https://github.com/...`). What should I do?
 
@@ -14,9 +14,9 @@ Do not include a protocol prefix in the identifier of a Git repository package. 
 
 ## Right-click updating an installed mod in LeviLauncher (a new version is shown) fails with `ERR_NO_UPDATE_SOURCE` (no update source available). What should I do?
 
-`ERR_NO_UPDATE_SOURCE` is an error raised by LeviLauncher itself. The launcher cannot map the installed mod to a single lip package in the mod catalog (either no package matches, or several match by name), or no target version is available, so it does not know where to update from. First, update LeviLauncher to the latest version. As a workaround, find the mod on the launcher's LeviMC mods (mod catalog) page and reinstall the new version directly.
+`ERR_NO_UPDATE_SOURCE` is an error raised by LeviLauncher itself. The launcher cannot map the installed mod to a single lip package in the mod catalog (either no package matches, or several match by name), or no target version is available, so it does not know where to update from. First, update LeviLauncher to the latest version. As a workaround, find the mod on the launcher's **Marketplace** page and reinstall the new version directly.
 
-*Applies to: LeviLauncher (including the lip-compatible package manager built into 1.1.0)*
+*Applies to: LeviLauncher (including the lip-compatible package manager built into 1.1.0 and later)*
 
 ## Installing LeviLamina with lip fails because dependencies cannot be fetched (for example the PreLoader package cannot be obtained). What should I do?
 

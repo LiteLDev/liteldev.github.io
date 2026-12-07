@@ -4,7 +4,7 @@
 
 ## 服务器设置 {#prepare-the-server}
 
-从 [minecraft.net](https://www.minecraft.net/download/server/bedrock) 下载受支持的 BDS（默认版本为 1.26.51.1）后，需要在 `server.properties` 中配置以下选项：
+从 [minecraft.net](https://www.minecraft.net/download/server/bedrock) 下载受支持的 BDS（默认版本见[支持的版本](../reference/versions/index.md)）后，需要在 `server.properties` 中配置以下选项：
 
 ```properties
 # 机器人默认通过 RakNet 加入（BDS 1.26.51 及更新版本默认使用 nethernet；见下文“传输层”）
@@ -31,7 +31,7 @@ allow-cheats=true
 
 ## 其他版本 {#versions}
 
-如果服务器版本不是 1.26.51，请将其 BDS 版本或协议族传给 `createBot`：
+如果服务器版本不是默认版本，请将其 BDS 版本或协议族传给 `createBot`：
 
 ```js
 const bot = bedboo.createBot({ host: '127.0.0.1', port: 19132, username: 'Bot', version: '1.26.62.1' })
@@ -64,7 +64,7 @@ const bot = bedboo.createBot({
 
 ## 传输层：RakNet 或 NetherNet {#transports}
 
-BDS 1.26.51 及更高版本默认使用 **NetherNet**（WebRTC 数据通道），需配置 `transport=raknet` 才能启用 RakNet；1.26.40 和 1.26.45 则仍默认使用 RakNet。Mojang 已表示将移除 RakNet，但 BDS 1.26.60 至 1.26.63.1 仍予以保留。由于 bedrock-protocol 对 RakNet 的支持已相当成熟，除非另行指定，bedboo 默认通过 RakNet 连接。若要使用 NetherNet，请以 `transport=nethernet` 启动 BDS，并在 `createBot` 中指定传输层：
+BDS 1.26.51 及更高版本默认使用 **NetherNet**（WebRTC 数据通道），需配置 `transport=raknet` 才能启用 RakNet；1.26.40 和 1.26.45 则仍默认使用 RakNet。Mojang 已表示将移除 RakNet，但受支持的 BDS 版本仍予以保留。由于 bedrock-protocol 对 RakNet 的支持已相当成熟，除非另行指定，bedboo 默认通过 RakNet 连接。若要使用 NetherNet，请以 `transport=nethernet` 启动 BDS，并在 `createBot` 中指定传输层：
 
 ```js
 const bot = bedboo.createBot({ host: '127.0.0.1', port: 19132, username: 'Bot', transport: 'nethernet' })

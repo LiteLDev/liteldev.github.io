@@ -34,12 +34,12 @@ lip setup --game <VERSION> [--build <BUILD>] [--loader <LOADER> | --no-loader] [
    - 不再被任何显式安装的包依赖的包会被卸载。
 4. 如果有[被排除的包](#被排除的包)，询问如何处理。
 5. 如果要安装游戏，提示你接受[许可协议](#许可协议)。
-6. 构建为 `windows` 时，安装 Windows 版服务器所需但系统缺少的组件：Linux 和 macOS 上的 Wine，以及 Microsoft Visual C++ 运行库（Windows 上由 lip 安装，无需管理员权限）。参见[系统依赖](../../concepts/internals.md#系统依赖)和 [Linux 和 macOS](../../guides/linux_macos.md)。
+6. 构建为 `windows` 时，安装 Windows 版服务器所需但系统缺少的组件：Linux 和 macOS 上的 Wine（在 Linux 上会先检查系统是否有 [Wine 需要的库](../../guides/linux_macos.md#linux-上需要的库)），以及 Microsoft Visual C++ 运行库（Windows 上由 lip 安装，无需管理员权限）。参见[系统依赖](../../concepts/internals.md#系统依赖)和 [Linux 和 macOS](../../guides/linux_macos.md)。
 7. 作为一次[工作区操作](../cli.md#工作区操作)安装这些包。
 
 如果工作区已有要求的游戏和加载器，且构建与版本完全相同，`lip setup` 不会对它们进行任何安装或卸载。
 
-游戏和加载器均为显式安装，并固定在各自的版本上。此后 [`lip install`](install.md) 和 [`lip update`](update.md) 都不会改变它们；如需更换，请再次运行 `lip setup`。[`lip uninstall`](uninstall.md) 可以像卸载其他包一样卸载它们。
+游戏和加载器均为显式安装，并固定在各自的版本上。此后，只有当 [`lip install`](install.md) 作为设置执行时（即某个参数指定了游戏或 LeviLamina，或是一个整合包，见[用 install 进行设置](install.md#用-install-进行设置)），或 [`lip update`](update.md) 更新的整合包的新版本需要其他游戏、构建或 LeviLamina 时（见[更新整合包](update.md#更新整合包)），才会改变它们。其他情况下，如需更换，请再次运行 `lip setup`。[`lip uninstall`](uninstall.md) 可以像卸载其他包一样卸载它们。
 
 ### 加载器
 

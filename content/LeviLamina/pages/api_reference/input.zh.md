@@ -1,6 +1,6 @@
 # Input（输入系统 · 客户端）
 
-`ll/api/input/`、`ll/api/event/input/`（`src-client/`）· **仅客户端**
+`ll/api/input/`、`ll/api/event/input/`（`src/client/common/`）· **仅客户端**
 
 ## 概述
 

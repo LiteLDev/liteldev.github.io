@@ -15,7 +15,7 @@ This takes about ten minutes, mostly waiting for downloads.
 - A terminal: Windows Terminal or PowerShell on Windows, Terminal on macOS, or your desktop terminal on Linux. It should be at least 80 columns wide.
 - An internet connection. `lip` downloads the game from minecraft.net and LeviLamina from GitHub.
 
-You do not need to install anything else beforehand: no .NET, no Git, no Visual C++ runtime, and no Wine. `lip` installs everything the server needs.
+You do not need to install anything else beforehand: no .NET, no Git, no Visual C++ runtime, and no Wine. `lip` installs everything the server needs. On a minimal Linux system, `lip` may stop and ask you to install GnuTLS or Fontconfig, which its Wine needs; its message names the missing libraries.
 
 ## 1. Install lip
 
@@ -47,7 +47,7 @@ Next, open a **new** terminal window (any terminal opened earlier will not have 
 lip -v
 ```
 
-You should see a version number, such as `0.44.0`. If the terminal does not recognize `lip`, close the window and open a new one.
+You should see the version number of `lip`. If the terminal does not recognize `lip`, close the window and open a new one.
 
 To install manually from the archive, install a different version, or troubleshoot a failed installation, see [Install lip](https://levimc.org/lip/install.html).
 
@@ -97,7 +97,7 @@ LeviLamina is hosted on GitHub. If `lip` cannot reach GitHub, it asks how to pro
 
 4. The **Server** page, the next one in the sidebar, sets up the server. Press `Esc` to move to the sidebar, `↓` to select **Server**, and `Enter`. Press `Enter` on **Set up server…**. `lip` prompts for the **Game version**, with the newest version at the top. Select the newest version marked **LeviLamina ✓** (versions marked **No LeviLamina** cannot run mods) and press `Enter`.
 
-   ![The dialog "Game version" over the Server page lists eight versions; most are marked "LeviLamina ✓". The first, 1.26.60, is selected.](https://levimc.org/lip/screenshots/en/first-server-05-game-version.svg)
+   ![The dialog "Game version" over the Server page lists eight versions; most are marked "LeviLamina ✓". The first, the newest, is selected.](https://levimc.org/lip/screenshots/en/first-server-05-game-version.svg)
 
    On Linux, if the selected version also has a Linux server build, `lip` prompts for the **Build**: choose **windows**, which is required to run LeviLamina.
 
@@ -107,7 +107,7 @@ LeviLamina is hosted on GitHub. If `lip` cannot reach GitHub, it asks how to pro
    ![The dialog "Set up server" with three "Dry run:" lines and the buttons "Apply" and "Cancel".](https://levimc.org/lip/screenshots/en/first-server-07-plan.svg)
 
 7. Read the Minecraft End User License Agreement and the Microsoft Privacy Policy at the addresses shown. Press `Enter` on **Accept** to agree to them. If you decline, nothing is installed.
-8. Wait while `lip` downloads and installs the files. On the first run, it may also install the Microsoft Visual C++ Redistributable (Windows will ask for permission), or Wine on Linux and macOS.
+8. Wait while `lip` downloads and installs the files. On the first run, it may also download the Visual C++ runtime on Windows (for your user only, with no administrator prompt), or its own Wine on Linux and macOS.
 9. When you see **✓ Done.** press `Enter` on **OK**. The **Server** page now shows **○ Stopped**: the server is set up, and you can start it with the **Start** button.
 
    ![The Server page after the setup: "○ Stopped", the button "Start", the box "Auto restart", the button "Change versions…", and no output yet. The top bar names D:\servers\survival.](https://levimc.org/lip/screenshots/en/first-server-11-workspace.svg)
@@ -116,7 +116,7 @@ LeviLamina is hosted on GitHub. If `lip` cannot reach GitHub, it asks how to pro
 
 1. To see what the folder holds now, go back to the **Workspace** page: press `Esc` to move to the sidebar, `↑` to select **Workspace**, and `Enter`. The details now list the game and LeviLamina.
 
-   ![The Workspace page in D:\servers\survival: the details list the game 1.26.60 and LeviLamina 26.60.3.](https://levimc.org/lip/screenshots/en/first-server-12-workspace-server.svg)
+   ![The Workspace page in D:\servers\survival: the details list the game and LeviLamina with their versions.](https://levimc.org/lip/screenshots/en/first-server-12-workspace-server.svg)
 
 2. Mods come later, from the **Marketplace** page. For now, start the server: press `Esc`, `↓` to select **Server**, and `Enter`, then press `Enter` on **Start**.
 3. `lip` starts the server. Wait for `Server started.` to appear in the output. Lines marked `[LeviLamina]` confirm that the loader is running.
@@ -131,7 +131,7 @@ To connect from Minecraft on the same PC, add a server with the address `127.0.0
 
 ## 5. Stop the server
 
-1. Press `Ctrl+C` on the Server page. `lip` sends the `stop` command to the server and waits for it to save the world.
+1. Press `Ctrl+C` on the Server page. `lip` sends the `stop` command to the server and waits for it to save the world. If the server does not exit, press `Ctrl+C` again at least 10 seconds after the first: `lip` then ends the server at once, without letting it save.
 2. You should see **Exited with code 0** on the first line, meaning the server ended normally. The **Start** button starts it again.
 3. To leave `lip`, press `Esc` until you reach the sidebar, press `Esc` once more, and confirm **Quit**.
 

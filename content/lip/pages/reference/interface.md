@@ -40,7 +40,7 @@ Keys work the same way on every page. The bottom line of the screen lists the ke
 | [Workspace](../interface/workspace.md) | Lists the workspaces; adds a folder, switches to a workspace, and removes one from the list; shows what each workspace holds and whether its server runs. | |
 | [Server](../interface/server.md) | [Sets up the server](../interface/server.md#set-up-the-server) and [changes its game or loader version](../interface/server.md#change-the-game-or-the-loader-version); starts and stops the server, shows its output, and sends it what you type. | [`lip setup`](commands/setup.md), [`lip run --managed --detach`](commands/run.md), [`lip config set restart … --workspace`](commands/config.md) |
 | [Mods](../interface/mods.md) | Lists installed mods and their dependencies (excluding the game and loader); installs, updates, and uninstalls them. | [`lip list`](commands/list.md), [`lip install`](commands/install.md), [`lip update`](commands/update.md), [`lip uninstall`](commands/uninstall.md) |
-| [Marketplace](../interface/get_mods.md) | Searches for mods on levimc.org and installs a specific version of a mod. | [`lip install`](commands/install.md) |
+| [Marketplace](../interface/get_mods.md) | Lists the mods of one source at a time, chosen under **Source** in its filters: **LeviMC**, the Marketplace on levimc.org (the default), or **CurseForge**, the projects of CurseForge that a server can use (add-ons, maps, worlds, texture packs and scripts with a `.mcaddon`, `.mcpack` or `.mcworld` file). Searches them and installs a specific version; a project of CurseForge is installed as `curseforge.com/<project ID>`. | [`lip install`](commands/install.md) |
 | [Config](../interface/config.md) | Edits `server.properties`, `allowlist.json`, and `permissions.json`, and the configuration files of installed mods. | None |
 | [Develop Tools](../interface/tools.md) | Creates and edits a `lip.toml` in a form that validates it; migrates a `tooth.json`. | [`lip pkg migrate`](commands/pkg_migrate.md); the form does what [`lip pkg init`](commands/pkg_init.md) does, and more |
 | [Settings](../interface/settings.md) | Language, GitHub proxy, auto restart, cache, lip updates, the daemon, and the version. | [`lip config`](commands/config.md), [`lip cache clean`](commands/cache_clean.md), [`lip self-update`](commands/self_update.md), [`lip daemon status`](commands/daemon.md), `lip --version` |
@@ -83,7 +83,9 @@ Disabled controls remain on screen, dimmed, with the reason **Stop the server fi
 
 This applies only to the interface. The commands `lip install`, `lip update`, `lip uninstall`, and `lip setup` are not blocked while the server runs; see [The interface and the commands](../concepts/how_lip_works.md#the-interface-and-the-commands).
 
-Quitting the interface does not stop a server run by the daemon. If lip runs the interface directly because it cannot use the daemon, quitting stops the servers that the interface started.
+On the Server page, **Stop** and `Ctrl+C` stay available while lip waits for the server to exit. Asking again once 10 seconds have passed since the server read `stop` ends it at once, as [Stopping](commands/run.md#stopping) in `lip run` describes.
+
+Quitting the interface does not stop a server run by the daemon. If lip runs the interface directly because it cannot use the daemon, quitting stops the servers that the interface started; quitting again while they are still stopping asks lip to stop each of them again.
 
 ## Configuration files
 
@@ -142,6 +144,7 @@ See [Settings](../interface/settings.md#github-proxy).
 | `http-<hash>` in the cache directory | Keeps the schemas of mod configuration files that are `https://` addresses ([Schemas](../interface/config.md#schemas)). |
 | `https://` schemas of mod configuration files | Downloaded each time the file is opened; `github_proxy` is not used for them. |
 | `https://levimc.org/api/v4/mods/` | Reads the resources of the Marketplace for the Marketplace page and for the dependencies in the `lip.toml` form. None of it is written to disk, and `github_proxy` is not used for it. |
+| `https://api.curseforge.com/v1/` | Reads the categories, the search results and the descriptions of the projects of CurseForge, and the files of a project, for the CurseForge source of the Marketplace page and for the CurseForge dependencies in the `lip.toml` form, with an `x-api-key` header, only while the interface runs. None of it is written to disk. A build of lip without an API key sends none of these requests. |
 
 The commands that the interface runs read and write the files described on their respective pages. [Files](files.md) lists all files and directories used by lip.
 

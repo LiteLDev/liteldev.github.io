@@ -140,7 +140,7 @@ lip 用不了你输入的内容时，对话框不会关闭，并说明它需要�
 
 lip 先算出它要做什么，并显示出来。这就是计划。以 `Dry run:` 开头的行是将要做的改动。
 
-![卸载的计划：两行以“Dry run: would uninstall”开头的文字，以及“应用”和“取消”按钮。](/screenshots/zh-Hans/plan-01-changes.svg)
+![卸载的计划：三行以“Dry run: would uninstall”开头的文字，以及“应用”和“取消”按钮。](/screenshots/zh-Hans/plan-01-changes.svg)
 
 1. lip 将要做的事。此时还什么都没有改。
 2. **应用**执行计划。**取消**或 `Esc` 保持原样。

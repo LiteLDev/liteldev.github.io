@@ -19,7 +19,7 @@
 
 ## 查找模组
 
-启动时，LeviLamina 会扫描模组根目录下的每个文件夹：服务端为 `plugins/`，客户端为 `mods/`（参见 [Mod（模组系统）](../api_reference/mod.md#目录结构)中的“目录结构”）。
+启动时，LeviLamina 会扫描模组根目录 `mods/` 下的每个文件夹（参见 [Mod（模组系统）](../api_reference/mod.md#目录结构)中的“目录结构”）。
 
 - 没有 `manifest.json` 或其内容为空的文件夹会被跳过。
 - 清单中的 `name` 必须与文件夹名一致，否则该模组不会加载（报错“Mod name … do not match folder …”）。

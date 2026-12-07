@@ -78,7 +78,7 @@ LSE's runtime `OriginType` enum is generated directly from BDS's vanilla `Comman
 
 The `ParamType` enum includes `BlockState` (value 16), and you can use it to register parameters with `mandatory` / `optional`. However, LSE does not handle this type when converting parsed command results into script values, so the parameter value in the callback is empty (`undefined`), making the type unusable in practice. If you need block states, use a string or JSON parameter and parse it yourself.
 
-*Applies to: LSE v0.23.1*
+*Applies to: LSE current version*
 
 ## What is the difference between `setSoftEnum()` and `setEnum()` on the `Command` object in LSE/LLSE?
 
@@ -88,7 +88,7 @@ The `ParamType` enum includes `BlockState` (value 16), and you can use it to reg
 
 When `mc.newCommand` first registers an LSE command, it fixes the command's name, description, permission level, and other properties. When the plugin reloads, the command already exists, and LSE logs the warning `Runtime command xxx already exists, changes will not beapplied except for setOverload!` (exact text from the source). Only overloads and callbacks are updated; changes to permissions and other properties take effect only after a server restart. Also note the order of the permission enum: `PermType.Any`(0) \< `PermType.GameMasters`(1, OP) \< `PermType.Admin`(2, the default for `mc.newCommand`) \< `PermType.HostPlayer`(3) \< `PermType.Console`(4); `Admin` is one level above `GameMasters`. If you do not want to restrict permissions at the command level, use `PermType.Any` and check permissions in the callback yourself (for example, with `origin.player?.isOP()`). LSE provides no API to change a command's permission level after registration.
 
-*Applies to: LSE 0.9 and later; still applies to current 0.23.x*
+*Applies to: LSE 0.9 and later, up to the current version*
 
 ## In an LSE script plugin, `mc.runcmdEx("list")` returns text containing `§` color codes, which breaks parsing or display. How do I handle it?
 

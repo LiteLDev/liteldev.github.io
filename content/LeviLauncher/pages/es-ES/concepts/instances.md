@@ -17,7 +17,7 @@ LeviLauncher instala cada copia de Minecraft como una **instancia**: una versió
 
 === "Android"
 
-    Una instancia es un APK oficial de Minecraft importado en LeviLauncher. Se ejecuta dentro del lanzador, sin instalarse en el sistema. El Minecraft de Google Play (1.21.80 o posterior) debe seguir instalado en el dispositivo; LeviLauncher lo muestra junto a las versiones importadas.
+    Una instancia es una versión de Minecraft que LeviLauncher descargó de Google Play (con una cuenta de Google que tiene el juego) o un APK oficial de Minecraft que importaste. Se ejecuta dentro del lanzador, sin instalarse en el sistema. El Minecraft de Google Play (1.21.80 o posterior) debe seguir instalado en el dispositivo; LeviLauncher lo muestra junto a las versiones importadas.
 
     El aislamiento de versiones mantiene los mundos, paquetes y ajustes de una versión importada separados de los de la versión instalada desde Google Play. Las versiones importadas suelen necesitar el aislamiento para poder iniciarse.
 
@@ -46,6 +46,7 @@ Minecraft para Windows se ha publicado en dos formatos de paquete, y LeviLaunche
 | Aislamiento | Todas las versiones | Versiones x64 1.19.70.2 y posteriores |
 | LeviLamina | Lo instala LeviLauncher en las versiones compatibles | LeviLauncher no lo instala |
 | Argumentos de inicio y variables de entorno | Sí | No |
+| Cambiar de versión sin reinstalar | No: instala la nueva versión como una instancia nueva | Sí (**Change version** en **Configuración de instancia → Gestión**) |
 
 Al importar un instalador local (`.msixvc`, `.appx`, `.msix`, `.appxbundle` o `.msixbundle`), se instala como GDK o UWP según su extensión.
 

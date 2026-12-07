@@ -4,13 +4,13 @@
 
 ### Can I add LeviLamina to an already running vanilla BDS server? Do I need to reinstall?
 
-Yes, and you do not need to recreate the world. However, LeviLamina is strictly tied to the BDS version: each LeviLamina release supports only specific BDS versions (for example, LeviLamina 26.60.8 depends on BDS 1.26.60). If your vanilla BDS version does not match, you must switch to a version that LeviLamina supports.
+Yes, and you do not need to recreate the world. However, LeviLamina is strictly tied to the BDS version: each LeviLamina release supports only specific BDS versions (the BDS version of each release is listed at <https://levimc.org/LeviLamina/versions/>). If your vanilla BDS version does not match, you must switch to a version that LeviLamina supports.
 
 Recommended approach: create an empty folder, install lip, and run `lip install LeviLamina` inside it. This automatically downloads a compatible BDS, LeviLamina, and its dependencies (such as PreLoader, PeEditor, and bedrock-runtime-data), and PeEditor generates `bedrock_server_mod.exe`. Alternatively, specify the game version with `lip setup --game <BDS version>`, and lip will pick the latest LeviLamina that supports that version. Then copy `worlds/`, `server.properties`, `allowlist.json`, `permissions.json`, and other files from the old server into the new folder, and start the server with `lip run` or by double-clicking `bedrock_server_mod.exe`.
 
 Setting up the files manually (placing `bedrock_runtime_data`, PeEditor, and LeviLamina yourself and then running PeEditor) is not recommended, as it is easy to miss a dependency.
 
-*Applies to: all current LeviLamina versions (install/setup semantics of lip 0.41.x)*
+*Applies to: all current LeviLamina versions (install/setup semantics of lip 0.41 and later)*
 
 ### After installing lip, how do I install a LeviLamina server (and LegacyScriptEngine) from scratch?
 
@@ -21,7 +21,7 @@ Setting up the files manually (placing `bedrock_runtime_data`, PeEditor, and Lev
 
 If your connection is slow, configure a GitHub proxy: `lip config set github_proxy <URL>`. Assembling the server manually is not recommended because dependencies such as language packs and CrashLogger are easy to miss. When reinstalling, always start in a new empty folder. Official tutorial: <https://levimc.org/tutorials/server/first-server/>.
 
-*Applies to: LeviLamina 26.60.x; lip 0.41.x*
+*Applies to: LeviLamina current version; lip 0.41 and later*
 
 ### When I manually extract several plugin/mod archives into the server directory, the `README.md`, `CHANGELOG.md` and `LICENSE` files conflict by name. What should I do?
 
@@ -31,11 +31,11 @@ If your connection is slow, configure a GitHub proxy: `lip config set github_pro
 
 ### When running `bdsdown.exe`, it stops at the Minecraft EULA / privacy policy prompt, typing y has no effect, and LeviLamina reports a BDS protocol version mismatch. How do I download a specific BDS version?
 
-Pass the agreement flag and the version on the command line: `bdsdown.exe -y --source version://windows/x.x.x.x`, replacing `x.x.x.x` with the full four-part BDS build number that your LeviLamina version supports (look it up at <https://levimc.org/LeviLamina/versions/>; for example, LeviLamina 26.60.x uses 1.26.60.6, whereas the `github.com/LiteLDev/bds` dependency in LeviLamina's `lip.toml` lists only the three-part 1.26.60).
+Pass the agreement flag and the version on the command line: `bdsdown.exe -y --source version://windows/x.x.x.x`, replacing `x.x.x.x` with the full four-part BDS build number that your LeviLamina version supports (look it up at <https://levimc.org/LeviLamina/versions/>; the `github.com/LiteLDev/bds` dependency in LeviLamina's `lip.toml` lists only the first three parts).
 
 However, we now recommend using lip directly: `lip setup --game <game version>` (add `--accept-eula` in scripts) downloads the matching BDS and LeviLamina automatically.
 
-*Applies to: bdsdown v1.x (currently v1.2.1)*
+*Applies to: bdsdown v1.x*
 
 ## PreLoader and PeEditor
 
@@ -55,7 +55,7 @@ If the server reports after startup that `CrashLogger.exe` cannot be found, plac
 
 We recommend installing with lip whenever possible: it sets up dependencies such as CrashLogger automatically. Otherwise, you will also have to track down dependencies such as LSE NodeJS by hand.
 
-*Applies to: LeviLamina server, current version (CrashLogger 1.4.x)*
+*Applies to: LeviLamina server, current version*
 
 ### I installed PeEditor on its own with lip but there is no PreLoader. Aren't PeEditor and PreLoader together?
 

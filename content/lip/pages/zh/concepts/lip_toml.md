@@ -168,14 +168,14 @@ deps = { "@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*", "github.com/Lit
 
 #### CurseForge 的包
 
-依赖也可以用项目 ID（项目页面上 “Project ID” 的数字）指向 [CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的 Bedrock 附加包、资源包或世界：
+依赖也可以用项目 ID（项目页面上 “Project ID” 的数字）指向 [CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的基岩版附加包、基岩版包或世界：
 
 ```toml
 [variants."".deps]
 "curseforge.com/1564118" = "*"
 ```
 
-`curseforge.com/<项目 ID>` 不是仓库：对于项目中每个 CurseForge 允许其他程序下载的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，lip 各生成一个包。ID 为 9757437 的文件版本是 `9757437.0.0`，因此越新的文件版本越高；beta 文件是 `9757437.0.0-beta`，alpha 文件是 `9757437.0.0-alpha`，只有指明预发布版本的范围才会选中它们。`"*"` 安装最新的 release 文件，`"=9757437.0.0"` 只安装那一个文件。该包把文件作为与其扩展名同类型的资源安装，并把该文件在 CurseForge 上列出的必需依赖作为它的依赖。它还会按该文件在 CurseForge 上列出的游戏版本依赖游戏，每个版本都包括其热修复：`26.60` 和 `26.62` 都允许 `1.26.60` 到 `1.26.69`，`1.21.130` 允许 `1.21.130` 到 `1.21.139`。因此 `"*"` 会像 mod 一样，安装适用于工作区游戏的最新文件；如果项目没有适用于该游戏的文件，就要先设置一个它支持的游戏才能安装。安装 CurseForge 的包从不改变游戏，即使用的是 `lip install`。`lip install curseforge.com/1564118` 和 `lip install curseforge.com/1564118@9757437.0.0` 同理。若 CurseForge 不允许其他程序下载某个项目的文件，该项目就没有包：请从其页面下载文件，再作为本地文件安装。
+`curseforge.com/<项目 ID>` 不是仓库：对于项目中每个 CurseForge 允许其他程序下载的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，lip 各生成一个包。ID 为 9757437 的文件版本是 `9757437.0.0`，因此越新的文件版本越高；beta 文件是 `9757437.0.0-beta`，alpha 文件是 `9757437.0.0-alpha`，只有指明预发布版本的范围才会选中它们。`"*"` 安装最新的 release 文件，`"=9757437.0.0"` 只安装那一个文件。该包把文件作为与其扩展名同类型的资源安装（参见[基岩版内容](#基岩版内容)），并一同安装其**发布**中的其他文件：许多项目把同一次发布的行为包和资源包作为两个 `.mcpack` 文件上传，例如 `Frontline_BP_v1.2.mcpack` 和 `Frontline_RP_v1.2.mcpack`。两个 `.mcpack` 文件的发布类型和游戏版本都相同、上传时间相差不超过 30 分钟，并且去掉 `b`、`r`、`bp`、`rp`、`beh`、`res`、`behavior`、`behaviour`、`behaviors`、`resource`、`resources`、`pack` 这些词和 `v1` 这样的版本号后名称相同时，它们属于同一次发布；一次发布就是通过这样的文件对与该文件相连的所有文件。因此安装两者中的任何一个，都会装上行为包和资源包。该包为发布中的每个文件各有一个资源，按文件 ID 排序，并依赖发布中各文件在 CurseForge 上列出的必需依赖。它还会按该文件在 CurseForge 上列出的游戏版本依赖游戏，每个版本都包括其热修复：`26.60` 和 `26.62` 都允许 `1.26.60` 到 `1.26.69`，`1.21.130` 允许 `1.21.130` 到 `1.21.139`。因此 `"*"` 会像 mod 一样，安装适用于工作区游戏的最新文件；如果项目没有适用于该游戏的文件，就要先设置一个它支持的游戏才能安装。安装 CurseForge 的包从不改变游戏，即使用的是 `lip install`。`lip install curseforge.com/1564118` 和 `lip install curseforge.com/1564118@9757437.0.0` 同理。若 CurseForge 不允许其他程序下载某个项目的文件，该项目就没有包。lip 无法单独安装 `.mcpack`、`.mcaddon` 或 `.mcworld` 文件；要安装这样的文件，请把它放到可以通过 HTTPS 下载的地方，再安装一个条目中带有对应类型资源的包。
 
 ### 资源
 
@@ -190,7 +190,7 @@ deps = { "@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*", "github.com/Lit
 | `mcaddon` | `urls` 或 `src` | 包含若干 Bedrock 资源包或行为包（以 `.mcpack` 文件或目录的形式）的 ZIP 归档，每个都按 `mcpack` 资源的方式写入。 |
 | `mcworld` | `urls` 或 `src` | 包含一个 Bedrock 世界的 ZIP 归档，写入 `worlds/`，除非那里已有同名的世界。 |
 
-`urls` 是由指向同一文件的 HTTPS URL 组成的非空数组，lip 会按顺序尝试下载。一个条目最多只能包含一个 `mcmod` 资源。资源按顺序写入；当两个资源或放置规则写入同一路径时，以后者为准。
+`urls` 是由指向同一文件的 HTTPS URL 组成的非空数组，lip 会按顺序尝试下载。一个条目最多只能包含一个 `mcmod` 资源，`mcpack`、`mcaddon` 和 `mcworld` 资源则不限数量。资源按顺序写入；当两个资源或放置规则写入同一路径时，以后者为准。
 
 `mcmod`、`mcpack`、`mcaddon` 和 `mcworld` 资源没有 `place`，并且 `urls` 和 `src` 二者必须恰有其一。有 `urls` 时，其 ZIP 归档从网上下载；有 `src` 时，它是**内嵌资源**：其 ZIP 归档就是包自身归档中的文件 `src`，这样包无需另行托管就能带上自己的资源包和世界：
 
@@ -223,7 +223,11 @@ place = [
 
 包根部的 `lip.toml` 永远不会被写入。
 
-lip 拒绝写入以下路径：`.lip` 及其下的一切、其他已安装包拥有的文件，以及任一路段含有 `:` 或以 `.` 或空格结尾的路径（参见[文件名](../reference/files.md#文件名)）。遇到这些路径时，安装会失败。
+lip 拒绝写入以下路径：`.lip` 及其下的一切、其他已安装包拥有的文件（除非该包覆盖它，见下文），以及任一路段含有 `:` 或以 `.` 或空格结尾的路径（参见[文件名](../reference/files.md#文件名)）。遇到这些路径时，安装会失败。
+
+#### 覆盖依赖的文件
+
+一个包可以写入它（直接或经由其他包）所依赖的包所拥有的文件，前提是那个包不反过来依赖它。例如，整合包可以为它所依赖的模组带上自己的配置文件。这时该包**覆盖**了这个文件：lip 把现有文件的副本（在 Windows 以外的系统上还有它是否可执行）保存到 `.lip/overrides/`，在[状态文件](state_file.md)中记下这次覆盖，然后写入新文件，即使其路径与该包自己的 `preserve` 匹配也照样写入。该包成为这个文件的所有者。卸载它时，lip 会放回保存的副本，并把文件交还给被覆盖的包。当某次操作替换被覆盖的包（例如更新它）时，lip 还会在它之前卸载覆盖它的包，并在它之后重新安装，使其覆盖新版本的文件。写入其他任何包拥有的文件仍然会失败。
 
 ### glob
 
@@ -258,7 +262,7 @@ urls = ["https://github.com/example/MyMod/releases/download/v{{version}}/MyMod-{
 
 ## 模组
 
-带有 `mcmod` 资源的条目是**模组**；否则该包是仅放置文件的**文件包**。
+带有 `mcmod` 资源的条目是**模组**；否则该包是仅放置文件（例如[基岩版内容](#基岩版内容)）的**文件包**。
 
 `mcmod` 资源的归档根部必须包含该模组的 LeviLamina `manifest.json`。该文件是一个 JSON 对象，其 `name` 必须匹配 `^[A-Za-z0-9][A-Za-z0-9._-]*$`。这个 `name` 就是**模组名称**。lip 会将整个归档按原有路径写入 `mods/<模组名称>/`。
 
@@ -267,6 +271,19 @@ lip 只读取 `manifest.json` 的 `name` 来命名模组目录，不会检查或
 两个模组名称相同（不区分 ASCII 大小写）的模组不能安装在同一个工作区中。
 
 除 `mcmod` 资源外，条目还可以包含其他资源，例如将文件放到 `mods/` 之外的 `zip` 资源。
+
+## 基岩版内容
+
+资源类型 `mcpack`、`mcaddon` 和 `mcworld` 用于安装 Minecraft 基岩版的附加包、基岩版包和世界，例如 [CurseForge 的包](#curseforge-的包)所安装的那些。它们需要 `urls`，没有 `place`。
+
+- **基岩版包**是一个带有 `manifest.json` 的目录，其中 `header.uuid` 是一个 UUID，即它的**基岩版包 ID**（小写），并且有 `header.version`。当它的 `modules` 中有类型为 `data`、`script` 或 `javascript` 的模块时，lip 把它写入 `behavior_packs/<基岩版包 ID>/`；有类型为 `resources` 的模块时，写入 `resource_packs/<基岩版包 ID>/`。这些文件归该包所有。
+- `mcpack`：基岩版包是归档中离根部最近、带有 `manifest.json` 的目录。
+- `mcaddon`：归档中的每个 `.mcpack` 文件和每个基岩版包目录，都按 `mcpack` 的方式写入。
+- `mcworld`：世界是归档中离根部最近、带有 `level.dat` 的目录。lip 把它写入 `worlds/<世界名>/`，世界名取自其 `levelname.txt` 的第一行（没有时取其第一个 URL 中的文件名，不含扩展名），且只在该目录尚不存在时写入。这些文件不归任何包所有，因此卸载该包从不删除这个世界。
+
+归档中没有其类型所需的内容时，安装会在做任何更改之前失败。
+
+一次操作卸载并安装完它的包之后，lip 会在 `server.properties` 的 `level-name` 所指的世界（未设置时为 `Bedrock level`），以及这次操作从 `mcworld` 资源安装的每个世界中，**启用**这次安装的基岩版包。在每个世界的 `world_behavior_packs.json` 和 `world_resource_packs.json` 中，它为所安装的每个包的每个基岩版包添加 `{"pack_id": "<基岩版包 ID>", "version": <header.version>}`，或更新已列出的那一项的 `version`，并移除这次卸载且没有重新安装的包的基岩版包。需要时它会创建世界目录。这两个文件不归任何包所有。如果其中一个不是 JSON 数组，操作会失败并被撤销。
 
 ## 身份
 

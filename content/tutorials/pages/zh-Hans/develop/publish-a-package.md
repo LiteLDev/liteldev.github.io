@@ -10,8 +10,8 @@
 - `lip` 以及一个用于测试的服务器：参见[开你的第一个服务器](../server/first-server.md)。本教程使用 `D:\servers\survival`。
 - 已登录 GitHub、可以推送代码的 Git。
 
-::: warning 需要最新的 lip
-本教程用到的「开发工具」页面上的**编辑 lip.toml** 表单，随 lip 0.41.1 之后的第一个发行版提供。请用 `lip -v` 检查版本，如有需要，请从 [lip 的最新发行版](https://github.com/LiteLDev/lip/releases/latest)安装。
+::: warning 需要 lip 0.42.0 或更高版本
+本教程用到的「开发工具」页面上的**编辑 lip.toml** 表单，从 lip 0.42.0 起提供。请用 `lip -v` 检查版本，如有需要，请从 [lip 的最新发行版](https://github.com/LiteLDev/lip/releases/latest)安装。
 :::
 
 `lip` 能安装的任何内容都称为**包**。它的**包 ID** 是去掉 `https://` 后的仓库地址，即 `github.com/<you>/my-mod`。一个**版本**对应一个以 `v` 加版本号命名的 Git 标签（例如 `v0.1.0`），且该标签下的 `lip.toml` 中必须写有相同的版本号。发布时无需单独上传：推送这个标签即代表发布。
@@ -117,7 +117,7 @@ git push
 
 ## 7. 上架资源市场
 
-[资源市场](https://levimc.org/zh-Hans/mods/)是显示在 `lip`「市场」页和 LeviLauncher 中的模组目录，由 levimc.org 仓库中的 [`content/mods/repos.txt`](https://github.com/LiteLDev/liteldev.github.io/blob/main/content/mods/repos.txt) 仓库列表构建而成。
+[资源市场](https://levimc.org/zh-Hans/mods/)是显示在 `lip`「资源市场」页和 LeviLauncher 中的模组目录，由 levimc.org 仓库中的 [`content/mods/repos.txt`](https://github.com/LiteLDev/liteldev.github.io/blob/main/content/mods/repos.txt) 仓库列表构建而成。
 
 通常你无需进行任何操作：机器人每小时都会在 GitHub 上搜索包含 `lip.toml` 及可被 `lip` 读取的版本标签的仓库，并自动发起拉取请求将它们加入列表。维护者合并后，站点会立即重新构建，几分钟后就能看到你的模组。
 

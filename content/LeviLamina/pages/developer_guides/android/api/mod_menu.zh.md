@@ -12,6 +12,9 @@ Mod Menu API 用于为原生模组注册运行期 UI，包括菜单模块、配�
 #include <pl/ModMenu.hpp>
 ```
 
+!!! warning "尚未发布"
+    preloader-android 的[最新发行版](https://github.com/LiteLDev/preloader-android/releases/latest)中还没有 `ConfigType::Button`、`onKeybind()`、`<pl/ModMenuConfig.hpp>`（`ConfigSchemaBuilder`）、`setConfigSchemaJson()`、`clearConfigSchema()`、`submitHudEditorElements()`、`getHudSurfaceSize()`、`requestOpenMenu()`、`requestCloseMenu()` 和 `setFloatingMenuButtonVisible()`，它们目前只在其 `main` 分支上。LeviLauncher-Android 内置的 Preloader 是由 `main` 构建的，因此用到它们的模组可以在该启动器中运行，但无法使用该发行版的 SDK 编译。
+
 ## 模块注册
 
 可以使用 `pl::modmenu::ModuleBuilder` 注册模块，也可以直接填充 `pl::modmenu::ModuleInfo`。
@@ -50,11 +53,11 @@ bool MyMod::enable() {
 | `ConfigType::SliderFloat` | 浮点数滑块。 |
 | `ConfigType::Radio` | 多选一字符串值。 |
 | `ConfigType::Color` | 颜色值。 |
-| `ConfigType::Keybind` | 按键绑定，通过 `onKeybind` 回调。 |
+| `ConfigType::Keybind` | 按键绑定，通过 `onKeybind` 回调（`onKeybind` 尚未发布）。 |
 | `ConfigType::Text` | 自由文本值。 |
-| `ConfigType::Button` | 操作按钮。 |
+| `ConfigType::Button` | 操作按钮。尚未发布。 |
 
-配置值变化时，`ModuleBuilder::onConfigChanged()` 会收到 `(moduleId, key, value)`；`Keybind` 配置项则通过 `onKeybind()` 收到 `(moduleId, key, isDown)`。如需更丰富的设置页（包含分类、选项、范围和条件），可使用 `<pl/ModMenuConfig.hpp>` 中的 `pl::modmenu::ConfigSchemaBuilder` 构建 schema，并将其 `toJson()` 的结果传给 `setConfigSchemaJson(moduleId, json)`；调用 `clearConfigSchema(moduleId)` 可将其移除。
+配置值变化时，`ModuleBuilder::onConfigChanged()` 会收到 `(moduleId, key, value)`；`Keybind` 配置项则通过 `onKeybind()`（尚未发布）收到 `(moduleId, key, isDown)`。如需更丰富的设置页（包含分类、选项、范围和条件；尚未发布），可使用 `<pl/ModMenuConfig.hpp>` 中的 `pl::modmenu::ConfigSchemaBuilder` 构建 schema，并将其 `toJson()` 的结果传给 `setConfigSchemaJson(moduleId, json)`；调用 `clearConfigSchema(moduleId)` 可将其移除。
 
 ## 浮动按钮
 
@@ -89,8 +92,8 @@ bool registerQuickButton() {
 | `registerFont(fontId, ttfData)` | 为文本命令注册 TrueType 字体。 |
 | `registerImage(imageId, imageData, width, height)` | 为图片命令注册原始 RGBA 图片像素。 |
 | `submitDrawCommands(moduleId, commands)` | 替换模块当前的覆盖层绘制命令列表。 |
-| `submitHudEditorElements(moduleId, elements)` | 声明模块中可由 HUD 编辑器移动的元素。 |
-| `getHudSurfaceSize()` | 返回 HUD 表面的宽和高。 |
+| `submitHudEditorElements(moduleId, elements)` | 声明模块中可由 HUD 编辑器移动的元素。尚未发布。 |
+| `getHudSurfaceSize()` | 返回 HUD 表面的宽和高。尚未发布。 |
 
 `registerImage()` 要求 `imageData.size()` 必须等于 `width * height * 4`。对于 `DrawCommandType::Text`，请将 `DrawCommand::fontId` 设为已注册的 font id；对于 `DrawCommandType::Image`，请将 `DrawCommand::imageId` 设为已注册的 image id。
 
@@ -131,8 +134,8 @@ void submitOverlay() {
 | API | 用途 |
 | --- | --- |
 | `setModuleEnabled(moduleId, enabled)` | 更新模块的启用状态。 |
-| `requestOpenMenu()` / `requestCloseMenu()` | 打开或关闭 Mod Menu。 |
-| `setFloatingMenuButtonVisible(visible)` | 显示或隐藏 Mod Menu 浮动按钮。 |
+| `requestOpenMenu()` / `requestCloseMenu()` | 打开或关闭 Mod Menu。尚未发布。 |
+| `setFloatingMenuButtonVisible(visible)` | 显示或隐藏 Mod Menu 浮动按钮。尚未发布。 |
 
 ## 清理
 

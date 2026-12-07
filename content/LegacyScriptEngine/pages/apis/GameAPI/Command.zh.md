@@ -93,6 +93,13 @@ log(result.output);
 
     注册顶层命令后，该函数会返回一个指令对象。后续对该命令的功能扩展均需在该指令对象上进行。
 
+### 指令对象 - 属性
+
+| 属性               | 含义                          | 类型        |
+|------------------|-----------------------------|-----------|
+| `cmd.name`       | 指令名称                        | `String`  |
+| `cmd.registered` | 指令是否已注册。目前始终为 `true`         | `Boolean` |
+
 ### 指令对象 - 函数
 
 通过指令对象，你可以为命令配置各种形式与功能。假设有一个名为 `Command` 的指令对象，它包含以下成员函数：
@@ -188,7 +195,7 @@ log(result.output);
     - identifier : `String`  
       参数标识，特殊情况下用于唯一标识参数，一般可直接填入 `enumName` 或 `name`
     - enumOptions : `Integer`  
-      参数选项，设为 `1` 可在指令提示中展开枚举选项，  
+      参数选项，取值为 `ParamOption` 的值（见下文）。设为 `1`（`ParamOption.EnumAutocompleteExpansion`）可在指令提示中展开枚举选项，  
       例如将 `<action : TagChangeAction>` 展开为 `<add|remove>`
 - 返回值：是否设置成功
 - 返回值类型：`Boolean`
@@ -207,7 +214,7 @@ log(result.output);
     - identifier : `String`  
       参数标识，特殊情况下用于唯一标识参数，一般可直接填入 `enumName` 或 `name`
     - enumOptions : `Integer`  
-      参数选项，设为 `1` 可在指令提示中展开枚举选项，  
+      参数选项，取值为 `ParamOption` 的值（见下文）。设为 `1`（`ParamOption.EnumAutocompleteExpansion`）可在指令提示中展开枚举选项，  
       例如将 `<action : TagChangeAction>` 展开为 `<add|remove>`
 - 返回值：是否设置成功
 - 返回值类型：`Boolean`
@@ -235,6 +242,17 @@ log(result.output);
 | `ParamType.SoftEnum`  | 可变枚举参数                              |
 | `ParamType.ActorType` | 实体类型参数                              |
 | `ParamType.Command`   | 指令名称参数（仅供测试）                        |
+
+#### 有效的参数选项
+
+`mandatory` 和 `optional` 的 `enumOptions` 取全局枚举 `ParamOption`（即游戏的 `CommandParameterOption`）的值：
+
+| 参数选项                                    | 值   |
+|-----------------------------------------|-----|
+| `ParamOption.None`                      | `0` |
+| `ParamOption.EnumAutocompleteExpansion` | `1` |
+| `ParamOption.HasSemanticConstraint`     | `2` |
+| `ParamOption.EnumAsChainedCommand`      | `4` |
 
 #### 新增一条指令重载
 

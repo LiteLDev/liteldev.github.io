@@ -11,7 +11,7 @@ The client enables all mods as soon as the game finishes starting (when the main
 
 On a dedicated server (BDS), mods are enabled after the world loads, so you can register commands directly in `enable()`. Only server commands can be registered on BDS. In a local world, you can register both kinds; in multiplayer, you can register only client commands.
 
-*Applies to: LeviLamina client edition 26.60.x*
+*Applies to: LeviLamina client edition, current version*
 
 ## In `command.overload().execute([](CommandOrigin const& origin, CommandOutput& output){...})` when registering a LeviLamina command, what are `origin` and `output`? Must the logger come from the entry class?
 
@@ -23,7 +23,7 @@ The logger does not have to come from the entry mod. Although `ll::io::Logger` c
 
 ## Which types should I use for item, block, effect and similar parameters (the old LLSE `ParamType.Item/Block/Effect`) when registering a command in a native LeviLamina mod?
 
-Don't follow the LL2 implementation. Check the LeviLamina source file `src/ll/api/command/runtime/ParamKind.h`. The `ParamKind::Kind` enum lists every parameter type that runtime commands support, including `Item`, `BlockName`, `BlockState`, `Effect`, `ActorType`, `Actor`, `Player`, `BlockPos`, `Vec3`, `JsonValue`, and `FilePath`. `ParamKindList` gives the matching C++ types (for example, `Effect` maps to `MobEffect const*`).
+Don't follow the LL2 implementation. Check the LeviLamina source file `src/common/common/ll/api/command/runtime/ParamKind.h`. The `ParamKind::Kind` enum lists every parameter type that runtime commands support, including `Item`, `BlockName`, `BlockState`, `Effect`, `ActorType`, `Actor`, `Player`, `BlockPos`, `Vec3`, `JsonValue`, and `FilePath`. `ParamKindList` gives the matching C++ types (for example, `Effect` maps to `MobEffect const*`).
 
 *Applies to: LeviLamina 0.11 and later*
 
