@@ -55,12 +55,7 @@
 <text x="332.5" y="262.5" text-anchor="middle" fill="#ffffff">…</text>
 <text x="337" y="262.5" textLength="99" lengthAdjust="spacingAndGlyphs" fill="#ffffff">config.json</text>
 <text x="449.5" y="262.5" text-anchor="middle" fill="#ffffff">●</text>
-<text x="193" y="282.5" textLength="99" lengthAdjust="spacingAndGlyphs">LegacyMoney</text>
-<text x="305.5" y="282.5" text-anchor="middle">·</text>
-<text x="319" y="282.5" textLength="90" lengthAdjust="spacingAndGlyphs">money.json</text>
-<text x="193" y="302.5" textLength="99" lengthAdjust="spacingAndGlyphs">LegacyMoney</text>
-<text x="305.5" y="302.5" text-anchor="middle">·</text>
-<text x="319" y="302.5" textLength="27" lengthAdjust="spacingAndGlyphs">ran</text>
+<text x="193" y="282.5" textLength="99" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">LegacyMoney</text>
 <text x="373" y="302.5" textLength="27" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">[1]</text>
 <text x="373 391" y="322.5" text-anchor="middle" fill="#ffffff">编辑</text>
 <text x="404.5" y="322.5" text-anchor="middle" fill="#ffffff">…</text>

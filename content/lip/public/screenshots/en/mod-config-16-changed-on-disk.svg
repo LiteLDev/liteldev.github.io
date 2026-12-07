@@ -59,9 +59,8 @@
 <text x="274" y="242.5" textLength="207" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">Save config/config.json</text>
 <text x="238" y="262.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#ffffff">L</text>
 <text x="265" y="262.5" textLength="405" lengthAdjust="spacingAndGlyphs">Changed on disk since it was read. Overwrite?</text>
-<text x="238" y="282.5" textLength="9" lengthAdjust="spacingAndGlyphs">L</text>
+<text x="238" y="282.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">L</text>
 <text x="265" y="282.5" textLength="234" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Reload drops your changes.</text>
-<text x="238" y="302.5" textLength="9" lengthAdjust="spacingAndGlyphs">L</text>
 <text x="265" y="322.5" textLength="216" lengthAdjust="spacingAndGlyphs">[ Overwrite ] [ Reload ]</text>
 <text x="490" y="322.5" textLength="90" lengthAdjust="spacingAndGlyphs" fill="#ffffff">[ Cancel ]</text>
 <text x="517" y="462.5" textLength="117" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">True or false</text>

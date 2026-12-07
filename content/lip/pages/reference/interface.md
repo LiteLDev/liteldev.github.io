@@ -92,14 +92,14 @@ Quitting the interface does not stop a server run by the daemon. If lip runs the
 | `server.properties` | When the game part of the Config page opens. | On **Save**: only the values of changed properties, and no other characters. Not created if it does not exist. |
 | `allowlist.json`, `permissions.json` | The same. A missing file is read as an empty list. | On **Save**: the whole file, without comments. Created if it does not exist. |
 | A mod's `.json` file | When the file is selected on the Config page. | On **Save**: the whole file, without comments, keeping each key in its original position. Not created if it no longer exists. |
-| Any other mod file | The same. | Never. |
+| A mod's `.toml` file | The same. | On **Save**: only the changed values, keeping comments and every other character. If that is not possible, the whole file, without comments. Not created if it no longer exists. |
 
 - A file that lip cannot read is still shown, and is never written.
 - A file modified on disk since lip read it is overwritten only if you confirm.
 - Leaving a page with unsaved changes prompts you to save them.
 - Saved changes take effect the next time the server starts.
 
-A mod's configuration files are those in `mods/<mod>/config/`; if there are none, they are the `.json`, `.ini`, `.toml`, `.yml`, and `.yaml` files directly in `mods/<mod>/` (except `manifest.json`), along with `mods/<mod>/data/config.json`.
+A file whose schema is given or found is validated against it; see [Schemas](../interface/config.md#schemas). A mod's configuration files are the `.json` and `.toml` files in `mods/<mod>/config/` and its subfolders, and `mods/<mod>/config.json` and `mods/<mod>/config.toml`.
 
 ## Languages
 
@@ -136,9 +136,11 @@ See [Settings](../interface/settings.md#github-proxy).
 | `config.toml` in the config directory | Reads `language` and `github_proxy`; writes them from the Settings page and from the GitHub check. |
 | `.lip/config.toml` in a workspace | Reads and writes `restart` (Auto restart). |
 | `server.properties`, `allowlist.json`, `permissions.json` in a workspace | Reads them; writes them on **Save**. |
-| Mod configuration files under `mods/` | Reads them; writes the `.json` files on **Save**. |
+| Mod configuration files under `mods/` | Reads them; writes them on **Save**. |
 | `lip.toml` in a workspace | Reads it on the Develop Tools page; writes it when you save the form and confirm. |
 | `.lip/logs/` in a workspace | Writes a failure report when a command fails. |
+| `http-<hash>` in the cache directory | Keeps the schemas of mod configuration files that are `https://` addresses ([Schemas](../interface/config.md#schemas)). |
+| `https://` schemas of mod configuration files | Downloaded each time the file is opened; `github_proxy` is not used for them. |
 | `https://levimc.org/api/v4/mods/` | Reads the resources of the Marketplace for the Marketplace page and for the dependencies in the `lip.toml` form. None of it is written to disk, and `github_proxy` is not used for it. |
 
 The commands that the interface runs read and write the files described on their respective pages. [Files](files.md) lists all files and directories used by lip.

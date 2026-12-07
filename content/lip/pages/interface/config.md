@@ -188,12 +188,14 @@ If lip cannot read a file—such as an `allowlist.json` with a syntax error—it
 
 Each mod has its own folder on the server, `mods/<mod>/`, where `<mod>` is the mod's name. For each installed mod, the **Mods** group lists:
 
-- every file in `mods/<mod>/config/` and its subfolders; or,
-- if there are none: the `.json`, `.ini`, `.toml`, `.yml`, and `.yaml` files directly in `mods/<mod>/` (excluding `manifest.json`), along with `mods/<mod>/data/config.json`.
+- the `.json` and `.toml` files in `mods/<mod>/config/` and its subfolders; and
+- `mods/<mod>/config.json` and `mods/<mod>/config.toml`.
+
+Files elsewhere in the mod's folder, and files in other formats, are not listed. Edit those in a text editor.
 
 Most mods generate their configuration file the first time the server starts with them installed. lip does not create configuration files.
 
-![The Config page with the files of the mods: below the Mods heading, two dimmed mods without a file and four files; the file of GMLIB is open at the right with its three values.](/screenshots/en/mod-config-03-files.svg)
+![The Config page with the files of the mods: below the Mods heading, three dimmed mods without a file and two files; the file of GMLIB is open at the right with its three values.](/screenshots/en/mod-config-03-files.svg)
 
 1. A file: the mod's folder name, followed by the file's path inside that folder. A mod with several files gets several rows.
 2. A mod without a configuration file, dimmed.
@@ -207,9 +209,9 @@ A mod without a file has nothing to show:
 
 1. lip found no configuration file for this mod in the expected locations. The mod may create one the next time the server starts.
 
-## Edit a JSON file
+## Edit a JSON or TOML file
 
-Select a file and press `Enter` or `→` to enter it. The page displays one level of the file at a time, with a row for each name and its value.
+Select a file and press `Enter` or `→` to enter it. The page displays one level of the file at a time, with a row for each name and its value. A TOML file is shown the same way: a table is a group, and an array is a list.
 
 ![The file of LeviOptimize, inside its group "features": the group optPushEntity with 3 items, and five values that are true.](/screenshots/en/mod-config-01-tree.svg)
 
@@ -224,7 +226,7 @@ Select a file and press `Enter` or `→` to enter it. The page displays one leve
 | `[x] true`, `[ ] false` | True or false. | Toggles it (as does `Space`). |
 | `3`, `0.05` | A number. | Prompts for a new number. |
 | `"en"` | Text. | Prompts for new text. |
-| `null` | Empty. | Prompts for a value of any type. |
+| `null` | Empty. JSON files only: TOML has no empty value. | Prompts for a value of any type. |
 
 The line below the rows shows the value type of the selected row.
 
@@ -247,7 +249,7 @@ On a number or text value, press `Enter` to open an input field with the current
 
 Each value keeps its type. A number field accepts only numbers; a text field takes whatever you type verbatim, including spaces, so typing `5` into a text field keeps it as the text `"5"`.
 
-![The field of def_money, labelled Number, holds "a lot". Below it the message "Enter a number." is shown.](/screenshots/en/mod-config-10-number.svg)
+![The field of maxPushTimes, labelled Number, holds "a lot". Below it the message "Enter a number." is shown.](/screenshots/en/mod-config-10-number.svg)
 
 1. The type of value the row holds.
 2. Why the input was rejected. Fix it and press `Enter` again.
@@ -263,7 +265,7 @@ A list shows its values along with their positions (`[0]`, `[1]`, and so on) and
 1. A value in the list.
 2. The row that adds a new value.
 
-To add a value, press `Enter` on **Add value…** and type it in. Your input is parsed as JSON: `42` is a number, `true` is true, and `{"a": 1}` is a group. Anything that is not valid JSON becomes plain text, so you do not need to put quotes around a word.
+To add a value, press `Enter` on **Add value…** and type it in. Your input is parsed as JSON: `42` is a number, `true` is true, and `{"a": 1}` is a group. Anything that is not valid JSON becomes plain text, so you do not need to put quotes around a word. A TOML file cannot hold `null`, so the page does not accept it there.
 
 ![The Add value dialog with one field, Value, which holds the word nether.](/screenshots/en/mod-config-08-add-value.svg)
 
@@ -285,15 +287,32 @@ Many mods store a whole number named `version` at the top of their file to track
 
 1. Why pressing `Enter` does nothing on this row.
 
+## Schemas
+
+A mod can describe its configuration file with a [JSON Schema](https://json-schema.org/). When a file has a schema, the page uses it in two ways:
+
+- The line below the rows shows the `title` and `description` that the schema gives the selected value. A value that does not match the schema is shown in red, and the line below the rows says what is wrong.
+- A change that the schema does not allow is not taken. The input field says why and stays open; adding or removing a list value that the schema does not allow shows a message instead. A file that already contains values that do not match can still be saved.
+
+lip finds the schema of a file as follows:
+
+| File | Schema |
+| --- | --- |
+| `.json` | The top-level `"$schema"` value, such as `"$schema": "config.schema.json"`. |
+| `.toml` | A `#:schema config.schema.json` comment at the top of the file, as in [Taplo](https://taplo.tamasfe.dev/) (Even Better TOML). If there is none, a top-level `"$schema"` key. |
+| Either, with none of the above | `<name>.schema.json` in the same folder, such as `config.schema.json` next to `config.json`. |
+
+The schema can be a file name or relative path, resolved from the file's folder; it must be inside the mod's folder. It can also be an `https://` address: lip downloads it each time it opens the file and keeps a copy in its cache, which it uses when the download fails. Other addresses, such as `http://` or `file:`, are not used.
+
+lip supports schemas of draft-07, 2019-09 and 2020-12. A schema that cannot be read is not used: a message says why, and the file is edited as if it had none. The `"$schema"` value itself is dimmed and cannot be changed.
+
 ## Mod files that are only shown
 
-A mod's file that is not JSON is shown as plain text below the line **Read-only. Use a text editor.** Edit it in a text editor outside lip.
+A `.json` file that is not valid JSON is shown as plain text, below **Read-only: not valid JSON.** and the error from the JSON parser. Edit it in a text editor outside lip. Comments (`//` and `/* */`) and a trailing comma after the last value do not make a file invalid: lip accepts them.
 
-![The file ranking.yml of LegacyMoney, shown as text below the line "Read-only. Use a text editor."](/screenshots/en/mod-config-14-read-only.svg)
+A `.toml` file that is not valid TOML is shown the same way, below **Read-only: not valid TOML.** A TOML file that holds a date or a time, or the number `inf` or `nan`, is shown this way too, because lip does not read those values.
 
-A `.json` file that is not valid JSON is shown the same way, below **Read-only: not valid JSON.** and the error from the JSON parser. Comments (`//` and `/* */`) and a trailing comma after the last value do not make a file invalid: lip accepts them.
-
-![The file money.json of LegacyMoney, shown as text. The line above it starts with "Read-only: not valid JSON." and goes on in English with what is wrong.](/screenshots/en/mod-config-15-invalid-json.svg)
+![The file config.json of GMLIB, shown as text. The line above it starts with "Read-only: not valid JSON." and goes on in English with what is wrong.](/screenshots/en/mod-config-15-invalid-json.svg)
 
 1. Why the file is not shown as a tree. The JSON parser's message is in English regardless of the selected language.
 2. The mistake—here, a missing colon. Fix it in a text editor and reopen the page.
@@ -332,7 +351,7 @@ To discard your changes instead, move to **Discard** with `→` and press `Enter
 
 You edit one mod file at a time. When it has unsaved changes, the page marks it in three places:
 
-![The file money.json of LegacyMoney with a changed value. "Unsaved" stands at the top right, a dot follows the file in the list, and the Save and Discard buttons are bright.](/screenshots/en/mod-config-11-unsaved.svg)
+![The file config.json of LeviOptimize with changed values. "Unsaved" stands at the top right, a dot follows the file in the list, and the Save and Discard buttons are bright.](/screenshots/en/mod-config-11-unsaved.svg)
 
 1. **Unsaved** appears at the right end of the first line.
 2. A dot `●` appears after the file in the list.
