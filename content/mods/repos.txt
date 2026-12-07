@@ -178,6 +178,7 @@ sh-ayu/HotbarKeyLabels
 sh-ayu/ImmersiveHotbar
 sh-ayu/ItemPhysicLite
 sh-ayu/JavaChat
+sh-ayu/LeviCurios
 sh-ayu/LootBeams
 sh-ayu/MotionBlur
 sh-ayu/Neat
