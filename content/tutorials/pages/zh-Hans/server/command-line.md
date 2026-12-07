@@ -36,6 +36,8 @@ cd ~/servers/survival
 
    你应该会看到几行以 `Dry run:` 开头的输出，列出游戏（`github.com/LiteLDev/bds`）和 LeviLamina，最后一行是 `Dry run: nothing was changed.`。如果 `lip` 提示没有与该版本匹配的 LeviLamina，就换一个版本。
 
+   ![在 ~/servers/survival 中运行 lip setup --game 1.26.60 --dry-run 后的终端：lip 预览了 EULA 提示、bds 1.26.60、LeviLamina 26.60.13 及其所需组件和 mods/ 目录，最后显示“Dry run: nothing was changed.”。](../../server/images/zh-Hans/command-line-01-dry-run.svg)
+
 2. 去掉 `--dry-run`，运行同一条命令：
 
    ```shell
@@ -45,6 +47,8 @@ cd ~/servers/survival
    这会安装游戏（基岩版专用服务器）、支持该版本的最新 LeviLamina，以及 LeviLamina 所需的依赖项。
 
 3. `lip` 会列出《Minecraft 最终用户许可协议》和《Microsoft 隐私政策》，请你接受。阅读后，输入 `yes` 并按 `Enter`。输入其他任何内容都会中止命令，不会做任何更改。
+
+   ![在 ~/servers/survival 中运行 lip setup --game 1.26.60 后的终端：lip 列出 Minecraft EULA 和 Microsoft 隐私声明的链接，并停在“Enter yes to accept the Minecraft EULA and the Privacy Policy:”提示处等待输入。](../../server/images/zh-Hans/command-line-02-eula.svg)
 
 4. 等待下载。首次使用时，`lip` 在 Windows 上可能还会下载 Visual C++ 运行库（只为当前用户安装，不会弹出管理员授权），在 Linux 和 macOS 上则会下载它自带的 Wine。完成后你应该会看到：
 

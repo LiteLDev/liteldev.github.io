@@ -1,0 +1,28 @@
+{
+  "id": 998378,
+  "title": "Tree Capitator v1.7",
+  "summary": "Cut down trees at a high speed and use a variety of axes from other addons to take advantage of this feature!!",
+  "game": "minecraft-bedrock",
+  "type": "Addons",
+  "urls": {
+    "curseforge": "https://www.curseforge.com/minecraft-bedrock/addons/tree-capitator",
+    "project": "https://www.curseforge.com/minecraft-bedrock/addons/tree-capitator"
+  },
+  "thumbnail": "https://media.forgecdn.net/avatars/thumbnails/1533/593/256/256/638995701982888767.png",
+  "created_at": "2024-04-07T06:35:02.463Z",
+  "downloads": {
+    "monthly": 0,
+    "total": 567192
+  },
+  "categories": [
+    "Data Packs"
+  ],
+  "members": [
+    {
+      "title": "Owner",
+      "username": "TrueCowboy",
+      "id": 102941911
+    }
+  ],
+  "files": []
+}

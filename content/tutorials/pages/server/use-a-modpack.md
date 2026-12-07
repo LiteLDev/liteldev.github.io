@@ -65,6 +65,8 @@ lip install ./my-server-1.0.0.zip --dry-run
 
 You should see dry-run messages listing the packages that would be installed—including `github.com/LiteLDev/bds`, `github.com/LiteLDev/LeviLamina` (if the modpack depends on it), the modpack itself, and its dependencies—without changing any files in your folder.
 
+![A terminal after "lip install ./my-server-1.0.0.zip --dry-run": lip picks game 1.26.60 (windows) with LeviLamina 26.60.13, lists bds 1.26.60, LeviLamina 26.60.13, the mods and the modpack github.com/steve-example/my-server 1.0.0, and ends with "Dry run: nothing was changed."](./images/en/use-a-modpack-01-dry-run.svg)
+
 If the dry run fails, nothing is changed. Common reasons:
 
 - **No entry for `server` and `win-x64`**: the package does not support servers (for example, it is a client-only modpack).

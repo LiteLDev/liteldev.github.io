@@ -56,10 +56,10 @@ platform = "win-x64"
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.21.*"
-"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
-"github.com/LiteLDev/LegacyScriptEngine#lua" = "^0.9.0"
+"github.com/LiteLDev/LegacyScriptEngine#lua" = "*"
 ```
 
 Here is what each part does:
@@ -101,10 +101,10 @@ preserve = ["mods/LeviOptimize/config/config.json"]
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.21.*"
-"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
-"github.com/LiteLDev/LegacyScriptEngine#lua" = "^0.9.0"
+"github.com/LiteLDev/LegacyScriptEngine#lua" = "*"
 
 [[variants."".assets]]
 type = "mcpack"
@@ -142,6 +142,9 @@ lip
 ```
 
 2. In the sidebar, open **Develop Tools**, select **Edit lip.toml**, and press `Enter`.
+
+   ![The "Develop Tools" page of lip for D:\servers\survival: "Edit lip.toml" is selected above "Migrate tooth.json", with details showing lip.toml as "Found" and tooth.json as "None".](https://levimc.org/lip/screenshots/en/tools-01-list.svg)
+
 3. `lip` validates every field and checks your dependencies online. You should see **✓ Every value is valid.** at the top.
 4. Press `Esc` to close the form, then quit `lip`.
 
@@ -160,6 +163,8 @@ lip install ../my-modpack --dry-run
 ```
 
    You should see lines starting with `Dry run:` listing `github.com/LiteLDev/bds`, `github.com/LiteLDev/LeviLamina`, every mod in `deps` (plus their dependencies), and your modpack.
+
+   ![A terminal after "lip install ../my-modpack --dry-run": lip lists bds 1.26.60, LeviLamina 26.60.13, LeviOptimize 0.18.0, LegacyScriptEngine#lua 0.23.2 with its dependencies, and the modpack github.com/steve-example/my-modpack 0.1.0, ending with "Dry run: nothing was changed."](./images/en/make-a-modpack-01-dry-run.svg)
 
    If `lip` reports that no game and LeviLamina versions match your ranges, or that a mod cannot be satisfied, adjust the version ranges in `my-modpack/lip.toml` and run `--dry-run` again.
 

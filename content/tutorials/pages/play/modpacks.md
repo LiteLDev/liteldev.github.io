@@ -67,9 +67,23 @@ If you already have a modpack `.zip` file from someone, skip to step 3.
 ::: tabs
 
 == Windows
+
+![The "Marketplace" page of LeviLauncher with "Filters" open and "Modpacks" selected under "Category": "Skyblock Starter" by Steve, marked "Modpack".](./images/en/modpacks-01-category.svg)
+
+== Android
+
+![The "Filters" sheet over the "Marketplace" in LeviLauncher for Android: under "Category", "Modpacks (3)" is selected, with "Show 3 results" at the bottom.](./images/en/modpacks-android-01-category.svg)
+
+:::
+
+::: tabs
+
+== Windows
 1. Click **Install** on the modpack version.
 2. Choose whether to install into an existing instance in **Select Target Instance** or let LeviLauncher create a new instance with the Minecraft version and LeviLamina the modpack was made for.
 3. If a new instance is needed, LeviLauncher reuses a downloaded installer for that game version or downloads it first, installs the instance with LeviLamina, and then installs the modpack and its dependencies.
+
+   ![The dialog "Select Target Instance" for "Survival Plus" 1.1.0: "Survival" (1.26.60.05) is not compatible with Minecraft 1.26.51.01 and LeviLamina 26.51.9, with the button "New instance for Minecraft 1.26.51.01" below.](./images/en/modpacks-02-new-instance.svg)
 
 When it works, you see "Installation completed successfully", and the modpack's mods appear on the **Launch** page's **Mods** card. If no results appear in the **Marketplace**, clear any filters besides **Category** → **Modpacks**. If the game download fails, confirm that you are signed in with Microsoft on the **Download** page.
 
@@ -85,6 +99,9 @@ Same as on Windows, except:
 2. Check the primary button in the install dialog:
    - If the modpack matches your chosen instance, install it into that instance.
    - If the modpack needs a different game version or LeviLamina version—or if you have no instance yet—the primary button changes to **New instance for Minecraft `<version>`**.
+
+     ![The dialog "Select Target Instance" in LeviLauncher for Android for modpack version 1.2.0: the selected "Minecraft (1.26.60.5)" is not compatible, and the primary button is "New instance for Minecraft 1.26.50.2".](./images/en/modpacks-android-02-new-instance.svg)
+
 3. Tap **New instance for Minecraft `<version>`**. LeviLauncher downloads that Minecraft version from Google Play (unless it is already downloaded), imports it as a new instance, selects it, and installs LeviLamina and the modpack.
 
 When it works, the new instance is selected under **Current Instance** on **Launch** with LeviLamina and the modpack installed. If you are not signed in to Google Play, LeviLauncher sends you to the **Download** page. If installing LeviLamina or the modpack fails after the game is imported, LeviLauncher keeps the new instance and shows an error message.
@@ -104,6 +121,8 @@ If someone sent you a modpack `.zip` file, LeviLauncher reads `lip.toml` at the 
    - Open the `.zip` file directly with LeviLauncher.
 2. LeviLauncher recognizes the modpack and offers to create a new instance with the Minecraft version and LeviLamina it was made for, or to install into your current instance.
 3. Choose the new-instance option (or your current instance). If a new instance needs a game installer you do not have yet, LeviLauncher downloads it first and opens the instance installation with the modpack queued, then installs the instance, LeviLamina, and the modpack.
+
+   ![The dialog "Import modpack" for "Survival Plus" 1.1.0: it needs Minecraft 1.26.51.01 with LeviLamina 26.51.9, with the buttons "Install into current instance" and "Download game and create".](./images/en/modpacks-03-import.svg)
 
 If you prefer the command line, LeviLauncher's CLI command `instance create --modpack <file>` creates a new instance for a modpack `.zip` and installs it in one step.
 

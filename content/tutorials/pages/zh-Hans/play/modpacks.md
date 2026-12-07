@@ -67,9 +67,23 @@
 ::: tabs
 
 == Windows
+
+![LeviLauncher 的“资源市场”页面，“筛选”已展开并在“类别”下选了“整合包”：列表中是 Steve 的“Skyblock Starter”，带有“整合包”标签。](../../play/images/zh-Hans/modpacks-01-category.svg)
+
+== Android
+
+![Android 版 LeviLauncher“资源市场”上的“筛选”面板：“类别”下选中了“整合包（3）”，底部是“显示 3 个结果”按钮。](../../play/images/zh-Hans/modpacks-android-01-category.svg)
+
+:::
+
+::: tabs
+
+== Windows
 1. 点击该整合包版本对应的**安装**。
 2. 在**选择目标实例**中，选择安装到已有实例，或让 LeviLauncher 按整合包适配的 Minecraft 和 LeviLamina 版本新建一个实例。
 3. 如果需要新建实例，LeviLauncher 会复用已下载的对应游戏版本安装包，或先下载该安装包，接着安装带 LeviLamina 的实例，最后安装整合包及其依赖。
+
+   ![整合包“Survival Plus”版本 1.1.0 的“选择目标实例”对话框：“Survival”（1.26.60.05）与 Minecraft 1.26.51.01 及 LeviLamina 26.51.9 不兼容，下方是“新建 Minecraft 1.26.51.01 实例”按钮。](../../play/images/zh-Hans/modpacks-02-new-instance.svg)
 
 完成后，界面会提示“安装成功”，整合包里的模组也会出现在**启动**页面的**模组**卡片中。如果**资源市场**中没有显示任何结果，请清除除**分类** → **整合包**以外的其他筛选条件。如果游戏下载失败，请确认你已在**下载**页面登录 Microsoft 账户。
 
@@ -85,6 +99,9 @@
 2. 查看安装对话框中的主按钮：
    - 如果该整合包与当前所选实例匹配，直接安装到该实例即可。
    - 如果该整合包需要不同的游戏版本或 LeviLamina 版本，或者你还没有实例，主按钮会变为**为 Minecraft `<version>` 新建实例**。
+
+     ![Android 版 LeviLauncher 中整合包 1.2.0 版本的“选择目标实例”对话框：所选的“Minecraft (1.26.60.5)”不兼容，主按钮为“新建 Minecraft 1.26.50.2 实例”。](../../play/images/zh-Hans/modpacks-android-02-new-instance.svg)
+
 3. 点击**为 Minecraft `<version>` 新建实例**。LeviLauncher 会从 Google Play 下载该 Minecraft 版本（若尚未下载），将其导入为新实例并选中，然后安装 LeviLamina 和该整合包。
 
 完成后，**启动**页面的**当前实例**会自动切换为这个新实例，并且已装好 LeviLamina 和整合包。如果你尚未登录 Google Play，LeviLauncher 会先跳转到**下载**页面。如果导入游戏后安装 LeviLamina 或整合包失败，LeviLauncher 会保留这个新实例并显示错误提示。
@@ -104,6 +121,8 @@
    - 直接用 LeviLauncher 打开该 `.zip` 文件。
 2. LeviLauncher 会识别出这是一个整合包，并提示你按整合包适配的 Minecraft 和 LeviLamina 版本新建一个实例，或者安装到当前实例中。
 3. 选择新建实例（或安装到当前实例）。如果新建实例所需的游戏安装包尚未下载，LeviLauncher 会先下载它，并在进入实例安装界面时将整合包加入队列，随后依次安装实例、LeviLamina 和整合包。
+
+   ![整合包“Survival Plus”版本 1.1.0 的“导入整合包”对话框：显示需要 Minecraft 1.26.51.01 和 LeviLamina 26.51.9，按钮包括“装入当前实例”和“下载游戏并创建”。](../../play/images/zh-Hans/modpacks-03-import.svg)
 
 如果你更习惯使用命令行，LeviLauncher 的 CLI 命令 `instance create --modpack <file>` 可以一步完成为整合包 `.zip` 创建新实例并安装的全部流程。
 

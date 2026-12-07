@@ -28,6 +28,8 @@ You do not need any PowerShell modules, `lip`, or the .NET runtime.
 
    You should see the version of Be.D.D., the game and LeviLamina versions it drives, and the Minecraft versions it supports. Note the game version it drives: the next step installs it.
 
+   ![Windows Terminal running Windows PowerShell in C:\Users\you after BeDD.exe version: it prints Be.D.D. 0.5.0, "game 1.26.60, LeviLamina 26.60.7, protocol 2", the home directory, and the supported game versions.](./images/en/bedd-01-version.svg)
+
 For the archive and the silent installer for CI, see [Install Be.D.D.](https://levimc.org/BeDD/install).
 
 ## 2. Install the base game

@@ -46,12 +46,18 @@ Every string in `lip.toml` is a template. `{{version}}` expands to the `version`
 
 ::: details A repository without lip.toml, or with tooth.json
 If your repository was not created from the template, run `lip pkg init` in its root directory: it prompts for the package id and writes a minimal `lip.toml` for you to fill in as shown above. Alternatively, start `lip` in the repository root and select **Create lip.toml** on the **Develop Tools** page. This opens the same form used in step 2 and writes the file when you save. To convert a `tooth.json` file from lip v0.x, run `lip pkg migrate`; see [Migrating packages](https://levimc.org/lip/authors/migrating_packages.html).
+
+![The "Create lip.toml" form in lip for D:\projects\WelcomeMod\lip.toml: "✓ Every value is valid." appears at the top, with "Package id" set to github.com/steve-example/WelcomeMod, "Version" set to 0.1.0, empty "Information" fields, and the buttons "Save" and "Cancel".](https://levimc.org/lip/screenshots/en/tools-07-init-form.svg)
+
 :::
 
 ## 2. Check that lip reads it
 
 1. Start `lip` in the repository folder. This folder becomes the `lip` workspace, which is shown in the top bar.
 2. In the sidebar, open **Develop Tools**, select **Edit lip.toml**, and press `Enter`.
+
+   ![The "Develop Tools" page of lip in D:\projects\WelcomeMod: "Edit lip.toml" is selected, lip.toml is "Found" and tooth.json is "None", and the status bar shows "Saved lip.toml."](https://levimc.org/lip/screenshots/en/tools-09-edit.svg)
+
 3. `lip` opens `lip.toml` in a form that validates every value as you type, and previews the complete file as `lip` reads it with all templates expanded. It also checks your dependencies, such as LeviLamina, online. You should see **✓ Every value is valid.** at the top. Any value marked with **✗** explains what is wrong: fix it in the form and press `Ctrl+S` to save, or edit the file directly. If the file is not valid TOML, or a key has a value of the wrong type, `lip` displays **lip.toml cannot be edited here. Fix it by hand first:** along with the error.
 4. Verify that the names in each **URL** match your repository and the ZIP files uploaded by the release workflow (step 1).
 5. Press `Esc` to close the form.

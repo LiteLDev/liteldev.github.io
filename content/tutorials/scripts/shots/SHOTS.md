@@ -20,6 +20,7 @@ content/tutorials/scripts/shots/
   demo/               capture.mjs (an example capture script, on mock pages), shots.json, captures/, out/
   <app>/              the capture script of each app, with its specs (added with the tutorials of the app)
   levilauncher-android/   LeviLauncher for Android on an emulator (adb, uiautomator): see its README.md
+  levilauncher-android-mock/  screens of LeviLauncher for Android rebuilt from its layouts and strings (not captures): see its README.md
   levilauncher-windows/   LeviLauncher for Windows, for play/install-mods (its README.md says how to run it)
   levilamina-mod-template/  the GitHub page of the mod template, for develop/first-mod
 content/tutorials/pages/<section>/images/<lang>/<name>.svg     the pictures: en, zh-Hans, zh-Hant

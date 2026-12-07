@@ -36,6 +36,8 @@ cd ~/servers/survival
 
    You should see lines starting with `Dry run:` that list the game (`github.com/LiteLDev/bds`) and LeviLamina, ending with `Dry run: nothing was changed.` If `lip` says that no version of LeviLamina matches that game version, pick another one.
 
+   ![Terminal in ~/servers/survival after running lip setup --game 1.26.60 --dry-run: lip previews the EULA prompt, bds 1.26.60, LeviLamina 26.60.13 with its dependencies, and the mods/ directory, ending with "Dry run: nothing was changed."](./images/en/command-line-01-dry-run.svg)
+
 2. Run the same command without `--dry-run`:
 
    ```shell
@@ -45,6 +47,8 @@ cd ~/servers/survival
    This installs the game (the Bedrock Dedicated Server), the latest version of LeviLamina that supports it, and LeviLamina's dependencies.
 
 3. `lip` shows the Minecraft End User License Agreement and the Microsoft Privacy Policy and asks you to accept them. Read them, then type `yes` and press `Enter`. Any other answer cancels the command without making any changes.
+
+   ![Terminal in ~/servers/survival after running lip setup --game 1.26.60: lip shows the links to the Minecraft EULA and the Microsoft Privacy Policy and waits at the prompt "Enter yes to accept the Minecraft EULA and the Privacy Policy:".](./images/en/command-line-02-eula.svg)
 
 4. Wait for the downloads to finish. On the first run, `lip` may also download the Visual C++ runtime on Windows (for your user only, with no administrator prompt), or its own Wine on Linux and macOS. You should see:
 

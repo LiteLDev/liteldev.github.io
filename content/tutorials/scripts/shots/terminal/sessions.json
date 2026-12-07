@@ -1,0 +1,333 @@
+[
+  {
+    "name": "command-line-01-dry-run",
+    "out": "../../../pages/server/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/servers/survival",
+    "command": "lip setup --game 1.26.60 --dry-run",
+    "endPrompt": true,
+    "transcript": "transcripts/command-line-01-dry-run.txt",
+    "source": "recorded: lip 0.46.0 on macOS",
+    "record": {
+      "cwd": "servers/survival"
+    },
+    "title": {
+      "en": "Terminal in ~/servers/survival after running lip setup --game 1.26.60 --dry-run: lip previews the EULA prompt, bds 1.26.60, LeviLamina 26.60.13 with its dependencies, and the mods/ directory, ending with \"Dry run: nothing was changed.\"",
+      "zh-Hans": "在 ~/servers/survival 中运行 lip setup --game 1.26.60 --dry-run 后的终端：lip 预览了 EULA 提示、bds 1.26.60、LeviLamina 26.60.13 及其所需组件和 mods/ 目录，最后显示“Dry run: nothing was changed.”。",
+      "zh-Hant": "在 ~/servers/survival 中執行 lip setup --game 1.26.60 --dry-run 後的終端機：lip 預覽了 EULA 提示、bds 1.26.60、LeviLamina 26.60.13 與其所需元件和 mods/ 資料夾，最後顯示「Dry run: nothing was changed.」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "Dry run: would install bds",
+        "to": "Dry run: would install LeviLamina",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Dry run: would install bds",
+        "to": "Dry run: would install LeviLamina",
+        "whole": true,
+        "label": {
+          "en": "The game (bds), LeviLamina, and what they need",
+          "zh-Hans": "游戏（bds）、LeviLamina 及它们所需的组件",
+          "zh-Hant": "遊戲（bds）、LeviLamina 與它們所需的元件"
+        }
+      },
+      {
+        "kind": "box",
+        "match": "Dry run: nothing was changed."
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "Dry run: nothing was changed.",
+        "label": {
+          "en": "Nothing in the folder was changed",
+          "zh-Hans": "文件夹里什么都没改动",
+          "zh-Hant": "資料夾裡什麼都沒變更"
+        }
+      }
+    ]
+  },
+  {
+    "name": "command-line-02-eula",
+    "out": "../../../pages/server/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/servers/survival",
+    "command": "lip setup --game 1.26.60",
+    "transcript": "transcripts/command-line-02-eula.txt",
+    "source": "recorded: lip 0.46.0 on macOS; the answer \"no\" was typed after the prompt, and the transcript ends at the prompt",
+    "record": {
+      "cwd": "servers/eula",
+      "prepare": "rm -rf servers/eula/.lip",
+      "answer": {
+        "after": 40,
+        "text": "no"
+      },
+      "cut": "the Privacy Policy: "
+    },
+    "title": {
+      "en": "Terminal in ~/servers/survival after running lip setup --game 1.26.60: lip shows the links to the Minecraft EULA and the Microsoft Privacy Policy and waits at the prompt \"Enter yes to accept the Minecraft EULA and the Privacy Policy:\".",
+      "zh-Hans": "在 ~/servers/survival 中运行 lip setup --game 1.26.60 后的终端：lip 列出 Minecraft EULA 和 Microsoft 隐私声明的链接，并停在“Enter yes to accept the Minecraft EULA and the Privacy Policy:”提示处等待输入。",
+      "zh-Hant": "在 ~/servers/survival 中執行 lip setup --game 1.26.60 後的終端機：lip 列出 Minecraft EULA 與 Microsoft 隱私權聲明的連結，並停在「Enter yes to accept the Minecraft EULA and the Privacy Policy:」提示處等待輸入。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "(https://www.minecraft.net/eula)",
+        "to": "LinkId=521839)",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "(https://www.minecraft.net/eula)",
+        "to": "LinkId=521839)",
+        "label": {
+          "en": "Read the EULA and Privacy Policy first",
+          "zh-Hans": "先阅读 EULA 和隐私声明",
+          "zh-Hant": "先閱讀 EULA 與隱私權聲明"
+        },
+        "whole": true
+      },
+      {
+        "kind": "box",
+        "match": "Enter yes to accept the Minecraft EULA and the Privacy Policy:"
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "Enter yes to accept the Minecraft EULA and the Privacy Policy:",
+        "label": {
+          "en": "Type yes and press Enter to accept; any other answer cancels",
+          "zh-Hans": "输入 yes 并按回车同意；输入其他内容会取消",
+          "zh-Hant": "輸入 yes 並按 Enter 同意；其他回答會取消"
+        }
+      }
+    ]
+  },
+  {
+    "name": "make-a-modpack-01-dry-run",
+    "out": "../../../pages/develop/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/modpacks/test-server",
+    "command": "lip install ../my-modpack --dry-run",
+    "endPrompt": true,
+    "transcript": "transcripts/make-a-modpack-01-dry-run.txt",
+    "source": "recorded: lip 0.46.0 on macOS",
+    "record": {
+      "cwd": "modpacks/test-server",
+      "prepare": "rm -rf modpacks/test-server/.lip",
+      "files": {
+        "modpacks/my-modpack/lip.toml": "format = 4\nid = \"github.com/steve-example/my-modpack\"\nversion = \"0.1.0\"\n\n[info]\nname = \"My Modpack\"\ndescription = \"A survival server modpack.\"\ntags = [\"game-mechanics\"]\n\n[[variants.\"\"]]\nside = \"server\"\nplatform = \"win-x64\"\n\n[variants.\"\".deps]\n\"@modpack\" = \"*\"\n\"github.com/LiteLDev/bds\" = \"1.26.*\"\n\"github.com/LiteLDev/LeviLamina\" = \"26.60.*\"\n\"github.com/LiteLDev/LeviOptimize\" = \"*\"\n\"github.com/LiteLDev/LegacyScriptEngine#lua\" = \"*\"\n"
+      }
+    },
+    "title": {
+      "en": "A terminal after \"lip install ../my-modpack --dry-run\": lip lists bds 1.26.60, LeviLamina 26.60.13, LeviOptimize 0.18.0, LegacyScriptEngine#lua 0.23.2 with its dependencies, and the modpack github.com/steve-example/my-modpack 0.1.0, ending with \"Dry run: nothing was changed.\"",
+      "zh-Hans": "运行“lip install ../my-modpack --dry-run”后的终端：lip 列出了 bds 1.26.60、LeviLamina 26.60.13、LeviOptimize 0.18.0、LegacyScriptEngine#lua 0.23.2 及其依赖，以及整合包 github.com/steve-example/my-modpack 0.1.0，最后显示“Dry run: nothing was changed.”。",
+      "zh-Hant": "執行「lip install ../my-modpack --dry-run」後的終端機：lip 列出了 bds 1.26.60、LeviLamina 26.60.13、LeviOptimize 0.18.0、LegacyScriptEngine#lua 0.23.2 及其相依模組，以及整合包 github.com/steve-example/my-modpack 0.1.0，最後顯示「Dry run: nothing was changed.」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "Dry run: would install iListenAttentively",
+        "to": "Dry run: would install LeviOptimize",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Dry run: would install iListenAttentively",
+        "to": "Dry run: would install LeviOptimize",
+        "whole": true,
+        "label": {
+          "en": "Mods in deps and their dependencies",
+          "zh-Hans": "deps 中的模组及其依赖",
+          "zh-Hant": "deps 中的模組及其相依模組"
+        }
+      },
+      {
+        "kind": "box",
+        "match": "Dry run: would install github.com/steve-example/my-modpack",
+        "to": "(0 files)",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "Dry run: would install github.com/steve-example/my-modpack",
+        "to": "(0 files)",
+        "whole": true,
+        "label": {
+          "en": "Your modpack itself, from its folder",
+          "zh-Hans": "你的整合包本身，来自它的文件夹",
+          "zh-Hant": "你的整合包本身，來自它的資料夾"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mixed-modpack-01-dry-run",
+    "out": "../../../pages/develop/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/my-test-server",
+    "command": "lip install ../my-modpack/lip.toml --dry-run",
+    "endPrompt": true,
+    "transcript": "transcripts/mixed-modpack-01-dry-run.txt",
+    "source": "recorded: lip 0.46.0 on macOS",
+    "record": {
+      "cwd": "my-test-server",
+      "prepare": "rm -rf my-test-server/.lip",
+      "files": {
+        "my-modpack/lip.toml": "format = 4\nid = \"github.com/steve-example/my-mixed-modpack\"\nversion = \"0.1.0\"\n\n[info]\nname = \"My Mixed Modpack\"\ndescription = \"Combines LeviLamina mods with CurseForge add-ons.\"\ntags = [\"adventure\"]\n\n[[variants.\"\"]]\nside = \"server\"\nplatform = \"win-x64\"\n\n[variants.\"\".deps]\n\"@modpack\" = \"*\"\n\"github.com/LiteLDev/bds\" = \"1.26.*\"\n\"github.com/LiteLDev/LeviLamina\" = \"26.60.*\"\n\"github.com/LiteLDev/LeviOptimize\" = \"*\"\n\"curseforge.com/1564118\" = \"*\"\n"
+      }
+    },
+    "title": {
+      "en": "A terminal after \"lip install ../my-modpack/lip.toml --dry-run\": lip lists bds 1.26.60, curseforge.com/1564118 9757437.0.0, LeviLamina, LeviOptimize 0.18.0 and the modpack github.com/steve-example/my-mixed-modpack 0.1.0, ending with \"Dry run: nothing was changed.\"",
+      "zh-Hans": "运行“lip install ../my-modpack/lip.toml --dry-run”后的终端：lip 列出了 bds 1.26.60、curseforge.com/1564118 9757437.0.0、LeviLamina、LeviOptimize 0.18.0 以及整合包 github.com/steve-example/my-mixed-modpack 0.1.0，最后显示“Dry run: nothing was changed.”。",
+      "zh-Hant": "執行「lip install ../my-modpack/lip.toml --dry-run」後的終端機：lip 列出了 bds 1.26.60、curseforge.com/1564118 9757437.0.0、LeviLamina、LeviOptimize 0.18.0 以及整合包 github.com/steve-example/my-mixed-modpack 0.1.0，最後顯示「Dry run: nothing was changed.」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "Dry run: would install curseforge.com/1564118",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Dry run: would install curseforge.com/1564118",
+        "whole": true,
+        "label": {
+          "en": "CurseForge project, version from its newest file ID",
+          "zh-Hans": "CurseForge 项目，版本号来自最新文件 ID",
+          "zh-Hant": "CurseForge 專案，版本號來自最新檔案 ID"
+        }
+      },
+      {
+        "kind": "box",
+        "match": "Dry run: would install LeviOptimize",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "Dry run: would install LeviOptimize",
+        "whole": true,
+        "label": {
+          "en": "A mod from the LeviMC Marketplace",
+          "zh-Hans": "来自 LeviMC 资源市场的模组",
+          "zh-Hant": "來自 LeviMC 資源市場的模組"
+        }
+      }
+    ]
+  },
+  {
+    "name": "use-a-modpack-01-dry-run",
+    "out": "../../../pages/server/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/servers/modpack",
+    "command": "lip install ./my-server-1.0.0.zip --dry-run",
+    "endPrompt": true,
+    "transcript": "transcripts/use-a-modpack-01-dry-run.txt",
+    "source": "recorded: lip 0.46.0 on macOS",
+    "record": {
+      "cwd": "servers/modpack",
+      "files": {
+        "my-server/lip.toml": "format = 4\nid = \"github.com/steve-example/my-server\"\nversion = \"1.0.0\"\n\n[info]\nname = \"My Server\"\ndescription = \"A survival server modpack.\"\ntags = [\"game-mechanics\"]\n\n[[variants.\"\"]]\nside = \"server\"\nplatform = \"win-x64\"\n\n[variants.\"\".deps]\n\"@modpack\" = \"*\"\n\"github.com/LiteLDev/bds\" = \"1.26.*\"\n\"github.com/LiteLDev/LeviLamina\" = \"26.60.*\"\n\"github.com/LiteLDev/LeviOptimize\" = \"*\"\n\"github.com/LiteLDev/LegacyScriptEngine#lua\" = \"*\"\n"
+      },
+      "prepare": "rm -rf servers/modpack && mkdir -p servers/modpack && cd my-server && zip -q -X ../servers/modpack/my-server-1.0.0.zip lip.toml"
+    },
+    "title": {
+      "en": "A terminal after \"lip install ./my-server-1.0.0.zip --dry-run\": lip picks game 1.26.60 (windows) with LeviLamina 26.60.13, lists bds 1.26.60, LeviLamina 26.60.13, the mods and the modpack github.com/steve-example/my-server 1.0.0, and ends with \"Dry run: nothing was changed.\"",
+      "zh-Hans": "运行“lip install ./my-server-1.0.0.zip --dry-run”后的终端：lip 为整合包选定游戏 1.26.60（windows）和 LeviLamina 26.60.13，列出了 bds 1.26.60、LeviLamina 26.60.13、各个模组和整合包 github.com/steve-example/my-server 1.0.0，最后显示“Dry run: nothing was changed.”。",
+      "zh-Hant": "執行「lip install ./my-server-1.0.0.zip --dry-run」後的終端機：lip 為整合包選定遊戲 1.26.60（windows）與 LeviLamina 26.60.13，列出了 bds 1.26.60、LeviLamina 26.60.13、各個模組與整合包 github.com/steve-example/my-server 1.0.0，最後顯示「Dry run: nothing was changed.」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "Setting up the game",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Setting up the game",
+        "whole": true,
+        "label": {
+          "en": "Game and LeviLamina versions lip picked for the modpack",
+          "zh-Hans": "lip 为整合包选定的游戏和 LeviLamina 版本",
+          "zh-Hant": "lip 為整合包選定的遊戲與 LeviLamina 版本"
+        }
+      },
+      {
+        "kind": "box",
+        "match": "Dry run: would install github.com/steve-example/my-server",
+        "to": "(0 files)",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "Dry run: would install github.com/steve-example/my-server",
+        "to": "(0 files)",
+        "whole": true,
+        "label": {
+          "en": "The modpack itself",
+          "zh-Hans": "整合包本身",
+          "zh-Hant": "整合包本身"
+        }
+      }
+    ]
+  },
+  {
+    "name": "bedd-01-version",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": "BeDD.exe version",
+    "endPrompt": true,
+    "transcript": "transcripts/bedd-01-version.txt",
+    "source": "docs: content/BeDD/pages/install.md (BeDD.exe runs on Windows only)",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell in C:\\Users\\you after BeDD.exe version: it prints Be.D.D. 0.5.0, \"game 1.26.60, LeviLamina 26.60.7, protocol 2\", the home directory, and the supported game versions.",
+      "zh-Hans": "Windows 终端中的 Windows PowerShell，在 C:\\Users\\you 下运行 BeDD.exe version 后的输出：显示 Be.D.D. 0.5.0、“game 1.26.60, LeviLamina 26.60.7, protocol 2”、主目录和受支持的游戏版本。",
+      "zh-Hant": "Windows 終端機中的 Windows PowerShell，在 C:\\Users\\you 下執行 BeDD.exe version 後的輸出：顯示 Be.D.D. 0.5.0、「game 1.26.60, LeviLamina 26.60.7, protocol 2」、主目錄與支援的遊戲版本。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "game 1.26.60, LeviLamina 26.60.7, protocol 2"
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "game 1.26.60, LeviLamina 26.60.7, protocol 2",
+        "label": {
+          "en": "The game version Be.D.D. drives; install this one next",
+          "zh-Hans": "Be.D.D. 所用的游戏版本；下一步安装这个版本",
+          "zh-Hant": "Be.D.D. 所用的遊戲版本；下一步安裝這個版本"
+        }
+      }
+    ]
+  }
+]

@@ -30,14 +30,22 @@
 
 1. 在**启动**页面上，打开**资源管理**，选择行为包或资源包条目以打开内容页面。
 2. 点击**导入**，然后选择你的 `.mcpack`、`.mcaddon` 或 `.zip` 文件。文件选择框默认显示**可导入的文件**，其中已包含 `.zip`。要导入解包后的文件夹，请打开**导入**旁边的菜单，选择**选择文件夹…**。你也可以直接把文件拖放到内容页面（或**模组**页面）上，或者直接用 LeviLauncher 打开包文件。
+
+   ![LeviLauncher 中实例“Survival”、玩家“Steve”的“资源管理”页面：“导入资源”按钮，下方是“行为包”（1）和“资源包”（2）等卡片。](../../play/images/zh-Hans/add-ons-01-import.svg)
+
 3. 等待导入完成。之后，你应该能在**资源管理**的行为包或资源包列表中看到它，**启动**页面上的数量也会随之更新。
 
 **从 CurseForge 安装：**
 
 1. 在**启动**页面上，点击**资源市场**卡片上的 **CurseForge**（早期 1.2.0 测试版的英文界面曾称其为 **Resource Market**）。
 2. 找到你想要的附加包、行为包或资源包，在它的 CurseForge 页面中安装适用于当前游戏版本的文件。
+
+   ![LeviLauncher 的“CurseForge”页面，“类型”设为“Addons”：列表中是 Minecraft 基岩版项目，第一项为 xxpoggyislitxx 的“Better on Bedrock v1.2.1”。](../../play/images/zh-Hans/add-ons-02-curseforge.svg)
+
 3. 在开启了实例隔离的 GDK 实例上，LeviLauncher 会将其作为受跟踪的包 `curseforge.com/<project id>` 安装，并自动安装它所需的其他文件。如果某个 CurseForge 项目将行为包和资源包分为两个文件一同发布，无论你选择其中哪一个，两者都会作为一个包一起安装。在 UWP 实例或未开启隔离的实例上，文件只会被下载并导入，不会进行包跟踪。
 4. 安装完成后，你应该能在**资源管理**的行为包或资源包列表中看到它（在已隔离的 GDK 实例上，还会出现在**全部包**下）。
+
+   ![实例“Survival”的“资源包”页面：Faithful_Resource_Pack 的“Faithful 32x: Bedrock”和 OsueaMC 的“Waystone's!”，都带有“CurseForge”标签。](../../play/images/zh-Hans/add-ons-03-resource-packs.svg)
 
 **如果导入后没有显示：** LeviLauncher 会按顺序检查 `.zip` 压缩包或文件夹是否为 LeviMC 包（根目录有 `lip.toml`）、模组（`manifest.json`）、世界（`level.dat`），最后才将其识别为行为包或资源包。请确认压缩包是有效的基岩版行为包或资源包，而不是模组、世界，也没有多套一层文件夹。如果遇到下载或导入错误，见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting)。
 
@@ -54,6 +62,10 @@
 1. 将 `.mcpack` 或 `.mcaddon` 文件下载到你的设备上。
 2. 在 LeviLauncher 中打开当前实例的内容页面。你可以在这里导入世界、资源包、行为包和皮肤包（`.mcworld`、`.mcpack` 和 `.mcaddon` 文件）。
 3. 选择 `.mcpack` 或 `.mcaddon` 文件进行导入。完成后，你应该能在内容页面的行为包或资源包列表中看到它。
+
+   ![Android 版 LeviLauncher 中实例“Minecraft”的“内容管理”页面，右上角的“导入”菜单已打开，显示“直接导入”和“启动并导入”。](../../play/images/zh-Hans/add-ons-android-01-import.svg)
+
+   ![导入 .mcaddon 后 Android 版 LeviLauncher 的“内容管理”页面：卡片显示“资源包 1”和“行为包 1”。](../../play/images/zh-Hans/add-ons-android-02-packs.svg)
 
 **浏览 CurseForge：**
 

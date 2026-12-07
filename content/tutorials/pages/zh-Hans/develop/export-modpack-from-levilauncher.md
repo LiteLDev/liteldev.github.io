@@ -46,13 +46,22 @@
 == Windows
 1. 在**启动**页面上，在实例选择器中选中要导出的实例。
 2. 点击实例选择器旁边的齿轮按钮（快捷操作），选择**实例设置**。
-3. 点击**分享为整合包**。
+3. 在**分享为整合包**部分点击**导出整合包**。
+
+   ![实例“Survival”的“实例设置”中的“管理”标签页：“分享为整合包”区域和“导出整合包”按钮。](../../develop/images/zh-Hans/export-modpack-01-share.svg)
+
 4. 填写元数据表单：
    - **ID**（默认为 `modpack.local/<slug>`）
    - **版本**（默认为 `1.0.0`）
    - **标题**
    - **描述**
+
+     ![实例“Survival”的“导出整合包”对话框：“名称”为 Survival，“版本”为 1.0.0，“包 ID”为 modpack.local/survival，“描述”为空。](../../develop/images/zh-Hans/export-modpack-02-form.svg)
+
 5. 查看按分组排列的可勾选预览列表，其中会显示每一项及其大小。取消勾选任何你不想包含的项目。取消勾选模组也会同时排除其配置文件。
+
+   ![滚动到内容列表的“导出整合包”对话框：“依赖”、“模组配置”和“世界”（“Survival World”和“Skyblock”）下的已勾选项，以及“导出…”按钮。](../../develop/images/zh-Hans/export-modpack-03-preview.svg)
+
 6. 在保存对话框中选择文件夹和文件名，写入 `.zip` 文件。
 
 导出完成后，你应该会在所选位置看到该 `.zip` 文件。如果某个实例无法导出，请确认它是 GDK 实例而非 UWP 实例。
@@ -91,10 +100,16 @@ LeviLauncher.exe instance export -i Survival --id modpack.local/survival --pack-
 
 == Android
 1. 打开**实例设置** → **管理** → **导出为整合包**。
+
+   ![Android 版 LeviLauncher 中“Minecraft”的“实例设置”中的“管理”标签页：显示“导出为整合包”及其“导出”按钮。](../../develop/images/zh-Hans/export-modpack-android-01-management.svg)
+
 2. 编辑包 ID（默认为 `modpack.local/<slug>`）、名称（默认为实例名称）和版本（默认为 `1.0.0`）。
 3. 查看预览列表。每一项都有复选框并显示其大小。取消勾选任何你不想包含的项目：
    - 当实例中安装了 LeviLamina 时，无法取消勾选 LeviLamina。
    - 取消勾选依赖、模组或本地包也会同时排除其配置文件。
+
+     ![Android 版 LeviLauncher 的“导出为整合包”对话框，已向下滚动：预览列表显示“依赖（导入时下载）”中的 LeviLamina 26.60.13（“必需”）和“模组配置”中的 AppleSkin，下方是“共享文件：8.9 MB”以及“取消”和“导出”按钮。](../../develop/images/zh-Hans/export-modpack-android-02-preview.svg)
+
 4. 点击**导出**，并在文档选择器中选择 `.zip` 文件的保存位置。写入 ZIP 期间实例会被锁定，如有需要可以取消操作。
 
 导出完成后，`.zip` 文件会保存到你选择的位置，你可以直接通过 Android 分享面板将其分享出去。如果**导出**按钮处于禁用状态，请查看 ID 或版本输入框旁的校验提示，修正无效的包 ID 或版本号。

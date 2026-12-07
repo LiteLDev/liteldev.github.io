@@ -1,0 +1,35 @@
+{
+  "id": 1057117,
+  "title": "Better on Bedrock v1.2.1",
+  "summary": "A comprehensive expansion project designed to enhance and extend the Minecraft: Bedrock Edition experience. ",
+  "game": "minecraft-bedrock",
+  "type": "Addons",
+  "urls": {
+    "curseforge": "https://www.curseforge.com/minecraft-bedrock/addons/better-on-bedrock",
+    "project": "https://www.curseforge.com/minecraft-bedrock/addons/better-on-bedrock"
+  },
+  "thumbnail": "https://media.forgecdn.net/avatars/thumbnails/1765/297/256/256/639122221174801090.png",
+  "created_at": "2024-07-04T12:56:57.347Z",
+  "downloads": {
+    "monthly": 0,
+    "total": 6464151
+  },
+  "categories": [
+    "Simplistic",
+    "Vanilla+",
+    "Survival"
+  ],
+  "members": [
+    {
+      "title": "Owner",
+      "username": "xxpoggyislitxx",
+      "id": 104569039
+    },
+    {
+      "title": "Owner",
+      "username": "xKingDark",
+      "id": 140015284
+    }
+  ],
+  "files": []
+}

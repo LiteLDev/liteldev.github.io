@@ -34,6 +34,9 @@ You can import a map file you downloaded, or browse worlds from CurseForge insid
    - Click **Import** (or open its menu and select **Choose files…**), then choose your `.mcworld` or `.zip` file. The file picker shows **Importable files**, which includes `.mcworld` and `.zip`.
    - To import an extracted world folder, open the menu next to **Import** and select **Choose folders…**.
    - Drag and drop the file onto the Content page, or open the file directly with LeviLauncher.
+
+     ![The "Resource Management" page of LeviLauncher with "Select Player: Steve" and the menu next to "Import" open, showing "Choose files…" and "Choose folders…".](./images/en/worlds-01-import.svg)
+
 3. Wait for LeviLauncher to finish importing. When you import a `.zip` or folder, LeviLauncher recognizes it as a world from the `level.dat` file inside it (unless the archive also contains a `lip.toml` or a mod `manifest.json`, which take priority).
 
 **Install a world from CurseForge**
@@ -55,11 +58,15 @@ Same as on Windows, except that macOS only runs Windows (GDK) instances through 
 1. Download the map as a `.mcworld` file to your device.
 2. In LeviLauncher for Android, open your instance's worlds area and import the `.mcworld` file.
 
+   ![The "Content Management" page of the instance "Minecraft" in LeviLauncher for Android, showing "Worlds 0" and the open "Import" menu with "Import here" and "Launch & import".](./images/en/worlds-android-01-import.svg)
+
 **Browse CurseForge**
 
 LeviLauncher for Android also lets you browse CurseForge content inside the launcher. If you obtain a `.mcworld` file from CurseForge or another site, import it into your instance's worlds area.
 
 When it works, the imported map appears in your instance's worlds list.
+
+![The "Content Management" page of LeviLauncher for Android after importing a .mcworld: the card shows "Worlds 1".](./images/en/worlds-android-02-worlds.svg)
 
 If your download is a `.zip` archive containing a `.mcworld` file, extract it first and import the `.mcworld` file itself. For an overview of the content areas in the Android app, see [Content Management](https://levimc.org/LeviLauncher/guide/content-management).
 
@@ -90,6 +97,8 @@ Open **Resource Management** on the **Launch** page and open your instance's wor
 - Inspect world information and safely rename a world through the launcher.
 - Edit selected `level.dat` fields.
 - Open the underlying folder when you need to inspect or clean up files manually.
+
+  ![The "Worlds List" page of the instance "Survival" and player "Steve" with "Skyblock" and "Survival World": hovering over "Survival World" shows its action buttons, including "Backup" and "Edit".](./images/en/worlds-02-backup.svg)
 
 **Remove a CurseForge world**
 

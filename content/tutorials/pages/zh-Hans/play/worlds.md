@@ -34,6 +34,9 @@
    - 点击**导入资源**（或展开旁边的菜单并选择**选择文件…**），然后选择你的 `.mcworld` 或 `.zip` 文件。文件选择框默认显示**可导入的文件**，其中包含 `.mcworld` 和 `.zip`。
    - 要导入已解压的世界文件夹，展开**导入资源**旁边的菜单，选择**选择文件夹…**。
    - 直接将文件拖放到**内容**页面上，或直接用 LeviLauncher 打开该文件。
+
+     ![LeviLauncher 的“资源管理”页面，“选择玩家”为 Steve，“导入资源”旁的菜单已展开，显示“选择文件…”和“选择文件夹…”。](../../play/images/zh-Hans/worlds-01-import.svg)
+
 3. 等待 LeviLauncher 完成导入。导入 `.zip` 或文件夹时，LeviLauncher 会通过其中的 `level.dat` 文件将其识别为世界（除非压缩包内同时包含优先级更高的 `lip.toml` 或模组 `manifest.json`）。
 
 **从 CurseForge 安装世界**
@@ -55,11 +58,15 @@
 1. 将地图的 `.mcworld` 文件下载到设备上。
 2. 在 Android 版 LeviLauncher 中，打开实例的世界区域并导入该 `.mcworld` 文件。
 
+   ![Android 版 LeviLauncher 中实例“Minecraft”的“内容管理”页面，显示“世界 0”，且“导入”菜单已打开，列出“直接导入”和“启动并导入”。](../../play/images/zh-Hans/worlds-android-01-import.svg)
+
 **浏览 CurseForge**
 
 Android 版 LeviLauncher 同样支持在启动器内浏览 CurseForge 内容。如果你从 CurseForge 或其他网站获取了 `.mcworld` 文件，将其导入到实例的世界区域即可。
 
 导入成功后，该地图会出现在实例的世界列表中。
+
+![导入 .mcworld 后 Android 版 LeviLauncher 的“内容管理”页面：卡片显示“世界 1”。](../../play/images/zh-Hans/worlds-android-02-worlds.svg)
 
 如果你下载的是包含 `.mcworld` 文件的 `.zip` 压缩包，请先解压，再导入 `.mcworld` 文件本身。关于 Android 应用中各个内容区域的介绍，见[内容管理](https://levimc.org/zh-Hans/LeviLauncher/guide/content-management)。
 
@@ -90,6 +97,8 @@ Android 版 LeviLauncher 同样支持在启动器内浏览 CurseForge 内容。�
 - 查看世界信息，并通过启动器安全地重命名世界。
 - 编辑指定的 `level.dat` 字段。
 - 在需要手动查看或清理文件时打开对应的底层文件夹。
+
+  ![实例“Survival”、玩家“Steve”的“世界列表”页面，列出了“Skyblock”和“Survival World”：悬停在“Survival World”上会显示“备份”和“编辑”等操作按钮。](../../play/images/zh-Hans/worlds-02-backup.svg)
 
 **移除 CurseForge 世界**
 

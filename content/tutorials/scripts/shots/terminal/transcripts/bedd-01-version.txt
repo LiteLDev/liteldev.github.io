@@ -1,0 +1,4 @@
+Be.D.D. 0.5.0
+game 1.26.60, LeviLamina 26.60.7, protocol 2
+home C:\Users\you\AppData\Local\BeDD
+supported 1.26.60, 1.26.51, 1.26.40, 1.26.32, 1.26.20, 1.26.10
