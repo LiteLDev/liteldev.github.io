@@ -2,8 +2,8 @@
 
 By the end of this tutorial, you will have installed a modpack—either from the Marketplace or from a `.zip` file someone shared with you—into a ready-to-play LeviLauncher instance with the right Minecraft version, LeviLamina, mods, packs, and worlds.
 
-::: warning LeviLauncher 1.2.0 (Windows) or 1.8.0 (Android) or later needed
-Installing modpacks requires LeviLauncher 1.2.0 or later on Windows, or LeviLauncher for Android 1.8.0 or later.
+::: warning LeviLauncher 1.2.0 (Windows, macOS) or 1.8.0 (Android) or later needed
+Installing modpacks requires LeviLauncher 1.2.0 or later on Windows or macOS, or LeviLauncher for Android 1.8.0 or later.
 :::
 
 ::: info What is in a modpack?
@@ -20,6 +20,11 @@ A modpack is a package whose `lip.toml` declares the virtual dependency `"@modpa
 == Windows
 - Windows 10 or Windows 11, 64-bit, with LeviLauncher 1.2.0 or later ([Install LeviLauncher](https://levimc.org/LeviLauncher/install?platform=windows)).
 - A Microsoft account that owns Minecraft Bedrock Edition (installed from the Microsoft Store at least once on this PC).
+
+== macOS
+- macOS 15 or later on a Mac with Apple silicon, with Rosetta 2, and LeviLauncher 1.2.0 or later (beta, installed from `LeviLauncher-macos-arm64-installer.dmg` in a **Pre-release**; [Install LeviLauncher](https://levimc.org/LeviLauncher/install?platform=macos)).
+- Wine set up in LeviLauncher (**Install MetalSharp Wine** on first install or in **Settings → Wine**, and **Install Rosetta** first if prompted).
+- A Microsoft account with a licensed copy of Minecraft Bedrock Edition (LeviLauncher runs the Windows GDK game through Wine; UWP instances are Windows only).
 
 == Android
 - Android 9 or later on a 64-bit ARM (ARM64) device, with LeviLauncher for Android 1.8.0 or later ([Install LeviLauncher](https://levimc.org/LeviLauncher/install?platform=android)).
@@ -39,6 +44,9 @@ A modpack often needs a specific Minecraft version that you do not have installe
 
 When it works, the **Not signed in** banner disappears and your account is signed in. If you skip this step, LeviLauncher cannot download a game version for a new modpack instance.
 
+== macOS
+Same as on Windows: Microsoft sign-in runs natively in LeviLauncher, and only Windows (GDK) game versions are available (UWP instances are Windows only).
+
 == Android
 1. Open **Download** in the top bar.
 2. Tap **Sign in** and sign in with the Google account that bought Minecraft on Google Play.
@@ -53,7 +61,7 @@ If you already have a modpack `.zip` file from someone, skip to step 3.
 
 1. Open the **Marketplace** from the **Launch** page (you can also browse modpacks on [levimc.org/mods](https://levimc.org/mods/)).
 2. Open the filters. Under **Category**, select **Modpacks** (instead of **Mods**). Every modpack is marked **Modpack** in the list.
-3. Use the search box (**Search resources…** on Windows) or browse the list, then open the modpack you want.
+3. Use the search box (**Search resources…** on Windows and macOS) or browse the list, then open the modpack you want.
 4. Open its versions and pick the version you want to install.
 
 ::: tabs
@@ -64,6 +72,13 @@ If you already have a modpack `.zip` file from someone, skip to step 3.
 3. If a new instance is needed, LeviLauncher reuses a downloaded installer for that game version or downloads it first, installs the instance with LeviLamina, and then installs the modpack and its dependencies.
 
 When it works, you see "Installation completed successfully", and the modpack's mods appear on the **Launch** page's **Mods** card. If no results appear in the **Marketplace**, clear any filters besides **Category** → **Modpacks**. If the game download fails, confirm that you are signed in with Microsoft on the **Download** page.
+
+== macOS
+Same as on Windows, except:
+
+- When creating a new instance with LeviLamina, keep **Install LeviWineBridge** (**Recommended**) turned on (you can also install, enable, or update it later in **Instance Settings → Loader**).
+- If Wine is not set up yet, LeviLauncher prompts you to install it (**Install MetalSharp Wine**, and **Install Rosetta** first if needed).
+- Package install scripts and mods run through Wine.
 
 == Android
 1. Tap the modpack version you want (modpack versions are marked **Modpack**).
@@ -94,6 +109,13 @@ If you prefer the command line, LeviLauncher's CLI command `instance create --mo
 
 When it works, the new instance (or your current instance) finishes installing with the modpack's mods, configurations, packs, and worlds. If LeviLauncher does not offer a new instance, the `.zip` either has no `lip.toml` at its root or its `lip.toml` does not include `"@modpack" = "*"`, so it is imported as a regular package, mod, world, or pack instead. Archives containing only an older `tooth.json` are no longer imported as LeviMC packages.
 
+== macOS
+Same as on Windows, except:
+
+- When creating a new instance with LeviLamina, keep **Install LeviWineBridge** (**Recommended**) turned on (or manage it later in **Instance Settings → Loader**).
+- Command-line mode also works on macOS via `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher`.
+- Package install scripts and the game run through Wine.
+
 == Android
 1. Open the `.zip` file from your file manager and choose LeviLauncher, or import it from the **Launch** page (home screen).
 2. LeviLauncher checks for `lip.toml` at the root of the `.zip`:
@@ -122,6 +144,13 @@ When it works, Minecraft starts with the modpack's LeviLamina version, mods, mod
 - If it says "This account does not own this version.", click the person icon in the top-right corner, sign in with the Microsoft account that owns Minecraft, and launch again.
 - If the game fails to start, disable individual mods on the **Mods** page to isolate the issue, or check [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting).
 
+== macOS
+Same as on Windows for inspecting mods (**Mods** / **Manage mods**) and packages (**Resource Management** → **Packages**) and signing in with the Microsoft account that owns Minecraft, except:
+
+- The Windows component prompts (**GameInput Component Missing**, **Microsoft Gaming Services Missing**, **Visual C++ Runtime Missing**) do not apply on macOS; GDK compatibility components are deployed automatically on the first launch.
+- When the game asks you to sign in to Xbox, LeviLauncher shows **Minecraft sign-in** with a Microsoft sign-in code—confirm your account on the Microsoft verification page in your browser.
+- If Minecraft does not start, open **Settings → Wine** to install or retry **Install MetalSharp Wine** (or run `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine` in a terminal), and run **Settings → Others → Troubleshooting → Run diagnostics**. You can also disable individual mods on the **Mods** page, check the launcher logs in `~/Library/Logs/LeviLauncher/` (data root: `~/Library/Application Support/LeviLauncher/`), or see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=macos).
+
 == Android
 - Tap **Manage** on the **Mods** card to view or toggle the mods installed in the instance.
 - If LeviLauncher shows **Play Store Version Required**, install Minecraft from Google Play with the account that bought it and launch again.
@@ -141,4 +170,4 @@ When it works, Minecraft starts with the modpack's LeviLamina version, mods, mod
 - Build and publish a modpack by hand with `lip`: [Make a modpack](../develop/make-a-modpack.md).
 - Run a dedicated server using a modpack: [Run a server from a modpack](../server/use-a-modpack.md).
 - Add individual mods to an instance: [Play with mods](./install-mods.md).
-- Manage your instances and installed packages: [Mods & Integrations](https://levimc.org/LeviLauncher/guide/mods-integrations) (Windows) or [Mods & Integrations for Android](https://levimc.org/LeviLauncher/guide/mods-integrations?platform=android).
+- Manage your instances and installed packages: [Mods & Integrations](https://levimc.org/LeviLauncher/guide/mods-integrations) (Windows and macOS) or [Mods & Integrations for Android](https://levimc.org/LeviLauncher/guide/mods-integrations?platform=android).

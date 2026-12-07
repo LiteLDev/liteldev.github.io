@@ -2,8 +2,8 @@
 
 学完这篇教程，你会在 LeviLauncher 中安装好一个整合包——无论是来自资源市场，还是别人分享给你的 `.zip` 文件——并准备好一个可直接游玩的实例，包含对应的 Minecraft 版本、LeviLamina、模组、内容包和世界。
 
-::: warning 需要 LeviLauncher 1.2.0（Windows）或 1.8.0（Android）及更高版本
-安装整合包需要 Windows 版 LeviLauncher 1.2.0 或更高版本，或 Android 版 LeviLauncher 1.8.0 或更高版本。
+::: warning 需要 LeviLauncher 1.2.0（Windows、macOS）或 1.8.0（Android）及更高版本
+安装整合包需要 Windows 或 macOS 版 LeviLauncher 1.2.0 或更高版本，或 Android 版 LeviLauncher 1.8.0 或更高版本。
 :::
 
 ::: info 整合包里有什么？
@@ -20,6 +20,11 @@
 == Windows
 - 64 位的 Windows 10 或 Windows 11，以及 LeviLauncher 1.2.0 或更高版本（[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=windows)）。
 - 购买过 Minecraft 基岩版的 Microsoft 账户（且至少在这台电脑上从 Microsoft Store 安装过一次）。
+
+== macOS
+- 搭载 Apple 芯片的 Mac，运行 macOS 15 或更高版本并已安装 Rosetta 2，以及 LeviLauncher 1.2.0 或更高版本（测试版，从 **Pre-release** 中的 `LeviLauncher-macos-arm64-installer.dmg` 安装；[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=macos)）。
+- 在 LeviLauncher 中完成 Wine 设置（首次安装时或在**设置 → Wine** 中点击 **Install MetalSharp Wine**；如有提示，先点击 **Install Rosetta**）。
+- 拥有正版 Minecraft 基岩版的 Microsoft 账户（LeviLauncher 通过 Wine 运行 Windows GDK 版游戏；UWP 实例仅限 Windows）。
 
 == Android
 - 运行 Android 9 或更高版本的 64 位 ARM（ARM64）设备，以及 Android 版 LeviLauncher 1.8.0 或更高版本（[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=android)）。
@@ -39,6 +44,9 @@
 
 完成后，**未登录**横幅会消失，你的账户会处于已登录状态。如果跳过这一步，LeviLauncher 将无法为新的整合包实例下载游戏版本。
 
+== macOS
+与 Windows 相同：Microsoft 登录在 LeviLauncher 中原生运行，且仅提供 Windows（GDK）游戏版本（UWP 实例仅限 Windows）。
+
 == Android
 1. 在顶部导航栏打开**下载**。
 2. 点击**登录**，用你在 Google Play 上购买了 Minecraft 的 Google 账号登录。
@@ -53,7 +61,7 @@
 
 1. 在**启动**页面打开**资源市场**（你也可以在 [levimc.org/mods](https://levimc.org/zh-Hans/mods/) 上浏览整合包）。
 2. 打开筛选条件。在**分类**下选择**整合包**（而不是**模组**）。列表中每个整合包都带有**整合包**标记。
-3. 使用搜索框（Windows 上显示为**搜索资源…**）或直接浏览列表，然后打开你想玩的整合包。
+3. 使用搜索框（Windows 和 macOS 上显示为**搜索资源…**）或直接浏览列表，然后打开你想玩的整合包。
 4. 打开它的版本列表，选择你要安装的版本。
 
 ::: tabs
@@ -64,6 +72,13 @@
 3. 如果需要新建实例，LeviLauncher 会复用已下载的对应游戏版本安装包，或先下载该安装包，接着安装带 LeviLamina 的实例，最后安装整合包及其依赖。
 
 完成后，界面会提示“安装成功”，整合包里的模组也会出现在**启动**页面的**模组**卡片中。如果**资源市场**中没有显示任何结果，请清除除**分类** → **整合包**以外的其他筛选条件。如果游戏下载失败，请确认你已在**下载**页面登录 Microsoft 账户。
+
+== macOS
+与 Windows 相同，但有以下区别：
+
+- 创建带 LeviLamina 的新实例时，保持 **Install LeviWineBridge**（**推荐**）处于开启状态（你也可以稍后在**实例设置 → 加载器**中安装、启用或更新它）。
+- 如果尚未完成 Wine 设置，LeviLauncher 会提示你安装（**Install MetalSharp Wine**，如有需要请先点击 **Install Rosetta**）。
+- 包的安装脚本和模组会通过 Wine 运行。
 
 == Android
 1. 点击你要安装的整合包版本（整合包版本带有**整合包**标记）。
@@ -94,6 +109,13 @@
 
 完成后，新实例（或你的当前实例）就已安装好该整合包的模组、配置、内容包和世界。如果 LeviLauncher 没有提示新建实例，说明该 `.zip` 根目录下没有 `lip.toml`，或者其中的 `lip.toml` 未包含 `"@modpack" = "*"`，因此它会作为普通的包、模组、世界或内容包导入。仅包含旧版 `tooth.json` 的压缩包不再作为 LeviMC 包导入。
 
+== macOS
+与 Windows 相同，但有以下区别：
+
+- 创建带 LeviLamina 的新实例时，保持 **Install LeviWineBridge**（**推荐**）处于开启状态（也可以稍后在**实例设置 → 加载器**中管理它）。
+- 命令行模式在 macOS 上同样可用，可通过 `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher` 调用。
+- 包的安装脚本和游戏会通过 Wine 运行。
+
 == Android
 1. 在文件管理器中打开 `.zip` 文件并选择用 LeviLauncher 打开，或在**启动**页面（首页）导入它。
 2. LeviLauncher 会检查 `.zip` 根目录下的 `lip.toml`：
@@ -122,6 +144,13 @@
 - 如果提示“当前账户没有此版本的授权。”，请点击右上角的人像图标，登录购买了 Minecraft 的 Microsoft 账户，然后重新启动。
 - 如果游戏无法启动，可在**模组**页面逐个禁用模组以排查问题，或查看[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting)。
 
+== macOS
+在查看模组（**模组** / **管理模组**）、查看包（**资源管理** → **包**）以及登录购买了 Minecraft 的 Microsoft 账户方面与 Windows 相同，但有以下区别：
+
+- Windows 组件提示（**缺少 GameInput 组件**、**缺少 Microsoft Gaming Services**、**缺少 Visual C++ 运行库**）不适用于 macOS；GDK 兼容组件会在首次启动时自动部署。
+- 当游戏要求你登录 Xbox 时，LeviLauncher 会显示 **Minecraft 登录**界面并提供一个 Microsoft 登录代码——请在浏览器的 Microsoft 验证页面上确认你的账户。
+- 如果 Minecraft 无法启动，打开**设置 → Wine** 安装或重试 **Install MetalSharp Wine**（或在终端中运行 `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine`），并运行**设置 → 其他 → 故障排查 → 运行诊断**。你也可以在**模组**页面逐个禁用模组，在 `~/Library/Logs/LeviLauncher/` 中查看启动器日志（数据根目录为 `~/Library/Application Support/LeviLauncher/`），或查看[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)。
+
 == Android
 - 点击**模组**卡片上的**管理**，可以查看或开关实例中已安装的模组。
 - 如果 LeviLauncher 显示**需要 Play 商店版本**，请使用购买了游戏的账号从 Google Play 安装 Minecraft，然后重新启动。
@@ -141,4 +170,4 @@
 - 用 `lip` 手动构建并发布整合包：[制作整合包](../develop/make-a-modpack.md)。
 - 使用整合包搭建专用服务器：[用整合包开服](../server/use-a-modpack.md)。
 - 向实例中添加单个模组：[玩模组](./install-mods.md)。
-- 管理实例和已安装的包：[模组与集成](https://levimc.org/zh-Hans/LeviLauncher/guide/mods-integrations)（Windows）或 [Android 版模组与集成](https://levimc.org/zh-Hans/LeviLauncher/guide/mods-integrations?platform=android)。
+- 管理实例和已安装的包：[模组与集成](https://levimc.org/zh-Hans/LeviLauncher/guide/mods-integrations)（Windows 和 macOS）或 [Android 版模组与集成](https://levimc.org/zh-Hans/LeviLauncher/guide/mods-integrations?platform=android)。

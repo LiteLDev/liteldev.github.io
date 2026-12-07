@@ -3,12 +3,12 @@
 完成本教程后，你将把 LeviLauncher 中配置好的 Minecraft 基岩版实例导出为一个可分享的整合包 `.zip` 文件，检查其中包含的内容、进行测试，并了解如何将其发布到 LeviMC 资源市场。
 
 ::: warning 需要 LeviLauncher 1.2.0 或更高版本
-将实例导出为整合包需要在 Windows 上使用 LeviLauncher 1.2.0 或更高版本，或在 Android 上使用 LeviLauncher for Android 1.8.0 或更高版本。
+将实例导出为整合包需要在 Windows 或 macOS（测试版）上使用 LeviLauncher 1.2.0 或更高版本，或在 Android 上使用 LeviLauncher for Android 1.8.0 或更高版本。
 :::
 
 ## 你需要准备
 
-- Windows 上的 LeviLauncher 1.2.0 或更高版本，或 Android 上的 LeviLauncher for Android 1.8.0 或更高版本。
+- Windows 或 macOS（测试版；参见[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=macos)）上的 LeviLauncher 1.2.0 或更高版本，或 Android 上的 LeviLauncher for Android 1.8.0 或更高版本。
 - 一个独立实例，其中已配置好你要分享的模组、配置文件、资源包、行为包或世界。
 - 测试或导入导出后的整合包所需的网络连接。
 
@@ -23,6 +23,12 @@
 == Windows
 - 使用启用了**实例隔离**的 GDK 实例。UWP 实例无法导出，因为包引擎不管理它们。
 - 要在 LeviLauncher 中编辑模组的配置文件，请打开该模组的详情并点击**配置**。
+
+== macOS
+与 Windows 相同，但有以下区别：
+
+- UWP 实例仅限 Windows——macOS 上的每个实例都是通过 Wine 运行的 Windows（GDK）实例。请确保已启用**实例隔离**。
+- 如果在测试实例时游戏无法启动，也请检查**设置 → Wine** 和**设置 → 其他 → 故障排查 → 运行诊断**（参见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)）。启动器日志位于 `~/Library/Logs/LeviLauncher/`。
 
 == Android
 - 如果计划包含附加包或世界，请确保实例已开启版本隔离。
@@ -67,6 +73,22 @@ LeviLauncher.exe instance export -i Survival --id modpack.local/survival --pack-
 
 运行 `LeviLauncher.exe help instance export | Out-String` 可查看所有参数和示例。
 
+== macOS
+与 Windows 相同，但有以下区别：
+
+- UWP 实例仅限 Windows，因此 macOS 上的每个实例都是 GDK 实例。
+- 通过命令行导出时，请在终端中运行 `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher`，而非在 PowerShell 中运行 `LeviLauncher.exe`（无需 `| Out-String`）：
+
+```bash
+/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher instance export -i Survival --dry-run
+```
+
+```bash
+/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher instance export -i Survival --id modpack.local/survival --pack-version 1.0.0 --title "Survival" --description "My survival modpack"
+```
+
+运行 `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher help instance export` 可查看所有参数和示例。
+
 == Android
 1. 打开**实例设置** → **管理** → **导出为整合包**。
 2. 编辑包 ID（默认为 `modpack.local/<slug>`）、名称（默认为实例名称）和版本（默认为 `1.0.0`）。
@@ -81,13 +103,13 @@ LeviLauncher.exe instance export -i Survival --id modpack.local/survival --pack-
 
 ## 3. 检查 ZIP 中的内容
 
-打开导出的 `.zip` 文件（或在 Windows 上查看 `--dry-run` 的输出），确认其中只包含你打算分享的内容。
+打开导出的 `.zip` 文件（或在 Windows 或 macOS 上查看 `--dry-run` 的输出），确认其中只包含你打算分享的内容。
 
 你应该会在压缩包根目录看到 `lip.toml`，实例中的内容按如下方式组织：
 
 - **依赖（不打包进压缩包）：** LeviLamina、资源市场包和 CurseForge 包会以精确版本依赖的形式写入 `lip.toml`，而不会被复制到 `.zip` 中。
 - **整合包或内容包：** 如果实例安装了 LeviLamina，`lip.toml` 会包含 `"@modpack" = "*"`，使其成为整合包。如果没有 LeviLamina，它就是一个内容包，可在其内容支持的任意游戏版本上使用。
-- **模组配置：** 每个模组 `config/` 文件夹下的 `.json` 和 `.toml` 文件，以及 `config.json` 和 `config.toml`，会被打包进压缩包（Windows 上位于 `files/` 下，Android 上位于 `config/mods/` 下）并列在 `preserve` 中。安装时，它们会覆盖对应依赖模组的默认配置文件。
+- **模组配置：** 每个模组 `config/` 文件夹下的 `.json` 和 `.toml` 文件，以及 `config.json` 和 `config.toml`，会被打包进压缩包（Windows 和 macOS 上位于 `files/` 下，Android 上位于 `config/mods/` 下）并列在 `preserve` 中。安装时，它们会覆盖对应依赖模组的默认配置文件。
 - **世界：** 导出的世界放在 `content/worlds/*.mcworld` 下。
 - **附加包：** 未通过远程包安装的资源包、行为包和皮肤包放在 `content/packs/*.mcpack` 下。
 - **手动添加的模组和本地包：** 手动添加的模组文件夹以及本地包中的文件放在 `files/` 下。

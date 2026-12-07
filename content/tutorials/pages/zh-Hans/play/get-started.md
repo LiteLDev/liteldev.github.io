@@ -1,6 +1,6 @@
 # 用 LeviLauncher 玩 Minecraft 基岩版
 
-学完这篇教程，你会在 Windows 或 Android 上用 LeviLauncher 玩到 Minecraft 基岩版（不带模组）。LeviLauncher 会将你的游戏版本作为独立的实例来管理，也为你日后添加模组、世界、光影或各类包做好了准备。
+学完这篇教程，你会在 Windows、macOS（测试版）或 Android 上用 LeviLauncher 玩到 Minecraft 基岩版（不带模组）。LeviLauncher 会将你的游戏版本作为独立的实例来管理，也为你日后添加模组、世界、光影或各类包做好了准备。
 
 ## 你需要准备
 
@@ -11,6 +11,10 @@
 == Windows
 - 64 位的 Windows 10 或 Windows 11。
 - 当前登录的 Microsoft 账号购买过 Minecraft 基岩版，并且至少在这台电脑上从 Microsoft Store 安装过一次。LeviLauncher 只负责管理游戏，不能代替游戏授权。
+
+== macOS
+- 搭载 Apple 芯片的 Mac，运行 macOS 15 或更高版本，并已安装 Rosetta 2。LeviLauncher 本身可以在 macOS 14.6 上打开，但它为运行游戏安装的 Wine 运行时需要 macOS 15 和 Rosetta 2。
+- 当前登录的 Microsoft 账号拥有正版 Minecraft 基岩版授权。LeviLauncher 通过 Wine 运行 Windows（GDK）版游戏，不能代替游戏授权。
 
 == Android
 - 一台 Android 9 或更高版本、64 位 ARM 处理器（ARM64）的手机或平板。近几年的手机几乎都是。
@@ -28,6 +32,15 @@
 3. 启动 LeviLauncher。你会看到主窗口左侧有一列图标：**启动**、**下载**、**实例列表**、**关于**和**设置**（把鼠标指向图标就能看到名称）。第一次启动时，默认打开的是**首次启动引导**。
 
 本教程以 LeviLauncher 1.2.0 为准；1.2.0 之前的版本里有些按钮的名称不同。关于便携版文件、测试版和更新方式，见[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=windows)。
+
+== macOS
+macOS 版本目前处于测试阶段，因此你可以在标有 **Pre-release** 的发行版中找到它。
+
+1. 打开 [LeviLauncher 的发行版列表](https://github.com/LiteLDev/LeviLauncher/releases)，找到包含 `LeviLauncher-macos-arm64-installer.dmg` 的 **Pre-release**。
+2. 下载该文件并打开，将 **LeviLauncher** 拖入**应用程序**。
+3. 启动 LeviLauncher。你会看到主窗口的侧边栏图标与 Windows 上相同（**启动**、**下载**、**实例列表**、**关于**和**设置**）。第一次启动时，默认打开的是**首次启动引导**。
+
+关于测试版和更新方式，见[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=macos)。
 
 == Android
 1. 在设备上打开 [Android 版 LeviLauncher 的最新发行版](https://github.com/LiteLDev/LeviLauncher-Android/releases/latest)，下载 `LeviLauncher-v….apk`（文件名以 `-release.apk` 结尾的那个）。
@@ -53,6 +66,14 @@
 
 看到**启动**页面，这一步就完成了。因为还没有实例，页面上的大按钮显示为**下载 Minecraft**。
 
+== macOS
+与 Windows 基本相同，以下几点除外：
+
+- 默认的数据根目录为 `~/Library/Application Support/LeviLauncher/`。
+- 当 LeviLauncher 提示配置 Wine 时（首次安装时，或在**设置 → Wine** 中）：选择 **Install MetalSharp Wine**。如果你的 Mac 尚未安装 Rosetta 2，启动器会先提供 **Install Rosetta**。（已在使用 Sikarugir 运行时的 Mac 可以继续正常使用，通过 **Upgrade to MetalSharp Wine** 可以迁移到新运行时。）
+
+看到**启动**页面，这一步就完成了。如果 Wine 配置失败，打开**设置 → Wine** 重试，或参见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)。
+
 == Android
 1. 阅读 **LeviLauncher 用户协议**，点击**接受**。
 
@@ -67,7 +88,7 @@
 
 ## 3. 设置游戏实例
 
-实例是带有独立数据和设置的一个 Minecraft 版本。在 Windows 上，你需要将游戏版本下载并安装到实例中；在 Android 上，LeviLauncher 会自动找到你从 Google Play 安装的 Minecraft。
+实例是带有独立数据和设置的一个 Minecraft 版本。在 Windows 和 macOS 上，你需要将游戏版本下载并安装到实例中；在 Android 上，LeviLauncher 会自动找到你从 Google Play 安装的 Minecraft。
 
 ::: tabs
 
@@ -88,6 +109,15 @@
    - 如果出现了**安装 LeviLamina**，请将其关闭——它在 LeviLamina 支持的版本上默认开启，不带模组游玩时不需要它。
    - **实例隔离**保持打开，让这个实例把世界、设置和缓存保存在自己独立的文件夹里，与你平时玩的游戏互不干扰。
 7. 点击页面顶部的**安装**并等待。完成后会显示**安装完成**和“版本已成功安装”。点击**选择实例并前往启动**。
+
+如果下载失败，可以在**选择下载镜像**中换一个镜像重试，或参见[下载与镜像](https://levimc.org/zh-Hans/LeviLauncher/guide/downloads-mirrors)。
+
+== macOS
+与 Windows 基本相同，以下几点除外：
+
+- 在 macOS 上仅提供 Windows **GDK** 版本——UWP 下载选项会被隐藏，因为 UWP 实例仅适用于 Windows。
+- 在**安装实例**页面上，开启**安装 LeviLamina** 时，LeviLauncher 还会提供 **Install LeviWineBridge**（**推荐**），用于改善 Minecraft 在 macOS 上的体验（从启动器登录 Xbox、修复输入与 Cmd 快捷键、提供原生终端控制台以及 CJK 回退字体）。如果你关闭**安装 LeviLamina** 以不带模组游玩，日后添加 LeviLamina 时仍可在**实例设置 → 加载器**中安装、启用或更新 LeviWineBridge。
+- 如果你之前没有配置 Wine，LeviLauncher 会在首次安装时提示你进行配置（**Install MetalSharp Wine**，如有需要还会提供 **Install Rosetta**）。
 
 如果下载失败，可以在**选择下载镜像**中换一个镜像重试，或参见[下载与镜像](https://levimc.org/zh-Hans/LeviLauncher/guide/downloads-mirrors)。
 
@@ -120,6 +150,20 @@
 
 如果 LeviLauncher 提示“当前账户没有此版本的授权。”，说明当前使用的 Microsoft 账户没有购买 Minecraft。点击右上角的人像图标（**登录微软账户**；已登录时显示为**切换账户**），登录购买了游戏的账户，然后再点击**启动**。
 
+== macOS
+与 Windows 基本相同，以下几点除外：
+
+- Windows 组件提示（**缺少 GameInput 组件**、**缺少 Microsoft Gaming Services** 和**缺少 Visual C++ 运行库**）不适用于 macOS；首次启动时，LeviLauncher 会自动在 Wine 中部署 GDK 兼容组件。
+- 当游戏要求登录 Xbox 时，LeviLauncher 会显示带有 Microsoft 登录代码的 **Minecraft sign-in**：请在浏览器中打开 Microsoft 验证页面确认你的账号。
+
+如果 Minecraft 无法启动，请打开**设置 → Wine**，确认 **Install MetalSharp Wine** 已完成（需要 macOS 15 或更高版本以及 Rosetta 2），或运行**设置 → 其他 → 故障排查 → Run diagnostics**，检查 Wine、Rosetta、游戏运行时、网络访问和游戏授权。你也可以在终端中配置 Wine：
+
+```bash
+/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine
+```
+
+如需反馈问题，启动器日志保存在 `~/Library/Logs/LeviLauncher/`。更多帮助见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)。
+
 == Android
 1. 在**启动**页面点击**启动**。
 2. Minecraft 启动后会进入标题画面。打开或创建一个世界就可以开始玩了。
@@ -135,7 +179,7 @@
 ## 你现在有了什么
 
 - 在设备上安装并配置好的 LeviLauncher。
-- 一个能正常运行的 Minecraft 基岩版实例，可直接从 LeviLauncher 启动（在 Windows 上与你平时玩的游戏相互隔离，在 Android 上则使用你的 Google Play 版游戏）。
+- 一个能正常运行的 Minecraft 基岩版实例，可直接从 LeviLauncher 启动（在 Windows 上与你平时玩的游戏相互隔离，在 macOS 上通过 Wine 运行，在 Android 上则使用你的 Google Play 版游戏）。
 
 ## 下一步
 

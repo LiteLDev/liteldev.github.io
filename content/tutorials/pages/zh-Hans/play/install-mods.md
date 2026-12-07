@@ -1,9 +1,9 @@
 # 玩模组
 
-学完这篇教程，你就能通过 LeviLauncher 启动装有模组的 Minecraft 基岩版——在 Windows 上使用 LeviLamina 和 LeviOptimize，或在 Android 上使用 AppleSkin。LeviLauncher 会帮你管理游戏实例并安装模组，不需要 `lip` 或其他任何工具。
+学完这篇教程，你就能通过 LeviLauncher 启动装有模组的 Minecraft 基岩版——在 Windows 和 macOS 上使用 LeviLamina 和 LeviOptimize，或在 Android 上使用 AppleSkin。LeviLauncher 会帮你管理游戏实例并安装模组，不需要 `lip` 或其他任何工具。
 
 ::: warning 需要 LeviLauncher 1.2.0 或更高版本
-在 Windows 上，本教程基于 LeviLauncher 1.2.0 及更高版本编写；更早的版本中，部分按钮的名称会有所不同。
+在 Windows 和 macOS 上，本教程基于 LeviLauncher 1.2.0 及更高版本编写；更早的版本中，部分按钮的名称会有所不同。
 :::
 
 ## 你需要准备
@@ -18,6 +18,11 @@
 - 当前登录的 Microsoft 账号购买过 Minecraft 基岩版，并且至少在这台电脑上从 Microsoft Store 安装过一次。LeviLauncher 只负责管理游戏，不能代替游戏授权。
 - LeviLauncher 1.2.0 或更高版本。关于发行版文件、测试版和更新方式，见[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=windows)。
 
+== macOS
+- 搭载 Apple 芯片、运行 macOS 15 或更高版本且安装了 Rosetta 2 的 Mac。（LeviLauncher 本身可以在 macOS 14.6 上打开，但它为运行游戏所安装的 Wine 运行环境需要 macOS 15 和 Rosetta 2。）
+- 当前登录的 Microsoft 账号拥有正版 Minecraft 基岩版。LeviLauncher 通过 Wine 运行 Windows（GDK）版游戏，不能代替游戏授权。
+- macOS 版 LeviLauncher 1.2.0 或更高版本（测试版），从 **Pre-release** 中的 `.dmg` 文件安装，并已配置好 Wine（**Install MetalSharp Wine**，如有需要也已完成 **Install Rosetta**）。见[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=macos)。
+
 == Android
 - 一台 Android 9 或更高版本、64 位 ARM 处理器（ARM64）的手机或平板。近几年的手机几乎都是。
 - Minecraft 基岩版 1.21.80 或更高版本，**在 Google Play 上购买并安装**在这台设备上。LeviLauncher 只是启动你的游戏，不能代替游戏授权；从其他地方安装的 Minecraft 无法使用。
@@ -27,7 +32,7 @@
 
 ## 1. 为模组准备游戏实例
 
-实例是带有独立模组的一个 Minecraft 版本。在 Windows 上，你需要一个受支持且安装了 LeviLamina 的 GDK 实例。在 Android 上，LeviLauncher 会直接使用你从 Google Play 安装的 **Minecraft** 实例。
+实例是带有独立模组的一个 Minecraft 版本。在 Windows 和 macOS 上，你需要一个受支持且安装了 LeviLamina 的 GDK 实例。在 Android 上，LeviLauncher 会直接使用你从 Google Play 安装的 **Minecraft** 实例。
 
 ::: tabs
 
@@ -58,6 +63,13 @@
 如果页面上没有**安装 LeviLamina**，说明 LeviLamina 不支持这个版本。回到**下载**，选一个**加载器**一栏显示 LeviLamina 的版本。
 
 如果你已经创建了一个未安装 LeviLamina 的受支持 GDK 实例，也可以改在**实例设置**的**加载器**标签页里为它添加 LeviLamina（见第 4 步）。
+
+== macOS
+与 Windows 上的步骤相同，仅有以下区别：
+
+- UWP 实例仅支持 Windows（macOS 上会隐藏 UWP 下载选项），因此**下载**页面只显示 GDK 版本。
+- 在**安装实例**页面上，除了保持**安装 LeviLamina** 打开外，也要保持**安装 LeviWineBridge**（**推荐**）打开。LeviWineBridge 负责将 Minecraft 适配到 macOS（通过启动器进行 Xbox 登录、输入与 Cmd 快捷键修复、原生终端控制台以及 CJK 回退字体）。
+- 如果你已经创建了一个未安装 LeviLamina 的受支持 GDK 实例，也可以稍后在**实例设置**的**加载器**标签页里安装 LeviLamina 和 LeviWineBridge（见第 4 步）。
 
 == Android
 在**启动**页面上，顶部的导航栏通往**启动**、**下载**、**实例列表**、**关于**和**设置**。右上角的圆形按钮用来登录 Microsoft 账号，这篇教程用不到。
@@ -97,6 +109,18 @@
 
 如果 LeviLauncher 提示“当前账户没有此版本的授权。”，说明当前使用的 Microsoft 账户没有购买 Minecraft。点击右上角的人像图标（**登录微软账户**；已登录时显示为**切换账户**），登录购买了游戏的账户，然后再启动。
 
+== macOS
+与 Windows 上的步骤相同，仅有以下区别：
+
+- 游戏、LeviLamina 和模组都通过 Wine 运行，GDK 兼容组件会在首次启动时自动部署。Windows 的组件提示（**缺少 GameInput 组件**、**缺少 Microsoft Gaming Services** 和**缺少 Visual C++ 运行库**）不适用于 macOS。
+- 当游戏提示登录 Xbox 时，LeviLauncher 会显示 **Minecraft 登录**弹窗并给出一个 Microsoft 登录代码：请在浏览器中打开 Microsoft 验证页面确认你的账号。
+
+如果 Minecraft 无法启动，请打开**设置 → Wine**，安装或重试 **Install MetalSharp Wine**（该运行环境需要 macOS 15 或更高版本以及 Rosetta 2，启动器会提供 **Install Rosetta** 以便安装）。你也可以打开**设置 → 其他 → 故障排查 → 运行诊断**，检查 Wine、Rosetta、游戏运行环境、网络访问和游戏授权，或者在终端中运行以下命令来配置 Wine：
+
+```bash
+/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine
+```
+
 == Android
 1. 在**启动**页面点击**启动**。
 2. Minecraft 启动后，你会看到标题画面。再次关掉游戏：下一步我们来添加模组。
@@ -130,6 +154,9 @@
 **从文件添加模组**：在**模组**卡片上点击**管理模组**，再点击**导入资源**并选择文件。文件选择框默认显示**可导入的文件**（`.mcmod`、`.zip`、`.dll`、资源包、附加包和地图）；要导入文件夹，打开**导入资源**旁边的菜单，选择**选择文件夹…**。也可以直接把文件拖到页面上。导入单独的 `.dll` 时，LeviLauncher 会让你**填写 DLL 模组清单**（名称、版本、类型和作者）。
 
 ![实例“Survival”的“模组”页面：LeviOptimize 已安装并启用；“导入资源”从文件添加模组。](../../play/images/zh-Hans/play-with-mods-11-manage-mods.svg)
+
+== macOS
+与 Windows 上的步骤相同。**资源市场**、内置包管理器和**导入资源**的使用方式完全一致，安装的同样是 Windows 客户端构建（`client` 变体），由 LeviLamina 在 Wine 内从实例的 `mods\` 文件夹加载。默认情况下，LeviLauncher 会将数据存放在 `~/Library/Application Support/LeviLauncher/`。
 
 == Android
 1. 在**启动**页面的**内容下载**卡片中，点击**外部模组**。这里列出了社区为 Android 制作、且适用于当前实例版本的模组。
@@ -168,6 +195,12 @@
 
 ![Survival 的“实例设置”中的“加载器”标签页：已安装 LeviLamina，有“移除”和“重装”按钮。](../../play/images/zh-Hans/play-with-mods-12-loader.svg)
 
+== macOS
+与 Windows 上的步骤相同，仅有以下区别：
+
+- 如果禁用最近添加的模组后游戏依然无法启动，请检查**设置 → Wine**，或运行**设置 → 其他 → 故障排查 → 运行诊断**。启动器日志位于 `~/Library/Logs/LeviLauncher/`。
+- **以后更改 LeviLamina 或 LeviWineBridge**：在**实例设置**的**加载器**标签页中，你也可以在 LeviLamina 下方一行安装、启用或更新 LeviWineBridge。
+
 == Android
 1. 在**启动**页面上，**模组**卡片现在列出了 AppleSkin。点击**启动**。
 
@@ -191,6 +224,7 @@
 
 - 已配置好、可以用来启动带模组 Minecraft 基岩版的 LeviLauncher。
 - 在 Windows 上：一个独立的实例，装有 LeviLamina 和 LeviOptimize，世界和设置与你平时玩的游戏互不干扰。
+- 在 macOS 上：一个通过 Wine 运行的独立 GDK 实例，装有 LeviLamina、LeviWineBridge 和 LeviOptimize，数据存放在 `~/Library/Application Support/LeviLauncher/`。
 - 在 Android 上：安装在 Google Play 版 **Minecraft** 实例中的 AppleSkin，配有随时可以关闭的开关和游戏内模组菜单。
 
 ## 下一步
@@ -208,6 +242,13 @@
 - 重命名、删除和整理实例：[版本管理](https://levimc.org/zh-Hans/LeviLauncher/guide/version-management)。
 - 管理世界、资源包和行为包：[内容管理](https://levimc.org/zh-Hans/LeviLauncher/guide/content-management)。
 - 解决下载失败或游戏无法启动的问题：[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting)。
+
+== macOS
+- 了解启动器模组页面的全部功能，包括 CurseForge 和内置包管理器：[模组与集成](https://levimc.org/zh-Hans/LeviLauncher/guide/mods-integrations)。
+- 使用镜像、下载列表和本地安装包：[下载与镜像](https://levimc.org/zh-Hans/LeviLauncher/guide/downloads-mirrors)。
+- 重命名、删除和整理实例：[版本管理](https://levimc.org/zh-Hans/LeviLauncher/guide/version-management)。
+- 管理世界、资源包和行为包：[内容管理](https://levimc.org/zh-Hans/LeviLauncher/guide/content-management)。
+- 解决 Wine 配置、下载失败或游戏无法启动的问题：[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)。
 
 == Android
 - 实例的方方面面——其他版本、版本隔离、重命名和删除：[版本管理](https://levimc.org/zh-Hans/LeviLauncher/guide/version-management?platform=android)。

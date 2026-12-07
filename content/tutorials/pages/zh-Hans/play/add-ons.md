@@ -3,13 +3,13 @@
 学完这篇教程，你会在 LeviLauncher 的实例中添加一个行为包或资源包，并在 Minecraft 基岩版的世界中启用它。行为包和资源包（通常打包在一起称为附加包）是 Minecraft 基岩版内置支持的功能，因此不需要 LeviLamina 或原生模组就能使用。
 
 ::: warning 需要 LeviLauncher 1.2.0 或更高版本
-在 Windows 上，本教程需要 LeviLauncher 1.2.0 或更高版本；更早的版本中部分卡片的名称不同，且导入 CurseForge 文件时不会进行包跟踪。
+在 Windows 和 macOS 上，本教程需要 LeviLauncher 1.2.0 或更高版本；更早的版本中部分卡片的名称不同，且导入 CurseForge 文件时不会进行包跟踪。
 :::
 
 ## 你需要准备
 
 - 已安装 LeviLauncher，并有一个可以正常运行的 Minecraft 实例。如果还没有，请先按照[从零开始游玩 Minecraft 基岩版](./get-started.md)完成设置。
-- 一个行为包或资源包文件（`.mcpack` 或 `.mcaddon`；在 Windows 上，`.zip` 压缩包或文件夹也可以），或者保持网络连接，以便在 LeviLauncher 内浏览 CurseForge。
+- 一个行为包或资源包文件（`.mcpack` 或 `.mcaddon`；在 Windows 和 macOS 上，`.zip` 压缩包或文件夹也可以），或者保持网络连接，以便在 LeviLauncher 内浏览 CurseForge。
 - 在重要世界上测试行为包之前，先为该世界做好备份。
 
 ## 1. 选择一个实例
@@ -41,6 +41,13 @@
 
 **如果导入后没有显示：** LeviLauncher 会按顺序检查 `.zip` 压缩包或文件夹是否为 LeviMC 包（根目录有 `lip.toml`）、模组（`manifest.json`）、世界（`level.dat`），最后才将其识别为行为包或资源包。请确认压缩包是有效的基岩版行为包或资源包，而不是模组、世界，也没有多套一层文件夹。如果遇到下载或导入错误，见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting)。
 
+== macOS
+与 Windows 上的步骤相同，但有以下区别：
+
+- UWP 实例仅适用于 Windows。在 macOS（测试版）上，LeviLauncher 通过 Wine 运行 Windows（GDK）版游戏，而启动器窗口和包管理器在本地原生运行，因此在已隔离的 GDK 实例上，CurseForge 包的跟踪方式与 Windows 相同。
+- 启动器的默认数据根目录为 `~/Library/Application Support/LeviLauncher/`，日志位于 `~/Library/Logs/LeviLauncher/`。
+- 如果遇到下载、导入或 macOS 运行时错误，见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)。
+
 == Android
 **导入文件：**
 
@@ -66,10 +73,10 @@
 3. 如果行为包使用了实验性功能，Minecraft 可能会提示你在世界设置中开启实验性玩法。请仅在包确实需要时才开启，并先在已备份的世界中测试。
 4. 加载进入世界。此时你应该能在游戏中看到对应的纹理、模型或行为效果。
 
-如果在 Minecraft 里没有看到它，请先关闭游戏，检查**当前实例**是否与导入时所选的实例一致，并确认启动器的内容管理区域中确实列出了该包。如果激活后世界无法加载，请在世界设置（或**全局资源**）中停用该包，并确认它支持你当前的 Minecraft 版本。
+如果在 Minecraft 里没有看到它，请先关闭游戏，检查**当前实例**是否与导入时所选的实例一致，并确认启动器的内容管理区域中确实列出了该包。如果激活后世界无法加载，请在世界设置（或**全局资源**）中停用该包，并确认它支持你当前的 Minecraft 版本。在 macOS 上，如果 Minecraft 无法启动，请检查**设置 → Wine**，并运行**设置 → 其他 → 故障排查 → 运行诊断**。
 
 ::: tip 以后更新或移除行为包和资源包
-在移除某个世界正在使用的行为包之前，请先在世界设置中停用它并备份世界。在 Windows 上，通过 CurseForge 安装到已隔离 GDK 实例中的内容会显示在**资源管理**的**全部包**下：安装同一 CurseForge 项目的其他文件会替换现有版本，点击**卸载包**会一并移除该包及其安装的行为包和资源包（它安装的世界会被保留）。对于在 Windows 上手动导入的包，你可以从**资源管理**打开其所在文件夹来查看或删除文件。
+在移除某个世界正在使用的行为包之前，请先在世界设置中停用它并备份世界。在 Windows 和 macOS 上，通过 CurseForge 安装到已隔离 GDK 实例中的内容会显示在**资源管理**的**全部包**下：安装同一 CurseForge 项目的其他文件会替换现有版本，点击**卸载包**会一并移除该包及其安装的行为包和资源包（它安装的世界会被保留）。对于在 Windows 和 macOS 上手动导入的包，你可以从**资源管理**打开其所在文件夹来查看或删除文件。
 :::
 
 ## 你现在有了什么

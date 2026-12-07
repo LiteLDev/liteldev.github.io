@@ -1,6 +1,6 @@
 # Play Minecraft Bedrock with LeviLauncher
 
-By the end of this tutorial, you will be playing Minecraft Bedrock Edition with LeviLauncher—without mods—on Windows or Android. LeviLauncher manages your game versions as separate instances and gives you a ready setup for adding mods, worlds, shaders, or packs later.
+By the end of this tutorial, you will be playing Minecraft Bedrock Edition with LeviLauncher—without mods—on Windows, macOS (beta), or Android. LeviLauncher manages your game versions as separate instances and gives you a ready setup for adding mods, worlds, shaders, or packs later.
 
 ## What you need
 
@@ -11,6 +11,10 @@ By the end of this tutorial, you will be playing Minecraft Bedrock Edition with 
 == Windows
 - Windows 10 or Windows 11, 64-bit.
 - Minecraft Bedrock Edition, purchased on the Microsoft account you sign in with and installed from the Microsoft Store at least once on this PC. LeviLauncher manages your game; it does not replace your license.
+
+== macOS
+- macOS 15 or later on a Mac with Apple silicon, with Rosetta 2. LeviLauncher itself opens on macOS 14.6, but the Wine runtime it installs to run the game needs macOS 15 and Rosetta 2.
+- A licensed copy of Minecraft Bedrock Edition on the Microsoft account you sign in with. LeviLauncher runs the Windows (GDK) game through Wine; it does not replace your license.
 
 == Android
 - An Android phone or tablet running Android 9 or later with a 64-bit ARM processor (ARM64). Almost every phone from recent years has one.
@@ -28,6 +32,15 @@ By the end of this tutorial, you will be playing Minecraft Bedrock Edition with 
 3. Start LeviLauncher. You should see its window, with a column of icons on the left: **Launch**, **Download**, **Instances**, **About**, and **Settings** (hover over an icon to see its name). On the first run, it opens to **First Launch Setup**.
 
 This tutorial follows LeviLauncher 1.2.0; releases before 1.2.0 name some buttons differently. For the portable file, beta versions, and updates, see [Install LeviLauncher](https://levimc.org/LeviLauncher/install?platform=windows).
+
+== macOS
+The macOS version is in beta, so you will find it in releases marked **Pre-release**.
+
+1. Open the [releases of LeviLauncher](https://github.com/LiteLDev/LeviLauncher/releases) and find a **Pre-release** that includes `LeviLauncher-macos-arm64-installer.dmg`.
+2. Download that file, open it, and drag **LeviLauncher** into **Applications**.
+3. Start LeviLauncher. You should see its window with the same sidebar icons as on Windows (**Launch**, **Download**, **Instances**, **About**, and **Settings**). On the first run, it opens to **First Launch Setup**.
+
+For beta versions and updates, see [Install LeviLauncher](https://levimc.org/LeviLauncher/install?platform=macos).
 
 == Android
 1. On your device, open the [releases of LeviLauncher for Android](https://github.com/LiteLDev/LeviLauncher-Android/releases/latest) and download `LeviLauncher-v….apk` (the file ending in `-release.apk`).
@@ -53,6 +66,14 @@ For older versions and updates, see [Install LeviLauncher](https://levimc.org/Le
 
 You are done with this step when the **Launch** page appears. Its main button says **Download Minecraft** because you have no instances yet.
 
+== macOS
+Same as on Windows, except:
+
+- The default data root is `~/Library/Application Support/LeviLauncher/`.
+- Set up Wine when LeviLauncher asks (on the first install, or in **Settings → Wine**): choose **Install MetalSharp Wine**. If your Mac does not have Rosetta 2 yet, the launcher offers **Install Rosetta** first. (A Mac that already uses a Sikarugir runtime keeps working, and **Upgrade to MetalSharp Wine** moves it to the new runtime.)
+
+You are done with this step when the **Launch** page appears. If Wine setup fails, open **Settings → Wine** to retry, or see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=macos).
+
 == Android
 1. Read the **LeviLauncher License Agreement** and tap **Accept**.
 
@@ -67,7 +88,7 @@ You are done with this step when the **Launch** page appears. Its main button sa
 
 ## 3. Set up a game instance
 
-An instance is a version of Minecraft with its own data and settings. On Windows, you download and install a game version into an instance; on Android, LeviLauncher finds the copy of Minecraft you installed from Google Play automatically.
+An instance is a version of Minecraft with its own data and settings. On Windows and macOS, you download and install a game version into an instance; on Android, LeviLauncher finds the copy of Minecraft you installed from Google Play automatically.
 
 ::: tabs
 
@@ -88,6 +109,15 @@ An instance is a version of Minecraft with its own data and settings. On Windows
    - If **Install LeviLamina** appears, turn it off—it is on by default for versions that LeviLamina supports, and you do not need it to play without mods.
    - Leave **Instance isolation** enabled so that this instance keeps its worlds, settings, and caches in its own folder, separate from your normal game.
 7. Click **Install** at the top of the page and wait. You should see **Install Complete** and "Installation completed successfully." Click **Select and go to launch**.
+
+If a download fails, try another mirror in **Select Download Mirror**, or see [Downloads & Mirrors](https://levimc.org/LeviLauncher/guide/downloads-mirrors).
+
+== macOS
+Same as on Windows, except:
+
+- Only Windows **GDK** builds are available on macOS—UWP download options are hidden because UWP instances are for Windows only.
+- On the **Install Instance** page, when **Install LeviLamina** is enabled, LeviLauncher also offers **Install LeviWineBridge** (**Recommended**), which improves Minecraft on macOS (Xbox sign-in from the launcher, input and Cmd shortcut fixes, a native terminal console, and CJK fallback fonts). If you turn off **Install LeviLamina** to play without mods, you can still install, enable, or update LeviWineBridge later in **Instance Settings → Loader** when you add LeviLamina.
+- If you did not set up Wine earlier, LeviLauncher prompts you to set it up on the first install (**Install MetalSharp Wine**, and **Install Rosetta** if needed).
 
 If a download fails, try another mirror in **Select Download Mirror**, or see [Downloads & Mirrors](https://levimc.org/LeviLauncher/guide/downloads-mirrors).
 
@@ -120,6 +150,20 @@ If the list is empty, Minecraft is not installed: install it from Google Play an
 
 If LeviLauncher says "This account does not own this version.", the current Microsoft account has not bought Minecraft. Click the person icon in the top-right corner (**Sign in with Microsoft**, or **Switch account** if an account is already signed in), sign in with the account that owns the game, and click **Launch** again.
 
+== macOS
+Same as on Windows, except:
+
+- The Windows component prompts (**GameInput Component Missing**, **Microsoft Gaming Services Missing**, and **Visual C++ Runtime Missing**) do not apply; on the first launch, LeviLauncher deploys the GDK compatibility components inside Wine automatically.
+- When the game asks you to sign in to Xbox, LeviLauncher shows **Minecraft sign-in** with a Microsoft sign-in code: confirm your account on the Microsoft verification page in your browser.
+
+If Minecraft does not start, open **Settings → Wine** and make sure **Install MetalSharp Wine** has completed (it requires macOS 15 or later and Rosetta 2), or run **Settings → Others → Troubleshooting → Run diagnostics** to check Wine, Rosetta, the game runtimes, network access, and your licenses. You can also set up Wine from a terminal:
+
+```bash
+/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine
+```
+
+Launcher logs are stored in `~/Library/Logs/LeviLauncher/` if you need to report an issue. For more help, see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=macos).
+
 == Android
 1. On **Launch**, tap **Launch**.
 2. Minecraft starts and opens to the title screen. Open or create a world and play.
@@ -135,7 +179,7 @@ If it says **Unsupported Version** instead, update Minecraft on Google Play: Lev
 ## What you have now
 
 - LeviLauncher installed and set up on your device.
-- A working Minecraft Bedrock Edition instance that you can launch from LeviLauncher (isolated from your normal game on Windows, or using your Google Play game on Android).
+- A working Minecraft Bedrock Edition instance that you can launch from LeviLauncher (isolated from your normal game on Windows, running through Wine on macOS, or using your Google Play game on Android).
 
 ## Next steps
 

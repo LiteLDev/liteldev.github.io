@@ -4,8 +4,8 @@ Each tutorial starts from a clean PC and ends with something that works — a mo
 
 ## Play
 
-- [Play Minecraft Bedrock with LeviLauncher](play/get-started.md) — install LeviLauncher on Windows or Android, set up a game instance, and launch Minecraft Bedrock.
-- [Play with mods](play/install-mods.md) — install and launch Minecraft Bedrock mods through LeviLauncher on Windows or Android.
+- [Play Minecraft Bedrock with LeviLauncher](play/get-started.md) — install LeviLauncher on Windows, macOS, or Android, set up a game instance, and launch Minecraft Bedrock.
+- [Play with mods](play/install-mods.md) — install and launch Minecraft Bedrock mods through LeviLauncher on Windows, macOS, or Android.
 - [Play with shaders](play/shaders.md) — install a Java Edition shader pack from CurseForge on Windows using LeviLauncher and Arke.
 - [Add behavior packs and resource packs](play/add-ons.md) — add behavior packs or resource packs to a LeviLauncher instance and enable them in a world.
 - [Play a map](play/worlds.md) — import a custom world into LeviLauncher, open it in-game, and export a backup.

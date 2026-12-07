@@ -3,13 +3,13 @@
 By the end of this tutorial, you will have added a behavior pack or resource pack to a LeviLauncher instance and turned it on in a Minecraft Bedrock world. Behavior packs and resource packs (often bundled together as add-ons) are built into Minecraft Bedrock Edition, so you do not need LeviLamina or native mods to use them.
 
 ::: warning LeviLauncher 1.2.0 or later needed
-On Windows, this tutorial requires LeviLauncher 1.2.0 or later; earlier releases name some cards differently and import CurseForge files without package tracking.
+On Windows and macOS, this tutorial requires LeviLauncher 1.2.0 or later; earlier releases name some cards differently and import CurseForge files without package tracking.
 :::
 
 ## What you need
 
 - LeviLauncher installed with a working Minecraft instance. If you do not have one yet, follow [Play Minecraft Bedrock from scratch](./get-started.md).
-- Either a pack file (`.mcpack` or `.mcaddon`; on Windows, a `.zip` archive or pack folder also works) or an internet connection to browse CurseForge in LeviLauncher.
+- Either a pack file (`.mcpack` or `.mcaddon`; on Windows and macOS, a `.zip` archive or pack folder also works) or an internet connection to browse CurseForge in LeviLauncher.
 - A backup of any important world before testing behavior packs on it.
 
 ## 1. Choose an instance
@@ -41,6 +41,13 @@ You can import a pack file you already downloaded, or get one from CurseForge in
 
 **If the pack does not appear:** LeviLauncher checks a `.zip` or folder in order for a LeviMC package (`lip.toml` at its root), a mod (`manifest.json`), a world (`level.dat`), and finally packs. Make sure your archive is a valid Bedrock pack and not a mod, world, or extra nested folder. For download or import errors, see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting).
 
+== macOS
+Same as on Windows, except:
+
+- UWP instances are for Windows only. On macOS (beta), LeviLauncher runs the Windows (GDK) game through Wine while the launcher window and package manager run natively, so CurseForge packs on isolated GDK instances are tracked the same way as on Windows.
+- The launcher's default data root is `~/Library/Application Support/LeviLauncher/`, and its logs are in `~/Library/Logs/LeviLauncher/`.
+- For download, import, or macOS runtime errors, see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=macos).
+
 == Android
 **Import a file:**
 
@@ -66,10 +73,10 @@ You can import a pack file you already downloaded, or get one from CurseForge in
 3. If a behavior pack uses experimental features, Minecraft may ask you to turn on experiments in the world settings. Enable them only when the pack requires it, and test on a backed-up world first.
 4. Load the world. You should see the pack's textures, models, or behaviors working in-game.
 
-If the pack does not appear in Minecraft, close the game, check that **Current Instance** matches the instance you imported the pack into, and verify that the pack is listed in the launcher's content area. If a world fails to load after activating a pack, deactivate that pack in the world settings (or **Global Resources**) and confirm it supports your Minecraft version.
+If the pack does not appear in Minecraft, close the game, check that **Current Instance** matches the instance you imported the pack into, and verify that the pack is listed in the launcher's content area. If a world fails to load after activating a pack, deactivate that pack in the world settings (or **Global Resources**) and confirm it supports your Minecraft version. On macOS, if Minecraft does not start, check **Settings → Wine** and run **Settings → Others → Troubleshooting → Run diagnostics**.
 
 ::: tip Update or remove packs later
-Before removing a behavior pack that a world uses, deactivate it in the world settings and back up the world. On Windows, packs installed from CurseForge on an isolated GDK instance appear under **All Packages** in **Resource Management**: installing another file from the same CurseForge project replaces the existing one, and **Uninstall package** removes the package along with the behavior packs and resource packs it installed (any worlds it installed are kept). For manually imported packs on Windows, you can open the underlying folder from **Resource Management** to inspect or remove files.
+Before removing a behavior pack that a world uses, deactivate it in the world settings and back up the world. On Windows and macOS, packs installed from CurseForge on an isolated GDK instance appear under **All Packages** in **Resource Management**: installing another file from the same CurseForge project replaces the existing one, and **Uninstall package** removes the package along with the behavior packs and resource packs it installed (any worlds it installed are kept). For manually imported packs on Windows and macOS, you can open the underlying folder from **Resource Management** to inspect or remove files.
 :::
 
 ## What you have now

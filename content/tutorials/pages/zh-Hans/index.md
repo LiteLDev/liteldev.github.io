@@ -4,8 +4,8 @@
 
 ## 游玩
 
-- [用 LeviLauncher 玩 Minecraft 基岩版](play/get-started.md)——在 Windows 或 Android 上安装 LeviLauncher，配置游戏实例并启动 Minecraft 基岩版。
-- [玩模组](play/install-mods.md)——在 Windows 或 Android 上通过 LeviLauncher 安装并启动 Minecraft 基岩版模组。
+- [用 LeviLauncher 玩 Minecraft 基岩版](play/get-started.md)——在 Windows、macOS 或 Android 上安装 LeviLauncher，配置游戏实例并启动 Minecraft 基岩版。
+- [玩模组](play/install-mods.md)——在 Windows、macOS 或 Android 上通过 LeviLauncher 安装并启动 Minecraft 基岩版模组。
 - [玩光影](play/shaders.md)——在 Windows 上使用 LeviLauncher 和 Arke 从 CurseForge 安装 Java 版光影包。
 - [添加行为包和资源包](play/add-ons.md)——向 LeviLauncher 实例添加行为包或资源包，并在世界中启用。
 - [游玩地图](play/worlds.md)——将自定义地图导入 LeviLauncher，在游戏中打开，并导出备份。

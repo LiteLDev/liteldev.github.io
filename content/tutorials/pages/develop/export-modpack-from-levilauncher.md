@@ -3,12 +3,12 @@
 By the end of this tutorial, you will take a configured Minecraft Bedrock instance in LeviLauncher, export it as a shareable modpack `.zip`, verify what is inside, test it, and know how to publish it on the LeviMC Marketplace.
 
 ::: warning LeviLauncher 1.2.0 or later needed
-Exporting an instance as a modpack requires LeviLauncher 1.2.0 or later on Windows, or LeviLauncher for Android 1.8.0 or later.
+Exporting an instance as a modpack requires LeviLauncher 1.2.0 or later on Windows or macOS (beta), or LeviLauncher for Android 1.8.0 or later.
 :::
 
 ## What you need
 
-- LeviLauncher 1.2.0 or later on Windows, or LeviLauncher for Android 1.8.0 or later.
+- LeviLauncher 1.2.0 or later on Windows or macOS (beta; see [Install LeviLauncher](https://levimc.org/LeviLauncher/install?platform=macos)), or LeviLauncher for Android 1.8.0 or later.
 - An isolated instance set up with the mods, configurations, resource or behavior packs, or worlds you want to share.
 - An internet connection when testing or importing the exported modpack.
 
@@ -23,6 +23,12 @@ Adjust any mod settings you want to carry over. LeviLauncher exports `.json` and
 == Windows
 - Use a GDK instance with **Instance isolation** enabled. UWP instances cannot be exported because the package engine does not manage them.
 - To edit a mod's configuration files from inside LeviLauncher, open the mod's details and click **Configure**.
+
+== macOS
+Same as on Windows, except:
+
+- UWP instances are for Windows only—every instance on macOS is a Windows (GDK) instance running through Wine. Make sure **Instance isolation** is enabled.
+- If the game fails to start when you test the instance, also check **Settings → Wine** and **Settings → Others → Troubleshooting → Run diagnostics** (see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=macos)). Launcher logs are in `~/Library/Logs/LeviLauncher/`.
 
 == Android
 - Make sure version isolation is enabled on the instance if you plan to include packs or worlds.
@@ -67,6 +73,22 @@ LeviLauncher.exe instance export -i Survival --id modpack.local/survival --pack-
 
 Run `LeviLauncher.exe help instance export | Out-String` to see all flags and examples.
 
+== macOS
+Same as on Windows, except:
+
+- UWP instances are for Windows only, so every instance on macOS is a GDK instance.
+- From the command line, run `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher` in a terminal instead of `LeviLauncher.exe` in PowerShell (without `| Out-String`):
+
+```bash
+/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher instance export -i Survival --dry-run
+```
+
+```bash
+/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher instance export -i Survival --id modpack.local/survival --pack-version 1.0.0 --title "Survival" --description "My survival modpack"
+```
+
+Run `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher help instance export` to see all flags and examples.
+
 == Android
 1. Open **Instance settings** → **Management** → **Export as modpack**.
 2. Edit the package ID (defaults to `modpack.local/<slug>`), name (defaults to the instance name), and version (defaults to `1.0.0`).
@@ -81,13 +103,13 @@ When the export finishes, the `.zip` file is saved where you chose, and you can 
 
 ## 3. Check what the ZIP contains
 
-Open the exported `.zip` file (or review the `--dry-run` output on Windows) to confirm that it contains only what you intend to share.
+Open the exported `.zip` file (or review the `--dry-run` output on Windows or macOS) to confirm that it contains only what you intend to share.
 
 You should see `lip.toml` at the root of the archive, with your instance's content organized as follows:
 
 - **Dependencies (not bundled):** LeviLamina, Marketplace packages, and CurseForge packages become exact-version dependencies in `lip.toml` instead of being copied into the `.zip`.
 - **Modpack or content pack:** If the instance has LeviLamina installed, `lip.toml` includes `"@modpack" = "*"`, making it a modpack. Without LeviLamina, it is a content pack that works on any game version its content supports.
-- **Mod configurations:** `.json` and `.toml` files under each mod's `config/` folder, plus `config.json` and `config.toml`, are bundled in the archive (under `files/` on Windows, or `config/mods/` on Android) and listed in `preserve`. When installed, they override the dependency mod's default config files.
+- **Mod configurations:** `.json` and `.toml` files under each mod's `config/` folder, plus `config.json` and `config.toml`, are bundled in the archive (under `files/` on Windows and macOS, or `config/mods/` on Android) and listed in `preserve`. When installed, they override the dependency mod's default config files.
 - **Worlds:** Exported worlds are placed under `content/worlds/*.mcworld`.
 - **Packs:** Resource packs, behavior packs, and skin packs not installed by a remote package are placed under `content/packs/*.mcpack`.
 - **Hand-added mods and local packages:** Mod folders added by hand and files from local packages are placed under `files/`.
