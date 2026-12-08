@@ -192,6 +192,7 @@ sh-ayu/SubtleEffects
 sh-ayu/Visuality
 ShangguanXi/Advancements-ll-release
 ShangguanXi/FarmersDelight-ll-release
+Shisizhou0706/LitematicaBE
 ShrBox/BackupHelper
 ShrBox/ResourcePackEncryption
 Shulker-Studio/InventoryBackup
