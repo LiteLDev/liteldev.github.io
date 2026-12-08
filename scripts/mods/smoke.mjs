@@ -69,7 +69,7 @@ const browser = await chromium.launch({
 async function newContext(options, { fonts = false } = {}) {
   const ctx = await browser.newContext(options);
   // Layout checks load the web fonts too: the fallback fonts are narrower and can hide an overflow.
-  // The JSON is under /api/v4/mods/, the pages in the other languages under /zh-Hans/mods/ …, outside the pages' root.
+  // The JSON is under /api/v5/mods/, the pages in the other languages under /zh-Hans/mods/ …, outside the pages' root.
   const allowed = (url) =>
     url.href.startsWith(root) ||
     LOCALES.some((l) => l.prefix && url.href.startsWith(localeRoot(l.prefix.slice(0, -1)))) ||
@@ -603,6 +603,31 @@ await check("old mod URLs: ?variant=&version=, an invalid version, /index.html",
   assert(response.status() === 200, `index.html ${response.status()}`);
   await ctx.close();
   return latest;
+});
+
+await check("JSON: version 5 folds tooth.json versions' legacy client variants, version 4 keeps them", async () => {
+  const get = async (path) => {
+    const res = await fetch(new URL(path, root));
+    assert(res.ok, `${path}: ${res.status}`);
+    return res.json();
+  };
+  const v5 = await get(`/api/v5/mods/${LEVILAMINA}index.json`);
+  const v4 = await get(`/api/v4/mods/${LEVILAMINA}index.json`);
+  const legacy = (name) => name === "client" || name.startsWith("client_");
+  const hasClient = (entries) => entries.some((e) => e.side === "client");
+  const tooth = (versions) => versions.filter((v) => v.format !== 4);
+  assert(tooth(v4.versions).some((v) => Object.entries(v.variants).some(([n, e]) => legacy(n) && hasClient(e))), "v4 has no legacy client variant to fold");
+  for (const v of tooth(v5.versions)) {
+    const left = Object.entries(v.variants).filter(([n, e]) => legacy(n) && hasClient(e)).map(([n]) => n);
+    assert(!left.length, `v5 ${v.version} still has ${left.join(", ")}`);
+    assert(Object.keys(v.deeplinks).every((n) => n in v.variants), `v5 ${v.version}: deeplinks name other variants`);
+  }
+  assert(v4.versions.length === v5.versions.length, "v4 and v5 list different versions");
+  const listing = await get("/api/v5/mods/index.json");
+  assert(listing.mods.every((m) => m.json.includes("/api/v5/mods/")), "the v5 listing links to other JSON");
+  const old = await get("/api/v4/mods/index.json");
+  assert(old.mods.every((m) => m.json.includes("/api/v4/mods/")), "the v4 listing links to other JSON");
+  return `${tooth(v5.versions).length} tooth.json versions folded`;
 });
 
 await check("unknown paths get the themed 404 page", async () => {

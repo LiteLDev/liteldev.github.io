@@ -193,9 +193,10 @@ export interface ShowcaseItem {
 }
 
 // ---------------------------------------------------------------------------
-// The site's JSON (`/api/v4/mods/index.json`, `/api/v4/mods/<id>/index.json`):
-// what each page shows, for programs (see `server/api.ts`). Launchers read it
-// too (LeviLauncher): its keys are a contract.
+// The site's JSON (`/api/v5/mods/index.json`, `/api/v5/mods/<id>/index.json`;
+// version 4 under `/api/v4/mods/` has the same keys, frozen): what each page
+// shows, for programs (see `server/api.ts`). Launchers read it too
+// (LeviLauncher, LeviLauncher-Android, lip): its keys are a contract.
 // ---------------------------------------------------------------------------
 
 /** A mod the JSON refers to. */
@@ -235,7 +236,7 @@ export interface CatalogEntryJson {
   requiredBy: number;
 }
 
-/** `/api/v4/mods/index.json`: the listing as `/mods/` shows it, unfiltered and in the default order. */
+/** `/api/v5/mods/index.json`: the listing as `/mods/` shows it, unfiltered and in the default order. */
 export interface CatalogJson {
   url: string;
   stats: CatalogStats;
@@ -285,7 +286,7 @@ export interface VersionJson {
   deeplinks: Record<string, DeepLinksJson>;
 }
 
-/** `/api/v4/mods/<id>/index.json`: the mod page, every version included. */
+/** `/api/v5/mods/<id>/index.json`: the mod page, every version included. */
 export interface ModJson {
   url: string;
   id: string;
