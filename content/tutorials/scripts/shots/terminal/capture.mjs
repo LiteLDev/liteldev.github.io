@@ -364,7 +364,11 @@ async function main() {
   const args = process.argv.slice(2);
   const recording = args.includes('--record');
   const names = args.filter((a) => !a.startsWith('--'));
-  const sessions = JSON.parse(readFileSync(path.join(here, 'sessions.json'), 'utf8')).filter((s) => !names.length || names.includes(s.name));
+  // sessions.json, and the sessions of each group of pages in sessions/*.json.
+  const lists = ['sessions.json', ...readdirSync(path.join(here, 'sessions')).filter((f) => f.endsWith('.json')).sort().map((f) => `sessions/${f}`)];
+  const sessions = lists
+    .flatMap((f) => JSON.parse(readFileSync(path.join(here, f), 'utf8')))
+    .filter((s) => !names.length || names.includes(s.name));
   if (!sessions.length) throw new Error(`No session is named ${names.join(', ')}.`);
   if (recording) {
     for (const s of sessions) if (s.record) record(s);
