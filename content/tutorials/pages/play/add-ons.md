@@ -19,6 +19,8 @@ On Windows and macOS, this tutorial requires LeviLauncher 1.2.0 or later; earlie
 
 You should see your chosen instance under **Current Instance**. If no instances appear, set one up with [Play Minecraft Bedrock from scratch](./get-started.md) before continuing.
 
+![The "Launch" page of LeviLauncher with the instance picker under "Current Instance" open: Survival (GDK 1.26.60.05, LeviLamina) is checked.](./images/en/add-ons-00-current-instance.svg)
+
 ## 2. Add the pack to your instance
 
 You can import a pack file you already downloaded, or get one from CurseForge inside LeviLauncher.
@@ -56,6 +58,8 @@ Same as on Windows, except:
 - The launcher's default data root is `~/Library/Application Support/LeviLauncher/`, and its logs are in `~/Library/Logs/LeviLauncher/`.
 - For download, import, or macOS runtime errors, see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=macos).
 
+  ![The "Resource Management" page of LeviLauncher for macOS for the instance Survival and player Steve: the "Import" button with its menu, and the "Behavior Packs" (1) and "Resource Packs" (2) cards below.](./images/en/add-ons-macos-01-import.svg)
+
 == Android
 **Import a file:**
 
@@ -86,6 +90,8 @@ Same as on Windows, except:
 4. Load the world. You should see the pack's textures, models, or behaviors working in-game.
 
 If the pack does not appear in Minecraft, close the game, check that **Current Instance** matches the instance you imported the pack into, and verify that the pack is listed in the launcher's content area. If a world fails to load after activating a pack, deactivate that pack in the world settings (or **Global Resources**) and confirm it supports your Minecraft version. On macOS, if Minecraft does not start, check **Settings → Wine** and run **Settings → Others → Troubleshooting → Run diagnostics**.
+
+![The "Launch" page of LeviLauncher: "Current Instance" is Survival with the "Launch" button, and the "Resource Management" card shows 1 under "Behavior Packs" and 2 under "Resource Packs".](./images/en/add-ons-04-launch.svg)
 
 ::: tip Update or remove packs later
 Before removing a behavior pack that a world uses, deactivate it in the world settings and back up the world. On Windows and macOS, packs installed from CurseForge on an isolated GDK instance appear under **All Packages** in **Resource Management**: installing another file from the same CurseForge project replaces the existing one, and **Uninstall package** removes the package along with the behavior packs and resource packs it installed (any worlds it installed are kept). For manually imported packs on Windows and macOS, you can open the underlying folder from **Resource Management** to inspect or remove files.

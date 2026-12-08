@@ -27,19 +27,31 @@ To change `server.properties`, stop the server first, then edit the file in a te
 
 On the PC running the server, open a terminal:
 
-::: code-group
+::: tabs
 
-```powershell [Windows]
+== Windows
+
+```powershell
 ipconfig
 ```
 
-```shell [Linux]
+![Windows PowerShell after running "ipconfig": under "Ethernet adapter Ethernet:", "IPv4 Address" is 192.168.1.20, while the Wi-Fi adapter shows "Media disconnected".](./images/en/let-friends-join-01-ipconfig.svg)
+
+== macOS
+
+```shell
+ipconfig getifaddr en0
+```
+
+![Terminal on macOS after running "ipconfig getifaddr en0": it prints 192.168.1.20.](./images/en/let-friends-join-03-getifaddr.svg)
+
+== Linux
+
+```shell
 hostname -I
 ```
 
-```shell [macOS]
-ipconfig getifaddr en0
-```
+![GNOME Terminal on Ubuntu after running "hostname -I": it prints 192.168.1.20.](./images/en/let-friends-join-02-hostname.svg)
 
 :::
 
@@ -58,11 +70,15 @@ New-NetFirewallRule -DisplayName "Minecraft server (TCP)" -Direction Inbound -Pr
 
 On Linux with ufw: `sudo ufw allow 19132`.
 
+![GNOME Terminal on Ubuntu after running "sudo ufw allow 19132": after the password prompt, ufw prints "Rules updated" and "Rules updated (v6)".](./images/en/let-friends-join-05-ufw.svg)
+
 ## 3. Join from your home network
 
 1. Start the server and wait for `Server started.`
 2. On the second device, open Minecraft and go to **Play**, then **Servers**, then **Add Server**. Enter any name, the address from step 1 (`192.168.1.20`), and port `19132`, then save.
 3. Join the server. You should spawn in the world, and running `list` in the server console should show your name.
+
+   ![The end of the server console of "lip run" in ~/servers/survival: after "Server started in ...", Steve connects and spawns, and "list" answers "There are 1/10 players online:" and "Steve".](./images/en/let-friends-join-06-joined.svg)
 
 On the same network, the server may also appear under **Friends** as a LAN game.
 
@@ -81,6 +97,9 @@ This is the usual setup at home.
 2. In your router's settings, add a **port forwarding** rule: forward external port `19132` to `192.168.1.20`, port `19132`, for **TCP and UDP**.
 3. Find your public IP address on your router's status page.
 4. Test from outside your network—for example, from a phone on mobile data—by adding a server with your public IP and port `19132`. Many routers cannot reach their own public address from inside the network, so testing from home may fail even when everything is working.
+
+   ![The end of the server console of "lip run": after "Server started in ...", Alex connects and spawns over the internet, and "list" answers "There are 1/10 players online:" and "Alex".](./images/en/let-friends-join-07-internet.svg)
+
 5. Share the public IP and port with your friends.
 
 If the public IP on your router's status page differs from what websites report, or starts with `100.64` through `100.127`, you do not have your own public IP: skip to step 6.
@@ -91,10 +110,14 @@ On a rented machine or a host behind NAT, the provider usually maps an external 
 
 1. Stop the server. In `server.properties`, set both ports to the assigned port:
 
+   ![The file server.properties in Visual Studio Code, with "server-port=11451" and "server-udp-ports=11451".](./images/en/let-friends-join-08-ports.svg)
+
    ```properties
    server-port=11451
    server-udp-ports=11451
    ```
+
+   ![Windows PowerShell run as administrator ("Administrator: Windows PowerShell") after running "New-NetFirewallRule" for UDP port 19132: it prints the new rule "Minecraft server (UDP)", with "Enabled : True", "Direction : Inbound", "Action : Allow", and "PrimaryStatus : OK".](./images/en/let-friends-join-04-firewall.svg)
 
 2. In the provider's control panel, map external port `11451` to port `11451` on your machine for **TCP and UDP**, and open the port in your firewall as in step 2.
 3. Start the server and connect using the provider's public IP and port `11451`.
@@ -114,6 +137,9 @@ Then disable LeviLamina's NetherNet patch in `mods/LeviLamina/config/Config.json
     "stunServers": ["stun:stun.l.google.com:19302", "stun:stun.miwifi.com:3478"]
 }
 ```
+
+![Part of mods\LeviLamina\config\Config.json in Visual Studio Code: under "netherNetPatch", "enable" is false, alongside "stunServers".](./images/en/let-friends-join-09-nethernet.svg)
+
 :::
 
 ## 6. Without a public IP: a tunnel
@@ -122,12 +148,17 @@ When your connection has no public IP, a tunnel such as frp forwards a port from
 
 1. Stop the server. In `server.properties`, set:
 
+   ![The file server.properties in Visual Studio Code, with "server-port=11451" and "server-udp-ports=203.0.113.4:11451:11451".](./images/en/let-friends-join-10-tunnel.svg)
+
    ```properties
    server-port=11451
    server-udp-ports=203.0.113.4:11451:11451
    ```
 
 2. In the tunnel software, forward port `11451` on the exit node to port `11451` on your machine for **TCP and UDP**.
+
+   ![The frp client configuration file frpc.toml in Visual Studio Code: "serverAddr" is 203.0.113.4, "serverPort" is 7000, and two "[[proxies]]" ("minecraft-tcp" and "minecraft-udp") each set "localIP" to 127.0.0.1 and "localPort" and "remotePort" to 11451.](./images/en/let-friends-join-11-frpc.svg)
+
 3. Turn off the NetherNet patch in `mods/LeviLamina/config/Config.json` as shown in the warning in step 5.
 4. Start the server, then connect using `203.0.113.4` and port `11451`.
 

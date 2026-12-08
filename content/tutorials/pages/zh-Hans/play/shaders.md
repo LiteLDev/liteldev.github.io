@@ -50,6 +50,8 @@ Arke 是为 Windows（x64、Direct3D 12）构建的，因此本教程仅适用�
 - 如果光影包加载失败，点击左上角的 Arke 设置按钮，在设置窗口中查看**消息**，并检查实例文件夹内的 `mods\arke\logs\arke.log`。
 - 如果游戏无法启动，在**模组**卡片上打开**管理模组**，用开关禁用 Arke（或其他最近添加的模组）以排查崩溃原因，然后参考[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting)。
 
+  ![LeviLauncher 的“启动”页面：“当前实例”为装有 LeviLamina 的 Survival，“启动”按钮启动游戏，“模组”卡片列出了 LeviOptimize 和 LiteLDev 的 Arke v0.1.9。](../../play/images/zh-Hans/shaders-play-01-launch.svg)
+
 ## 4. 切换或卸载光影包
 
 1. 要切换到同一个光影包的其他版本，在 **CurseForge** 中打开该项目并安装另一个文件。LeviLauncher 会在同一个 `curseforge.com/<project id>` 包里替换先前安装的文件。

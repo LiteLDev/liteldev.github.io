@@ -12,17 +12,34 @@
 
 `lip` 的每条命令都作用于当前所在的文件夹，`lip` 把它叫作**工作区**。新建一个文件夹并进入：
 
-::: code-group
+::: tabs
 
-```powershell [Windows]
+== Windows
+
+```powershell
 mkdir D:\servers\survival
 cd D:\servers\survival
 ```
 
-```shell [Linux 和 macOS]
+![运行 Windows PowerShell 的 Windows 终端：“mkdir D:\servers\survival”在 D:\servers 下创建了“survival”文件夹，“cd D:\servers\survival”随后将提示符切换为“PS D:\servers\survival>”。](../../server/images/zh-Hans/command-line-00-folder-windows.svg)
+
+== macOS
+
+```shell
 mkdir -p ~/servers/survival
 cd ~/servers/survival
 ```
+
+![macOS 上的终端（zsh）：“mkdir -p ~/servers/survival”没有输出，接着运行“cd ~/servers/survival”，提示符变为“steve@Steves-Mac survival %”。](../../server/images/zh-Hans/command-line-00-folder-macos.svg)
+
+== Linux
+
+```shell
+mkdir -p ~/servers/survival
+cd ~/servers/survival
+```
+
+![Ubuntu 上的 GNOME 终端（bash）：“mkdir -p ~/servers/survival”没有输出，接着运行“cd ~/servers/survival”，提示符变为“steve@ubuntu:~/servers/survival$”。](../../server/images/zh-Hans/command-line-00-folder-linux.svg)
 
 :::
 
@@ -94,6 +111,8 @@ lip setup --game <游戏版本> --accept-eula --accept-rosetta-license
 
 3. 按 `Ctrl+C`。`lip` 会向服务器发送 `stop`，等服务器保存世界并退出后，`lip` 再退出。如果服务器迟迟不退出，在第一次按下至少 10 秒后再按一次 `Ctrl+C`，`lip` 会立即结束服务器（不会保存世界）；10 秒内再按只会提示它正在等待。
 
+   ![~/servers/survival 中运行“lip run”后的终端：服务器随 LeviLamina 启动并输出“Server started in (2.9s)!”，输入“list”后返回“There are 0/10 players online:”，按 Ctrl+C 后以“Quit correctly”停止。](../../server/images/zh-Hans/command-line-03-run.svg)
+
 用普通的 `lip run` 启动的服务器，在关闭终端窗口时也会随之停止。
 
 ## 4. 不开终端也让它运行
@@ -115,6 +134,8 @@ lip setup --game <游戏版本> --accept-eula --accept-rosetta-license
    ```
 
    你应该会看到服务器最近输出的几行内容，并且可以再次输入命令。
+
+   ![~/servers/survival 中的终端：“lip run --managed --detach”在后台启动服务器并返回，“lip run --managed”随后重新连接，显示以“Server started in (2.9s)!”结尾的近期输出。](../../server/images/zh-Hans/command-line-05-managed.svg)
 
 3. 想让它继续在后台运行，直接关闭终端窗口即可。按 `Ctrl+C` **不是**脱离：它会停止服务器，和普通的 `lip run` 一样。
 

@@ -20,6 +20,8 @@ Before you import a map, choose which instance you want to play it in:
 
 Select that instance in LeviLauncher (on Windows and macOS, check **Current Instance** on the **Launch** page; on Android, choose your isolated version). You are ready for the next step when the target instance is selected and you know it launches normally. If you need a different game version, install a new isolated instance first.
 
+![The "Launch" page of LeviLauncher with the instance picker under "Current Instance" open: Survival (GDK 1.26.60.05, LeviLamina) is checked.](./images/en/add-ons-00-current-instance.svg)
+
 ## 2. Add the map to your instance
 
 You can import a map file you downloaded, or browse worlds from CurseForge inside the launcher.
@@ -52,6 +54,8 @@ If a `.zip` or folder is not recognized as a world, check that it contains `leve
 == macOS
 Same as on Windows, except that macOS only runs Windows (GDK) instances through Wine—UWP instances are for Windows only.
 
+![The "Resource Management" page of LeviLauncher for macOS with "Select Player: Steve" and the menu next to "Import" open, showing "Choose files…" and "Choose folders…".](./images/en/worlds-macos-01-import.svg)
+
 == Android
 **Import a `.mcworld` file**
 
@@ -82,6 +86,8 @@ You should see the map listed under **Play** → **Worlds**, and it should load 
 
 If the world does not appear in **Play** → **Worlds**, close the game and confirm that you launched the same instance you imported the map into—isolated instances do not share worlds with each other or with your standard Minecraft installation. If the game refuses to open the world because of a version mismatch, install a newer matching game version in a separate instance and import the map there. On macOS, if Minecraft does not start, open **Settings → Wine** to check your Wine runtime or run **Settings → Others → Troubleshooting → Run diagnostics** (see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=macos)).
 
+![The "Launch" page of LeviLauncher: "Current Instance" is Survival with the "Launch" button, and the "Resource Management" card shows 2 under "Worlds".](./images/en/worlds-play-01-launch.svg)
+
 ## 4. Back up, export, or remove the world
 
 Back up important worlds before updating Minecraft, testing Preview versions, adding new mods or packs, or editing world metadata. Keep at least one copy outside the instance workspace.
@@ -107,6 +113,8 @@ If you installed a world from CurseForge on an isolated GDK instance, open **All
 == macOS
 Same as on Windows. LeviLauncher's default data root on macOS is `~/Library/Application Support/LeviLauncher/`, so save your exported `.mcworld` backups outside that folder.
 
+![The "Worlds List" page of LeviLauncher for macOS for the instance Survival and player Steve, listing Skyblock and Survival World, each with its action buttons including "Backup" and "Edit".](./images/en/worlds-macos-02-backup.svg)
+
 == Android
 **Back up, export, and use world tools**
 
@@ -115,6 +123,10 @@ In LeviLauncher for Android, use the worlds area and world tools to:
 - Create a backup of your world. Backups are saved to the launcher-managed backup location.
 - Export the world so you can keep an extra copy outside app storage.
 - Edit the world, create a custom flat world, or view and export its map.
+
+  ![The "Worlds" list of the instance "Minecraft" in LeviLauncher for Android: "My World" with its "Edit" and "More actions" buttons, and "Select" and "Custom Flat World" at the top right.](./images/en/worlds-android-03-list.svg)
+
+  ![The actions for the world "My World" in LeviLauncher for Android, with "Edit", "Export", "Backup", "Extract Structures", "Transfer" and "Delete".](./images/en/worlds-android-04-actions.svg)
 
 For important worlds, always keep an extra exported copy outside app storage as well as your in-launcher backup.
 

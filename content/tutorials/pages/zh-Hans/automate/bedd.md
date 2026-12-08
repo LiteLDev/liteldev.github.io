@@ -46,6 +46,8 @@ LeviLauncher.exe instance list                  # 检查结果
 
 你应该会在列表中看到一个该游戏版本、加载器为 LeviLamina 的实例。
 
+![Windows Terminal 中的 Windows PowerShell 执行 LeviLauncher.exe instance list 后：表格里有一行默认实例 1.26.60.05（带 * 标记），“LOADER”一栏显示 26.60.7。](../../automate/images/zh-Hans/bedd-02-instance-list.svg)
+
 如果你习惯用图形界面，也可以按照[玩模组](../play/install-mods.md)的第 1 步，在 LeviLauncher 窗口中添加带 LeviLamina 的该游戏版本，效果相同。
 
 ## 3. 在后台启动游戏
@@ -58,21 +60,32 @@ BeDD.exe launch --slot 1 --json
 
 1. 为基础实例创建一个**克隆**，命名为 `<游戏版本>-<槽位>`。克隆拥有独立的 `mods\`、存档、设置和日志；而游戏本体文件则通过硬链接指向基础实例，几乎不占用额外磁盘空间。
 2. 将 Be.D.D. 模组装入该克隆。
-3. 在后台启动游戏并打开**管理窗口**；待游戏就绪后，向终端输出一行 JSON 并退出命令，游戏则继续在后台运行。
+3. 在后台启动游戏并打开**管理窗口**；待游戏就绪后，向终端输出一个 JSON 对象 并退出命令，游戏则继续在后台运行。
 
-终端会输出类似下面的一行内容：
+终端会输出类似下面的 JSON：
 
 ```json
-{"pid":12345,"instance":"<游戏版本>-1","instanceDir":"…","url":"ws://127.0.0.1:53021/v1","token":"9f3c…","label":"…"}
+{
+  "pid": 12345,
+  "instance": "<游戏版本>-1",
+  "instanceDir": "…",
+  "url": "ws://127.0.0.1:53021/v1",
+  "token": "9f3c…",
+  "label": "…"
+}
 ```
 
 同时屏幕上会弹出显示游戏画面的管理窗口。脚本通过返回结果中的 `url` 和 `token` 与游戏通信：每个游戏实例都在 `127.0.0.1` 上开放一个 WebSocket 端口，且每次启动都会生成新的访问令牌。
+
+![Windows Terminal 中的 Windows PowerShell 执行 BeDD.exe launch --slot 1 --json 后：输出包含 pid 12345、instance“1.26.60.05-1”、instanceDir、url“ws://127.0.0.1:53021/v1”、token 和 label“you”的 JSON 对象，随后回到提示符，游戏继续运行。](../../automate/images/zh-Hans/bedd-03-launch.svg)
 
 你可以随时运行 `BeDD.exe ps` 查看正在运行的游戏实例。
 
 ## 4. 编写你的第一个脚本
 
 脚本与游戏通过 JSON 消息通信：脚本每发一条请求（例如 `{"id": 1, "op": "ping"}`），游戏处理完后就会回复一条带有相同 `id` 的消息。新建一个文件夹，在里面创建 `hello-bedd.mjs` 文件：
+
+![Visual Studio Code 中的 hello-bedd.mjs 文件：运行 BeDD.exe ps --json 查找运行中的游戏，打开它的 WebSocket，定义 call(op, fields)，然后调用 ping、ui（打印界面）和 screenshot（写入 screen.png）。](../../automate/images/zh-Hans/bedd-04-script.svg)
 
 ```js
 import { execFileSync } from 'node:child_process';
@@ -133,6 +146,8 @@ screen start_screen
 
 同时，脚本所在目录下会生成一张名为 `screen.png` 的标题界面截图。文字输出中控件后面的 `[e1]` 是它的 **ref**（引用标识），调用 `call('ui', { action: 'click', ref: 'e1' })` 即可点击 **Play** 按钮。
 
+![Windows Terminal 中的 Windows PowerShell 执行 node hello-bedd.mjs 后：输出实例 1.26.60.05-1 和默认模式 bedboo、文本形式的标题画面（“screen start_screen”，包含“Play”[e1] 和“Settings”[e2] 按钮），以及最后的“saved screen.png (960x540)”。](../../automate/images/zh-Hans/bedd-05-run.svg)
+
 ## 5. 停止游戏
 
 ```powershell
@@ -140,6 +155,8 @@ BeDD.exe stop <实例名>
 ```
 
 请将 `<实例名>` 替换为 `launch` 实际输出的实例名称。执行后终端会显示 `stopped <实例名> (pid …)`，游戏画面也会从管理窗口中消失。你也可以直接在管理窗口中关闭游戏。
+
+![Windows Terminal 中的 Windows PowerShell 执行 BeDD.exe stop 1.26.60.05-1 后：输出“stopped 1.26.60.05-1 (pid 12345)”。](../../automate/images/zh-Hans/bedd-06-stop.svg)
 
 克隆实例会保留在磁盘上：下次运行 `BeDD.exe launch --slot 1`，只需几秒钟就能重新启动。若指定 `--slot 2`，则会创建第二个克隆，让两个游戏实例同时运行。
 

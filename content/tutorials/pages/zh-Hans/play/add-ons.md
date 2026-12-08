@@ -19,6 +19,8 @@
 
 此时，**当前实例**下应该会显示你所选的实例。如果列表里没有实例，请先按照[从零开始游玩 Minecraft 基岩版](./get-started.md)创建一个实例，再继续下面的步骤。
 
+![LeviLauncher 的“启动”页面，“当前实例”下的实例选择器已展开：Survival（GDK 1.26.60.05，LeviLamina）已勾选。](../../play/images/zh-Hans/add-ons-00-current-instance.svg)
+
 ## 2. 将行为包或资源包添加到实例
 
 你可以导入已经下载好的文件，也可以直接在 LeviLauncher 内从 CurseForge 获取。
@@ -56,6 +58,8 @@
 - 启动器的默认数据根目录为 `~/Library/Application Support/LeviLauncher/`，日志位于 `~/Library/Logs/LeviLauncher/`。
 - 如果遇到下载、导入或 macOS 运行时错误，见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)。
 
+  ![macOS 版 LeviLauncher 中实例 Survival、玩家 Steve 的“资源管理”页面：“导入资源”按钮及其菜单，下方是“行为包”（1）和“资源包”（2）卡片。](../../play/images/zh-Hans/add-ons-macos-01-import.svg)
+
 == Android
 **导入文件：**
 
@@ -86,6 +90,8 @@
 4. 加载进入世界。此时你应该能在游戏中看到对应的纹理、模型或行为效果。
 
 如果在 Minecraft 里没有看到它，请先关闭游戏，检查**当前实例**是否与导入时所选的实例一致，并确认启动器的内容管理区域中确实列出了该包。如果激活后世界无法加载，请在世界设置（或**全局资源**）中停用该包，并确认它支持你当前的 Minecraft 版本。在 macOS 上，如果 Minecraft 无法启动，请检查**设置 → Wine**，并运行**设置 → 其他 → 故障排查 → 运行诊断**。
+
+![LeviLauncher 的“启动”页面：“当前实例”为 Survival，带有“启动”按钮，“资源管理”卡片显示“行为包”1 个、“资源包”2 个。](../../play/images/zh-Hans/add-ons-04-launch.svg)
 
 ::: tip 以后更新或移除行为包和资源包
 在移除某个世界正在使用的行为包之前，请先在世界设置中停用它并备份世界。在 Windows 和 macOS 上，通过 CurseForge 安装到已隔离 GDK 实例中的内容会显示在**资源管理**的**全部包**下：安装同一 CurseForge 项目的其他文件会替换现有版本，点击**卸载包**会一并移除该包及其安装的行为包和资源包（它安装的世界会被保留）。对于在 Windows 和 macOS 上手动导入的包，你可以从**资源管理**打开其所在文件夹来查看或删除文件。

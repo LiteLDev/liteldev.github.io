@@ -33,6 +33,8 @@
    - `-p 19132:19132/udp -p 19132:19132/tcp`：映射服务器端口，两种协议都要映射。
    - `-v levilamina-server-data:/data`：将服务器、世界和设置都放在卷 `levilamina-server-data` 里，删除容器后依然保留。
 
+     ![运行“docker run”创建名为“levilamina”的容器后的终端：输出“Unable to find image ... locally”、各层“Pull complete”、“Status: Downloaded newer image for ghcr.io/liteldev/levilamina-server:latest-wine”，以及新容器的 ID。](../../server/images/zh-Hans/docker-01-run.svg)
+
 2. 查看容器的运行日志：
 
    ```shell
@@ -40,6 +42,8 @@
    ```
 
    第一次启动时，`lip` 会把一切装进卷里：先装 Wine 和 Visual C++ 运行库，再装游戏、LeviLamina 和 `PACKAGES` 里的模组，最后启动服务器。这需要几分钟；之后的启动只要几秒。最后你应该看到 `Server started.`。按 `Ctrl+C` 即可退出日志查看，服务器会继续在后台运行。
+
+   ![首次启动时运行“docker logs -f levilamina”后的终端：lip 安装 Wine 11.21、“bds 1.26.60”和“LeviLamina 26.60.14”直至“✓ Packages installed successfully.”，随后服务器日志输出到“Server started in (2.9s)! ...”。](../../server/images/zh-Hans/docker-02-logs.svg)
 
 ::: tip 从 GitHub 下载很慢
 在 `docker run` 命令里加上 `-e GITHUB_MIRROR_URL=<GitHub 镜像地址>`，例如 `-e GITHUB_MIRROR_URL=https://v4.gh-proxy.org/https://github.com/`。
@@ -63,6 +67,8 @@
 
 3. 脱离控制台而不停止服务器：先按 `Ctrl+P`，再按 `Ctrl+Q`。
 
+   ![运行“docker attach levilamina”后的终端：输入命令“list”后服务器回复“There are 0/10 players online:”，下方是快捷键 Ctrl+P 和 Ctrl+Q。](../../server/images/zh-Hans/docker-03-console.svg)
+
 ::: tip Windows 镜像
 在 Windows 容器宿主机上，使用 `ghcr.io/liteldev/levilamina-server:latest-windows`，并把卷挂载到 `C:\data`：`-v levilamina-server-data:C:\data`。本教程的其他步骤完全相同。
 :::
@@ -85,6 +91,9 @@ docker exec -it levilamina lip install github.com/LiteLDev/LeviOptimize
 ```
 
 服务器下次启动时才会加载这个模组：按第 4 步停止并重启服务器。之后 `docker logs levilamina` 应当显示 `[LeviLamina]` 正在加载这个模组。
+
+![运行“docker exec -it levilamina lip install github.com/LiteLDev/LeviOptimize”后的终端：显示“Resolving LeviOptimize...”、“Installing LeviOptimize 0.18.0”和“✓ Packages installed successfully.”。](../../server/images/zh-Hans/docker-04-exec.svg)
+
 :::
 
 ## 4. 停止和启动服务器
@@ -96,6 +105,9 @@ docker exec -it levilamina lip install github.com/LiteLDev/LeviOptimize
    ```
 
    `lip` 会向服务器发送 `stop` 命令，服务器保存世界后退出，容器也随之停止。`docker logs levilamina` 的最后应当是 `Quit correctly`。在控制台（`docker attach levilamina`）里直接输入 `stop` 效果相同。
+
+   ![终端中运行“docker stop -t 60 levilamina”后输出“levilamina”，随后“docker logs --tail 4 levilamina”显示最后几行：“Server started in ...”、“Server stop requested.”、“Stopping server...”和“Quit correctly”。](../../server/images/zh-Hans/docker-05-stop.svg)
+
 2. 之后再次启动：
 
    ```shell

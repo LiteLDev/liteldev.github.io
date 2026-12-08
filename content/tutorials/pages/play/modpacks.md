@@ -23,7 +23,7 @@ A modpack is a package whose `lip.toml` declares the virtual dependency `"@modpa
 
 == macOS
 - macOS 15 or later on a Mac with Apple silicon, with Rosetta 2, and LeviLauncher 1.2.0 or later (beta, installed from `LeviLauncher-macos-arm64-installer.dmg` in a **Pre-release**; [Install LeviLauncher](https://levimc.org/LeviLauncher/install?platform=macos)).
-- Wine set up in LeviLauncher (**Install MetalSharp Wine** on first install or in **Settings → Wine**, and **Install Rosetta** first if prompted).
+- Wine set up in LeviLauncher (in **Settings → Wine**, or via **Open Wine settings** on the **Set up Wine** card on the **Install Instance** page: click **Install MetalSharp Wine**; on a Mac without Rosetta 2, this opens an **Install Rosetta** dialog—click **Agree and install**).
 - A Microsoft account with a licensed copy of Minecraft Bedrock Edition (LeviLauncher runs the Windows GDK game through Wine; UWP instances are Windows only).
 
 == Android
@@ -44,12 +44,18 @@ A modpack often needs a specific Minecraft version that you do not have installe
 
 When it works, the **Not signed in** banner disappears and your account is signed in. If you skip this step, LeviLauncher cannot download a game version for a new modpack instance.
 
+![The "Download" page of LeviLauncher with the "Not signed in" banner, its "Sign in with Microsoft" button, and the person icon at the top right.](./images/en/modpacks-00-sign-in.svg)
+
 == macOS
 Same as on Windows: Microsoft sign-in runs natively in LeviLauncher, and only Windows (GDK) game versions are available (UWP instances are Windows only).
+
+![The "Download" page of LeviLauncher for macOS with the "Not signed in" banner, its "Sign in with Microsoft" button, and the person icon at the top right.](./images/en/modpacks-macos-00-sign-in.svg)
 
 == Android
 1. Open **Download** in the top bar.
 2. Tap **Sign in** and sign in with the Google account that bought Minecraft on Google Play.
+
+   ![The "Downloads" page of LeviLauncher for Android, not signed in: "Download" selected in the top bar, "Google Play not connected", the green "Sign in" button at the top right, and "Connect to Google Play" with "Sign in with Google".](./images/en/modpacks-android-03-sign-in.svg)
 
 When it works, your Google Play account is signed in on the **Download** page. If you skip this step and install a modpack for a different game version, LeviLauncher sends you back to the **Download** page to sign in first.
 
@@ -91,8 +97,12 @@ When it works, you see "Installation completed successfully", and the modpack's 
 Same as on Windows, except:
 
 - When creating a new instance with LeviLamina, keep **Install LeviWineBridge** (**Recommended**) turned on (you can also install, enable, or update it later in **Instance Settings → Loader**).
-- If Wine is not set up yet, LeviLauncher prompts you to install it (**Install MetalSharp Wine**, and **Install Rosetta** first if needed).
+- If Wine is not ready yet, the **Install Instance** page shows a **Set up Wine** card with **Open Wine settings**, and **Install** stays disabled until Wine is ready. Click **Open Wine settings**, then click **Install MetalSharp Wine** (on a Mac without Rosetta 2, this opens an **Install Rosetta** dialog—click **Agree and install**).
 - Package install scripts and mods run through Wine.
+
+  ![The "Marketplace" page of LeviLauncher for macOS, with "Filters" open and "Modpacks" selected under "Category": Skyblock Starter by Steve, marked "Modpack".](./images/en/modpacks-macos-01-category.svg)
+
+  ![The dialog "Select Target Instance" in LeviLauncher for macOS for the modpack Survival Plus 1.1.0: Survival (1.26.60.05) is not compatible with Minecraft 1.26.51.01 and LeviLamina 26.51.9, with the button "New instance for Minecraft 1.26.51.01" below.](./images/en/modpacks-macos-02-new-instance.svg)
 
 == Android
 1. Tap the modpack version you want (modpack versions are marked **Modpack**).
@@ -135,11 +145,18 @@ Same as on Windows, except:
 - Command-line mode also works on macOS via `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher`.
 - Package install scripts and the game run through Wine.
 
+  ![The dialog "Import modpack" in LeviLauncher for macOS for Survival Plus 1.1.0: it needs Minecraft 1.26.51.01 with LeviLamina 26.51.9, with the buttons "Install into current instance" and "Download game and create".](./images/en/modpacks-macos-03-import.svg)
+
 == Android
-1. Open the `.zip` file from your file manager and choose LeviLauncher, or import it from the **Launch** page (home screen).
+1. Open the `.zip` file with LeviLauncher (for example, from a file manager or a download), or open the **Mods** page (tap **Manage** on the **Mods** card) and tap **Add Mod**.
 2. LeviLauncher checks for `lip.toml` at the root of the `.zip`:
    - **If it has `"@modpack" = "*"`**: LeviLauncher picks the matching Minecraft and LeviLamina versions and asks you to confirm. After you confirm, it downloads the game from Google Play (or reuses an existing download), imports it as a new instance, selects it, and installs LeviLamina and the modpack.
+
+     ![The dialog "Import package" of LeviLauncher for Android, over the Launch page: Skyblock Pack 1.2.0 is a modpack and will be set up as a new instance of Minecraft 1.26.50.2 with LeviLamina 26.50.4, with the buttons "Cancel" and "Create instance".](./images/en/modpacks-android-04-import.svg)
+
    - **If it does not have `"@modpack" = "*"`** (for example, a content-only pack without LeviLamina): LeviLauncher asks you to pick an existing instance and installs the package there.
+
+     ![The dialog "Install Survival Tweaks 1.0.0 into" of LeviLauncher for Android, listing the instances "Minecraft" and "Skyblock_Pack_1.26.50.2", with the button "Cancel".](./images/en/modpacks-android-05-choose-instance.svg)
 
 When it works, the instance has the package's mods, configurations, packs, and worlds installed, and packs from the package are activated in the instance's worlds.
 
@@ -163,6 +180,8 @@ When it works, Minecraft starts with the modpack's LeviLamina version, mods, mod
 - If it says "This account does not own this version.", click the person icon in the top-right corner, sign in with the Microsoft account that owns Minecraft, and launch again.
 - If the game fails to start, disable individual mods on the **Mods** page to isolate the issue, or check [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting).
 
+  ![The "Launch" page of LeviLauncher: the "Current Instance" is Survival with LeviLamina, "Launch" starts the game, and the "Mods" card lists LeviOptimize v0.18.0 and Arke v0.1.9 by LiteLDev.](./images/en/modpacks-04-launch.svg)
+
 == macOS
 Same as on Windows for inspecting mods (**Mods** / **Manage mods**) and packages (**Resource Management** → **Packages**) and signing in with the Microsoft account that owns Minecraft, except:
 
@@ -170,8 +189,13 @@ Same as on Windows for inspecting mods (**Mods** / **Manage mods**) and packages
 - When the game asks you to sign in to Xbox, LeviLauncher shows **Minecraft sign-in** with a Microsoft sign-in code—confirm your account on the Microsoft verification page in your browser.
 - If Minecraft does not start, open **Settings → Wine** to install or retry **Install MetalSharp Wine** (or run `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine` in a terminal), and run **Settings → Others → Troubleshooting → Run diagnostics**. You can also disable individual mods on the **Mods** page, check the launcher logs in `~/Library/Logs/LeviLauncher/` (data root: `~/Library/Application Support/LeviLauncher/`), or see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=macos).
 
+  ![The "Launch" page of LeviLauncher for macOS: the "Current Instance" is Survival with LeviLamina, "Launch" starts the game, and the "Mods" card lists LeviWineBridge v0.1.7, LeviOptimize v0.18.0 and Arke v0.1.9.](./images/en/modpacks-macos-04-launch.svg)
+
 == Android
 - Tap **Manage** on the **Mods** card to view or toggle the mods installed in the instance.
+
+  ![The "Launch" page of LeviLauncher for Android: "Current Instance" is "Skyblock_Pack_1.26.50.2" with the "LeviLamina" tag next to "Bedrock Edition", the green "Launch" button, and the "Mods" card listing AppleSkin with "Manage" at its top right.](./images/en/modpacks-android-06-launch.svg)
+
 - If LeviLauncher shows **Play Store Version Required**, install Minecraft from Google Play with the account that bought it and launch again.
 - If worlds or packs from the modpack do not appear in-game, note that LeviLauncher places Bedrock content in the storage location shown on the Content page (internal storage by default); if Minecraft is set to use the other storage location, it will not see them.
 - If the game fails to start, turn off individual mods on the **Mods** page or see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=android).

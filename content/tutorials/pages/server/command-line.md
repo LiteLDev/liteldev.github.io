@@ -12,17 +12,34 @@ By the end of this tutorial, you will have a Minecraft Bedrock Dedicated Server 
 
 Every `lip` command operates on the current folder, which `lip` calls the **workspace**. Create one and change into it:
 
-::: code-group
+::: tabs
 
-```powershell [Windows]
+== Windows
+
+```powershell
 mkdir D:\servers\survival
 cd D:\servers\survival
 ```
 
-```shell [Linux and macOS]
+![Windows Terminal running Windows PowerShell: "mkdir D:\servers\survival" creates the "survival" folder under "D:\servers", and "cd D:\servers\survival" changes the prompt to "PS D:\servers\survival>".](./images/en/command-line-00-folder-windows.svg)
+
+== macOS
+
+```shell
 mkdir -p ~/servers/survival
 cd ~/servers/survival
 ```
+
+![Terminal on macOS (zsh): "mkdir -p ~/servers/survival" prints nothing, then "cd ~/servers/survival", and the prompt is now "steve@Steves-Mac survival %".](./images/en/command-line-00-folder-macos.svg)
+
+== Linux
+
+```shell
+mkdir -p ~/servers/survival
+cd ~/servers/survival
+```
+
+![GNOME Terminal on Ubuntu (bash): "mkdir -p ~/servers/survival" prints nothing, then "cd ~/servers/survival", and the prompt is now "steve@ubuntu:~/servers/survival$".](./images/en/command-line-00-folder-linux.svg)
 
 :::
 
@@ -94,6 +111,8 @@ lip setup --game <game version> --accept-eula --accept-rosetta-license
 
 3. Press `Ctrl+C`. `lip` sends `stop` to the server, the server saves the world and exits, and then `lip` exits. If the server does not exit, press `Ctrl+C` again at least 10 seconds after the first: `lip` then ends the server at once, without letting it save. A second `Ctrl+C` within those 10 seconds only makes `lip` say that it is waiting.
 
+   ![A terminal in ~/servers/survival after "lip run": the server starts with LeviLamina and prints "Server started in (2.9s)!", "list" answers "There are 0/10 players online:", and Ctrl+C stops it with "Quit correctly".](./images/en/command-line-03-run.svg)
+
 Closing the terminal window also stops a server started with a plain `lip run`.
 
 ## 4. Keep it running without a terminal
@@ -115,6 +134,8 @@ A **managed server** runs in a `lip` background process instead of in your termi
    ```
 
    You will see the server's recent output, and you can type commands again.
+
+   ![A terminal in ~/servers/survival: "lip run --managed --detach" starts the server in the background and returns, then "lip run --managed" attaches to it and shows its recent output ending with "Server started in (2.9s)!".](./images/en/command-line-05-managed.svg)
 
 3. To leave it running, close the terminal window. `Ctrl+C` does **not** detach: it stops the server, just like with a plain `lip run`.
 

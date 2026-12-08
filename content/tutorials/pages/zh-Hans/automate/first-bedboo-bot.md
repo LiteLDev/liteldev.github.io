@@ -31,6 +31,8 @@ pnpm install
 
 `corepack enable` 会启用仓库所需的 pnpm 版本。执行后，pnpm 会列出已安装的包并顺利结束，不会报错。
 
+![在 bedboo 仓库 ~/bedboo 中执行 pnpm install 后的终端（zsh）：pnpm 安装了 488 个包，在“devDependencies:”下列出 bedboo 和 standard，最后显示“Done in 39.3s using pnpm v12.14.0”，没有错误。](../../automate/images/zh-Hans/first-bedboo-bot-01-install.svg)
+
 如果提示找不到 `corepack` 或权限不足，请参阅[安装 bedboo](https://levimc.org/zh-Hans/bedboo/install)。
 
 ## 2. 为机器人建一个包
@@ -53,7 +55,11 @@ pnpm install
 
    `bedboo` 直接取自工作区。`mineflayer-pathfinder` 是 mineflayer 常用的寻路插件，bedboo 工作区会为它打上补丁以适配基岩版，代码写法则与 Java 版完全相同。
 
+   ![Visual Studio Code 中的 packages/my-bot/package.json 文件：name 为“my-bot”，private 为 true，dependencies 包含 bedboo（“workspace:*”）和 mineflayer-pathfinder（“2.4.5”）。](../../automate/images/zh-Hans/first-bedboo-bot-02-package.svg)
+
 3. 回到仓库根目录，再次运行 `pnpm install`。你会看到 `Already up to date` 且没有报错。工作区里已经安装了 `mineflayer-pathfinder`，这一步会把它链接到新包中。
+
+   ![加入新包后在 ~/bedboo 中再次执行 pnpm install 的终端（zsh）：显示“Scope: all 5 workspace projects”、“Already up to date”和“Done in 4.7s using pnpm v12.14.0”。](../../automate/images/zh-Hans/first-bedboo-bot-03-install.svg)
 
 ## 3. 准备服务器
 
@@ -61,6 +67,8 @@ pnpm install
 
 1. 停止服务器。
 2. 打开服务器文件夹中的 `server.properties`，修改以下设置：
+
+   ![Visual Studio Code 中的 server.properties（D:\servers\survival）设置：transport=raknet、online-mode=false、allow-list=false 和 server-port=19132。](../../automate/images/zh-Hans/first-bedboo-bot-04-properties.svg)
 
    ```properties
    transport=raknet
@@ -77,6 +85,8 @@ pnpm install
 
 3. 启动服务器，等待出现 `Server started.`。记下启动时输出的游戏版本，后续运行机器人时会用到。
 
+   ![在 D:\servers\survival 中用 Windows PowerShell 运行 lip run 的 Windows Terminal：服务器输出显示“Starting Server”、“Version: 1.26.60.6”、LeviLamina 26.60.13 加载模组、端口 19132 和 19133，最后是“Server started.”。](../../automate/images/zh-Hans/first-bedboo-bot-05-server.svg)
+
 ::: warning 离线服务器请保持私有
 设为 `online-mode=false` 后，任何人都能以任意名字加入服务器。请仅在私有网络中运行此类服务器；或者保持 `online-mode=true`，并为机器人配置一个 Microsoft 账号（`auth: 'microsoft'`，详见 [API](https://levimc.org/zh-Hans/bedboo/reference/api.html)）。
 :::
@@ -86,6 +96,8 @@ pnpm install
 ## 4. 编写机器人
 
 创建 `packages/my-bot/index.js`：
+
+![Visual Studio Code 中的 packages/my-bot/index.js 文件：bedboo.createBot 配置了 host、port、version（process.argv[4]，服务器的游戏版本）、username 'Bot' 和 auth 'offline'，以及 pathfinder 插件；生成时打招呼，聊天时玩家输入“come”就走过去，其他内容原样重复。](../../automate/images/zh-Hans/first-bedboo-bot-06-bot.svg)
 
 ```js
 const bedboo = require('bedboo') // 代替 require('mineflayer')
@@ -145,6 +157,10 @@ node packages/my-bot/index.js 127.0.0.1 19132 <游戏版本>
 
 几秒钟内，终端会输出 `spawned at (…) in overworld (survival)`。在服务器控制台输入 `list`，可以看到 `There are 1/10 players online:` 以及在线的 `Bot`。
 
+![在 ~/bedboo 中运行 node packages/my-bot/index.js 127.0.0.1 19132 1.26.60.6 后的深色 zsh 终端：机器人输出“spawned at (12.5, 71, -3.5) in overworld (survival)”并保持运行。](../../automate/images/zh-Hans/first-bedboo-bot-07-run.svg)
+
+![在 D:\servers\survival 中运行服务器（lip run）的 Windows Terminal（Windows PowerShell）：在“Server started.”之后输入了 list，服务器回复“There are 1/10 players online:”和“Bot”。](../../automate/images/zh-Hans/first-bedboo-bot-08-list.svg)
+
 按 `Ctrl+C` 即可断开机器人连接。
 
 ## 6. 和它对话
@@ -152,6 +168,8 @@ node packages/my-bot/index.js 127.0.0.1 19132 <游戏版本>
 1. 重新启动机器人，并从 Minecraft 加入服务器（若在同一台电脑上，地址填 `127.0.0.1`，端口填 `19132`）。
 2. 在聊天栏随便发一句话，机器人会原样复述。
 3. 输入 `come`，机器人就会走到你身边并说 `here!`。
+
+   ![在 D:\servers\survival 中运行服务器（lip run）的 Windows Terminal（Windows PowerShell）：从 Minecraft 加入（玩家名为 Steve）并输入 list 后，服务器回复“There are 2/10 players online:”和“Bot, Steve”。](../../automate/images/zh-Hans/first-bedboo-bot-09-chat.svg)
 
 如果想让机器人通过 `bot.chat('/time set day')` 执行命令，请在 `server.properties` 中设置 `allow-cheats=true`，并在服务器控制台输入 `op Bot` 将其设为管理员。
 

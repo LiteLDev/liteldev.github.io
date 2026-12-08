@@ -31,6 +31,8 @@
 2. 运行安装程序，完成安装向导。由于默认安装到 `Program Files`，安装时会请求管理员权限。如果提示需要安装 WebView2 或其他组件，请允许它继续。
 3. 启动 LeviLauncher。你会看到主窗口左侧有一列图标：**启动**、**下载**、**实例列表**、**关于**和**设置**（把鼠标指向图标就能看到名称）。第一次启动时，默认打开的是**首次启动引导**。
 
+   ![GitHub 上 LeviLauncher 发布页面的“Assets”列表：发布文件中标出了 Windows 安装程序 LeviLauncher-amd64-installer.exe。](../../play/images/zh-Hans/get-started-01-releases.svg)
+
 本教程以 LeviLauncher 1.2.0 为准；1.2.0 之前的版本里有些按钮的名称不同。关于便携版文件、测试版和更新方式，见[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=windows)。
 
 == macOS
@@ -40,12 +42,19 @@ macOS 版本目前处于测试阶段，因此你可以在标有 **Pre-release** 
 2. 下载该文件并打开，将 **LeviLauncher** 拖入**应用程序**。
 3. 启动 LeviLauncher。你会看到主窗口的侧边栏图标与 Windows 上相同（**启动**、**下载**、**实例列表**、**关于**和**设置**）。第一次启动时，默认打开的是**首次启动引导**。
 
+   ![GitHub 上 LeviLauncher 发布页面的“Assets”列表：发布文件中标出了 macOS 磁盘映像 LeviLauncher-macos-arm64-installer.dmg。](../../play/images/zh-Hans/get-started-macos-01-releases.svg)
+
 关于测试版和更新方式，见[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=macos)。
 
 == Android
 1. 在设备上打开 [Android 版 LeviLauncher 的最新发行版](https://github.com/LiteLDev/LeviLauncher-Android/releases/latest)，下载 `LeviLauncher-v….apk`（文件名以 `-release.apk` 结尾的那个）。
+
+   ![手机浏览器中 GitHub 上 Android 版 LeviLauncher 发布的“Assets”列表：第一行是以 -release.apk 结尾的文件（34.5 MB），下方是“Source code (zip)”和“Source code (tar.gz)”。](../../play/images/zh-Hans/get-started-android-01-apk.svg)
+
 2. 打开下载的文件。如果 Android 提示浏览器不允许安装应用，点击**设置**，打开**允许来自此来源的应用**（浏览器的“安装未知应用”设置），返回后点击**安装**。
 3. 打开 LeviLauncher。你会先看到“正在打开启动器…”，然后是用户协议。
+
+   ![Android 版 LeviLauncher 的启动画面：树叶图标、“LeviLauncher”、“Minecraft，更多可能。”，以及左下角加载条上方的“正在打开启动器…”。](../../play/images/zh-Hans/get-started-android-02-splash.svg)
 
 关于历史版本和更新方式，见[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=android)。
 
@@ -70,7 +79,14 @@ macOS 版本目前处于测试阶段，因此你可以在标有 **Pre-release** 
 与 Windows 基本相同，以下几点除外：
 
 - 默认的数据根目录为 `~/Library/Application Support/LeviLauncher/`。
-- 当 LeviLauncher 提示配置 Wine 时（首次安装时，或在**设置 → Wine** 中）：选择 **Install MetalSharp Wine**。如果你的 Mac 尚未安装 Rosetta 2，启动器会先提供 **Install Rosetta**。（已在使用 Sikarugir 运行时的 Mac 可以继续正常使用，通过 **Upgrade to MetalSharp Wine** 可以迁移到新运行时。）
+
+  ![macOS 版 LeviLauncher 的“首次启动引导”：“根目录”为 ~/Library/Application Support/LeviLauncher，“开始使用 LeviLauncher”完成引导。](../../play/images/zh-Hans/get-started-macos-02-first-launch.svg)
+
+- **首次启动引导**中没有配置 Wine 的步骤。你可以在**设置 → Wine** 中（或在第 3 步的**安装实例**页面上 LeviLauncher 提示时）点击**安装 MetalSharp Wine** 来配置 Wine。如果你的 Mac 尚未安装 Rosetta 2，点击**安装 MetalSharp Wine** 会打开**安装 Rosetta** 对话框，点击**同意并安装**。（已在使用 Sikarugir 运行时的 Mac 可以继续正常使用，通过 **Upgrade to MetalSharp Wine** 可以迁移到新运行时。）
+
+  ![macOS 版 LeviLauncher 设置中的“Wine”标签页：“Wine 运行时”下尚未安装 MetalSharp Wine，提供“扫描本机 Wine”和“安装 MetalSharp Wine”按钮。](../../play/images/zh-Hans/get-started-macos-03-wine.svg)
+
+  ![macOS 版 LeviLauncher 设置的“Wine”标签页上弹出的“安装 Rosetta”对话框，列出了 Wine 的配置步骤和“同意并安装”按钮。](../../play/images/zh-Hans/get-started-macos-04-rosetta.svg)
 
 看到**启动**页面，这一步就完成了。如果 Wine 配置失败，打开**设置 → Wine** 重试，或参见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)。
 
@@ -116,8 +132,16 @@ macOS 版本目前处于测试阶段，因此你可以在标有 **Pre-release** 
 与 Windows 基本相同，以下几点除外：
 
 - 在 macOS 上仅提供 Windows **GDK** 版本——UWP 下载选项会被隐藏，因为 UWP 实例仅适用于 Windows。
+
+  ![macOS 版 LeviLauncher 的“下载”页面，有“类型”、“状态”和“加载器”筛选而无包类型选择，上方是“未登录”横幅和“登录微软账户”按钮，版本 1.26.60.05 的“加载器”一栏显示“LeviLamina”。](../../play/images/zh-Hans/get-started-macos-05-download.svg)
+
 - 在**安装实例**页面上，开启**安装 LeviLamina** 时，LeviLauncher 还会提供 **Install LeviWineBridge**（**推荐**），用于改善 Minecraft 在 macOS 上的体验（从启动器登录 Xbox、修复输入与 Cmd 快捷键、提供原生终端控制台以及 CJK 回退字体）。如果你关闭**安装 LeviLamina** 以不带模组游玩，日后添加 LeviLamina 时仍可在**实例设置 → 加载器**中安装、启用或更新 LeviWineBridge。
-- 如果你之前没有配置 Wine，LeviLauncher 会在首次安装时提示你进行配置（**Install MetalSharp Wine**，如有需要还会提供 **Install Rosetta**）。
+
+  ![macOS 版 LeviLauncher 中正式版 1.26.60.05 的“安装实例”页面：名称为“Survival”，“安装 LeviLamina”已打开并选了 26.60.13，“同时安装 LeviWineBridge”（“推荐”，v0.1.7）和“实例隔离”均已打开，顶部是“安装”按钮。](../../play/images/zh-Hans/play-with-mods-macos-05-install.svg)
+
+- 如果 Wine 尚未就绪，**安装实例**页面会显示带有**去 Wine 设置**的**设置 Wine** 卡片，且在 Wine 就绪前**安装**按钮会保持禁用状态。点击**去 Wine 设置**，然后点击**安装 MetalSharp Wine**（在未安装 Rosetta 2 的 Mac 上，这会打开**安装 Rosetta** 对话框，点击**同意并安装**）。
+
+  ![Wine 尚未配置时 macOS 版 LeviLauncher 的“安装实例”页面：“设置 Wine”卡片提供“去 Wine 设置”按钮，顶部的“安装”按钮处于禁用状态。](../../play/images/zh-Hans/get-started-macos-06-wine-required.svg)
 
 如果下载失败，可以在**选择下载镜像**中换一个镜像重试，或参见[下载与镜像](https://levimc.org/zh-Hans/LeviLauncher/guide/downloads-mirrors)。
 
@@ -154,7 +178,12 @@ macOS 版本目前处于测试阶段，因此你可以在标有 **Pre-release** 
 与 Windows 基本相同，以下几点除外：
 
 - Windows 组件提示（**缺少 GameInput 组件**、**缺少 Microsoft Gaming Services** 和**缺少 Visual C++ 运行库**）不适用于 macOS；首次启动时，LeviLauncher 会自动在 Wine 中部署 GDK 兼容组件。
+
+  ![macOS 版 LeviLauncher 的“启动”页面：“当前实例”为带有“LeviLamina”的“Survival”，“启动”按钮启动它，“模组”卡片列出了 LeviWineBridge v0.1.7。](../../play/images/zh-Hans/play-with-mods-macos-06-launch.svg)
+
 - 当游戏要求登录 Xbox 时，LeviLauncher 会显示带有 Microsoft 登录代码的 **Minecraft sign-in**：请在浏览器中打开 Microsoft 验证页面确认你的账号。
+
+  ![macOS 版 LeviLauncher 的“启动”页面上 Survival 实例的“Minecraft 登录”面板，显示登录代码 K7QM4XPB 以及“打开验证页”和“复制代码”按钮。](../../play/images/zh-Hans/play-with-mods-macos-07-sign-in.svg)
 
 如果 Minecraft 无法启动，请打开**设置 → Wine**，确认 **Install MetalSharp Wine** 已完成（需要 macOS 15 或更高版本以及 Rosetta 2），或运行**设置 → 其他 → 故障排查 → Run diagnostics**，检查 Wine、Rosetta、游戏运行时、网络访问和游戏授权。你也可以在终端中配置 Wine：
 

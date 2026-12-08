@@ -21,18 +21,28 @@ Adjust any mod settings you want to carry over. LeviLauncher exports `.json` and
 ::: tabs
 
 == Windows
-- Use a GDK instance with **Instance isolation** enabled. UWP instances cannot be exported because the package engine does not manage them.
+- Use a GDK instance with isolation enabled (**Instance isolation** on the **Install Instance** page, or **Enable Isolation** under **Instance Settings** → **Launch Options**). UWP instances cannot be exported because the package engine does not manage them.
 - To edit a mod's configuration files from inside LeviLauncher, open the mod's details and click **Configure**.
+
+  ![The "Launch Options" tab of the "Instance Settings" of Survival: the header shows "GDK" and "Game Version: 1.26.60.05", and "Enable Isolation" is on.](./images/en/export-modpack-00-isolation.svg)
 
 == macOS
 Same as on Windows, except:
 
-- UWP instances are for Windows only—every instance on macOS is a Windows (GDK) instance running through Wine. Make sure **Instance isolation** is enabled.
+- UWP instances are for Windows only—every instance on macOS is a Windows (GDK) instance running through Wine. Make sure isolation is enabled (**Instance isolation** on the **Install Instance** page, or **Enable Isolation** under **Instance Settings** → **Launch Options**).
 - If the game fails to start when you test the instance, also check **Settings → Wine** and **Settings → Others → Troubleshooting → Run diagnostics** (see [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting?platform=macos)). Launcher logs are in `~/Library/Logs/LeviLauncher/`.
+
+  ![The "Launch Options" tab of the "Instance Settings" of Survival in LeviLauncher for macOS: the header shows "GDK", and "Enable Isolation" is on.](./images/en/export-modpack-macos-00-isolation.svg)
 
 == Android
 - Make sure version isolation is enabled on the instance if you plan to include packs or worlds.
-- Bedrock content is read from the game data storage selected on the **Content** page (internal storage by default).
+
+  ![The "Launch Options" tab of "Instance Settings" for the instance "Minecraft" in LeviLauncher for Android: "Version Isolation" is on, alongside "In-game mod menu" and "Launch Vertically".](./images/en/export-modpack-android-03-isolation.svg)
+
+- Bedrock content is read from the storage selected under **Storage** on the **Content Management** page (internal storage by default; with isolation on, the option reads **Version Isolation (Internal/External)**).
+
+  ![The "Content Management" page of the instance "Minecraft" in LeviLauncher for Android, with the "Storage" menu open: "Version Isolation (Internal)" is selected, above "Version Isolation (External)".](./images/en/export-modpack-android-04-storage.svg)
+
 - Worlds are copied as they are, including player data stored inside the world (such as `~local_player`).
 
 :::
@@ -98,6 +108,8 @@ Same as on Windows, except:
 
 Run `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher help instance export` to see all flags and examples.
 
+![The "Management" tab of the "Instance Settings" of Survival in LeviLauncher for macOS: the "Share as modpack" section with the button "Export modpack".](./images/en/export-modpack-macos-01-share.svg)
+
 == Android
 1. Open **Instance settings** → **Management** → **Export as modpack**.
 
@@ -130,7 +142,11 @@ You should see `lip.toml` at the root of the archive, with your instance's conte
 - **Hand-added mods and local packages:** Mod folders added by hand and files from local packages are placed under `files/`.
 - **Never included:** Game files, accounts, game options, and `.lip/` metadata are never included in the `.zip`.
 
+  ![Windows Terminal running Windows PowerShell in C:\Users\you\Downloads: "tar -tf Survival.zip" lists lip.toml, files/mods/LeviOptimize/config/config.json, content/worlds/Survival World.mcworld, and content/worlds/Skyblock.mcworld.](./images/en/export-modpack-04-zip.svg)
+
 If `lip.toml` is not directly at the root of the archive, LeviLauncher will not recognize the file as a modpack. If you see an unwanted world or pack inside (for example, a personal world with your player data), re-run the export and uncheck it in the preview. If a mod's configuration is missing, confirm that the mod itself was checked in the preview and that its config files are `.json` or `.toml` files under `config/` or named `config.json` or `config.toml`.
+
+![The lip.toml of the exported Survival.zip open in Visual Studio Code: id = "modpack.local/survival", version = "1.0.0", preserve = ["mods/LeviOptimize/config/config.json"], dependencies "@modpack" = "*", "github.com/LiteLDev/LeviLamina" = "26.60.13", LeviOptimize 0.18.0, Arke 0.1.9, and three curseforge.com packages at exact versions, plus two mcworld assets (content/worlds/Survival World.mcworld, content/worlds/Skyblock.mcworld) and one self asset (place = [{ src = "files/", dest = "" }]).](./images/en/export-modpack-05-lip-toml.svg)
 
 ## 4. Share and test your modpack
 
@@ -141,12 +157,24 @@ You should see:
 - For a modpack (with LeviLamina): LeviLauncher offers to create a new instance with the matching game version and LeviLamina, then installs the dependencies, mod configurations, packs, and worlds.
 - For a content pack (without LeviLamina): LeviLauncher installs the pack into an existing isolated instance.
 
+::: tabs
+
+== Android
+
+![The dialog "Import package" of LeviLauncher for Android: Minecraft 1.0.0 is a modpack and will be set up as a new instance of Minecraft 1.26.60.5 with LeviLamina 26.60.13, with the buttons "Cancel" and "Create instance".](./images/en/export-modpack-android-05-import.svg)
+
+:::
+
 If importing fails:
 
 - On Android, if you see a message telling you to turn on version isolation, enable version isolation on the target instance—Bedrock content cannot be installed into an instance that shares its data with other instances.
 - If a dependency fails to download, check your internet connection and verify that the package is still available on the Marketplace or CurseForge.
 
 Once the test instance starts and loads your mods, configurations, packs, and worlds, send the `.zip` file to friends (on Android, you can also send it directly from the share sheet right after exporting).
+
+![The dialog "Import modpack" in LeviLauncher after importing Survival.zip: Survival 1.0.0 for Minecraft 1.26.60.05 with LeviLamina 26.60.13, with the buttons "Install into current instance" and "Download game and create".](./images/en/export-modpack-04-test.svg)
+
+![The dialog "Import modpack" in LeviLauncher for macOS after importing Survival.zip: Survival 1.0.0 for Minecraft 1.26.60.05 with LeviLamina 26.60.13, with the buttons "Install into current instance" and "Download game and create".](./images/en/export-modpack-macos-04-test.svg)
 
 ## 5. Publish your modpack (optional)
 
@@ -157,6 +185,8 @@ The default package ID (`modpack.local/<slug>`) works for sharing a `.zip` file 
 3. Publish the package through a GitHub release following [Publish your mod with lip](./publish-a-package.md).
 
 Once published, players can find and install your modpack directly from the **Marketplace** in LeviLauncher. If it includes `"@modpack" = "*"` in its dependencies, it appears under the **Modpacks** category and is marked **Modpack** in the list. If it does not appear under **Modpacks**, verify that LeviLamina was included when you exported and that `"@modpack" = "*"` is present in `lip.toml`.
+
+![The Marketplace on levimc.org: the "Category" filter with "Mods" (170) and "Modpacks" (0), next to the search box and the list of resources.](./images/en/export-modpack-06-marketplace.svg)
 
 ## What you have now
 

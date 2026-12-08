@@ -22,6 +22,8 @@ A mixed modpack lists both kinds of packages in the same `deps` block of `lip.to
 2. On the mod's page, check **Side** (server, client, or both) and the supported game versions so every package in your modpack shares a compatible game version.
 3. Note each package's Go-module-style ID (its repository address without `https://`), such as `github.com/LiteLDev/LeviOptimize`. If a package has multiple variants, append `#<variant>`, such as `github.com/LiteLDev/LegacyScriptEngine#lua`.
 
+   ![The Marketplace page of LeviOptimize on levimc.org: the README is on the left, and the "Details" panel on the right shows "Resource ID" github.com/LiteLDev/LeviOptimize.](./images/en/mix-curseforge-00-marketplace.svg)
+
 ### CurseForge projects
 
 1. Open [CurseForge](https://www.curseforge.com/minecraft-bedrock) and open the page for each Bedrock add-on, pack, or world you want to include.
@@ -137,6 +139,8 @@ Verify that both LeviMC and CurseForge content were placed where the server expe
 3. Check `behavior_packs/<pack ID>/` and `resource_packs/<pack ID>/` for packs installed from `.mcpack` and `.mcaddon` files (`<pack ID>` is each pack's lowercase `header.uuid` from its `manifest.json`).
 4. If you included a `.mcworld` project, check `worlds/<world name>/` (named from the first line of `levelname.txt`, or the file name without its extension if absent). `lip` only extracts a world when that folder does not exist yet, and no package owns those files, so uninstalling the modpack never deletes your world.
 5. Open `world_behavior_packs.json` and `world_resource_packs.json` inside the world named by `level-name` in `server.properties` (`Bedrock level` when unset), as well as inside any world installed from a `.mcworld` asset. You should see entries with each installed pack's `pack_id` and `version`—`lip` activates them automatically and removes them if you later uninstall the package.
+
+   ![worlds\Bedrock level\world_behavior_packs.json open in Visual Studio Code: one entry with "pack_id": "6eece0a6-45a9-4722-93fb-36b96b436fa2" (the UUID of "Ore Boost V2.1" from curseforge.com/1564118) and "version": [2, 1, 0].](./images/en/mixed-modpack-02-packs.svg)
 
 If installation fails partway through, `lip` undoes all file changes automatically. Check the error message: common causes are a CurseForge archive missing a valid `manifest.json` or `level.dat`, or an existing `world_behavior_packs.json` or `world_resource_packs.json` file that is not a valid JSON array.
 

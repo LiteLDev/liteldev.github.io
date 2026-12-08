@@ -35,6 +35,8 @@
 
 现在你应该有了一份包 ID 清单以及有交集的版本范围。如果某个模组不支持其他模组共用的游戏版本，请先将其移除或改选另一个游戏版本，再继续下一步。
 
+![levimc.org 上 LeviOptimize 的 Marketplace 页面：右上角是“安装”按钮，有“版本 (39)”标签页，兼容性信息显示“运行端”为服务端和客户端、“LeviLamina”为 26.60.*。](../../develop/images/zh-Hans/make-a-modpack-02-marketplace.svg)
+
 ## 2. 编写 lip.toml
 
 1. 为整合包新建一个文件夹，例如 `my-modpack`。
@@ -74,6 +76,8 @@ platform = "win-x64"
   - `"github.com/LiteLDev/bds"` 是每个整合包的必填项。缺少它时，`lip install` 会失败。
   - `"github.com/LiteLDev/LeviLamina"` 设置加载器版本范围。仅当整合包不使用任何 LeviLamina 模组时才可省略。
   - 其余每一行添加一个模组（以及可选的 `#<variant>`）。
+
+    ![在 Visual Studio Code 中打开的 my-modpack\lip.toml：包含 format = 4、id = "github.com/<you>/my-modpack"、version = "0.1.0"、[info]、带有 side = "server" 和 platform = "win-x64" 的 [[variants.""]]，以及列出 "@modpack" = "*"、"github.com/LiteLDev/bds" = "1.26.*"、"github.com/LiteLDev/LeviLamina" = "26.60.*"、LeviOptimize 和 LegacyScriptEngine#lua 的 [variants."".deps]。](../../develop/images/zh-Hans/make-a-modpack-03-lip-toml.svg)
 
 面向 LeviLauncher 的客户端整合包使用相同的 `lip.toml` 结构，只需设为 `side = "client"`（既可以单独存在，也可以作为第二个 `[[variants.""]]` 条目与 `side = "server"` 并列）。由于 `lip` 只管理服务端工作区，它不会安装 `side = "client"` 条目，这部分由 LeviLauncher 处理。如果你已经在 LeviLauncher 里配好了模组，它的**分享为整合包**功能可以直接为你生成客户端整合包，参见[从 LeviLauncher 导出整合包](./export-modpack-from-levilauncher.md)。
 
@@ -118,6 +122,8 @@ src = "content/worlds/my-world.mcworld"
 type = "self"
 place = [{ src = "config/mods/", dest = "mods/" }]
 ```
+
+![在 Visual Studio Code 中打开的 my-modpack\lip.toml：[[variants.""]] 中的 preserve = ["mods/LeviOptimize/config/config.json"]，以及三个 [[variants."".assets]] 条目：type = "mcpack"（src = "content/packs/my-pack.mcpack"）、type = "mcworld"（src = "content/worlds/my-world.mcworld"）和 type = "self"（place = [{ src = "config/mods/", dest = "mods/" }]）。](../../develop/images/zh-Hans/make-a-modpack-04-assets.svg)
 
 各项资源的处理方式如下：
 
@@ -198,6 +204,8 @@ lip run
 1. 创建一个公开的 GitHub 仓库，其地址与 `lip.toml` 中的 `id` 一致（`github.com/<you>/my-modpack`）。
 2. 提交 `lip.toml` 以及所有内嵌文件（`content/`、`config/` 等），并推送到 GitHub。
 3. 推送一个与 `lip.toml` 中 `version` 相匹配的 `v<version>` Git 标签（例如 `version = "0.1.0"` 对应 `v0.1.0`），或者在 GitHub 上创建发布版本以同时创建该标签。
+
+   ![位于 ~/modpacks/my-modpack 的终端：“git tag v0.1.0”没有输出，“git push origin v0.1.0”输出“To https://github.com/steve-example/my-modpack.git”和“ * [new tag]         v0.1.0 -> v0.1.0”。](../../develop/images/zh-Hans/make-a-modpack-05-tag.svg)
 
 ::: warning 标签必须与 `version` 一致
 在标签 `v0.1.0` 处，`lip.toml` 中必须写有 `version = "0.1.0"`。如果两者不一致，`lip`、资源市场和 LeviLauncher 都会跳过该标签。

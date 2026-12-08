@@ -33,6 +33,8 @@ This tutorial uses the Wine image. For the Windows image, see the tip at the end
    - `-p 19132:19132/udp -p 19132:19132/tcp`: publish the server port on both protocols.
    - `-v levilamina-server-data:/data`: store the server, its world, and its settings in the `levilamina-server-data` volume so they survive if the container is removed.
 
+     ![A terminal after "docker run" for "ghcr.io/liteldev/levilamina-server:latest-wine" named "levilamina": "Unable to find image ... locally", the layers "Pull complete", "Status: Downloaded newer image for ghcr.io/liteldev/levilamina-server:latest-wine", and the new container ID.](./images/en/docker-01-run.svg)
+
 2. Follow the container logs:
 
    ```shell
@@ -40,6 +42,8 @@ This tutorial uses the Wine image. For the Windows image, see the tip at the end
    ```
 
    On the first start, `lip` installs everything into the volume: Wine and the Visual C++ runtime, then the game, LeviLamina, and any mods listed in `PACKAGES`. It then starts the server. This takes several minutes; subsequent starts take seconds. You should eventually see `Server started.` Press `Ctrl+C` to stop following the log; the server keeps running.
+
+   ![A terminal after "docker logs -f levilamina" on the first start: lip installs Wine 11.21, "bds 1.26.60", and "LeviLamina 26.60.14" up to "✓ Packages installed successfully.", then the server logs reach "Server started in (2.9s)! ...".](./images/en/docker-02-logs.svg)
 
 ::: tip Slow downloads from GitHub
 Add `-e GITHUB_MIRROR_URL=<address of a GitHub mirror>` to the `docker run` command, for example `-e GITHUB_MIRROR_URL=https://v4.gh-proxy.org/https://github.com/`.
@@ -63,6 +67,8 @@ Add `-e GITHUB_MIRROR_URL=<address of a GitHub mirror>` to the `docker run` comm
 
 3. Detach without stopping the server: press `Ctrl+P`, then `Ctrl+Q`.
 
+   ![A terminal after "docker attach levilamina": the command "list" returns "There are 0/10 players online:", with the keys Ctrl+P then Ctrl+Q below.](./images/en/docker-03-console.svg)
+
 ::: tip The Windows image
 On a Windows container host, use `ghcr.io/liteldev/levilamina-server:latest-windows` and mount the volume at `C:\data`: `-v levilamina-server-data:C:\data`. Everything else in this tutorial is the same.
 :::
@@ -85,6 +91,9 @@ docker exec -it levilamina lip install github.com/LiteLDev/LeviOptimize
 ```
 
 The server loads the mod the next time it starts: stop and restart the container as shown in step 4. `docker logs levilamina` should then show `[LeviLamina]` loading the mod.
+
+![A terminal after "docker exec -it levilamina lip install github.com/LiteLDev/LeviOptimize": "Resolving LeviOptimize...", "Installing LeviOptimize 0.18.0", and "✓ Packages installed successfully."](./images/en/docker-04-exec.svg)
+
 :::
 
 ## 4. Stop and start the server
@@ -96,6 +105,9 @@ The server loads the mod the next time it starts: stop and restart the container
    ```
 
    `lip` sends `stop` to the server, which saves the world and exits; the container then stops with it. `docker logs levilamina` should end with `Quit correctly`. Typing `stop` in the console (`docker attach levilamina`) does the same.
+
+   ![A terminal after "docker stop -t 60 levilamina", which prints "levilamina", and "docker logs --tail 4 levilamina", showing "Server started in ...", "Server stop requested.", "Stopping server...", and "Quit correctly".](./images/en/docker-05-stop.svg)
+
 2. Start it again later:
 
    ```shell

@@ -35,6 +35,8 @@ Write down a game version range, a LeviLamina version range, and a version range
 
 You should now have a list of package IDs and overlapping version ranges. If a mod does not list a game version shared by your other mods, drop it or pick a different game version before continuing.
 
+![The Marketplace page of LeviOptimize on levimc.org: "Install" at the top right, the "Versions (39)" tab, and the "Compatibility" panel with "Side" Server and Client and "LeviLamina" 26.60.*.](./images/en/make-a-modpack-02-marketplace.svg)
+
 ## 2. Write lip.toml
 
 1. Create a new folder for your modpack, such as `my-modpack`.
@@ -74,6 +76,8 @@ Here is what each part does:
   - `"github.com/LiteLDev/bds"` is required for every modpack. Without it, `lip install` fails.
   - `"github.com/LiteLDev/LeviLamina"` sets the loader range. Leave it out only if your modpack uses no LeviLamina mods.
   - Each remaining line adds a mod (and optionally a `#<variant>`).
+
+    ![my-modpack\lip.toml open in Visual Studio Code: format = 4, id = "github.com/<you>/my-modpack", version = "0.1.0", [info], [[variants.""]] with side = "server" and platform = "win-x64", and [variants."".deps] listing "@modpack" = "*", "github.com/LiteLDev/bds" = "1.26.*", "github.com/LiteLDev/LeviLamina" = "26.60.*", LeviOptimize, and LegacyScriptEngine#lua.](./images/en/make-a-modpack-03-lip-toml.svg)
 
 A client modpack for LeviLauncher uses the same `lip.toml` structure with `side = "client"` (either on its own or as a second `[[variants.""]]` entry alongside `side = "server"`). Because `lip` manages only server workspaces, it does not install `side = "client"` entries; LeviLauncher handles them. If you already have your mods set up in LeviLauncher, its **Share as modpack** feature creates a client modpack for you—see [Export a modpack from LeviLauncher](./export-modpack-from-levilauncher.md).
 
@@ -118,6 +122,8 @@ src = "content/worlds/my-world.mcworld"
 type = "self"
 place = [{ src = "config/mods/", dest = "mods/" }]
 ```
+
+![my-modpack\lip.toml open in Visual Studio Code: preserve = ["mods/LeviOptimize/config/config.json"] under [[variants.""]], and three [[variants."".assets]] entries for type = "mcpack" (src = "content/packs/my-pack.mcpack"), type = "mcworld" (src = "content/worlds/my-world.mcworld"), and type = "self" (place = [{ src = "config/mods/", dest = "mods/" }]).](./images/en/make-a-modpack-04-assets.svg)
 
 Each asset behaves as follows:
 
@@ -198,6 +204,8 @@ A modpack is published the same way as any other `lip` package—except it needs
 1. Create a public GitHub repository whose address matches `id` in `lip.toml` (`github.com/<you>/my-modpack`).
 2. Commit `lip.toml` and any embedded files (`content/`, `config/`, and so on) and push them to GitHub.
 3. Push a Git tag named `v<version>` matching `version` in `lip.toml` (for example, `v0.1.0` for `version = "0.1.0"`), or draft a GitHub release that creates that tag.
+
+   ![A terminal in ~/modpacks/my-modpack: "git tag v0.1.0" prints nothing, and "git push origin v0.1.0" prints "To https://github.com/steve-example/my-modpack.git" and " * [new tag]         v0.1.0 -> v0.1.0".](./images/en/make-a-modpack-05-tag.svg)
 
 ::: warning The tag must match `version`
 At the tag `v0.1.0`, `lip.toml` must contain `version = "0.1.0"`. If they do not match, `lip`, the Marketplace, and LeviLauncher will skip the tag.

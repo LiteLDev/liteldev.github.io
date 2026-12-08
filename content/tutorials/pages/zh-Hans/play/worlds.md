@@ -20,6 +20,8 @@
 
 在 LeviLauncher 中选中目标实例（在 Windows 和 macOS 上查看**启动**页面的**当前实例**；在 Android 上选择你已隔离的版本）。确认选中了目标实例且它能正常启动后，就可以进入下一步。如果需要其他游戏版本，请先安装一个新的隔离实例。
 
+![LeviLauncher 的“启动”页面，“当前实例”下的实例选择器已展开：Survival（GDK 1.26.60.05，LeviLamina）已勾选。](../../play/images/zh-Hans/add-ons-00-current-instance.svg)
+
 ## 2. 将地图添加到实例
 
 你可以导入自己下载的地图文件，也可以在启动器内浏览 CurseForge 上的世界。
@@ -52,6 +54,8 @@
 == macOS
 与 Windows 相同，但 macOS 仅通过 Wine 运行 Windows（GDK）实例——UWP 实例仅限 Windows。
 
+![macOS 版 LeviLauncher 的“资源管理”页面，“选择玩家”为 Steve，“导入资源”旁的菜单已展开，显示“选择文件…”和“选择文件夹…”。](../../play/images/zh-Hans/worlds-macos-01-import.svg)
+
 == Android
 **导入 `.mcworld` 文件**
 
@@ -82,6 +86,8 @@ Android 版 LeviLauncher 同样支持在启动器内浏览 CurseForge 内容。�
 
 如果世界没有出现在**游戏** → **世界**里，请关闭游戏，确认你启动的是刚才导入地图的同一个实例——开启隔离的实例之间不会共享世界，也不会与你平时安装的 Minecraft 共享世界。如果游戏因版本不匹配而拒绝打开世界，请在单独的实例中安装一个更新且匹配的游戏版本，再将地图导入进去。在 macOS 上，如果 Minecraft 无法启动，请打开**设置 → Wine** 检查你的 Wine 运行时，或运行**设置 → 其他 → 故障排查 → 运行诊断**（见[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)）。
 
+![LeviLauncher 的“启动”页面：“当前实例”为 Survival，带有“启动”按钮，“资源管理”卡片显示“世界”2 个。](../../play/images/zh-Hans/worlds-play-01-launch.svg)
+
 ## 4. 备份、导出或移除世界
 
 在更新 Minecraft、测试预览版、添加新模组或包，或者编辑世界元数据之前，请先备份重要的世界，并在实例工作区之外至少保留一份副本。
@@ -107,6 +113,8 @@ Android 版 LeviLauncher 同样支持在启动器内浏览 CurseForge 内容。�
 == macOS
 与 Windows 相同。LeviLauncher 在 macOS 上的默认数据根目录为 `~/Library/Application Support/LeviLauncher/`，因此请将导出的 `.mcworld` 备份保存到该文件夹之外。
 
+![macOS 版 LeviLauncher 中实例 Survival、玩家 Steve 的“世界列表”页面，列出了 Skyblock 和 Survival World，每个世界都显示包括“备份”和“编辑”在内的操作按钮。](../../play/images/zh-Hans/worlds-macos-02-backup.svg)
+
 == Android
 **备份、导出及使用世界工具**
 
@@ -115,6 +123,10 @@ Android 版 LeviLauncher 同样支持在启动器内浏览 CurseForge 内容。�
 - 为世界创建备份。备份会保存在启动器管理的备份位置中。
 - 导出世界，以便在应用存储空间之外额外保留一份副本。
 - 编辑世界、创建自定义超平坦世界，或查看并导出其地图。
+
+  ![Android 版 LeviLauncher 中实例“Minecraft”的“世界列表”：世界“My World”带有“编辑”和“更多操作”按钮，右上角是“选择”和“自定义超平坦世界”按钮。](../../play/images/zh-Hans/worlds-android-03-list.svg)
+
+  ![Android 版 LeviLauncher 中世界“My World”的操作菜单，包含“编辑”、“导出”、“备份”、“提取结构”、“传输”和“删除”。](../../play/images/zh-Hans/worlds-android-04-actions.svg)
 
 对于重要的世界，除了启动器内的备份，请务必在应用存储空间之外再保留一份导出的副本。
 

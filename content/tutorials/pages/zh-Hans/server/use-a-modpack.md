@@ -17,17 +17,34 @@
 
 `lip` 的每条命令都作用于当前所在的文件夹，`lip` 把它叫作**工作区**。为整合包服务器新建一个空文件夹并进入：
 
-::: code-group
+::: tabs
 
-```powershell [Windows]
+== Windows
+
+```powershell
 mkdir D:\servers\modpack
 cd D:\servers\modpack
 ```
 
-```bash [Linux and macOS]
+![位于 C:\Users\you 的 Windows Terminal（Windows PowerShell）：“mkdir D:\servers\modpack”输出“Directory: D:\servers”和文件夹“modpack”，随后“cd D:\servers\modpack”将提示符变为“PS D:\servers\modpack>”。](../../server/images/zh-Hans/use-a-modpack-00-folder-windows.svg)
+
+== macOS
+
+```bash
 mkdir -p ~/servers/modpack
 cd ~/servers/modpack
 ```
+
+![macOS 上的终端（zsh）：“mkdir -p ~/servers/modpack”没有输出，接着运行“cd ~/servers/modpack”，提示符变为“steve@Steves-Mac modpack %”。](../../server/images/zh-Hans/use-a-modpack-00-folder-macos.svg)
+
+== Linux
+
+```bash
+mkdir -p ~/servers/modpack
+cd ~/servers/modpack
+```
+
+![Ubuntu 上的 GNOME 终端（bash）：“mkdir -p ~/servers/modpack”没有输出，接着运行“cd ~/servers/modpack”，提示符变为“steve@ubuntu:~/servers/modpack$”。](../../server/images/zh-Hans/use-a-modpack-00-folder-linux.svg)
 
 :::
 
@@ -43,9 +60,11 @@ cd ~/servers/modpack
 
 在做出任何更改之前，先加上 `--dry-run`（或 `-n`）进行预演，看看 `lip` 将安装哪些内容：
 
-::: code-group
+::: tabs
 
-```powershell [Windows]
+== Windows
+
+```powershell
 # From the Marketplace or a Git repository
 lip install github.com/user/modpack --dry-run
 
@@ -53,7 +72,11 @@ lip install github.com/user/modpack --dry-run
 lip install C:\Downloads\my-server-1.0.0.zip --dry-run
 ```
 
-```bash [Linux and macOS]
+![D:\servers\modpack 中的 Windows PowerShell 运行“lip install C:\Downloads\my-server-1.0.0.zip --dry-run”后：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.13.”，列出 bds、LeviLamina、模组以及整合包“github.com/steve-example/my-server 1.0.0”的“Dry run:”行，最后以“Dry run: nothing was changed.”结束。](../../server/images/zh-Hans/use-a-modpack-01-dry-run-windows.svg)
+
+== macOS
+
+```bash
 # From the Marketplace or a Git repository
 lip install github.com/user/modpack --dry-run
 
@@ -61,11 +84,23 @@ lip install github.com/user/modpack --dry-run
 lip install ./my-server-1.0.0.zip --dry-run
 ```
 
+![macOS 上的终端在 ~/servers/modpack 中运行“lip install ./my-server-1.0.0.zip --dry-run”后的输出：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.”，列出 bds 1.26.60、LeviLamina 26.60.14、模组（LegacyScriptEngine#lua 0.23.3、LeviOptimize 0.18.0 及其依赖）和“github.com/steve-example/my-server 1.0.0 from file:///Users/steve/servers/modpack/my-server-1.0.0.zip”的“Dry run:”行，最后是“Dry run: nothing was changed.”。](../../server/images/zh-Hans/use-a-modpack-01-dry-run-macos.svg)
+
+== Linux
+
+```bash
+# From the Marketplace or a Git repository
+lip install github.com/user/modpack --dry-run
+
+# Or from a local modpack ZIP file
+lip install ./my-server-1.0.0.zip --dry-run
+```
+
+![Ubuntu 上的 GNOME 终端在 ~/servers/modpack 中运行“lip install ./my-server-1.0.0.zip --dry-run”后的输出：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.”，列出 bds 1.26.60、LeviLamina 26.60.14、模组和“github.com/steve-example/my-server 1.0.0 from file:///home/steve/servers/modpack/my-server-1.0.0.zip”的“Dry run:”行，最后是“Dry run: nothing was changed.”。](../../server/images/zh-Hans/use-a-modpack-01-dry-run-linux.svg)
+
 :::
 
 你应该会看到预演信息，列出将要安装的包——包括 `github.com/LiteLDev/bds`、`github.com/LiteLDev/LeviLamina`（如果整合包依赖它）、整合包本身及其依赖——同时不会改动文件夹中的任何文件。
-
-![运行“lip install ./my-server-1.0.0.zip --dry-run”后的终端：lip 为整合包选定游戏 1.26.60（windows）和 LeviLamina 26.60.13，列出了 bds 1.26.60、LeviLamina 26.60.13、各个模组和整合包 github.com/steve-example/my-server 1.0.0，最后显示“Dry run: nothing was changed.”。](../../server/images/zh-Hans/use-a-modpack-01-dry-run.svg)
 
 如果预演失败，不会对文件夹做任何更改。常见原因包括：
 
@@ -86,6 +121,9 @@ lip install <modpack>
    - 如果整合包依赖 `github.com/LiteLDev/bds#linux`，它会选择 `linux` 服务端构建；如果依赖 `github.com/LiteLDev/bds`（或 `bds#windows`），则选择 `windows` 构建。
    - 如果整合包依赖 LeviLamina，`lip` 会在整合包指定的范围内选出支持该范围内某个游戏版本的最高 LeviLamina 版本，以及对应的最高游戏版本。如果整合包不依赖 LeviLamina，`lip` 不会安装加载器，而是直接安装整合包范围内的最高游戏版本。
 2. `lip` 会列出《Minecraft 最终用户许可协议》和《Microsoft 隐私政策》，请你接受。阅读后，输入 `yes` 并按 `Enter`。输入其他任何内容都会中止命令，不会做任何更改。
+
+   ![~/servers/modpack 中的终端运行“lip install ./my-server-1.0.0.zip”后：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.”、Minecraft 最终用户许可协议和 Microsoft 隐私声明的链接，以及提示“Enter yes to accept the Minecraft EULA and the Privacy Policy:”。](../../server/images/zh-Hans/use-a-modpack-02-eula.svg)
+
 3. 等待下载完成。首次使用时，`lip` 在 Windows 上可能还会下载 Visual C++ 运行库（只为当前用户安装，不会弹出管理员授权），在 Linux 和 macOS 上则会下载它自带的 Wine。
 4. `lip` 会安装游戏、LeviLamina（如需要）、整合包的模组以及所有随附内容：
    - 基岩版行为包和资源包会被放入 `behavior_packs/` 和 `resource_packs/`，并在 `world_behavior_packs.json` 和 `world_resource_packs.json` 中为 `server.properties` 所指定的世界（`level-name`，默认为 `Bedrock level`）以及整合包安装的每个世界启用。
@@ -130,6 +168,8 @@ lip install <modpack> --accept-eula --accept-rosetta-license
 
 3. 按 `Ctrl+C` 停止服务器。`lip` 会向服务器发送 `stop`，等服务器保存世界并退出后，`lip` 再退出。如果服务器迟迟不退出，在第一次按下至少 10 秒后再按一次 `Ctrl+C`，`lip` 会立即结束服务器（不会保存世界）；10 秒内再按只会提示它正在等待。
 
+   ![~/servers/modpack 中的终端运行“lip run”后：显示“5 mod(s) loaded”和“Server started in (2.9s)!”、“list”返回“There are 0/10 players online:”，随后“^C”触发“Server stop requested.”、“Disabling mods...”和“Quit correctly”。](../../server/images/zh-Hans/use-a-modpack-03-run.svg)
+
 用普通的 `lip run` 启动的服务器，在关闭终端窗口时也会随之停止。
 
 ::: tip 关掉终端后也让服务器继续运行
@@ -152,6 +192,8 @@ lip update
 
 你也可以用 `lip update <modpack>` 只更新这个整合包。
 
+![~/servers/modpack 中的终端在 1.1.0 版本可用时运行“lip update --dry-run”：显示“Dry run: would uninstall github.com/steve-example/my-server 1.0.0”、新增模组和“github.com/steve-example/my-server 1.1.0”的“Dry run: would install”行，最后是“Dry run: nothing was changed.”。](../../server/images/zh-Hans/use-a-modpack-04-update.svg)
+
 与更新单个模组（永远不会改动游戏或 LeviLamina）不同，更新整合包**可能**会一并更新游戏和 LeviLamina，以匹配整合包的新版本。如果更新失败，`lip` 会撤销更改，保持你原有的环境完好无损。
 
 ## 6. 用 `lip pkg export` 复制或迁移服务器
@@ -168,6 +210,8 @@ lip update
 
    `lip` 会输出每个锁定版本的包及其版本号，以及将要包含的每个附加包、世界、随附模组、随附文件和配置文件。
 
+   ![~/servers/my-server 中的终端运行“lip pkg export --dry-run”后：列出“Packages pinned by version (3):”（bds 1.26.60、LeviLamina 26.60.14、LeviOptimize 0.18.0）、“Worlds (1): worlds/Bedrock level/ (2 files)”、“Mod configuration files (1): mods/LeviOptimize/config/config.json”，以及“✓ Would write the modpack ~/servers/my-server/my-server-1.0.0.zip.”。](../../server/images/zh-Hans/use-a-modpack-05-export-dry-run.svg)
+
 3. 导出整合包 ZIP：
 
    ```bash
@@ -175,6 +219,8 @@ lip update
    ```
 
    默认情况下，`lip` 会在当前文件夹中生成 `<name>-<version>.zip`（使用文件夹名和版本号 `1.0.0`）。如需指定输出路径、自定义元数据或不包含世界存档，可以传入选项：
+
+   ![~/servers/my-server 中的终端运行“lip pkg export”后：列出导出的包、世界和配置文件，最后显示“✓ Wrote the modpack ~/servers/my-server/my-server-1.0.0.zip. Install it elsewhere with 'lip install <path to it>'.”。](../../server/images/zh-Hans/use-a-modpack-06-export.svg)
 
    ```bash
    lip pkg export ../survival-2.0.0.zip --id github.com/example/survival --version 2.0.0 --name "Survival" --no-worlds
@@ -184,19 +230,37 @@ lip update
 
 4. 将 ZIP 文件复制到新机器，在那里新建一个空文件夹并安装：
 
-   ::: code-group
+   ::: tabs
 
-   ```powershell [Windows]
+   == Windows
+
+   ```powershell
    mkdir D:\servers\new-server
    cd D:\servers\new-server
    lip install C:\path\to\my-server-1.0.0.zip
    ```
 
-   ```bash [Linux and macOS]
+   ![D:\servers\new-server 中的 Windows PowerShell 运行“lip install C:\path\to\my-server-1.0.0.zip”后：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.”、Minecraft EULA 和 Microsoft 隐私声明的链接，以及提示“Enter yes to accept the Minecraft EULA and the Privacy Policy:”。](../../server/images/zh-Hans/use-a-modpack-07-copy-windows.svg)
+
+   == macOS
+
+   ```bash
    mkdir -p ~/servers/new-server
    cd ~/servers/new-server
    lip install /path/to/my-server-1.0.0.zip
    ```
+
+   ![macOS 上的终端在 ~/servers/new-server 中运行“lip install ~/servers/my-server/my-server-1.0.0.zip”后的输出：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.”、Minecraft EULA 和 Microsoft 隐私声明的链接，以及询问“Enter yes to accept the Minecraft EULA and the Privacy Policy:”。](../../server/images/zh-Hans/use-a-modpack-07-copy-macos.svg)
+
+   == Linux
+
+   ```bash
+   mkdir -p ~/servers/new-server
+   cd ~/servers/new-server
+   lip install /path/to/my-server-1.0.0.zip
+   ```
+
+   ![Ubuntu 上的 GNOME 终端在 ~/servers/new-server 中运行“lip install /home/steve/my-server/my-server-1.0.0.zip”后的输出：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.”、Minecraft EULA 和 Microsoft 隐私声明的链接，以及询问“Enter yes to accept the Minecraft EULA and the Privacy Policy:”。](../../server/images/zh-Hans/use-a-modpack-07-copy-linux.svg)
 
    :::
 

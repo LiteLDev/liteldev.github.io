@@ -31,6 +31,8 @@ BeDD.exe instance path <instance>
 
 你应该会看到位于 `%LOCALAPPDATA%\BeDD\instances\<instance>` 下的副本文件夹路径。
 
+![Windows Terminal（Windows PowerShell）在 C:\Users\you 中运行 BeDD.exe instance clone --slot 2 和 BeDD.exe instance path 1.26.60.05-2：从基础实例 1.26.60.05 克隆出 1.26.60.05-2（LeviLamina 26.60.7，状态为 mod-missing），并输出路径 C:\Users\you\AppData\Local\BeDD\instances\1.26.60.05-2。](../../automate/images/zh-Hans/test-a-mod-with-bedd-01-clone.svg)
+
 如果系统提示无法识别 `BeDD.exe`，请重新打开一个终端，或检查 `%LOCALAPPDATA%\Programs\BeDD` 是否已添加到 `PATH` 中。如果 `instance clone` 以退出码 `4`（未找到）失败，请按照[用 Be.D.D. 驱动游戏客户端](./bedd.md)的第 2 步，在 LeviLauncher 中安装带有 LeviLamina 的对应 Minecraft GDK 版本。
 
 ## 2. 将模组添加到副本
@@ -44,6 +46,8 @@ Copy-Item -Recurse -Force "path\to\your-mod" "$instanceDir\mods\"
 ```
 
 此时你应该能在 `$instanceDir\mods\` 中看到你的模组文件夹。
+
+![Windows Terminal（Windows PowerShell）在 C:\Users\you 中将 D:\my-mod\bin\my-mod 复制到克隆实例 1.26.60.05-2 的 mods 文件夹：Get-ChildItem 列出了 CrashLogger、LeviLamina 和 my-mod。](../../automate/images/zh-Hans/test-a-mod-with-bedd-02-copy.svg)
 
 如果 `Copy-Item` 失败，请确认 `$instanceDir` 不为空（若 `BeDD.exe instance path` 以退出码 `4` 退出，请重新核对第 1 步中的实例名称），并检查已构建模组文件夹的路径是否正确。
 
@@ -61,6 +65,8 @@ BeDD.exe world singleplayer <instance> <world>
 
 该命令应以退出码 `0` 结束，且不输出 `error:` 行。如果以退出码 `4` 退出，请检查 `<instance>` 是否与你的副本名称一致，以及 `<world>` 是否与该副本内恢复的世界文件夹名称匹配。
 
+![Windows Terminal（Windows PowerShell）在 C:\Users\you 中运行 BeDD.exe world singleplayer 1.26.60.05-2 kJsYZ3w5AQA=：输出已清除 MultiplayerGame、MultiplayerGameIntent、LANBroadcast、LANBroadcastIntent、XBLBroadcastIntent 和 PlatformBroadcastIntent，随后 $LASTEXITCODE 为 0。](../../automate/images/zh-Hans/test-a-mod-with-bedd-03-world.svg)
+
 ## 4. 在后台启动游戏
 
 在槽位 2 启动该副本，并指定标签和 JSON 输出：
@@ -74,6 +80,8 @@ $game
 
 你应该会在终端中看到 `pid`、`instance`、`instanceDir`、`url`（`ws://127.0.0.1:<port>/v1`）、`token` 和 `label`，同时管理器窗口中会出现一个显示标题界面的 **my-mod** 窗格。
 
+![Windows Terminal 在 C:\Users\you 中运行 Windows PowerShell，执行 $game = BeDD.exe launch --slot 2 --label my-mod --json | ConvertFrom-Json 并输出 $game：pid 12345、instance 1.26.60.05-2、instanceDir、url ws://127.0.0.1:53021/v1、一长串十六进制 token 以及 label my-mod。](../../automate/images/zh-Hans/test-a-mod-with-bedd-04-launch.svg)
+
 如果 `launch` 以退出码 `5` 退出，说明槽位 2 已经在运行中——可以使用 `BeDD.exe ps` 列出运行中的游戏，并用 `BeDD.exe stop --pid <pid>` 停止旧实例，或者换用其他槽位。如果等待游戏启动超时，请在管理器窗口中右键点击该窗格以打开 `latest.log`，或查看[故障排查](https://levimc.org/zh-Hans/BeDD/guide/troubleshooting.html)。
 
 ## 5. 编写 bedboo 测试脚本
@@ -82,6 +90,8 @@ $game
 
 1. 在 `bedboo` 仓库中创建 `packages/my-mod-test` 文件夹。
 2. 创建 `packages/my-mod-test/package.json`：
+
+   ![Visual Studio Code 中的 packages/my-mod-test/package.json 文件：name 为 "my-mod-test"，private 为 true，依赖为 "bedboo": "workspace:*"。](../../automate/images/zh-Hans/test-a-mod-with-bedd-05-package.svg)
 
    ```json
    {
@@ -94,7 +104,12 @@ $game
    ```
 
 3. 在 `bedboo` 仓库根目录运行 `pnpm install`，应能顺利完成且不报错。
+
+   ![Linux 或 macOS 上的深色终端（zsh），在 ~/bedboo 中加入新包后运行 pnpm install：显示“Scope: all 5 workspace projects”、一条关于 14 个已弃用子依赖的 WARN、“Already up to date”，以及“Done in 1.9s using pnpm v12.14.0”。](../../automate/images/zh-Hans/test-a-mod-with-bedd-06-install.svg)
+
 4. 创建 `packages/my-mod-test/test.js`：
+
+   ![Visual Studio Code 中 packages/my-mod-test/test.js 的开头几行：require('bedboo')，参数 url、token、worldName 和 version，以及注释“Replace these with a command or message your mod responds to and the text you expect back.”下面的常量 TEST_MESSAGE = 'hello from test'、EXPECTED_TEXT = 'hello from test' 和 TIMEOUT_MS = 30000。](../../automate/images/zh-Hans/test-a-mod-with-bedd-07-test.svg)
 
    ```js
    const bedboo = require('bedboo')
@@ -246,6 +261,8 @@ $LASTEXITCODE
 
 在管理器窗口中，你应该会看到游戏点击 **Play**、加载测试世界并发送聊天消息。终端中应输出 `spawned at …`、`PASS: received "…"`，以及 `$LASTEXITCODE` 的值为 `0`。
 
+![Windows Terminal 在 C:\Users\you\bedboo 中运行 Windows PowerShell，执行 node packages/my-mod-test/test.js $game.url $game.token "Mod Test" 后输出“spawned at (4.5, 64, -2.5)”和“PASS: received "<Steve> hello from test"”，随后的 $LASTEXITCODE 为 0。](../../automate/images/zh-Hans/test-a-mod-with-bedd-08-run.svg)
+
 如果测试失败：
 
 - `Timed out waiting for control`：世界的显示名称不匹配，或者菜单还需要多点击一步。请打印 `call('ui')` 返回的 `view`，并参阅 [UI 树](https://levimc.org/zh-Hans/BeDD/reference/ui.html)。
@@ -263,11 +280,15 @@ BeDD.exe stop --pid $game.pid
 
 你应该会看到 `stopped <instance> (pid …)`，同时该游戏会从管理器窗口和 `BeDD.exe ps` 列表中消失。
 
+![Windows Terminal 在 C:\Users\you 中运行 Windows PowerShell，执行 BeDD.exe stop --pid $game.pid 后输出“stopped 1.26.60.05-2 (pid 12345)”。](../../automate/images/zh-Hans/test-a-mod-with-bedd-09-stop.svg)
+
 如果 `stop` 以退出码 `4`（未找到）退出，说明游戏已经提前关闭——请查看 `$game.instanceDir` 中的 `latest.log` 以排查原因。
 
 ## 8. 整合为一个 PowerShell 脚本
 
 将上述全部步骤整合到一个运行脚本 `run-mod-test.ps1` 中，在 `finally` 块内始终停止游戏，并将测试的退出码原样传出：
+
+![Visual Studio Code 中 run-mod-test.ps1 的末尾：第 5 步用 node 运行测试脚本并保留其退出码，catch 将退出码设为 1，finally 始终用 BeDD.exe stop --pid $game.pid 停止游戏，脚本最后以测试的退出码退出。](../../automate/images/zh-Hans/test-a-mod-with-bedd-10-script.svg)
 
 ```powershell
 param(
@@ -355,6 +376,8 @@ $LASTEXITCODE
 ```
 
 你应该会看到游戏启动、执行测试、打印 `PASS: …`、干净地停止，并返回 `0`。要验证失败处理流程，可将 `test.js` 中的 `EXPECTED_TEXT` 改为一个永远不会出现的字符串，再重新运行 `run-mod-test.ps1`：它应该会打印 `FAIL: …`，依然会停止游戏，并返回 `1`。
+
+![Windows Terminal 在 C:\Users\you 中运行 Windows PowerShell，带上 -Instance "1.26.60.05-2"、-ModPath、-WorldBackup、-WorldsDir、-WorldName "Mod Test" 和 -BedbooDir 执行 .\run-mod-test.ps1：清除世界的多人游戏设置后，依次输出“spawned at (4.5, 64, -2.5)”、“PASS: received "<Steve> hello from test"”和“stopped 1.26.60.05-2 (pid 12345)”，随后的 $LASTEXITCODE 为 0。](../../automate/images/zh-Hans/test-a-mod-with-bedd-11-run-script.svg)
 
 ::: tip 在 CI 中无头运行
 默认情况下，没有附着管理器窗口的游戏会在 30 秒后自动关闭。在无头 CI 环境中运行时，请在 Be.D.D. 配置中设置 `manager=false`（参见[配置](https://levimc.org/zh-Hans/BeDD/guide/configuration.html)），使游戏保持隐藏直到由 `BeDD.exe stop --pid` 关闭。同时请为每个并行任务分配独立的 `-Slot`，避免不同运行之间共用副本或世界。

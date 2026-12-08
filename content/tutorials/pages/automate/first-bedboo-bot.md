@@ -31,6 +31,8 @@ pnpm install
 
 `corepack enable` provides the exact version of pnpm that the repository requires. pnpm should finish with a list of installed packages and no errors.
 
+![A terminal (zsh) in ~/bedboo after pnpm install in the bedboo repository: pnpm installs 488 packages, lists bedboo and standard under "devDependencies:", and finishes with "Done in 39.3s using pnpm v12.14.0" and no error.](./images/en/first-bedboo-bot-01-install.svg)
+
 If `corepack` is not found or not allowed, see [Install bedboo](https://levimc.org/bedboo/install).
 
 ## 2. Make a package for your bot
@@ -53,7 +55,11 @@ Create a workspace package for your bot so that it can manage its own dependenci
 
    `bedboo` comes from the workspace. `mineflayer-pathfinder` is the standard mineflayer plugin for navigation; a patch in the bedboo workspace makes it work on Bedrock, so you can use it just as you would on Java Edition.
 
+   ![The file packages/my-bot/package.json in Visual Studio Code: name "my-bot", private true, and dependencies "bedboo": "workspace:*" and "mineflayer-pathfinder": "2.4.5".](./images/en/first-bedboo-bot-02-package.svg)
+
 3. In the root of the repository, run `pnpm install` again. You should see `Already up to date` and no errors. The workspace already has `mineflayer-pathfinder` installed, so this links it into your new package.
+
+   ![A terminal (zsh) in ~/bedboo after running pnpm install again with the new package: "Scope: all 5 workspace projects", "Already up to date", and "Done in 4.7s using pnpm v12.14.0".](./images/en/first-bedboo-bot-03-install.svg)
 
 ## 3. Prepare the server
 
@@ -61,6 +67,8 @@ The bot in this tutorial has no Xbox Live account and connects over RakNet. Conf
 
 1. Stop the server.
 2. Open `server.properties` in the server folder and set:
+
+   ![The settings in server.properties (D:\servers\survival) in Visual Studio Code: transport=raknet, online-mode=false, allow-list=false, and server-port=19132.](./images/en/first-bedboo-bot-04-properties.svg)
 
    ```properties
    transport=raknet
@@ -77,6 +85,8 @@ The bot in this tutorial has no Xbox Live account and connects over RakNet. Conf
 
 3. Start the server and wait for `Server started.` Note the game version printed at startup: the bot needs it.
 
+   ![Windows Terminal running Windows PowerShell in D:\servers\survival with lip run: the server output shows "Starting Server", "Version: 1.26.60.6", LeviLamina 26.60.13 loading mods, ports 19132 and 19133, and last "Server started.".](./images/en/first-bedboo-bot-05-server.svg)
+
 ::: warning Keep an offline server private
 With `online-mode=false`, anybody can join under any name. Keep such a server on your own network, or keep `online-mode=true` and give the bot a Microsoft account (`auth: 'microsoft'`, see the [API](https://levimc.org/bedboo/reference/api.html)).
 :::
@@ -86,6 +96,8 @@ A `TRANSPORT TYPE ERROR … not set to NetherNet` line right after `Server start
 ## 4. Write the bot
 
 Create `packages/my-bot/index.js`:
+
+![The file packages/my-bot/index.js in Visual Studio Code: bedboo.createBot with host, port, version (process.argv[4], the server's game version), username 'Bot' and auth 'offline', the pathfinder plugin, saying hello on spawn, and on chat walking to the player who typed "come" while repeating anything else.](./images/en/first-bedboo-bot-06-bot.svg)
 
 ```js
 const bedboo = require('bedboo') // instead of require('mineflayer')
@@ -145,6 +157,10 @@ node packages/my-bot/index.js 127.0.0.1 19132 <game version>
 
 You should see `spawned at (…) in overworld (survival)` in your terminal within a few seconds. In the server console, type `list`: you should see `There are 1/10 players online:` and `Bot`.
 
+![A dark zsh terminal in ~/bedboo after running node packages/my-bot/index.js 127.0.0.1 19132 1.26.60.6: the bot prints "spawned at (12.5, 71, -3.5) in overworld (survival)" and keeps running.](./images/en/first-bedboo-bot-07-run.svg)
+
+![Windows Terminal running Windows PowerShell in D:\servers\survival with the server running (lip run): after "Server started.", list was typed and the server answers "There are 1/10 players online:" and "Bot".](./images/en/first-bedboo-bot-08-list.svg)
+
 Press `Ctrl+C` to disconnect the bot.
 
 ## 6. Talk to it
@@ -152,6 +168,8 @@ Press `Ctrl+C` to disconnect the bot.
 1. Start the bot again, and join the server from Minecraft (on the same PC, use address `127.0.0.1` and port `19132`).
 2. Type anything in chat: the bot repeats it.
 3. Type `come`: the bot walks to you and says `here!`.
+
+   ![Windows Terminal running Windows PowerShell in D:\servers\survival with the server running (lip run): after you joined from Minecraft (as Steve) and typed list, the server answers "There are 2/10 players online:" and "Bot, Steve".](./images/en/first-bedboo-bot-09-chat.svg)
 
 To let the bot run commands such as `bot.chat('/time set day')`, set `allow-cheats=true` in `server.properties` and make the bot an operator from the server console: `op Bot`.
 

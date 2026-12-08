@@ -27,6 +27,8 @@ Select your system below. This page has preselected the one you are browsing fro
 
 Go to the [latest release of lip](https://github.com/LiteLDev/lip/releases/latest), download `lip-<version>-win-x64.msi` (or `lip-<version>-win-arm64.msi` on a PC with an ARM processor), and run it. The installer sets up `lip` and adds it to your `PATH`.
 
+![The GitHub release page for lip v0.47.0, showing the "Assets" list with "lip-0.47.0-win-x64.msi" and "lip-0.47.0-win-arm64.msi" among the downloads.](./images/en/first-server-01-release.svg)
+
 == macOS
 
 Open **Terminal** (in **Applications** › **Utilities**) and run:
@@ -39,6 +41,8 @@ The script installs `lip` in `~/.local/bin` without requiring an administrator p
 
 On a Mac with Apple silicon, `lip` prompts you to install Rosetta 2 the first time it sets up or starts a server. Installing it accepts Apple's license for Rosetta 2.
 
+![Terminal on macOS after running the lip install script: lip 0.47.0 is installed to "/Users/steve/.local/bin/lip", the prompt to add it to PATH in "/Users/steve/.zshrc" is answered "y", and it tells you to open a new terminal.](./images/en/first-server-02-install-macos.svg)
+
 == Linux
 
 Open a terminal and run:
@@ -46,6 +50,8 @@ Open a terminal and run:
 ```shell
 curl -fsSL https://levimc.org/lip/install.sh | sh
 ```
+
+![GNOME Terminal on Ubuntu after running the lip install script: lip 0.47.0 is installed to "/home/steve/.local/bin/lip", and a message notes that "/home/steve/.profile" adds it to PATH in new shells and advises opening a new terminal.](./images/en/first-server-03-install-linux.svg)
 
 The script installs `lip` in `~/.local/bin` without requiring an administrator password or root access. If that folder is not in your `PATH` yet, the script asks whether to add it; answer yes.
 
@@ -66,19 +72,37 @@ To install manually from the archive, install a different version, or troublesho
 
 1. Create a folder for your servers, navigate into it, and start `lip`. This tutorial uses `D:\servers`:
 
-   ::: code-group
+   ::: tabs
 
-   ```powershell [Windows]
+   == Windows
+
+   ```powershell
    mkdir D:\servers
    cd D:\servers
    lip
    ```
 
-   ```shell [Linux and macOS]
+   ![Windows Terminal running Windows PowerShell: after "mkdir D:\servers" and "cd D:\servers", the prompt is "PS D:\servers>" with "lip" typed, about to start lip.](./images/en/first-server-00-start-windows.svg)
+
+   == macOS
+
+   ```shell
    mkdir -p ~/servers
    cd ~/servers
    lip
    ```
+
+   ![Terminal on macOS (zsh): after "mkdir -p ~/servers" and "cd ~/servers", the prompt is "steve@Steves-Mac servers %" with "lip" typed, about to start lip.](./images/en/first-server-00-start-macos.svg)
+
+   == Linux
+
+   ```shell
+   mkdir -p ~/servers
+   cd ~/servers
+   lip
+   ```
+
+   ![GNOME Terminal on Ubuntu (bash): after "mkdir -p ~/servers" and "cd ~/servers", the prompt is "steve@ubuntu:~/servers$" with "lip" typed, about to start lip.](./images/en/first-server-00-start-linux.svg)
 
    :::
 
@@ -144,6 +168,9 @@ To connect from Minecraft on the same PC, add a server with the address `127.0.0
 
 1. Press `Ctrl+C` on the Server page. `lip` sends the `stop` command to the server and waits for it to save the world. If the server does not exit, press `Ctrl+C` again at least 10 seconds after the first: `lip` then ends the server at once, without letting it save.
 2. You should see **Exited with code 0** on the first line, meaning the server ended normally. The **Start** button starts it again.
+
+   ![The "Server" page of lip after the server stops: the status reads "○ Exited with code 0", the "Start" button is shown, and the output ends with "Server stop requested.", "Stopping server..." and "Quit correctly".](https://levimc.org/lip/screenshots/en/first-server-24-stopped.svg)
+
 3. To leave `lip`, press `Esc` until you reach the sidebar, press `Esc` once more, and confirm **Quit**.
 
 Next time, start `lip` in `D:\servers\survival`. If you start it in another folder, `lip` still remembers your server: on the **Workspace** page, press `Enter` on `D:\servers\survival` in the list and choose **Switch**.

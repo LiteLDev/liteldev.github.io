@@ -40,6 +40,8 @@ logo = "https://avatars.githubusercontent.com/u/<your user id>"
 
 如果你的模组仅用于服务端，请删除整个客户端条目，即 `side = "client"` 的 `[[variants.""]]` 及其下方的 `deps` 和 `assets`。
 
+![在 Visual Studio Code 中打开的模组 lip.toml：id 为 github.com/<you>/my-mod，version 为 0.1.0，接着是 [info]，以及 server（带有 LeviLamina 26.60.*）和 client 两个 [[variants.""]] 条目，各自包含 urls 和 place。](../../develop/images/zh-Hans/publish-a-package-00-lip-toml.svg)
+
 ::: tip `{{id}}` 和 `{{version}}`
 `lip.toml` 中的所有字符串都是模板。`{{version}}` 会自动替换为上面填写的 `version`，因此发布新版本时只需修改 `version` 一处；`{{id}}` 则会替换为包 ID。
 :::
@@ -74,6 +76,8 @@ logo = "https://avatars.githubusercontent.com/u/<your user id>"
 - The `/hello` command.
 ```
 
+![在 Visual Studio Code 中打开的 CHANGELOG.md：标题“# Changelog”和模板内容之后，是新增的“## [0.1.0] - 2026-11-16”一节，包含“### Added”和“- The `/hello` command.”。](../../develop/images/zh-Hans/publish-a-package-01-changelog.svg)
+
 提交并推送所有改动：
 
 ```shell
@@ -89,6 +93,8 @@ git push
 3. 为发布填写标题（例如 `0.1.0`），然后点击 **Publish release**。
 4. 打开 **Actions** 标签页。刚才的发布操作触发了一次工作流运行，它会自动构建服务端和客户端模组并上传产物。等待几分钟，直到运行结果变为绿色对勾。
 5. 回到刚才的发布页面。此时 **Assets** 下应当包含 `my-mod-server-windows-x64.zip` 和 `my-mod-client-windows-x64.zip` 两个文件，且发布说明已更新为你的更新日志。
+
+   ![LiteLDev/LeviOptimize 的 v0.18.0 GitHub 发布页（“v0.18.0 Latest”）：上方是来自更新日志的发布说明，“Assets”下是 LeviOptimize-client-windows-x64.zip 和 LeviOptimize-server-windows-x64.zip，其后是“Source code (zip)”和“Source code (tar.gz)”。](../../develop/images/zh-Hans/publish-a-package-02-release.svg)
 
 ::: warning 标签必须与 `version` 一致
 标签格式为 `v` 加完整的[语义化版本](https://semver.org/lang/zh-CN/)（即 `v0.1.0`，不能写成 `0.1.0` 或 `v0.1`）。在标签 `v0.1.0` 处，`lip.toml` 中的版本必须为 `version = "0.1.0"`，否则 `lip`、资源市场和 LeviLauncher 都会跳过该标签。
@@ -106,6 +112,8 @@ git push
 
    输出中应当有几行以 `Dry run:` 开头的文字，其中一行会提示将安装你的模组的 `0.1.0` 版本。如果 `lip` 找不到任何版本，请检查标签与 `version` 是否一致（见第 4 步）。
 
+   ![D:\servers\survival 中的 Windows Terminal（Windows PowerShell）运行“lip install github.com/steve-example/my-mod --dry-run”后的输出：“Resolving github.com/steve-example/my-mod...”、“Dry run: would install github.com/steve-example/my-mod 0.1.0 (3 files)”和“Dry run: nothing was changed.”。](../../develop/images/zh-Hans/publish-a-package-03-dry-run.svg)
+
 ## 6. 像用户一样安装它
 
 1. 在服务器文件夹中安装你的包：
@@ -116,6 +124,8 @@ git push
    ```
 
    运行 `lip list`，应当能看到 `github.com/<you>/my-mod@0.1.0`。
+
+   ![D:\servers\survival 中的 Windows Terminal（Windows PowerShell）运行“lip list”后的输出：“User-Requested”下列出 github.com/LiteLDev/bds@1.26.60、github.com/LiteLDev/LeviLamina@26.60.13 和 github.com/steve-example/my-mod@0.1.0；“Dependencies”下列出 bedrock-runtime-data、CrashLogger、levilamina-loc、PeEditor 和 PreLoader。](../../develop/images/zh-Hans/publish-a-package-04-list.svg)
 
 2. 启动服务器。控制台应当会再次输出 `Hello from my first mod!`，这一次加载的是 `lip` 下载的文件。
 
@@ -136,6 +146,8 @@ git push
 - 仓库不是 GitHub 模板，且名称不以 `-template`、`-example`、`-demo`、`-sample` 或 `-test` 结尾。
 
 收录完成后，你就能在 `https://levimc.org/zh-Hans/mods/github.com/<you>/my-mod/` 看到自己的模组页面，上面会展示模组的名称、描述、图标、标签和安装命令。
+
+![levimc.org 上 LeviOptimize 的 Marketplace 页面顶部：图标、“LeviOptimize”、作者 LiteLDev、来自 lip.toml 的描述、最新版本 0.18.0，以及“安装”按钮。](../../develop/images/zh-Hans/publish-a-package-05-marketplace.svg)
 
 ## 发布下一个版本
 

@@ -56,6 +56,8 @@ xmake --version
 
 终端应输出三个版本号。如果提示某个命令无法识别，请重新安装对应工具，确保将其加入 `PATH`，然后重新打开一个终端。
 
+![C:\Users\you 中的 Windows Terminal（Windows PowerShell）：“git --version”输出“git version 2.56.0.windows.4”，“clang-cl --version”输出“clang version 22.1.8”，“xmake --version”输出“xmake v3.1.2+HEAD.5d21e9daf”。](../../develop/images/zh-Hans/first-levilamina-mod-00-tools.svg)
+
 == Android
 1. 在 Android Studio 中打开 **Settings** → **Languages & Frameworks** → **Android SDK**。在 **SDK Platforms** 中勾选 **Android 9.0 (API 28)**。在 **SDK Tools** 中勾选 **Show Package Details**，并在 **NDK (Side by side)** 下勾选 `28.2.13676358`。点击 **Apply**。
 2. 记下页面顶部的 **Android SDK Location**，例如 `C:\Users\<you>\AppData\Local\Android\Sdk`。
@@ -67,6 +69,8 @@ xmake --version
    ```
 
 你应该能看到 3.22 或更高版本的 CMake、对应的 Ninja 版本，且 SDK 目录下存在 `ndk\28.2.13676358` 文件夹。如果提示任一命令无法识别，请重新安装对应工具，确保它已加入 `PATH`，然后重新打开一个终端。
+
+![~ 目录下的 macOS 终端：“cmake --version”输出“cmake version 3.22.1”，“ninja --version”输出“1.10.2”。](../../develop/images/zh-Hans/first-android-mod-02-tools.svg)
 
 :::
 
@@ -102,6 +106,8 @@ xmake --version
 
 3. 目录中应该包含 `CMakeLists.txt`、`manifest.json.in`、`scripts\package.ps1`，以及存有 `MyMod.cpp`、`MyMod.h`、`Config.h` 和 `Config.cpp` 的 `src\mod\` 文件夹。
 
+   ![未登录时 QYCottage/levilauncher-android-mod-template 的 GitHub 页面：右上角是“Sign in”，仓库名称旁是“Notifications”、“Fork”和“Star”按钮。](../../develop/images/zh-Hans/first-android-mod-03-template.svg)
+
 :::
 
 ## 3. 给模组命名
@@ -127,6 +133,8 @@ xmake --version
 
 3. 修改 `LICENSE` 中的版权人，或替换为你想用的许可证。模板本身采用 CC0，你可以自由选择任意许可证。
 
+   ![在 Visual Studio Code 中打开的模板 xmake.lua：add_requires("levilamina 26.60.*", ...) 指定 LeviLamina 版本，target("my-mod") 指定模组名称。](../../develop/images/zh-Hans/first-levilamina-mod-02-name.svg)
+
 你也可以重命名 `src\mod\` 中的 `my_mod` 命名空间和 `MyMod` 类，不过本教程不做修改。
 
 == Android
@@ -146,6 +154,8 @@ set(MOD_MINECRAFT_VERSIONS "[\"1.26.*\"]" CACHE STRING "Raw JSON array for manif
 - `MOD_MINECRAFT_VERSIONS` 列出模组适配的游戏版本；`*` 匹配版本号的其余部分，空列表 `[]` 表示适配所有版本。请确保其中包含你手机上的 Minecraft 版本。
 
 模板中的 C++ 命名空间和类分别是 `clange_me` 和 `ClangeMeMod`。你可以日后再重命名，本教程暂不修改。
+
+![在 Visual Studio Code 中打开的 Android 模板 CMakeLists.txt：MOD_ID（“my_android_mod”）、MOD_NAME（“My Android Mod”）、MOD_AUTHOR、MOD_VERSION（“0.1.0”）、MOD_LIBRARY_NAME 和 MOD_MINECRAFT_VERSIONS（“[\"1.26.*\"]”）。](../../develop/images/zh-Hans/first-android-mod-04-cmake.svg)
 
 :::
 
@@ -224,6 +234,8 @@ LL_REGISTER_MOD(my_mod::MyMod, my_mod::MyMod::getInstance());
 
 **游戏类型没有 RTTI：** Minecraft 编译时未启用运行时类型信息（RTTI），因此不能对游戏类使用 `dynamic_cast`。请先检查类型（如代码中的 `isPlayer()`），再使用 `static_cast`。
 
+![在 Visual Studio Code 中打开的 src\mod\MyMod.cpp：enable() 输出“Hello from my first mod!”，ServerCommandRegisterEvent 监听器注册“hello”命令。](../../develop/images/zh-Hans/first-levilamina-mod-03-code.svg)
+
 == Android
 模板已内置类型化配置：`src\mod\Config.h` 中的 `ModConfig` 结构体会保存为模组的 `config/config.json`，模组启用时会将其中 `message` 字段的值写入日志。修改默认消息：
 
@@ -242,6 +254,8 @@ struct ModConfig {
 3. `disable()` 在游戏关闭时运行；`unload()` 在最终清理时运行。
 
 `src\main.cpp` 末尾的 `PL_REGISTER_MOD` 注册了模组唯一的常驻实例。
+
+![在 Visual Studio Code 中打开的 Android 模板 src\mod\Config.h：包含 version = 1、enabled = true 和 message = "Hello from my first Android mod!" 的 ModConfig 结构体，下方是标题为“Message”的设置架构。](../../develop/images/zh-Hans/first-android-mod-05-config.svg)
 
 :::
 
@@ -262,6 +276,8 @@ xmake
 第一条命令将构建目标配置为服务端模组（这是默认值；若要构建客户端模组，可传入 `--target_type=client`）。首次运行时会自动下载 LeviLamina 及其依赖，耗时几分钟。第二条命令执行编译。（你也可以在第 3 步之后就运行这两条命令，先确认空模板能够正常构建，再编辑 `MyMod.cpp`。）
 
 编译完成后，输出最后一行应显示 `build ok`，并生成 `bin\my-mod\` 文件夹，内含 `my-mod.dll` 和 `manifest.json`。
+
+![在 D:\projects\my-mod 中运行“xmake”后的 Windows Terminal（Windows PowerShell）：编译、链接 my-mod.dll 并生成到 D:\projects\my-mod\bin\my-mod，最后显示“[100%]: build ok, spent 11.859s”。](../../develop/images/zh-Hans/first-levilamina-mod-04-build.svg)
 
 **如果下载失败：** xmake 从 GitHub 下载依赖包。如果无法直接访问 GitHub，请为 xmake 配置 [GitHub 镜像代理](https://xmake.io/guide/package-management/network-optimization.html#mirror-proxy)或 [HTTP 代理](https://xmake.io/guide/package-management/network-optimization.html#proxy-setting)，然后重新运行上述两条命令。如果 xmake 找不到你指定的 LeviLamina 版本，请运行 `xmake repo -u` 更新包索引。
 
@@ -286,6 +302,8 @@ pwsh ./scripts/package.ps1 -Abi arm64-v8a
 
 构建完成后，会生成 `build-arm64-v8a\my_android_mod-0.1.0-arm64-v8a.levipack`。`.levipack` 是一个 ZIP 文件，内含 `my_android_mod\` 文件夹，其中有 `manifest.json`、`libmy_android_mod.so` 和 `config\`。
 
+![macOS 上 ~/projects/my-android-mod 中的终端，显示“pwsh ./scripts/package.ps1 -Abi arm64-v8a”的最后几行：CMake 将 Android 构建文件写入 ~/projects/my-android-mod/build-arm64-v8a，随后 Ninja 结束于“[53/53] Packaging my_android_mod for LeviLauncher”。](../../develop/images/zh-Hans/first-android-mod-06-build.svg)
+
 **让 GitHub 来构建：** 模板在 `.github\workflows\build.yml` 中预置了工作流。推送代码后，仓库的 **Actions** 标签页会自动构建 `.levipack` 文件并作为构件（artifact）上传；推送 `v*` 标签还会将构建好的文件附加到发布版本中。
 
 :::
@@ -306,6 +324,8 @@ pwsh ./scripts/package.ps1 -Abi arm64-v8a
 
 3. 按照[开你的第一个服务器](../server/first-server.md)中的方式启动服务器，或在服务器目录中运行 `lip run`。
 
+   ![D:\projects\my-mod 中的 Windows Terminal（Windows PowerShell）：Copy-Item 将 bin\my-mod 复制到 D:\servers\survival\mods\，Get-ChildItem 列出 manifest.json、my-mod.dll 和 my-mod.pdb。](../../develop/images/zh-Hans/first-levilamina-mod-05-copy.svg)
+
 **模组没有加载时的错误码：** 如果 LeviLamina 未能加载 `my-mod`，并报出 126 或 127 等错误码，通常是因为模组构建所用的 LeviLamina 版本与服务器不一致。请核对第 3 步中固定的版本号。有关这些错误码的说明，请参阅 [LeviLamina 故障排除](https://levimc.org/zh-Hans/faq/server/levilamina/errors/)。
 
 == Android
@@ -316,6 +336,10 @@ pwsh ./scripts/package.ps1 -Abi arm64-v8a
    ![LeviLauncher 的“模组”页面，右上角的“添加模组”按钮用来导入 .levipack 文件。](../../develop/images/zh-Hans/first-android-mod-01-add-mod.svg)
 
 4. 此时模组列表中应该会显示 **My Android Mod**，版本为 `0.1.0`，且启用开关已打开。
+
+   ![Android 版 LeviLauncher 中实例“Minecraft”添加 .levipack 后的“模组”页面：“My Android Mod”0.1.0（“作者：Steve”）的开关已打开，右上角为“添加模组”。](../../develop/images/zh-Hans/first-android-mod-08-listed.svg)
+
+   ![Android 版 LeviLauncher 中实例“Minecraft”添加 .levipack 后的“模组”页面：“My Android Mod”0.1.0（“作者：Steve”）的开关已打开，右上角为“添加模组”。](../../develop/images/zh-Hans/first-android-mod-08-listed.svg)
 
 初次在 Android 上使用 LeviLauncher？[玩模组](../play/install-mods.md)会一步步带你完成配置。
 
@@ -331,6 +355,8 @@ pwsh ./scripts/package.ps1 -Abi arm64-v8a
 1. 在服务器输出中，LeviLamina 加载模组的日志下方，你应该能看到一行包含 `[my-mod]` 和 `Hello from my first mod!` 的输出。
 2. 在服务器控制台输入 `hello`（控制台命令不加 `/`），应输出 `Hello, console!`。
 3. 打开 Minecraft 加入服务器（地址 `127.0.0.1`，端口 `19132`），在聊天栏输入 `/hello`，应显示 `Hello, <你的名字>!`。
+
+   ![运行“lip run”后的服务器控制台（Windows Terminal）：my-mod v0.0.0 加载并输出“[my-mod] Hello from my first mod!”，服务器启动，输入“hello”后回复“[Server] Hello, console!”。](../../develop/images/zh-Hans/first-levilamina-mod-06-console.svg)
 
 后续每次修改代码后，只需停止服务器、运行 `xmake`（确认再次输出 `build ok`）、重新复制文件夹，再启动服务器即可。
 
@@ -352,9 +378,13 @@ pwsh ./scripts/package.ps1 -Abi arm64-v8a
 
    你应该能看到一行包含 `Config message: Hello from my first Android mod!` 的输出。
 
+   ![运行 adb logcat | grep "My Android Mod" 的 macOS 终端：标签为“My Android Mod”的日志行显示“Loading...”、“Loaded My Android Mod from /storage/emulated/0/Android/media/org.levimc.launcher/...”、“Enabling...”和“Config message: Hello from my first Android mod!”。](../../develop/images/zh-Hans/first-android-mod-07-logcat.svg)
+
 3. 返回 LeviLauncher，打开该模组的详情页。此时页面上已显示配置项：将 **Message** 改为其他内容并保存。重新启动游戏，日志中就会显示修改后的消息。
 
-没有 `adb`？第 3 步依然可以用来验证：配置文件之所以会存在，正是因为模组已经运行过 `load()` 并保存了它。
+   ![Android 版 LeviLauncher 中从模组详情打开的“My Android Mod 配置”页面：“Version”（1，只读）、“Enabled”（开启）、值为“Hello from my first Android mod!”的“Message”，以及右上角的“保存”按钮。](../../develop/images/zh-Hans/first-android-mod-09-config.svg)
+
+没有 `adb`？没有 `adb` 就看不到日志，而真正能证明模组运行过的是那条日志输出。仅靠第 3 步中的配置页并不能证明模组运行过，因为构建时已经把默认配置打包进了 `.levipack`。
 
 :::
 

@@ -31,6 +31,8 @@ BeDD.exe instance path <instance>
 
 You should see the path to the clone folder under `%LOCALAPPDATA%\BeDD\instances\<instance>`.
 
+![Windows Terminal (Windows PowerShell) in C:\Users\you after BeDD.exe instance clone --slot 2 and BeDD.exe instance path 1.26.60.05-2: clone 1.26.60.05-2 is created from base 1.26.60.05 (LeviLamina 26.60.7, status mod-missing), and its path C:\Users\you\AppData\Local\BeDD\instances\1.26.60.05-2 is printed.](./images/en/test-a-mod-with-bedd-01-clone.svg)
+
 If `BeDD.exe` is not recognized, open a new terminal or check that `%LOCALAPPDATA%\Programs\BeDD` is on your `PATH`. If `instance clone` fails with exit code `4` (not found), install the matching Minecraft GDK version with LeviLamina in LeviLauncher as shown in step 2 of [Drive the game client with Be.D.D.](./bedd.md).
 
 ## 2. Add your mod to the clone
@@ -44,6 +46,8 @@ Copy-Item -Recurse -Force "path\to\your-mod" "$instanceDir\mods\"
 ```
 
 You should see your mod's folder inside `$instanceDir\mods\`.
+
+![Windows Terminal (Windows PowerShell) in C:\Users\you copying D:\my-mod\bin\my-mod into the mods folder of clone 1.26.60.05-2: Get-ChildItem lists CrashLogger, LeviLamina, and my-mod.](./images/en/test-a-mod-with-bedd-02-copy.svg)
 
 If `Copy-Item` fails, verify that `$instanceDir` is not empty (if `BeDD.exe instance path` exited with code `4`, recheck the instance name from step 1) and that the path to your built mod folder is correct.
 
@@ -61,6 +65,8 @@ All Be.D.D. games share one online sign-in, so running multiplayer-enabled world
 
 The command should finish with exit code `0` and no `error:` line. If it exits with code `4`, check that `<instance>` matches your clone and `<world>` matches the restored world folder name inside that clone.
 
+![Windows Terminal (Windows PowerShell) in C:\Users\you after BeDD.exe world singleplayer 1.26.60.05-2 kJsYZ3w5AQA=: it prints that MultiplayerGame, MultiplayerGameIntent, LANBroadcast, LANBroadcastIntent, XBLBroadcastIntent, and PlatformBroadcastIntent were cleared, and $LASTEXITCODE is 0.](./images/en/test-a-mod-with-bedd-03-world.svg)
+
 ## 4. Launch the game in the background
 
 Start the clone in slot 2 with a label and JSON output:
@@ -74,6 +80,8 @@ $game
 
 You should see `pid`, `instance`, `instanceDir`, `url` (`ws://127.0.0.1:<port>/v1`), `token`, and `label` in your terminal, and a **my-mod** pane in the manager window showing the title screen.
 
+![Windows Terminal running Windows PowerShell in C:\Users\you after $game = BeDD.exe launch --slot 2 --label my-mod --json | ConvertFrom-Json and $game: pid 12345, instance 1.26.60.05-2, instanceDir, url ws://127.0.0.1:53021/v1, a long hex token and label my-mod.](./images/en/test-a-mod-with-bedd-04-launch.svg)
+
 If `launch` exits with code `5`, slot 2 is already running—list active games with `BeDD.exe ps` and stop the old one with `BeDD.exe stop --pid <pid>`, or choose another slot. If it times out waiting for the game, right-click the pane in the manager window to open `latest.log`, or check [Troubleshooting](https://levimc.org/BeDD/guide/troubleshooting.html).
 
 ## 5. Write the bedboo test script
@@ -82,6 +90,8 @@ Create a workspace package inside your `bedboo` repository so the test script ca
 
 1. Create the folder `packages/my-mod-test` inside your `bedboo` repository.
 2. Create `packages/my-mod-test/package.json`:
+
+   ![The file packages/my-mod-test/package.json in Visual Studio Code: name "my-mod-test", private true, and dependency "bedboo": "workspace:*".](./images/en/test-a-mod-with-bedd-05-package.svg)
 
    ```json
    {
@@ -94,7 +104,12 @@ Create a workspace package inside your `bedboo` repository so the test script ca
    ```
 
 3. Run `pnpm install` in the root of your `bedboo` repository. It should finish without errors.
+
+   ![A dark terminal running zsh on Linux or macOS in ~/bedboo after pnpm install with the new package: "Scope: all 5 workspace projects", a WARN about 14 deprecated subdependencies, "Already up to date", and "Done in 1.9s using pnpm v12.14.0".](./images/en/test-a-mod-with-bedd-06-install.svg)
+
 4. Create `packages/my-mod-test/test.js`:
+
+   ![The first lines of packages/my-mod-test/test.js in Visual Studio Code: require('bedboo'), the arguments url, token, worldName and version, and the constants TEST_MESSAGE = 'hello from test', EXPECTED_TEXT = 'hello from test' and TIMEOUT_MS = 30000 under the comment "Replace these with a command or message your mod responds to and the text you expect back."](./images/en/test-a-mod-with-bedd-07-test.svg)
 
    ```js
    const bedboo = require('bedboo')
@@ -246,6 +261,8 @@ If your game is on a different protocol family than bedboo's default, pass its p
 
 In the manager window, you should see the game press **Play**, load your test world, and send the chat message. Your terminal should print `spawned at …`, `PASS: received "…"`, and `0` for `$LASTEXITCODE`.
 
+![Windows Terminal running Windows PowerShell in C:\Users\you\bedboo after node packages/my-mod-test/test.js $game.url $game.token "Mod Test": it prints "spawned at (4.5, 64, -2.5)" and "PASS: received \"<Steve> hello from test\"", and $LASTEXITCODE is 0.](./images/en/test-a-mod-with-bedd-08-run.svg)
+
 If the test fails:
 
 - `Timed out waiting for control`: the world's display name did not match, or your menu needs an extra click. Print `view` from `call('ui')` and see [UI tree](https://levimc.org/BeDD/reference/ui.html).
@@ -263,11 +280,15 @@ BeDD.exe stop --pid $game.pid
 
 You should see `stopped <instance> (pid …)` and the game disappears from the manager window and `BeDD.exe ps`.
 
+![Windows Terminal running Windows PowerShell in C:\Users\you after BeDD.exe stop --pid $game.pid: it prints "stopped 1.26.60.05-2 (pid 12345)".](./images/en/test-a-mod-with-bedd-09-stop.svg)
+
 If `stop` exits with code `4` (not found), the game already closed—check `latest.log` in `$game.instanceDir` to see why.
 
 ## 8. Put it in one PowerShell script
 
 Combine all steps into a single runner script, `run-mod-test.ps1`, that always stops the game in a `finally` block and propagates the test's exit code:
+
+![The end of run-mod-test.ps1 in Visual Studio Code: step 5 runs the test script with node and keeps its exit code, catch sets the exit code to 1, finally always stops the game with BeDD.exe stop --pid $game.pid, and the script exits with the test's exit code.](./images/en/test-a-mod-with-bedd-10-script.svg)
 
 ```powershell
 param(
@@ -355,6 +376,8 @@ $LASTEXITCODE
 ```
 
 You should see the game start, run the test, print `PASS: …`, stop cleanly, and return `0`. To verify failure handling, change `EXPECTED_TEXT` in `test.js` to a string that will never appear and run `run-mod-test.ps1` again: it should print `FAIL: …`, still stop the game, and return `1`.
+
+![Windows Terminal running Windows PowerShell in C:\Users\you after .\run-mod-test.ps1 with -Instance "1.26.60.05-2", -ModPath, -WorldBackup, -WorldsDir, -WorldName "Mod Test" and -BedbooDir: the world's multiplayer settings are cleared, followed by "spawned at (4.5, 64, -2.5)", "PASS: received \"<Steve> hello from test\"" and "stopped 1.26.60.05-2 (pid 12345)", and $LASTEXITCODE is 0.](./images/en/test-a-mod-with-bedd-11-run-script.svg)
 
 ::: tip Running headless in CI
 A game with no manager window attached closes itself after 30 seconds by default. For headless CI runs, set `manager=false` in Be.D.D.'s config (see [Configuration](https://levimc.org/BeDD/guide/configuration.html)) so the game stays hidden until `BeDD.exe stop --pid` closes it. Give each parallel job its own `-Slot` so runs never share a clone or world.

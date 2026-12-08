@@ -13,6 +13,9 @@
 ## 1. 在目录里找模组
 
 1. 打开[资源市场](https://levimc.org/zh-Hans/mods/)，搜索 `LeviOptimize`。
+
+   ![levimc.org 的“资源市场”，搜索了“LeviOptimize”：一个结果，“LeviOptimize”，作者是 LiteLDev，标有“客户端和服务端”。](../../server/images/zh-Hans/install-mods-01-search.svg)
+
 2. 打开它的页面。看**运行端**：给服务器用的模组必须包含服务端。再看游戏版本：其中必须有你的服务器版本。
 3. 页面默认选中标有**最新**的版本。要换一个，在**版本**标签页里点一行。有多个变体的模组，名称旁边还有**变体**菜单。
 4. 点**安装**。菜单在**将安装**后面写出所选的版本。**服务端**下的**用 lip 安装**会打开 `lip` 的界面，它会先询问再安装；这需要用 Windows 安装程序安装的 `lip` 0.44.0 或更高版本。菜单里还会在“或在服务端目录中运行：”下面给出命令，例如：
@@ -22,6 +25,8 @@
    ```
 
    去掉末尾的 `@<版本>`，`lip` 会自动选出与你的服务器相配的最新版本。
+
+   ![资源市场上 LeviOptimize 的页面，已打开 0.18.0 版本的“安装”菜单：提供客户端和服务端选项，并在“或在服务器目录中运行：”下方列出命令“lip install github.com/LiteLDev/LeviOptimize@0.18.0”。](../../server/images/zh-Hans/install-mods-02-install.svg)
 
 安装时并不需要打开网站：`lip` 的「资源市场」页面显示的就是同样的资源。下面两种方式任选其一。
 
@@ -53,6 +58,8 @@ lip install LeviOptimize
 ```
 
 现在运行 `lip list`，会在 **User-Requested** 下列出 `github.com/LiteLDev/LeviOptimize`。
+
+![位于 ~/servers/survival 的终端，运行“lip install LeviOptimize”后显示“Resolving LeviOptimize...”、“Installing LeviOptimize 0.18.0”和“✓ Packages installed successfully.”。](../../server/images/zh-Hans/install-mods-03-command.svg)
 
 ## 3. 安装 LegacyScriptEngine
 
@@ -96,6 +103,9 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
 
 1. 启动服务器：在「服务器」页面的**启动**上按 `Enter`，或者运行 `lip run`。
 2. 在输出里找带 `[LeviLamina]` 的几行。每个模组应该各有一行 `Loading` 和一行 `loaded`（例如 `Loading LeviOptimize v<版本>` 和 `LeviOptimize loaded`），外加一行总数（例如 `5 mod(s) loaded`，依赖也算作模组）。
+
+   ![位于 ~/servers/survival 的终端，运行“lip run”后显示“[LeviLamina] Loading mods...”，依次加载 LegacyRemoteCall、iListenAttentively、LegacyMoney、legacy-script-engine-lua 和 LeviOptimize v0.18.0，随后显示“5 mod(s) loaded”、“Enabling mods...”和“Server started in (2.9s)! ...”。](../../server/images/zh-Hans/install-mods-04-loaded.svg)
+
 3. 按 `Ctrl+C` 停止服务器。
 
 如果某个模组不在其中，输出里会说明原因。126、127 等错误码的含义见 [LeviLamina 问题排除](https://levimc.org/zh-Hans/faq/server/levilamina/errors/)。
@@ -112,6 +122,8 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
 | 看看命令会做什么 | 加上 `--dry-run` | 每次改动都会先给出计划 |
 
 不再需要的依赖，`lip` 会自动移除。`lip update` 更新模组时不会改动游戏和 LeviLamina（只有更新整合包时才可能）；要把服务器换到新的游戏版本，请用[服务器](https://levimc.org/zh-Hans/lip/interface/server.html)页面上的**更改版本…**，或运行 [`lip setup`](https://levimc.org/zh-Hans/lip/reference/commands/setup.html)。
+
+![位于 ~/servers/survival、已安装 LeviOptimize 0.17.1 的终端：“lip update --dry-run”输出“Dry run: would uninstall LeviOptimize 0.17.1 (5 files)”、“Dry run: would install LeviOptimize 0.18.0 (5 files)”和“Dry run: nothing was changed.”；随后“lip uninstall LeviOptimize --dry-run”输出“Dry run: would uninstall LeviOptimize 0.17.1 (5 files)”和“Dry run: nothing was changed.”。](../../server/images/zh-Hans/install-mods-05-update.svg)
 
 ## 你现在有了什么
 
