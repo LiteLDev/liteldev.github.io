@@ -1,0 +1,11 @@
+
+    Directory: D:\
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----          12/8/2026  10:15 AM                servers
+
+
+PS C:\Users\you> [93mcd[0m D:\servers
+PS D:\servers> [93mlip[0m

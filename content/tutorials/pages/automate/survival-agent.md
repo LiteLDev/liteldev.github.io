@@ -37,6 +37,8 @@ node -e "console.log(typeof require('bedboo').createBot)"
 
 You should see `function`.
 
+![A dark zsh terminal in ~/bedboo after running node -e "console.log(typeof require('bedboo').createBot)": it prints "function".](./images/en/survival-agent-01-check.svg)
+
 ::: details `corepack` is not found, or not allowed
 Node.js 25 and newer no longer include corepack. Install it with `npm install -g corepack`, then run `corepack enable` again. On Windows, if Node.js is installed in `C:\Program Files`, run `corepack enable` once in a terminal opened as administrator. For more details, see [Install bedboo](https://levimc.org/bedboo/install).
 :::
@@ -47,6 +49,8 @@ Create a workspace package inside the `bedboo` repository so your script can loa
 
 1. Create the folder `packages/my-agent` in the repository.
 2. Inside it, create `package.json`:
+
+   ![The file packages/my-agent/package.json in Visual Studio Code: name "my-agent", private true, and dependencies "bedboo": "workspace:*" and "@bedboo/agent": "workspace:*".](./images/en/survival-agent-02-package.svg)
 
    ```json
    {
@@ -61,7 +65,9 @@ Create a workspace package inside the `bedboo` repository so your script can loa
 
 3. In the root of the repository, run `pnpm install` again.
 
-You should see pnpm link the new workspace package with no errors. If `pnpm install` does not pick up `my-agent`, check that the folder is directly under `packages/` and that `package.json` has valid JSON.
+You should see `Scope: all 5 workspace projects` followed by `Already up to date`, with no errors. If `pnpm install` does not pick up `my-agent`, check that the folder is directly under `packages/` and that `package.json` has valid JSON.
+
+![A dark zsh terminal in ~/bedboo after running pnpm install with the new package: "Scope: all 5 workspace projects", a WARN about 14 deprecated subdependencies, "Already up to date", and "Done in 1.6s using pnpm v12.14.0", with no errors.](./images/en/survival-agent-03-install.svg)
 
 ## 3. Prepare the server
 
@@ -69,6 +75,8 @@ The agent joins as an ordinary offline player over RakNet and plays legit surviv
 
 1. Stop the server.
 2. Open `server.properties` in the server folder and set:
+
+   ![The settings in server.properties (D:\servers\survival) in Visual Studio Code: transport=raknet, online-mode=false, allow-list=false, and server-port=19132.](./images/en/survival-agent-04-properties.svg)
 
    ```properties
    transport=raknet
@@ -86,6 +94,8 @@ The agent joins as an ordinary offline player over RakNet and plays legit surviv
 
 3. Start the server and wait for `Server started.` Note the game version printed at startup in case you need to pass it to the bot.
 
+   ![Windows Terminal (Windows PowerShell) in D:\servers\survival running lip run: the server output shows "Starting Server", "Version: 1.26.60.6", LeviLamina 26.60.13 loading mods, ports 19132 and 19133, and "Server started."](./images/en/survival-agent-05-server.svg)
+
 ::: warning Keep an offline server private
 With `online-mode=false`, anybody can join under any name. Keep such a server on your own network, or keep `online-mode=true` and pass Microsoft account settings through `botOptions` (see the [API](https://levimc.org/bedboo/reference/api.html)).
 :::
@@ -95,6 +105,8 @@ A `TRANSPORT TYPE ERROR … not set to NetherNet` line right after `Server start
 ## 4. Write the agent script
 
 Create `packages/my-agent/index.js` with the quick-start workflow from the `@bedboo/agent` guide, wrapped in an `async` function so Node.js can run the `await` calls directly:
+
+![The file packages/my-agent/index.js in Visual Studio Code: an async main() creates the Agent (host 127.0.0.1, port 19132, username Agent, log console.log), runs obtain iron_pickaxe, build house5x5, and mine diamond and emerald, writes report.json, and stops.](./images/en/survival-agent-06-script.svg)
 
 ```js
 const { Agent } = require('@bedboo/agent')
@@ -130,6 +142,8 @@ node packages/my-agent/index.js
 
 Within a few seconds, you should see log lines in your terminal as the agent spawns and starts its first task. In the server console, type `list`: you should see `Agent` listed as online.
 
+![A terminal (zsh) in ~/bedboo after node packages/my-agent/index.js: the agent's log lines with elapsed seconds show "start" (username Agent, position, survival mode), "task-start" for obtain (iron_pickaxe), its plan, "mine" lines for oak_log, a new plan, and "craft" for oak_planks.](./images/en/survival-agent-07-run.svg)
+
 To watch it play in-game, open Minecraft Bedrock and join your server (`127.0.0.1`, port `19132` on the same PC). As it progresses from wood to stone tools, iron, a house, and deep ores, background safety behaviors run automatically:
 
 - Fighting or fleeing hostile mobs that attack it.
@@ -151,6 +165,8 @@ To watch it play in-game, open Minecraft Bedrock and join your server (`127.0.0.
 
 When all three tasks complete, the script writes `report.json` in the repository root and calls `await agent.stop()` to disconnect. You should see the process exit and `report.json` appear with the run's tasks, timings, deaths, fights, and event log.
 
+![The file report.json in Visual Studio Code: the report of the run with username, startedAt, position, health, food, inventory, tasks (each with name, skill, args, attempts, ok, and timings), deaths, interventions, and events.](./images/en/survival-agent-08-report.svg)
+
 To stop the agent early while it is still running, press `Ctrl+C` in the terminal. In your own scripts, call `await agent.stop()` whenever you want to disconnect cleanly.
 
 ## 7. Customize options, events, and skills
@@ -164,6 +180,8 @@ agent.on('event', (e) => console.log(e.type, e))
 ```
 
 When you run the script again, you should see each structured event logged as it happens.
+
+![A terminal (zsh) in ~/bedboo after node packages/my-agent/index.js with agent.on('event', …) added: after each log line, console.log prints the event object itself, starting with start and followed by task-start, log, and mine.](./images/en/survival-agent-09-events.svg)
 
 **Run individual tasks or scenarios:**
 

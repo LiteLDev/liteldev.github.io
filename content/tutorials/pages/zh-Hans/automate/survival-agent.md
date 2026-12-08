@@ -37,6 +37,8 @@ node -e "console.log(typeof require('bedboo').createBot)"
 
 输出应为 `function`。
 
+![在 ~/bedboo 中运行 node -e "console.log(typeof require('bedboo').createBot)" 后的深色 zsh 终端：输出“function”。](../../automate/images/zh-Hans/survival-agent-01-check.svg)
+
 ::: details 找不到 `corepack` 或没有权限
 Node.js 25 及更高版本不再内置 corepack。请使用 `npm install -g corepack` 安装，然后重新运行 `corepack enable`。在 Windows 上，如果 Node.js 安装在 `C:\Program Files`，请以管理员身份打开终端并运行一次 `corepack enable`。更多详情请参阅[安装 bedboo](https://levimc.org/zh-Hans/bedboo/install)。
 :::
@@ -47,6 +49,8 @@ Node.js 25 及更高版本不再内置 corepack。请使用 `npm install -g core
 
 1. 在仓库中创建 `packages/my-agent` 文件夹。
 2. 在其中创建 `package.json`：
+
+   ![Visual Studio Code 中的 packages/my-agent/package.json 文件：name 为 "my-agent"，private 为 true，dependencies 包含 "bedboo": "workspace:*" 和 "@bedboo/agent": "workspace:*"。](../../automate/images/zh-Hans/survival-agent-02-package.svg)
 
    ```json
    {
@@ -61,7 +65,9 @@ Node.js 25 及更高版本不再内置 corepack。请使用 `npm install -g core
 
 3. 回到仓库根目录，再次运行 `pnpm install`。
 
-此时 pnpm 应无报错地链接好新的工作区包。如果 `pnpm install` 未识别到 `my-agent`，请检查该文件夹是否直接位于 `packages/` 下，以及 `package.json` 是否为合法的 JSON。
+此时应无报错地输出 `Scope: all 5 workspace projects`，随后显示 `Already up to date`。如果 `pnpm install` 未识别到 `my-agent`，请检查该文件夹是否直接位于 `packages/` 下，以及 `package.json` 是否为合法的 JSON。
+
+![加入新包后在 ~/bedboo 中运行 pnpm install 的深色 zsh 终端：显示“Scope: all 5 workspace projects”、一条关于 14 个已弃用子依赖的 WARN、“Already up to date”以及“Done in 1.6s using pnpm v12.14.0”，没有报错。](../../automate/images/zh-Hans/survival-agent-03-install.svg)
 
 ## 3. 准备服务器
 
@@ -69,6 +75,8 @@ Node.js 25 及更高版本不再内置 corepack。请使用 `npm install -g core
 
 1. 停止服务器。
 2. 打开服务器文件夹中的 `server.properties`，修改以下设置：
+
+   ![Visual Studio Code 中的 server.properties（D:\servers\survival）：设置了 transport=raknet、online-mode=false、allow-list=false 和 server-port=19132。](../../automate/images/zh-Hans/survival-agent-04-properties.svg)
 
    ```properties
    transport=raknet
@@ -86,6 +94,8 @@ Node.js 25 及更高版本不再内置 corepack。请使用 `npm install -g core
 
 3. 启动服务器，等待出现 `Server started.`。记下启动时输出的游戏版本，以备需要传递给机器人时使用。
 
+   ![Windows Terminal（Windows PowerShell）在 D:\servers\survival 中运行 lip run：服务器输出显示“Starting Server”、“Version: 1.26.60.6”、LeviLamina 26.60.13 加载模组、端口 19132 和 19133，最后是“Server started.”。](../../automate/images/zh-Hans/survival-agent-05-server.svg)
+
 ::: warning 离线服务器请保持私有
 设为 `online-mode=false` 后，任何人都能以任意名字加入服务器。请仅在私有网络中运行此类服务器；或者保持 `online-mode=true`，并通过 `botOptions` 传入 Microsoft 账号设置（详见 [API](https://levimc.org/zh-Hans/bedboo/reference/api.html)）。
 :::
@@ -95,6 +105,8 @@ Node.js 25 及更高版本不再内置 corepack。请使用 `npm install -g core
 ## 4. 编写智能体脚本
 
 创建 `packages/my-agent/index.js`，写入 `@bedboo/agent` 指南中的快速入门流程，并将其包裹在 `async` 函数中以便 Node.js 直接执行 `await` 调用：
+
+![Visual Studio Code 中的 packages/my-agent/index.js：async main() 创建 Agent（主机 127.0.0.1、端口 19132、用户名 Agent、日志输出到 console.log），依次运行 obtain iron_pickaxe、build house5x5、mine diamond 和 emerald，写入 report.json 后停止。](../../automate/images/zh-Hans/survival-agent-06-script.svg)
 
 ```js
 const { Agent } = require('@bedboo/agent')
@@ -130,6 +142,8 @@ node packages/my-agent/index.js
 
 几秒钟内，终端会陆续输出日志，显示智能体进入世界并开始执行第一个任务。在服务器控制台输入 `list`，应能看到 `Agent` 在线。
 
+![在 ~/bedboo 的终端（zsh）中运行 node packages/my-agent/index.js：带启动后秒数的代理日志显示“start”（用户名 Agent、位置和生存模式）、obtain（iron_pickaxe）的“task-start”、它的计划、oak_log 的“mine”日志、新计划，以及 oak_planks 的“craft”日志。](../../automate/images/zh-Hans/survival-agent-07-run.svg)
+
 如果想在游戏内观看它游玩，打开 Minecraft 基岩版并加入你的服务器（在同一台电脑上时，地址填 `127.0.0.1`，端口填 `19132`）。在它从木制工具发展到石制工具、铁器、房屋和深层矿石的过程中，后台安全行为会自动运行：
 
 - 对攻击它的敌对生物进行反击或逃跑。
@@ -151,6 +165,8 @@ node packages/my-agent/index.js
 
 三个任务全部完成后，脚本会在仓库根目录写入 `report.json`，并调用 `await agent.stop()` 断开连接。此时进程会退出，仓库根目录会出现 `report.json`，其中记录了本次运行的任务、耗时、死亡、战斗与事件日志。
 
+![Visual Studio Code 中的 report.json：本次运行的报告，包含 username、startedAt、position、health、food、inventory、tasks（每项有 name、skill、args、attempts、ok 和 timings）、deaths、interventions 和 events。](../../automate/images/zh-Hans/survival-agent-08-report.svg)
+
 如果想在运行中途提前停止智能体，可在终端中按 `Ctrl+C`。在你自己的脚本中，随时调用 `await agent.stop()` 即可正常断开连接。
 
 ## 7. 自定义选项、事件和技能
@@ -164,6 +180,8 @@ agent.on('event', (e) => console.log(e.type, e))
 ```
 
 再次运行脚本时，你会看到每条结构化事件在发生时实时输出。
+
+![在 ~/bedboo 的终端（zsh）中运行加上 agent.on('event', …) 的 node packages/my-agent/index.js：每条日志后都有 console.log 输出的事件对象本身，先是 start，接着是 task-start、log 和 mine。](../../automate/images/zh-Hans/survival-agent-09-events.svg)
 
 **运行单个任务或场景：**
 

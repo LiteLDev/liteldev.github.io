@@ -1,4 +1,4 @@
-# 开你的第一个服务器
+# 用 lip 搭建服务器
 
 学完这篇教程，你的电脑上会有一个装好 LeviLamina（运行模组所需的加载器）的 Minecraft 基岩版专用服务器（BDS），放在自己单独的文件夹里。安装、启动、发命令、停止，都在 LeviMC 的包管理器 `lip` 的界面里完成，除了启动 `lip` 本身，不需要输入任何其他命令。
 
@@ -27,9 +27,11 @@
 
 打开 [lip 的最新发行版](https://github.com/LiteLDev/lip/releases/latest)，下载 `lip-<version>-win-x64.msi`（ARM 处理器的电脑下载 `lip-<version>-win-arm64.msi`）并运行。安装程序会装好 `lip` 并把它加入 `PATH`。
 
-== macOS / Linux
+![lip v0.47.0 的 GitHub 发布页，显示“Assets”列表，其中包含“lip-0.47.0-win-x64.msi”和“lip-0.47.0-win-arm64.msi”等下载项。](../../server/images/zh-Hans/first-server-01-release.svg)
 
-打开终端（Mac 上是“应用程序” › “实用工具”里的“终端”），运行：
+== macOS
+
+打开终端（“应用程序” › “实用工具”里的“终端”），运行：
 
 ```shell
 curl -fsSL https://levimc.org/lip/install.sh | sh
@@ -38,6 +40,21 @@ curl -fsSL https://levimc.org/lip/install.sh | sh
 这个脚本会把 `lip` 放进 `~/.local/bin`，不需要管理员密码，也不需要 root 权限。如果这个文件夹还不在 `PATH` 里，脚本会询问是否添加，回答是即可。
 
 在 Apple 芯片的 Mac 上，`lip` 第一次安装或启动服务器时会询问是否安装 Rosetta 2。安装即表示接受 Apple 的 Rosetta 2 许可协议。
+
+![macOS 上运行 lip 安装脚本后的终端：lip 0.47.0 安装到“/Users/steve/.local/bin/lip”，在询问是否将其加入“/Users/steve/.zshrc”的 PATH 时回答了“y”，并提示打开新终端。](../../server/images/zh-Hans/first-server-02-install-macos.svg)
+
+== Linux
+
+打开终端，运行：
+
+```shell
+curl -fsSL https://levimc.org/lip/install.sh | sh
+```
+
+![Ubuntu 上运行 lip 安装脚本后的 GNOME 终端：lip 0.47.0 安装到“/home/steve/.local/bin/lip”，并提示“/home/steve/.profile”会在新 shell 中将其加入 PATH，建议打开新终端。](../../server/images/zh-Hans/first-server-03-install-linux.svg)
+
+这个脚本会把 `lip` 放进 `~/.local/bin`，不需要管理员密码，也不需要 root 权限。如果这个文件夹还不在 `PATH` 里，脚本会询问是否添加，回答是即可。
+
 
 :::
 
@@ -55,19 +72,37 @@ lip -v
 
 1. 建一个文件夹用来存放服务器，进入该文件夹，然后启动 `lip`。本教程以 `D:\servers` 为例：
 
-   ::: code-group
+   ::: tabs
 
-   ```powershell [Windows]
+   == Windows
+
+   ```powershell
    mkdir D:\servers
    cd D:\servers
    lip
    ```
 
-   ```shell [Linux 和 macOS]
+   ![运行 Windows PowerShell 的 Windows Terminal：执行“mkdir D:\servers”和“cd D:\servers”后，提示符为“PS D:\servers>”，已输入“lip”，准备启动 lip。](../../server/images/zh-Hans/first-server-00-start-windows.svg)
+
+   == macOS
+
+   ```shell
    mkdir -p ~/servers
    cd ~/servers
    lip
    ```
+
+   ![macOS 上的 Terminal（zsh）：执行“mkdir -p ~/servers”和“cd ~/servers”后，提示符为“steve@Steves-Mac servers %”，已输入“lip”，准备启动 lip。](../../server/images/zh-Hans/first-server-00-start-macos.svg)
+
+   == Linux
+
+   ```shell
+   mkdir -p ~/servers
+   cd ~/servers
+   lip
+   ```
+
+   ![Ubuntu 上的 GNOME Terminal（bash）：执行“mkdir -p ~/servers”和“cd ~/servers”后，提示符为“steve@ubuntu:~/servers$”，已输入“lip”，准备启动 lip。](../../server/images/zh-Hans/first-server-00-start-linux.svg)
 
    :::
 
@@ -133,6 +168,9 @@ LeviLamina 需要从 GitHub 下载。如果 `lip` 连不上 GitHub，会询问�
 
 1. 在「服务器」页面按 `Ctrl+C`。`lip` 会向服务器发送 `stop` 命令，并等待它保存好世界。如果服务器迟迟不退出，在第一次按下至少 10 秒后再按一次 `Ctrl+C`，`lip` 会立即结束它（不会保存世界）。
 2. 状态行会变为**已退出，退出码 0**，表示服务器已正常关闭。通过**启动**按钮可以随时再次启动它。
+
+   ![服务器停止后 lip 的服务器页面：状态显示以退出码 0 退出，显示启动按钮，输出以“Server stop requested.”、“Stopping server...”和“Quit correctly”结尾。](https://levimc.org/lip/screenshots/zh-Hans/first-server-24-stopped.svg)
+
 3. 要退出 `lip`，请按 `Esc` 回到侧边栏，再按一次 `Esc`，然后选择**退出**。
 
 下次只需在 `D:\servers\survival` 文件夹里直接启动 `lip`。就算在别的文件夹里启动，`lip` 也记着你的服务器：在「工作区」页面的列表里找到 `D:\servers\survival` 按 `Enter`，然后选择**切换**即可。

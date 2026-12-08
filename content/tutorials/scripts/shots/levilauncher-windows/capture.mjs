@@ -53,8 +53,18 @@ const WINDOW = { width: 1024, height: 640 };
 const SCALE = 2;
 /** The instance of the pictures: the newest GDK release that LeviLamina supports in data/catalogues.json. */
 const INSTANCE = { name: 'Survival', gameVersion: '1.26.60.05', leviLamina: '26.60.13' };
-/** The data root of the launcher in the pictures. */
-const ROOT_DIR = 'D:\\LeviLauncher';
+/**
+ * The OSes of the pictures (a shot's `platform`, default windows): what the interface is told it runs on
+ * (window._wails.environment.OS), the data root of the launcher, and the separator of its paths. On macOS the data
+ * root is ~/Library/Application Support/LeviLauncher (apppath), written with "~" as the tutorials write it: the
+ * pictures show no user name.
+ */
+const PLATFORMS = {
+  windows: { os: 'windows', root: 'D:\\LeviLauncher', sep: '\\', downloads: 'D:\\LeviLauncher\\Downloads' },
+  macos: { os: 'darwin', root: '~/Library/Application Support/LeviLauncher', sep: '/', downloads: '~/Downloads' },
+};
+/** LeviWineBridge, which LeviLauncher offers on macOS with LeviLamina (frontend/src/utils/wineBridge.ts). */
+const WINE_BRIDGE_ID = 'github.com/wzyyyyyyy/LeviWineBridge';
 const MOD_ID = 'github.com/LiteLDev/LeviOptimize';
 
 const option = (name) => {
@@ -212,18 +222,27 @@ function translator(dir) {
   };
 }
 
-function pageData(dir) {
+/** The data of fixture.js for the pictures of an OS (PLATFORMS). */
+function pageData(dir, platform = 'windows') {
   const catalogues = json(path.join(here, 'data/catalogues.json'));
   const mod = json(path.join(here, `data/mods/${MOD_ID}/index.json`));
-  return {
+  const { root, sep } = PLATFORMS[platform];
+  const data = {
+    root, sep,
     releaseVersions: catalogues.releaseVersions,
     leviLaminaVersionDB: catalogues.leviLaminaVersionDB,
     languages: json(path.join(dir, 'internal/lang/language_names.json')),
     instance: INSTANCE,
     mod: { version: mod.latest.version, description: mod.description },
     curseforge: curseForgeData(),
-    content: contentData(catalogues),
+    content: contentData(catalogues, platform),
   };
+  if (platform === 'macos') {
+    const bridge = json(path.join(here, `data/marketplace/${WINE_BRIDGE_ID}/index.json`));
+    data.wineBridge = { id: WINE_BRIDGE_ID, name: bridge.name, version: bridge.latest.version, description: bridge.description };
+    data.wineReleases = json(path.join(here, 'data/macos/wine-releases.json'));
+  }
+  return data;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -290,18 +309,20 @@ function curseForgeData() {
  * from the Marketplace; a resource pack, an add-on and a shader pack from CurseForge; two worlds of the player
  * "Steve"; what "Export modpack" would put into a modpack of it; and the modpack ZIP that "Import" picks.
  */
-function contentData(catalogues) {
+function contentData(catalogues, platform) {
+  const { root: ROOT_DIR, sep, downloads } = PLATFORMS[platform];
+  const join = (...parts) => parts.join(sep);
   const market = json(path.join(here, 'data/marketplace/index.json'));
   const entry = (id) => market.mods.find((m) => m.id === id);
   const cf = (id) => json(path.join(here, `data/curseforge/projects/${id}.json`));
-  const rp = `${ROOT_DIR}\\versions\\${INSTANCE.name}\\Minecraft Bedrock\\resource_packs`;
-  const bp = `${ROOT_DIR}\\versions\\${INSTANCE.name}\\Minecraft Bedrock\\behavior_packs`;
+  const rp = join(ROOT_DIR, 'versions', INSTANCE.name, 'Minecraft Bedrock', 'resource_packs');
+  const bp = join(ROOT_DIR, 'versions', INSTANCE.name, 'Minecraft Bedrock', 'behavior_packs');
   const resourcePack = cf(CF_RESOURCE_PACK);
   const addon = cf(CF_ADDON);
   const shader = cf(CF_SHADER);
   const modTime = Date.parse('2026-11-20T15:30:00Z') / 1000;
   const pack = (project, dir, size) => ({
-    name: project.title, description: project.summary.trim(), version: '1.0.0', modTime, size, path: `${dir}\\${project.title}`,
+    name: project.title, description: project.summary.trim(), version: '1.0.0', modTime, size, path: join(dir, project.title),
   });
   const resourcePacks = [pack(resourcePack, rp, 30_146_560), pack(addon, rp, 2_416_640)];
   const behaviorPacks = [pack(addon, bp, 1_187_840)];
@@ -367,12 +388,21 @@ function contentData(catalogues) {
   const lls = catalogues.leviLaminaVersionDB[game].filter((v) => v.startsWith(prefix));
   const release = catalogues.releaseVersions.find((r) => r.version === `Release ${game}`);
   const modpackImport = {
-    path: `${ROOT_DIR}\\Downloads\\${modpack.entry.name} ${latest.version}.zip`, id: MODPACK_ID, name: modpack.entry.name,
+    path: join(downloads, `${modpack.entry.name} ${latest.version}.zip`), id: MODPACK_ID, name: modpack.entry.name,
     version: latest.version, description: modpack.entry.description, modpack: true, leviLaminaRange: range,
     gameVersion: game, leviLamina: lls.sort((a, b) => Number(a.split('.').pop()) - Number(b.split('.').pop())).pop(),
     installerPath: '', downloadUrls: release.urls, md5: release.md5,
   };
+  // The modpack "Export modpack" makes of the instance (export-modpack-*), imported again to test it: Survival.zip
+  // (modpackFileName), modpack.local/survival 1.0.0, for the game and LeviLamina of the instance.
+  const instanceRelease = catalogues.releaseVersions.find((r) => r.version === `Release ${INSTANCE.gameVersion}`);
+  const exportedImport = {
+    path: join(downloads, `${INSTANCE.name}.zip`), id: 'modpack.local/survival', name: INSTANCE.name, version: '1.0.0',
+    description: '', modpack: true, leviLaminaRange: INSTANCE.leviLamina, gameVersion: INSTANCE.gameVersion,
+    leviLamina: INSTANCE.leviLamina, installerPath: '', downloadUrls: instanceRelease.urls, md5: instanceRelease.md5,
+  };
   return {
+    exportedImport,
     player: { folder: '2535412345678901', gamertag: 'Steve' },
     mods: [
       { name: 'LeviOptimize', entry: 'LeviOptimize.dll', version: optimizeVersion, type: 'native', author: 'LiteLDev', folder: 'LeviOptimize', description: optimize.description },
@@ -554,6 +584,58 @@ async function openModpackExport(page, t) {
   await page.getByRole('dialog').getByText('Skyblock', { exact: true }).waitFor();
 }
 
+/** The rectangles of the Launch page: the instance picker, "Launch", and the card "Mods" with what it lists. */
+async function launchTargets(page, t) {
+  return {
+    instance: await box(page.getByRole('button', { name: t('launcherpage.currentVersion') })),
+    launch: await box(page.getByTestId('primary-launch-button')),
+    mods: await around(page, t('moddedcard.manage'), { minWidth: 260, bordered: true }),
+  };
+}
+
+/** The rectangles of the Download page of a window with no Microsoft account: its banner, and the avatar's button. */
+async function signInTargets(page, t) {
+  const banner = page.getByRole('status').filter({ has: page.getByRole('button', { name: t('useravatar.sign_in'), exact: true }) });
+  return {
+    banner: await box(banner),
+    signIn: await box(banner.getByRole('button', { name: t('useravatar.sign_in'), exact: true })),
+    // The person icon at the top right, which opens the same sign-in.
+    avatar: await box(page.locator('#wails-draggable').getByRole('button', { name: t('useravatar.sign_in'), exact: true })),
+  };
+}
+
+/**
+ * The texts of the pictures that are not written in SHOTS (texts.json): { <name>: { title: L, labels: { <id>: L } } },
+ * generated, as every text of the site. A picture whose texts are missing is drawn with its ids instead: only to try
+ * its steps (--lang), never to write it.
+ */
+const TEXTS_FILE = path.join(here, 'texts.json');
+const TEXTS = existsSync(TEXTS_FILE) ? json(TEXTS_FILE) : {};
+
+/**
+ * @typedef {import('playwright').Page} Page
+ * @typedef {(key: string) => string} Translate
+ * @typedef {ReturnType<typeof pageData>} PageData
+ * @typedef {{ x: number, y: number, width: number, height: number }} Rect
+ * @typedef {object} Shot
+ * @property {string} name
+ * @property {string} [from] a picture of Windows this one of macOS is made from
+ * @property {ReturnType<typeof L>} [title]
+ * @property {string} [section]
+ * @property {string} [revision]
+ * @property {string} [platform]
+ * @property {string} [catalogue]
+ * @property {string} [scene]
+ * @property {string} [hash]
+ * @property {Record<string, string>} [query]
+ * @property {(page: Page, t: Translate, data: PageData) => Promise<unknown>} [steps]
+ * @property {(page: Page) => number | Promise<number>} [height]
+ * @property {(page: Page, t: Translate, data: PageData) => import('playwright').Locator} [hover]
+ * @property {(page: Page, t: Translate, data: PageData) => Promise<Record<string, Rect>>} [targets]
+ * @property {(r: (key: string) => unknown, x: Record<string, unknown>) => { label?: unknown }[]} [notes]
+ */
+
+/** @type {Shot[]} */
 const SHOTS = [
   {
     name: 'play-with-mods-01-first-launch',
@@ -1321,7 +1403,438 @@ const SHOTS = [
       { kind: 'callout', n: 2, side: 'right', target: r('levimc'), label: L('A mod from the LeviMC Marketplace; an exported modpack lists both kinds as dependencies at their exact versions instead of copying them into the .zip.', '来自 LeviMC 资源市场的模组；导出的整合包会按确切版本将这两类列为依赖，而不是复制到 .zip 中。', '來自 LeviMC 資源市場的模組；匯出的整合包會依確切版本將這兩類列為依賴，而不是複製到 .zip 中。') },
     ],
   },
+  // The pictures of the macOS tabs (platform: 'macos'), and the pictures of the Windows tabs that came with them: of
+  // LeviLauncher's main branch, with their texts (title, labels) in texts.json. A picture of macOS that shows the same
+  // screen as one of Windows is that shot on macOS (from: its name): its steps and targets, and its notes with the
+  // labels of texts.json (n0, n1, …: the notes in order).
+  {
+    name: 'get-started-macos-02-first-launch',
+    from: 'play-with-mods-01-first-launch',
+    notes: (r, x) => [
+      { kind: 'box', target: r('root') },
+      { kind: 'callout', n: 1, side: 'left', target: r('root'), label: x.root },
+      { kind: 'arrow', side: 'right', target: r('start'), label: x.start },
+    ],
+  },
+  {
+    name: 'get-started-macos-03-wine',
+    revision: 'main',
+    platform: 'macos',
+    scene: 'fresh',
+    hash: '/settings',
+    query: { wine: 'none' },
+    steps: async (page, t) => {
+      await page.getByRole('tab', { name: t('settings.tabs.wine') }).click();
+      await page.getByRole('button', { name: t('settings.wine.managed.install') }).waitFor();
+      // "Version management" open, with the releases of MetalSharp Wine (closed, dom-to-svg would draw what it hides).
+      await page.getByText(t('settings.wine.managed.version_manager'), { exact: true }).click();
+      await page.getByText(t('settings.wine.managed.version_label'), { exact: true }).waitFor();
+    },
+    targets: async (page, t) => ({
+      tab: await box(page.getByRole('tab', { name: t('settings.tabs.wine') })),
+      runtime: union(
+        await box(page.getByText(t('settings.wine.runtime'), { exact: true })),
+        await box(page.getByRole('button', { name: t('settings.wine.managed.install') })),
+      ),
+      install: await box(page.getByRole('button', { name: t('settings.wine.managed.install') })),
+    }),
+    notes: (r, x) => [
+      { kind: 'box', target: r('tab') },
+      { kind: 'callout', n: 1, side: 'top', target: r('tab'), label: x.tab },
+      { kind: 'box', target: r('runtime') },
+      { kind: 'arrow', side: 'right', target: r('install'), label: x.install },
+    ],
+  },
+  {
+    name: 'get-started-macos-04-rosetta',
+    revision: 'main',
+    platform: 'macos',
+    scene: 'fresh',
+    hash: '/settings',
+    query: { wine: 'consent' },
+    steps: async (page, t) => {
+      await page.getByRole('tab', { name: t('settings.tabs.wine') }).click();
+      await page.getByRole('button', { name: t('settings.wine.managed.install') }).click();
+      await page.getByRole('dialog').getByRole('button', { name: t('settings.wine.managed.rosetta_confirm') }).waitFor();
+    },
+    targets: async (page, t) => {
+      const dialog = page.getByRole('dialog');
+      return {
+        stages: await box(dialog.locator('ol')),
+        confirm: await box(dialog.getByRole('button', { name: t('settings.wine.managed.rosetta_confirm') })),
+      };
+    },
+    notes: (r, x) => [
+      { kind: 'callout', n: 1, side: 'left', target: r('stages'), label: x.stages },
+      { kind: 'arrow', side: 'right', target: r('confirm'), label: x.confirm },
+    ],
+  },
+  {
+    name: 'get-started-macos-05-download',
+    revision: 'main',
+    platform: 'macos',
+    scene: 'fresh',
+    hash: '/download',
+    steps: async (page) => page.locator('tr', { hasText: INSTANCE.gameVersion }).waitFor(),
+    targets: async (page, t) => {
+      const row = page.locator('tr', { hasText: INSTANCE.gameVersion });
+      return {
+        // The filters: "Types", "Status", "Loader", and no package type (GDK or UWP) on macOS.
+        filters: union(
+          await box(page.getByRole('button', { name: t('downloadpage.topcontent.types'), exact: true })),
+          await box(page.getByRole('button', { name: t('downloadpage.topcontent.loader'), exact: true })),
+        ),
+        signIn: await box(page.getByRole('status').getByRole('button', { name: t('useravatar.sign_in'), exact: true })),
+        download: await box(row.getByRole('button')),
+      };
+    },
+    notes: (r, x) => [
+      { kind: 'box', target: r('filters') },
+      { kind: 'callout', n: 1, side: 'bottom', target: r('filters'), label: x.filters },
+      { kind: 'box', target: r('signIn') },
+      { kind: 'callout', n: 2, side: 'left', target: r('signIn'), label: x.signIn },
+      { kind: 'arrow', side: 'right', target: r('download'), label: x.download },
+    ],
+  },
+  {
+    name: 'get-started-macos-06-wine-required',
+    revision: 'main',
+    platform: 'macos',
+    scene: 'downloaded',
+    hash: '/download',
+    query: { wine: 'none' },
+    steps: async (page, t) => {
+      await page.getByRole('dialog').getByRole('button', { name: t('download_manager.install_prompt.confirm') }).click();
+      await page.getByRole('button', { name: t('settings.wine.managed.open_settings') }).waitFor();
+    },
+    targets: async (page, t) => ({
+      card: await around(page, t('settings.wine.managed.required'), { minWidth: 800, bordered: true }),
+      open: await box(page.getByRole('button', { name: t('settings.wine.managed.open_settings') })),
+      install: await box(page.getByRole('button', { name: t('downloadpage.mirror.install_button'), exact: true })),
+    }),
+    notes: (r, x) => [
+      { kind: 'box', target: r('card') },
+      { kind: 'arrow', side: 'right', target: r('open'), label: x.open },
+      { kind: 'callout', n: 1, side: 'bottom', target: r('install'), label: x.install },
+    ],
+  },
+  {
+    name: 'play-with-mods-macos-05-install',
+    from: 'play-with-mods-05-install',
+    targets: async (page, t) => ({
+      name: await box(page.getByRole('textbox').first()),
+      leviLamina: union(
+        await around(page, t('downloadpage.install.levilamina_label'), { minWidth: 800, bordered: true }),
+        await around(page, t('downloadpage.install.ll_version_label'), { minWidth: 800, bordered: true }),
+      ),
+      bridge: await around(page, t('downloadpage.install.wine_bridge_desc'), { minWidth: 800, bordered: true }),
+      install: await box(page.getByRole('button', { name: t('downloadpage.mirror.install_button'), exact: true })),
+    }),
+    notes: (r, x) => [
+      { kind: 'callout', n: 1, side: 'left', target: r('name'), label: x.name },
+      { kind: 'box', target: r('leviLamina') },
+      { kind: 'callout', n: 2, side: 'left', target: r('leviLamina'), label: x.leviLamina },
+      { kind: 'box', target: r('bridge') },
+      { kind: 'callout', n: 3, side: 'left', target: r('bridge'), label: x.bridge },
+      { kind: 'arrow', side: 'right', target: r('install'), label: x.install },
+    ],
+  },
+  {
+    name: 'play-with-mods-macos-06-launch',
+    revision: 'main',
+    platform: 'macos',
+    scene: 'installed',
+    hash: '/',
+    steps: async (page) => page.getByTestId('primary-launch-button').waitFor(),
+    targets: launchTargets,
+    notes: (r, x) => [
+      { kind: 'box', target: r('instance') },
+      { kind: 'arrow', side: 'right', target: r('launch'), label: x.launch },
+      { kind: 'box', target: r('mods') },
+      { kind: 'callout', n: 1, side: 'right', target: r('mods'), label: x.mods },
+    ],
+  },
+  {
+    name: 'play-with-mods-macos-07-sign-in',
+    revision: 'main',
+    platform: 'macos',
+    scene: 'installed',
+    hash: '/',
+    query: { signin: 'pending' },
+    steps: async (page, t) => page.getByRole('region', { name: t('gameaccount.title') }).waitFor(),
+    targets: async (page, t) => {
+      const notice = page.getByRole('region', { name: t('gameaccount.title') });
+      return {
+        notice: await box(notice),
+        code: await box(notice.getByLabel(t('gameaccount.code'))),
+        open: await box(notice.getByRole('button', { name: t('gameaccount.open') })),
+      };
+    },
+    notes: (r, x) => [
+      { kind: 'focus', target: r('notice') },
+      { kind: 'callout', n: 1, side: 'left', target: r('code'), label: x.code },
+      { kind: 'arrow', side: 'bottom', target: r('open'), label: x.open },
+    ],
+  },
+  {
+    name: 'play-with-mods-macos-08-marketplace',
+    revision: 'main',
+    platform: 'macos',
+    scene: 'installed',
+    hash: '/mods-catalog',
+    catalogue: 'marketplace',
+    steps: async (page, t) => {
+      await page.getByPlaceholder(t('catalog.search_placeholder')).fill('LeviOptimize');
+      await page.keyboard.press('Enter');
+      await page.getByTestId('catalog-results').getByText('LeviOptimize', { exact: true }).first().waitFor();
+    },
+    targets: async (page, t) => ({
+      search: await box(page.getByPlaceholder(t('catalog.search_placeholder')).locator('xpath=..')),
+      mod: await box(page.getByTestId('catalog-results').locator('a', { hasText: 'LeviOptimize' }).first()),
+    }),
+    notes: (r, x) => [
+      { kind: 'box', target: r('search') },
+      { kind: 'arrow', side: 'bottom', target: r('mod'), label: x.mod },
+    ],
+  },
+  {
+    name: 'play-with-mods-macos-12-loader',
+    revision: 'main',
+    platform: 'macos',
+    scene: 'installed',
+    hash: '/',
+    steps: async (page, t) => {
+      await page.getByRole('button', { name: t('launcherpage.tip.quick_actions_menu') }).click();
+      await page.getByRole('menuitem', { name: t('launcherpage.go_version_settings') }).click();
+      await page.getByRole('tab', { name: t('versions.edit.tabs.loader') }).click();
+      await page.getByText(t('versions.edit.loader.wine_bridge_status_enabled'), { exact: true }).waitFor();
+      // LeviWineBridge's icon, from the catalogue.
+      await page.locator('img[alt="LeviWineBridge"]').waitFor();
+      await page.waitForFunction(() => [...document.images].every((img) => img.complete && img.naturalWidth > 0));
+    },
+    targets: async (page, t) => ({
+      tab: await box(page.getByRole('tab', { name: t('versions.edit.tabs.loader') })),
+      leviLamina: await around(page, 'LeviLamina', { minWidth: 800 }),
+      bridge: await around(page, 'LeviWineBridge', { minWidth: 800 }),
+    }),
+    notes: (r, x) => [
+      { kind: 'box', target: r('tab') },
+      { kind: 'box', target: r('bridge') },
+      { kind: 'callout', n: 1, side: 'left', target: r('bridge'), label: x.bridge },
+    ],
+  },
+  {
+    name: 'add-ons-00-current-instance',
+    revision: 'main',
+    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    scene: 'content',
+    hash: '/',
+    steps: async (page, t) => {
+      await page.getByRole('button', { name: t('launcherpage.currentVersion') }).click();
+      await page.getByRole('menuitemradio', { name: new RegExp(INSTANCE.name) }).waitFor();
+    },
+    hover: (page) => page.getByRole('menuitemradio', { name: new RegExp(INSTANCE.name) }),
+    targets: async (page, t) => ({
+      picker: await box(page.getByRole('button', { name: t('launcherpage.currentVersion') })),
+      instance: await box(page.getByRole('menuitemradio', { name: new RegExp(INSTANCE.name) })),
+    }),
+    notes: (r, x) => [
+      { kind: 'box', target: r('picker') },
+      { kind: 'callout', n: 1, side: 'left', target: r('picker'), label: x.picker },
+      { kind: 'box', target: r('instance') },
+      { kind: 'callout', n: 2, side: 'left', target: r('instance'), label: x.instance },
+    ],
+  },
+  {
+    name: 'add-ons-04-launch',
+    revision: 'main',
+    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    scene: 'content',
+    hash: '/',
+    steps: async (page) => page.getByTestId('primary-launch-button').waitFor(),
+    targets: async (page, t) => ({
+      instance: await box(page.getByRole('button', { name: t('launcherpage.currentVersion') })),
+      launch: await box(page.getByTestId('primary-launch-button')),
+      packs: union(
+        await around(page, t('contentpage.behavior_packs'), { minWidth: 200 }),
+        await around(page, t('contentpage.resource_packs'), { minWidth: 200 }),
+      ),
+    }),
+    notes: (r, x) => [
+      { kind: 'box', target: r('instance') },
+      { kind: 'arrow', side: 'right', target: r('launch'), label: x.launch },
+      { kind: 'box', target: r('packs') },
+      { kind: 'callout', n: 1, side: 'right', target: r('packs'), label: x.packs },
+    ],
+  },
+  { name: 'add-ons-macos-01-import', from: 'add-ons-01-import' },
+  { name: 'worlds-macos-01-import', from: 'worlds-01-import' },
+  {
+    name: 'worlds-play-01-launch',
+    revision: 'main',
+    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    scene: 'content',
+    hash: '/',
+    steps: async (page) => page.getByTestId('primary-launch-button').waitFor(),
+    targets: async (page, t) => ({
+      instance: await box(page.getByRole('button', { name: t('launcherpage.currentVersion') })),
+      launch: await box(page.getByTestId('primary-launch-button')),
+      worlds: await around(page, t('contentpage.worlds'), { minWidth: 200 }),
+    }),
+    notes: (r, x) => [
+      { kind: 'box', target: r('instance') },
+      { kind: 'arrow', side: 'right', target: r('launch'), label: x.launch },
+      { kind: 'box', target: r('worlds') },
+      { kind: 'callout', n: 1, side: 'right', target: r('worlds'), label: x.worlds },
+    ],
+  },
+  {
+    name: 'worlds-macos-02-backup',
+    from: 'worlds-02-backup',
+    // On macOS the actions of a world are always shown (WorldsListPage.tsx), not only under the pointer.
+    hover: undefined,
+  },
+  {
+    name: 'modpacks-00-sign-in',
+    revision: 'main',
+    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    scene: 'content',
+    hash: '/download',
+    steps: async (page) => page.locator('tr', { hasText: INSTANCE.gameVersion }).waitFor(),
+    targets: signInTargets,
+    notes: (r, x) => [
+      { kind: 'box', target: r('banner') },
+      { kind: 'arrow', side: 'right', target: r('signIn'), label: x.signIn },
+      { kind: 'ellipse', target: r('avatar') },
+      { kind: 'callout', n: 1, side: 'left', target: r('avatar'), label: x.avatar },
+    ],
+  },
+  { name: 'modpacks-macos-00-sign-in', from: 'modpacks-00-sign-in' },
+  { name: 'modpacks-macos-01-category', from: 'modpacks-01-category' },
+  { name: 'modpacks-macos-02-new-instance', from: 'modpacks-02-new-instance' },
+  { name: 'modpacks-macos-03-import', from: 'modpacks-03-import' },
+  {
+    name: 'modpacks-04-launch',
+    revision: 'main',
+    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    scene: 'content',
+    hash: '/',
+    steps: async (page) => page.getByTestId('primary-launch-button').waitFor(),
+    targets: launchTargets,
+    notes: (r, x) => [
+      { kind: 'box', target: r('instance') },
+      { kind: 'arrow', side: 'right', target: r('launch'), label: x.launch },
+      { kind: 'box', target: r('mods') },
+      { kind: 'callout', n: 1, side: 'right', target: r('mods'), label: x.mods },
+    ],
+  },
+  { name: 'modpacks-macos-04-launch', from: 'modpacks-04-launch' },
+  {
+    name: 'shaders-play-01-launch',
+    revision: 'main',
+    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    scene: 'shaders',
+    hash: '/',
+    steps: async (page) => page.getByTestId('primary-launch-button').waitFor(),
+    targets: launchTargets,
+    notes: (r, x) => [
+      { kind: 'box', target: r('instance') },
+      { kind: 'arrow', side: 'right', target: r('launch'), label: x.launch },
+      { kind: 'box', target: r('mods') },
+      { kind: 'callout', n: 1, side: 'right', target: r('mods'), label: x.mods },
+    ],
+  },
+  {
+    name: 'export-modpack-00-isolation',
+    revision: 'main',
+    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    section: 'develop',
+    scene: 'content',
+    hash: '/',
+    steps: async (page, t) => {
+      await page.getByRole('button', { name: t('launcherpage.tip.quick_actions_menu') }).click();
+      await page.getByRole('menuitem', { name: t('launcherpage.go_version_settings') }).click();
+      await page.getByRole('tab', { name: t('versions.edit.tabs.launch') }).click();
+      await page.getByText(t('versions.edit.enable_isolation'), { exact: true }).waitFor();
+    },
+    targets: async (page, t) => ({
+      type: await box(page.getByText('GDK', { exact: true }).first()),
+      tab: await box(page.getByRole('tab', { name: t('versions.edit.tabs.launch') })),
+      isolation: await around(page, t('versions.edit.enable_isolation'), { minWidth: 800 }),
+    }),
+    notes: (r, x) => [
+      { kind: 'ellipse', target: r('type') },
+      { kind: 'callout', n: 1, side: 'bottom', target: r('type'), label: x.type },
+      { kind: 'box', target: r('isolation') },
+      { kind: 'callout', n: 2, side: 'left', target: r('isolation'), label: x.isolation },
+    ],
+  },
+  { name: 'export-modpack-macos-00-isolation', from: 'export-modpack-00-isolation' },
+  { name: 'export-modpack-macos-01-share', from: 'export-modpack-01-share' },
+  {
+    name: 'export-modpack-04-test',
+    revision: 'main',
+    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    section: 'develop',
+    scene: 'content',
+    hash: '/content',
+    query: { modpack: 'exported' },
+    steps: async (page, t) => {
+      // "Import" picks the exported Survival.zip (fixture.js); LeviLauncher reads it as a modpack and asks what to do.
+      await page.getByRole('button', { name: t('common.import_resources'), exact: true }).click();
+      await page.getByRole('dialog').getByRole('button', { name: t('modpack.import.download_and_create') }).waitFor();
+    },
+    targets: async (page, t) => {
+      const dialog = page.getByRole('dialog');
+      return {
+        dialog: await box(dialog),
+        create: await box(dialog.getByRole('button', { name: t('modpack.import.download_and_create') })),
+      };
+    },
+    notes: (r, x) => [
+      { kind: 'focus', target: r('dialog') },
+      { kind: 'arrow', side: 'right', target: r('create'), label: x.create },
+    ],
+  },
+  { name: 'export-modpack-macos-04-test', from: 'export-modpack-04-test' },
 ];
+
+// A picture of macOS made from one of Windows (from): its scene, steps and targets, on macOS, of main; its notes with
+// the labels of texts.json (those of a shot that takes them, or n0, n1, …: the labels in the order of its notes).
+for (const shot of SHOTS) {
+  if (!shot.from) continue;
+  const base = SHOTS.find((s) => s.name === shot.from);
+  if (!base) throw new Error(`${shot.name}: no picture is called ${shot.from}.`);
+  for (const [key, value] of Object.entries(base)) {
+    if (!(key in shot) && !['name', 'title', 'notes'].includes(key)) shot[key] = value;
+  }
+  shot.revision = 'main';
+  shot.platform = shot.platform || 'macos';
+  const notes = base.notes;
+  if (!notes) throw new Error(`${shot.name}: ${shot.from} has no notes.`);
+  if (!shot.notes) {
+    shot.notes = notes.length >= 2
+      ? (r, x) => notes(r, x)
+      : (r, x) => notes(r, x).map((note, i) => (note.label ? { ...note, label: x[`n${i}`] } : note));
+  }
+}
+
+/** The title and the labels of a shot: its own, or those of texts.json, or (to try a shot) their ids. */
+function textsOf(shot) {
+  const own = TEXTS[shot.name];
+  const id = (key) => L(`[${key}]`, `[${key}]`, `[${key}]`);
+  return {
+    title: shot.title || own?.title || id(shot.name),
+    labels: new Proxy(own?.labels || {}, {
+      get: (labels, key) => {
+        if (labels[key]) return labels[key];
+        if (own) throw new Error(`${shot.name}: texts.json has no label "${String(key)}".`);
+        return id(String(key));
+      },
+    }),
+    complete: Boolean(shot.title || own),
+  };
+}
 
 // ---------------------------------------------------------------------------------------------------------------------
 
@@ -1357,13 +1870,17 @@ async function openShot(browser, shot, lang, t, data, scale) {
   await context.addInitScript((d) => {
     /** @type {Window & { __levimcShotsData?: unknown }} */ (window).__levimcShotsData = d;
   }, data);
-  await routeNetwork(context, shot.catalogue);
-  await useWindowsMono(context);
+  // The pictures of macOS read LeviWineBridge from the Marketplace of main (data/marketplace).
+  await routeNetwork(context, shot.catalogue || (shot.platform === 'macos' ? 'marketplace' : undefined));
+  if ((shot.platform || 'windows') === 'windows') await useWindowsMono(context);
+  else await useMacMono(context);
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  const query = new URLSearchParams({ scenario: 'normal', lang: LOCALES[lang], scene: shot.scene });
+  const query = new URLSearchParams({
+    scenario: 'normal', lang: LOCALES[lang], scene: shot.scene, os: PLATFORMS[shot.platform || 'windows'].os, ...shot.query,
+  });
   await page.goto(`${BASE}?${query}#${shot.hash}`);
   await page.locator('#main-content').waitFor();
   await settle(page);
@@ -1387,9 +1904,10 @@ async function captureShot(browser, shot, lang, t, data, fonts) {
     const targets = Object.fromEntries(Object.entries(await shot.targets(page, tl, data)).map(([k, r]) => [k, round(r)]));
     const warnings = [];
     let drawn = '';
-    const svg = await domToSvg(page, {
+    let svg = await domToSvg(page, {
       ...fonts, prefix: 'll-', images: traceOptions, onWarning: (m) => warnings.push(m), onText: (text) => (drawn = text),
     });
+    if (shot.platform === 'macos') svg = withTrafficLights(svg);
     for (const w of warnings) console.warn(`  ${shot.name} (${lang}): ${w}`);
     assertDesensitized(drawn); // what the vector screen draws, character by character
     const file = path.join(here, 'screens', lang, `${shot.name}.svg`);
@@ -1481,6 +1999,57 @@ async function useWindowsMono(context) {
   }, MONO);
 }
 
+/**
+ * The monospace font of macOS, for the few texts of the interface in font-mono: its stack begins with ui-monospace,
+ * which WKWebView gives as SF Mono, the system's own font (never part of the repository). The window is given it by
+ * name, as Consolas on Windows (useWindowsMono): dom-to-svg finds the family a stack uses by measuring it in a canvas,
+ * which does not know ui-monospace.
+ */
+const MAC_MONO = process.env.LEVIMC_SHOTS_MAC_MONO || '/System/Library/Fonts/SFNSMono.ttf';
+
+/** Serves SF Mono to the window and makes font-mono use it, as WKWebView does on macOS. */
+async function useMacMono(context) {
+  await context.route('http://levimc-shots.fonts/SFNSMono.ttf', (route) =>
+    route.fulfill({ body: readFileSync(MAC_MONO), headers: { 'content-type': 'font/ttf', 'access-control-allow-origin': '*' } }),
+  );
+  await context.addInitScript(() => {
+    const style = document.createElement('style');
+    style.textContent =
+      '@font-face{font-family:"SF Mono";src:url(http://levimc-shots.fonts/SFNSMono.ttf);font-weight:100 900}' +
+      ':root{--font-mono:"SF Mono","MiSans",sans-serif !important}';
+    document.addEventListener('DOMContentLoaded', () => document.head.append(style));
+  });
+}
+
+/**
+ * The traffic lights of macOS, which the window of LeviLauncher has over its top left corner (main_darwin.go:
+ * MacTitleBarHiddenInsetUnified; the top bar keeps 78 pixels free for them, useMacTrafficLightInset.ts). macOS draws
+ * them, not the WebView, so they are added to the screen: three circles of 14 pixels at the place and size AppKit gives
+ * the buttons of such a window (measured on macOS with an NSWindow of the same style: x 19, 42, 65 and y 19), in the
+ * colours of the buttons of a window in front (close, minimize, zoom).
+ */
+const TRAFFIC_LIGHTS = [
+  { x: 26, fill: '#ff5f57', stroke: '#e14640' },
+  { x: 49, fill: '#febc2e', stroke: '#dfa023' },
+  { x: 72, fill: '#28c840', stroke: '#1dad2b' },
+];
+function withTrafficLights(svg) {
+  const lights = TRAFFIC_LIGHTS.map((l) => `<circle cx="${l.x}" cy="26" r="6.75" fill="${l.fill}" stroke="${l.stroke}" stroke-width="0.5"/>`).join('');
+  const end = svg.lastIndexOf('</svg>');
+  if (end < 0) throw new Error('A vector screen without </svg>.');
+  return `${svg.slice(0, end)}<g data-macos-traffic-lights="">${lights}</g>${svg.slice(end)}`;
+}
+
+/** The fonts dom-to-svg draws the text of the window with, on an OS: MiSans, and the monospace font of the OS. */
+function fontsOf(dir, platform, fontkit) {
+  const misans = { MiSans: { 500: path.join(dir, FONT_FILE) } };
+  if (platform === 'macos') {
+    if (!existsSync(MAC_MONO)) throw new Error(`SF Mono is not found (${MAC_MONO}): set LEVIMC_SHOTS_MAC_MONO.`);
+    return { fontkit, fonts: { ...misans, 'SF Mono': { 400: MAC_MONO } } };
+  }
+  return { fontkit, fonts: { ...misans, ...monoFonts() } };
+}
+
 async function main() {
   const unknown = [...(only ?? [])].filter((name) => !SHOTS.some((shot) => shot.name === name));
   if (unknown.length) throw new Error(`No picture is called ${unknown.join(', ')}: ${SHOTS.map((s) => s.name).join(', ')}.`);
@@ -1490,9 +2059,10 @@ async function main() {
   if (revisions.size > 1) throw new Error(`The pictures asked for are of ${[...revisions].join(' and ')}: capture each revision in a run of its own.`);
   const dir = prepareLauncher([...revisions][0] || TAG);
   const t = translator(dir);
-  const data = pageData(dir);
   const fontkit = createRequire(path.join(dir, 'frontend/package.json'))('fontkit');
-  const fonts = { fontkit, fonts: { MiSans: { 500: path.join(dir, FONT_FILE) }, ...monoFonts() } };
+  const platforms = new Set(shots.map((shot) => shot.platform || 'windows'));
+  const dataOf = Object.fromEntries([...platforms].map((p) => [p, pageData(dir, p)]));
+  const fontsOfPlatform = Object.fromEntries([...platforms].map((p) => [p, fontsOf(dir, p, fontkit)]));
   const langs = Object.keys(LOCALES).filter((lang) => !onlyLangs || onlyLangs.has(lang));
   const stop = await startPreview(dir);
   try {
@@ -1502,20 +2072,24 @@ async function main() {
       for (const shot of shots) {
         const at = {};
         for (const lang of langs) {
-          at[lang] = await captureShot(browser, shot, lang, t, data, fonts);
+          const platform = shot.platform || 'windows';
+          at[lang] = await captureShot(browser, shot, lang, t, dataOf[platform], fontsOfPlatform[platform]);
           console.log(`captured ${lang}/${shot.name}`);
         }
         if (onlyLangs) continue; // a picture is written with all its languages
+        const texts = textsOf(shot);
+        if (!texts.complete) throw new Error(`${shot.name} has no texts in texts.json: it is not written.`);
         const r = (key) => Object.fromEntries(Object.keys(LOCALES).map((lang) => [lang, at[lang][key]]));
         const section = shot.section || 'play';
+        if (!shot.notes) throw new Error(`${shot.name} has no notes.`);
         await save(
           {
             name: shot.name,
-            title: shot.title,
+            title: texts.title,
             vector: Object.fromEntries(Object.keys(LOCALES).map((lang) => [lang, `screens/${lang}/${shot.name}.svg`])),
             frame: 'windows',
             out: `../../../pages/${section}/images`,
-            notes: shot.notes(r),
+            notes: shot.notes(r, texts.labels),
           },
           path.join(tutorials, 'pages', section, 'images'),
         );
@@ -1536,4 +2110,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   });
 }
 
-export { box, around, union, pageData, prepareLauncher, routeNetwork, startPreview, translator, useWindowsMono, BASE, LOCALES };
+export { box, around, union, pageData, prepareLauncher, routeNetwork, startPreview, translator, useWindowsMono, withoutEmptyTables, BASE, LOCALES };

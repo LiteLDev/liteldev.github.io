@@ -1,0 +1,2 @@
+steve@Steves-Mac ~ % cd ~/servers
+steve@Steves-Mac servers % lip

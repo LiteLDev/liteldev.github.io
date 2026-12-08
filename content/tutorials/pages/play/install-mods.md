@@ -1,4 +1,4 @@
-# Play with mods
+# Install mods in LeviLauncher
 
 By the end of this tutorial, you will be playing Minecraft Bedrock Edition with a mod launched from LeviLauncher—using LeviLamina and LeviOptimize on Windows and macOS, or AppleSkin on Android. LeviLauncher manages your game instances and installs mods for you; you do not need `lip` or anything else.
 
@@ -21,7 +21,7 @@ On Windows and macOS, this tutorial follows LeviLauncher 1.2.0 or later; earlier
 == macOS
 - macOS 15 or later on a Mac with Apple silicon, with Rosetta 2. (LeviLauncher itself opens on macOS 14.6, but the Wine runtime it installs to run the game needs macOS 15 and Rosetta 2.)
 - A licensed copy of Minecraft Bedrock Edition on the Microsoft account you sign in with. LeviLauncher runs the Windows (GDK) game through Wine; it does not replace your license.
-- LeviLauncher 1.2.0 or later for macOS (beta), installed from the `.dmg` file in a **Pre-release**, with Wine set up (**Install MetalSharp Wine**, and **Install Rosetta** if needed). See [Install LeviLauncher](https://levimc.org/LeviLauncher/install?platform=macos).
+- LeviLauncher 1.2.0 or later for macOS (beta), installed from the `.dmg` file in a **Pre-release**, with Wine set up in **Settings → Wine** (click **Install MetalSharp Wine**; on a Mac without Rosetta 2, this opens an **Install Rosetta** dialog—click **Agree and install**). See [Install LeviLauncher](https://levimc.org/LeviLauncher/install?platform=macos).
 
 == Android
 - An Android phone or tablet running Android 9 or later with a 64-bit ARM processor (ARM64). Almost every phone from recent years has one.
@@ -68,7 +68,13 @@ If you already created a supported GDK instance without LeviLamina, you can add 
 Same as on Windows, except:
 
 - UWP instances are Windows only (UWP download options are hidden on macOS), so **Download** shows GDK versions only.
+
+  ![The "Download" page of LeviLauncher for macOS, showing the "Types", "Status" and "Loader" filters without a package type selector, the "Not signed in" banner with "Sign in with Microsoft", and version 1.26.60.05 with "LeviLamina" in the "Loader" column.](./images/en/get-started-macos-05-download.svg)
+
 - On the **Install Instance** page, also leave **Install LeviWineBridge** (**Recommended**) enabled alongside **Install LeviLamina**. LeviWineBridge adapts Minecraft to macOS (Xbox sign-in from the launcher, input and Cmd shortcut fixes, a native terminal console, and CJK fallback fonts).
+
+  ![The "Install Instance" page of LeviLauncher for macOS for Release 1.26.60.05: the name "Survival", "Install LeviLamina" on with version 26.60.13, "Install LeviWineBridge" ("Recommended", v0.1.7) on, "Instance isolation" on, and the button "Install".](./images/en/play-with-mods-macos-05-install.svg)
+
 - If you already created a supported GDK instance without LeviLamina, you can install LeviLamina and LeviWineBridge later in **Instance Settings** under the **Loader** tab (see step 4).
 
 == Android
@@ -113,9 +119,14 @@ If LeviLauncher says "This account does not own this version.", the current Micr
 Same as on Windows, except:
 
 - The game, LeviLamina, and mods run through Wine, and the GDK compatibility components are deployed on the first launch. The Windows component prompts (**GameInput Component Missing**, **Microsoft Gaming Services Missing**, and **Visual C++ Runtime Missing**) do not apply on macOS.
+
+  ![The "Launch" page of LeviLauncher for macOS: the "Current Instance" is "Survival" with "LeviLamina", "Launch" starts it, and the "Mods" card lists LeviWineBridge v0.1.7.](./images/en/play-with-mods-macos-06-launch.svg)
+
 - When the game asks you to sign in to Xbox, LeviLauncher shows **Minecraft sign-in** with a Microsoft sign-in code: confirm your account on the Microsoft verification page in the browser.
 
-If Minecraft does not start, open **Settings → Wine** and install or retry **Install MetalSharp Wine** (the runtime needs macOS 15 or later and Rosetta 2, which the launcher offers to install via **Install Rosetta**). You can also open **Settings → Others → Troubleshooting → Run diagnostics** to check Wine, Rosetta, the game runtimes, network access, and your licenses, or run this command in a terminal to set up Wine:
+  ![The "Minecraft sign-in" panel on the Launch page of LeviLauncher for macOS for Survival, showing the sign-in code K7QM4XPB with the buttons "Open verification" and "Copy code".](./images/en/play-with-mods-macos-07-sign-in.svg)
+
+If Minecraft does not start, open **Settings → Wine** and install or retry **Install MetalSharp Wine** (the runtime needs macOS 15 or later and Rosetta 2; on a Mac without Rosetta 2, clicking **Install MetalSharp Wine** opens an **Install Rosetta** dialog—click **Agree and install**). You can also open **Settings → Others → Troubleshooting → Run diagnostics** to check Wine, Rosetta, the game runtimes, network access, and your licenses, or run this command in a terminal to set up Wine:
 
 ```bash
 /Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine
@@ -157,6 +168,8 @@ If LeviLauncher shows **Play Store Version Required**, the copy of Minecraft on 
 
 == macOS
 Same as on Windows. **Marketplace**, the built-in package manager, and **Import** work the same way and install Windows client builds (`client` variant), which LeviLamina loads from the instance's `mods\` folder inside Wine. By default, LeviLauncher stores its data under `~/Library/Application Support/LeviLauncher/`.
+
+![The "Marketplace" page of LeviLauncher for macOS, searched for LeviOptimize in "Search resources…": LeviOptimize by LiteLDev appears above the modpack Skyblock Starter.](./images/en/play-with-mods-macos-08-marketplace.svg)
 
 == Android
 1. On **Launch**, in the **Content download** card, tap **External Mods**. This page lists community-made Android mods for your current instance's version.
@@ -200,6 +213,8 @@ Same as on Windows, except:
 
 - If the game fails to start even after you disable the most recently added mod, check **Settings → Wine** or run **Settings → Others → Troubleshooting → Run diagnostics**. Launcher logs are in `~/Library/Logs/LeviLauncher/`.
 - **Change LeviLamina or LeviWineBridge later:** In **Instance Settings** under the **Loader** tab, you can also install, enable, or update LeviWineBridge in the row under LeviLamina.
+
+  ![The "Loader" tab of the "Instance Settings" of Survival in LeviLauncher for macOS: LeviLamina 26.60.13 with "Remove" and "Reinstall", and below it LeviWineBridge v0.1.7 ("Enabled") with "View Details".](./images/en/play-with-mods-macos-12-loader.svg)
 
 == Android
 1. On **Launch**, the **Mods** card now lists AppleSkin. Tap **Launch**.

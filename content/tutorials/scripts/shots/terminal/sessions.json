@@ -237,67 +237,6 @@
     ]
   },
   {
-    "name": "use-a-modpack-01-dry-run",
-    "out": "../../../pages/server/images",
-    "look": "unix",
-    "cols": 100,
-    "cwd": "~/servers/modpack",
-    "command": "lip install ./my-server-1.0.0.zip --dry-run",
-    "endPrompt": true,
-    "transcript": "transcripts/use-a-modpack-01-dry-run.txt",
-    "source": "recorded: lip 0.46.0 on macOS",
-    "record": {
-      "cwd": "servers/modpack",
-      "files": {
-        "my-server/lip.toml": "format = 4\nid = \"github.com/steve-example/my-server\"\nversion = \"1.0.0\"\n\n[info]\nname = \"My Server\"\ndescription = \"A survival server modpack.\"\ntags = [\"game-mechanics\"]\n\n[[variants.\"\"]]\nside = \"server\"\nplatform = \"win-x64\"\n\n[variants.\"\".deps]\n\"@modpack\" = \"*\"\n\"github.com/LiteLDev/bds\" = \"1.26.*\"\n\"github.com/LiteLDev/LeviLamina\" = \"26.60.*\"\n\"github.com/LiteLDev/LeviOptimize\" = \"*\"\n\"github.com/LiteLDev/LegacyScriptEngine#lua\" = \"*\"\n"
-      },
-      "prepare": "rm -rf servers/modpack && mkdir -p servers/modpack && cd my-server && zip -q -X ../servers/modpack/my-server-1.0.0.zip lip.toml"
-    },
-    "title": {
-      "en": "A terminal after \"lip install ./my-server-1.0.0.zip --dry-run\": lip picks game 1.26.60 (windows) with LeviLamina 26.60.13, lists bds 1.26.60, LeviLamina 26.60.13, the mods and the modpack github.com/steve-example/my-server 1.0.0, and ends with \"Dry run: nothing was changed.\"",
-      "zh-Hans": "运行“lip install ./my-server-1.0.0.zip --dry-run”后的终端：lip 为整合包选定游戏 1.26.60（windows）和 LeviLamina 26.60.13，列出了 bds 1.26.60、LeviLamina 26.60.13、各个模组和整合包 github.com/steve-example/my-server 1.0.0，最后显示“Dry run: nothing was changed.”。",
-      "zh-Hant": "執行「lip install ./my-server-1.0.0.zip --dry-run」後的終端機：lip 為整合包選定遊戲 1.26.60（windows）與 LeviLamina 26.60.13，列出了 bds 1.26.60、LeviLamina 26.60.13、各個模組與整合包 github.com/steve-example/my-server 1.0.0，最後顯示「Dry run: nothing was changed.」。"
-    },
-    "notes": [
-      {
-        "kind": "box",
-        "match": "Setting up the game",
-        "whole": true
-      },
-      {
-        "kind": "callout",
-        "n": 1,
-        "side": "right",
-        "match": "Setting up the game",
-        "whole": true,
-        "label": {
-          "en": "Game and LeviLamina versions lip picked for the modpack",
-          "zh-Hans": "lip 为整合包选定的游戏和 LeviLamina 版本",
-          "zh-Hant": "lip 為整合包選定的遊戲與 LeviLamina 版本"
-        }
-      },
-      {
-        "kind": "box",
-        "match": "Dry run: would install github.com/steve-example/my-server",
-        "to": "(0 files)",
-        "whole": true
-      },
-      {
-        "kind": "callout",
-        "n": 2,
-        "side": "right",
-        "match": "Dry run: would install github.com/steve-example/my-server",
-        "to": "(0 files)",
-        "whole": true,
-        "label": {
-          "en": "The modpack itself",
-          "zh-Hans": "整合包本身",
-          "zh-Hant": "整合包本身"
-        }
-      }
-    ]
-  },
-  {
     "name": "bedd-01-version",
     "out": "../../../pages/automate/images",
     "look": "windows",

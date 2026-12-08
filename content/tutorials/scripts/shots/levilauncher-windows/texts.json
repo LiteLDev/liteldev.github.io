@@ -1,0 +1,591 @@
+{
+  "get-started-01-releases": {
+    "title": {
+      "en": "The \"Assets\" list on a LeviLauncher GitHub release page: the Windows installer LeviLauncher-amd64-installer.exe is highlighted among the release files.",
+      "zh-Hans": "GitHub 上 LeviLauncher 发布页面的“Assets”列表：发布文件中标出了 Windows 安装程序 LeviLauncher-amd64-installer.exe。",
+      "zh-Hant": "GitHub 上 LeviLauncher 發布頁面的「Assets」清單：發布檔案中標出了 Windows 安裝程式 LeviLauncher-amd64-installer.exe。"
+    },
+    "labels": {
+      "badge": {
+        "en": "Newer releases can be marked \"Pre-release\"; their Windows installer is used the same way.",
+        "zh-Hans": "较新的版本可能标有“Pre-release”，其中的 Windows 安装程序用法相同。",
+        "zh-Hant": "較新的版本可能標有「Pre-release」，其中的 Windows 安裝程式用法相同。"
+      },
+      "asset": {
+        "en": "Download this installer for Windows",
+        "zh-Hans": "下载这个 Windows 安装程序",
+        "zh-Hant": "下載這個 Windows 安裝程式"
+      }
+    }
+  },
+  "get-started-macos-01-releases": {
+    "title": {
+      "en": "The \"Assets\" list on a LeviLauncher GitHub release page: the macOS disk image LeviLauncher-macos-arm64-installer.dmg is highlighted among the release files.",
+      "zh-Hans": "GitHub 上 LeviLauncher 发布页面的“Assets”列表：发布文件中标出了 macOS 磁盘映像 LeviLauncher-macos-arm64-installer.dmg。",
+      "zh-Hant": "GitHub 上 LeviLauncher 發布頁面的「Assets」清單：發布檔案中標出了 macOS 磁碟映像檔 LeviLauncher-macos-arm64-installer.dmg。"
+    },
+    "labels": {
+      "badge": {
+        "en": "The macOS version is in beta: look for a release marked \"Pre-release\" that has this .dmg file.",
+        "zh-Hans": "macOS 版处于测试阶段：找一个标有“Pre-release”且包含这个 .dmg 文件的版本。",
+        "zh-Hant": "macOS 版處於測試階段：找一個標有「Pre-release」且包含這個 .dmg 檔案的版本。"
+      },
+      "asset": {
+        "en": "Download the disk image for Mac",
+        "zh-Hans": "下载 Mac 磁盘映像",
+        "zh-Hant": "下載 Mac 磁碟映像檔"
+      }
+    }
+  },
+  "get-started-macos-02-first-launch": {
+    "title": {
+      "en": "The \"First Launch Setup\" of LeviLauncher for macOS: the \"Base Root\" is ~/Library/Application Support/LeviLauncher, and \"Start using LeviLauncher\" finishes the setup.",
+      "zh-Hans": "macOS 版 LeviLauncher 的“首次启动引导”：“根目录”为 ~/Library/Application Support/LeviLauncher，“开始使用 LeviLauncher”完成引导。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「首次啟動引導」：「根目錄」為 ~/Library/Application Support/LeviLauncher，「開始使用 LeviLauncher」完成引導。"
+    },
+    "labels": {
+      "root": {
+        "en": "Where LeviLauncher keeps its instances on macOS by default; \"Browse…\" to change it, then \"Apply\".",
+        "zh-Hans": "LeviLauncher 在 macOS 上默认存放实例的位置；用“选择…”更改，再点“应用”。",
+        "zh-Hant": "LeviLauncher 在 macOS 上預設存放實例的位置；用「選擇…」更改，再按「套用」。"
+      },
+      "start": {
+        "en": "Finish the setup",
+        "zh-Hans": "完成引导",
+        "zh-Hant": "完成引導"
+      }
+    }
+  },
+  "get-started-macos-03-wine": {
+    "title": {
+      "en": "The \"Wine\" tab of Settings in LeviLauncher for macOS: under \"Wine runtime\", no MetalSharp Wine is installed yet, with the buttons \"Scan this Mac / PC\" and \"Install MetalSharp Wine\".",
+      "zh-Hans": "macOS 版 LeviLauncher 设置中的“Wine”标签页：“Wine 运行时”下尚未安装 MetalSharp Wine，提供“扫描本机 Wine”和“安装 MetalSharp Wine”按钮。",
+      "zh-Hant": "macOS 版 LeviLauncher 設定中的「Wine」分頁：「Wine 執行環境」下尚未安裝 MetalSharp Wine，提供「掃描本機 Wine」和「安裝 MetalSharp Wine」按鈕。"
+    },
+    "labels": {
+      "tab": {
+        "en": "The \"Wine\" tab of Settings, available only on macOS.",
+        "zh-Hans": "设置中的“Wine”标签页，仅在 macOS 上提供。",
+        "zh-Hant": "設定中的「Wine」分頁，僅在 macOS 上提供。"
+      },
+      "install": {
+        "en": "Install the Wine runtime",
+        "zh-Hans": "安装 Wine 运行时",
+        "zh-Hant": "安裝 Wine 執行環境"
+      }
+    }
+  },
+  "get-started-macos-04-rosetta": {
+    "title": {
+      "en": "The dialog \"Install Rosetta\" over the \"Wine\" tab of Settings in LeviLauncher for macOS, listing the Wine setup steps and the button \"Agree and install\".",
+      "zh-Hans": "macOS 版 LeviLauncher 设置的“Wine”标签页上弹出的“安装 Rosetta”对话框，列出了 Wine 的配置步骤和“同意并安装”按钮。",
+      "zh-Hant": "macOS 版 LeviLauncher 設定的「Wine」分頁上彈出的「安裝 Rosetta」對話框，列出了 Wine 的設定步驟和「同意並安裝」按鈕。"
+    },
+    "labels": {
+      "stages": {
+        "en": "The steps of the Wine setup, which run one after the other once Rosetta is installed.",
+        "zh-Hans": "Wine 的配置步骤，安装好 Rosetta 后会依次执行。",
+        "zh-Hant": "Wine 的設定步驟，安裝好 Rosetta 後會依序執行。"
+      },
+      "confirm": {
+        "en": "Install Rosetta, then Wine",
+        "zh-Hans": "安装 Rosetta，然后安装 Wine",
+        "zh-Hant": "安裝 Rosetta，然後安裝 Wine"
+      }
+    }
+  },
+  "get-started-macos-05-download": {
+    "title": {
+      "en": "The \"Download\" page of LeviLauncher for macOS, showing the \"Types\", \"Status\" and \"Loader\" filters without a package type selector, the \"Not signed in\" banner with \"Sign in with Microsoft\", and version 1.26.60.05 with \"LeviLamina\" in the \"Loader\" column.",
+      "zh-Hans": "macOS 版 LeviLauncher 的“下载”页面，有“类型”、“状态”和“加载器”筛选而无包类型选择，上方是“未登录”横幅和“登录微软账户”按钮，版本 1.26.60.05 的“加载器”一栏显示“LeviLamina”。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「下載」頁面，有「類型」、「狀態」和「載入器」篩選而無套件類型選擇，上方是「未登入」橫幅和「登入 Microsoft 帳戶」按鈕，版本 1.26.60.05 的「載入器」一欄顯示「LeviLamina」。"
+    },
+    "labels": {
+      "filters": {
+        "en": "No package type to choose: macOS lists only GDK versions.",
+        "zh-Hans": "无需选择包类型：macOS 只列出 GDK 版本。",
+        "zh-Hant": "無需選擇套件類型：macOS 只列出 GDK 版本。"
+      },
+      "signIn": {
+        "en": "First sign in with the Microsoft account that owns Minecraft.",
+        "zh-Hans": "先登录拥有 Minecraft 的微软账户。",
+        "zh-Hant": "先登入擁有 Minecraft 的 Microsoft 帳戶。"
+      },
+      "download": {
+        "en": "Download a version",
+        "zh-Hans": "下载一个版本",
+        "zh-Hant": "下載一個版本"
+      }
+    }
+  },
+  "get-started-macos-06-wine-required": {
+    "title": {
+      "en": "The \"Install Instance\" page of LeviLauncher for macOS before Wine is set up: the \"Set up Wine\" card shows \"Open Wine settings\", and \"Install\" at the top is disabled.",
+      "zh-Hans": "Wine 尚未配置时 macOS 版 LeviLauncher 的“安装实例”页面：“设置 Wine”卡片提供“去 Wine 设置”按钮，顶部的“安装”按钮处于禁用状态。",
+      "zh-Hant": "Wine 尚未設定時 macOS 版 LeviLauncher 的「安裝實例」頁面：「設定 Wine」卡片提供「前往 Wine 設定」按鈕，頂部的「安裝」按鈕處於停用狀態。"
+    },
+    "labels": {
+      "open": {
+        "en": "Set up Wine first",
+        "zh-Hans": "先配置 Wine",
+        "zh-Hant": "先設定 Wine"
+      },
+      "install": {
+        "en": "\"Install\" is unavailable until Wine is ready.",
+        "zh-Hans": "在 Wine 就绪前，“安装”不可用。",
+        "zh-Hant": "在 Wine 就緒前，「安裝」無法使用。"
+      }
+    }
+  },
+  "play-with-mods-macos-05-install": {
+    "title": {
+      "en": "The \"Install Instance\" page of LeviLauncher for macOS for Release 1.26.60.05: the name \"Survival\", \"Install LeviLamina\" on with version 26.60.13, \"Install LeviWineBridge\" (\"Recommended\", v0.1.7) on, \"Instance isolation\" on, and the button \"Install\".",
+      "zh-Hans": "macOS 版 LeviLauncher 中正式版 1.26.60.05 的“安装实例”页面：名称为“Survival”，“安装 LeviLamina”已打开并选了 26.60.13，“同时安装 LeviWineBridge”（“推荐”，v0.1.7）和“实例隔离”均已打开，顶部是“安装”按钮。",
+      "zh-Hant": "macOS 版 LeviLauncher 中正式版 1.26.60.05 的「安裝實例」頁面：名稱為「Survival」，「安裝 LeviLamina」已開啟並選了 26.60.13，「同時安裝 LeviWineBridge」（「推薦」，v0.1.7）和「實例隔離」皆已開啟，頂部是「安裝」按鈕。"
+    },
+    "labels": {
+      "name": {
+        "en": "The name of the instance: Survival.",
+        "zh-Hans": "实例的名称：Survival。",
+        "zh-Hant": "實例的名稱：Survival。"
+      },
+      "leviLamina": {
+        "en": "On, with the newest version: LeviLamina is installed with the game.",
+        "zh-Hans": "保持打开，选最新版本：LeviLamina 会和游戏一起安装。",
+        "zh-Hant": "保持開啟，選最新版本：LeviLamina 會和遊戲一起安裝。"
+      },
+      "bridge": {
+        "en": "Keep it on: LeviWineBridge adapts Minecraft to macOS, and it appears only while \"Install LeviLamina\" is on.",
+        "zh-Hans": "保持打开：LeviWineBridge 让 Minecraft 适配 macOS，仅在“安装 LeviLamina”打开时出现。",
+        "zh-Hant": "保持開啟：LeviWineBridge 讓 Minecraft 適應 macOS，僅在「安裝 LeviLamina」開啟時出現。"
+      },
+      "install": {
+        "en": "Then install",
+        "zh-Hans": "然后安装",
+        "zh-Hant": "然後安裝"
+      }
+    }
+  },
+  "play-with-mods-macos-06-launch": {
+    "title": {
+      "en": "The \"Launch\" page of LeviLauncher for macOS: the \"Current Instance\" is \"Survival\" with \"LeviLamina\", \"Launch\" starts it, and the \"Mods\" card lists LeviWineBridge v0.1.7.",
+      "zh-Hans": "macOS 版 LeviLauncher 的“启动”页面：“当前实例”为带有“LeviLamina”的“Survival”，“启动”按钮启动它，“模组”卡片列出了 LeviWineBridge v0.1.7。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「啟動」頁面：「目前實例」為帶有「LeviLamina」的「Survival」，「啟動」按鈕啟動它，「模組」卡片列出了 LeviWineBridge v0.1.7。"
+    },
+    "labels": {
+      "launch": {
+        "en": "Start the game",
+        "zh-Hans": "启动游戏",
+        "zh-Hant": "啟動遊戲"
+      },
+      "mods": {
+        "en": "LeviWineBridge, installed with the instance, loads with the game.",
+        "zh-Hans": "随实例一起安装的 LeviWineBridge 会和游戏一同加载。",
+        "zh-Hant": "隨實例一起安裝的 LeviWineBridge 會和遊戲一同載入。"
+      }
+    }
+  },
+  "play-with-mods-macos-07-sign-in": {
+    "title": {
+      "en": "The \"Minecraft sign-in\" panel on the Launch page of LeviLauncher for macOS for Survival, showing the sign-in code K7QM4XPB with the buttons \"Open verification\" and \"Copy code\".",
+      "zh-Hans": "macOS 版 LeviLauncher 的“启动”页面上 Survival 实例的“Minecraft 登录”面板，显示登录代码 K7QM4XPB 以及“打开验证页”和“复制代码”按钮。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「啟動」頁面上 Survival 實例的「Minecraft 登入」面板，顯示登入代碼 K7QM4XPB 以及「開啟驗證頁」和「複製代碼」按鈕。"
+    },
+    "labels": {
+      "code": {
+        "en": "The code to confirm on Microsoft's page (yours will differ).",
+        "zh-Hans": "在微软页面上确认用的代码（你的代码会不同）。",
+        "zh-Hant": "在 Microsoft 頁面上確認用的代碼（你的代碼會不同）。"
+      },
+      "open": {
+        "en": "Confirm in the browser",
+        "zh-Hans": "在浏览器中确认",
+        "zh-Hant": "在瀏覽器中確認"
+      }
+    }
+  },
+  "play-with-mods-macos-08-marketplace": {
+    "title": {
+      "en": "The \"Marketplace\" page of LeviLauncher for macOS, searched for LeviOptimize in \"Search resources…\": LeviOptimize by LiteLDev appears above the modpack Skyblock Starter.",
+      "zh-Hans": "macOS 版 LeviLauncher 的“资源市场”页面，在“搜索资源…”中搜索了 LeviOptimize：作者为 LiteLDev 的 LeviOptimize 显示在整合包 Skyblock Starter 上方。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「資源市場」頁面，在「搜尋資源…」中搜尋了 LeviOptimize：作者為 LiteLDev 的 LeviOptimize 顯示在模組包 Skyblock Starter 上方。"
+    },
+    "labels": {
+      "mod": {
+        "en": "Open the mod",
+        "zh-Hans": "打开这个模组",
+        "zh-Hant": "打開這個模組"
+      }
+    }
+  },
+  "play-with-mods-macos-12-loader": {
+    "title": {
+      "en": "The \"Loader\" tab of the \"Instance Settings\" of Survival in LeviLauncher for macOS: LeviLamina 26.60.13 with \"Remove\" and \"Reinstall\", and below it LeviWineBridge v0.1.7 (\"Enabled\") with \"View Details\".",
+      "zh-Hans": "macOS 版 LeviLauncher 中 Survival 的“实例设置”的“加载器”标签页：已安装 LeviLamina 26.60.13（有“移除”和“重装”按钮），下方是“已启用”的 LeviWineBridge v0.1.7 和“查看详情”按钮。",
+      "zh-Hant": "macOS 版 LeviLauncher 中 Survival 的「實例設定」的「載入器」分頁：已安裝 LeviLamina 26.60.13（有「移除」和「重裝」按鈕），下方是「已啟用」的 LeviWineBridge v0.1.7 和「檢視詳情」按鈕。"
+    },
+    "labels": {
+      "bridge": {
+        "en": "LeviWineBridge, only on macOS: install, enable or update it here.",
+        "zh-Hans": "仅限 macOS 的 LeviWineBridge：在这里安装、启用或更新它。",
+        "zh-Hant": "僅限 macOS 的 LeviWineBridge：在這裡安裝、啟用或更新它。"
+      }
+    }
+  },
+  "add-ons-00-current-instance": {
+    "title": {
+      "en": "The \"Launch\" page of LeviLauncher with the instance picker under \"Current Instance\" open: Survival (GDK 1.26.60.05, LeviLamina) is checked.",
+      "zh-Hans": "LeviLauncher 的“启动”页面，“当前实例”下的实例选择器已展开：Survival（GDK 1.26.60.05，LeviLamina）已勾选。",
+      "zh-Hant": "LeviLauncher 的「啟動」頁面，「目前實例」下的實例選擇器已展開：Survival（GDK 1.26.60.05，LeviLamina）已勾選。"
+    },
+    "labels": {
+      "picker": {
+        "en": "The instance the \"Launch\" button starts and the content pages work on.",
+        "zh-Hans": "“启动”按钮会启动这个实例，各内容页面也作用于它。",
+        "zh-Hant": "「啟動」按鈕會啟動這個實例，各內容頁面也作用於它。"
+      },
+      "instance": {
+        "en": "Choose the instance for your packs.",
+        "zh-Hans": "为你的包选择实例。",
+        "zh-Hant": "為你的套件選擇實例。"
+      }
+    }
+  },
+  "add-ons-04-launch": {
+    "title": {
+      "en": "The \"Launch\" page of LeviLauncher: \"Current Instance\" is Survival with the \"Launch\" button, and the \"Resource Management\" card shows 1 under \"Behavior Packs\" and 2 under \"Resource Packs\".",
+      "zh-Hans": "LeviLauncher 的“启动”页面：“当前实例”为 Survival，带有“启动”按钮，“资源管理”卡片显示“行为包”1 个、“资源包”2 个。",
+      "zh-Hant": "LeviLauncher 的「啟動」頁面：「目前實例」為 Survival，帶有「啟動」按鈕，「資源管理」卡片顯示「行為包」1 個、「資源包」2 個。"
+    },
+    "labels": {
+      "launch": {
+        "en": "Start the game, then activate the pack in a world",
+        "zh-Hans": "启动游戏，然后在世界里启用这个包",
+        "zh-Hant": "啟動遊戲，然後在世界裡啟用這個套件"
+      },
+      "packs": {
+        "en": "The packs imported into this instance.",
+        "zh-Hans": "已导入这个实例的包。",
+        "zh-Hant": "已匯入這個實例的套件。"
+      }
+    }
+  },
+  "add-ons-macos-01-import": {
+    "title": {
+      "en": "The \"Resource Management\" page of LeviLauncher for macOS for the instance Survival and player Steve: the \"Import\" button with its menu, and the \"Behavior Packs\" (1) and \"Resource Packs\" (2) cards below.",
+      "zh-Hans": "macOS 版 LeviLauncher 中实例 Survival、玩家 Steve 的“资源管理”页面：“导入资源”按钮及其菜单，下方是“行为包”（1）和“资源包”（2）卡片。",
+      "zh-Hant": "macOS 版 LeviLauncher 中實例 Survival、玩家 Steve 的「資源管理」頁面：「匯入資源」按鈕及其選單，下方是「行為包」（1）和「資源包」（2）卡片。"
+    },
+    "labels": {
+      "n1": {
+        "en": "Pick a .mcpack, .mcaddon or .zip file to add to this instance.",
+        "zh-Hans": "选择一个 .mcpack、.mcaddon 或 .zip 文件，添加到这个实例。",
+        "zh-Hant": "選擇一個 .mcpack、.mcaddon 或 .zip 檔案，加入這個實例。"
+      },
+      "n3": {
+        "en": "Imported packs are listed and counted here.",
+        "zh-Hans": "已导入的包会在这里列出并计数。",
+        "zh-Hant": "已匯入的套件會在這裡列出並計數。"
+      }
+    }
+  },
+  "worlds-play-01-launch": {
+    "title": {
+      "en": "The \"Launch\" page of LeviLauncher: \"Current Instance\" is Survival with the \"Launch\" button, and the \"Resource Management\" card shows 2 under \"Worlds\".",
+      "zh-Hans": "LeviLauncher 的“启动”页面：“当前实例”为 Survival，带有“启动”按钮，“资源管理”卡片显示“世界”2 个。",
+      "zh-Hant": "LeviLauncher 的「啟動」頁面：「目前實例」為 Survival，帶有「啟動」按鈕，「資源管理」卡片顯示「世界」2 個。"
+    },
+    "labels": {
+      "launch": {
+        "en": "Start the game, then open Play, Worlds",
+        "zh-Hans": "启动游戏，然后打开游戏 → 世界",
+        "zh-Hant": "啟動遊戲，然後開啟遊玩 → 世界"
+      },
+      "worlds": {
+        "en": "The worlds of this instance, which the game lists.",
+        "zh-Hans": "这个实例的世界，游戏里会列出它们。",
+        "zh-Hant": "這個實例的世界，遊戲裡會列出它們。"
+      }
+    }
+  },
+  "worlds-macos-01-import": {
+    "title": {
+      "en": "The \"Resource Management\" page of LeviLauncher for macOS with \"Select Player: Steve\" and the menu next to \"Import\" open, showing \"Choose files…\" and \"Choose folders…\".",
+      "zh-Hans": "macOS 版 LeviLauncher 的“资源管理”页面，“选择玩家”为 Steve，“导入资源”旁的菜单已展开，显示“选择文件…”和“选择文件夹…”。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「資源管理」頁面，「選擇玩家」為 Steve，「匯入資源」旁的選單已展開，顯示「選擇檔案…」和「選擇資料夾…」。"
+    },
+    "labels": {
+      "n1": {
+        "en": "A world is imported into this player's worlds.",
+        "zh-Hans": "世界会导入到这位玩家的世界中。",
+        "zh-Hant": "世界會匯入到這位玩家的世界中。"
+      },
+      "n3": {
+        "en": "Pick a .mcworld or .zip file.",
+        "zh-Hans": "选择一个 .mcworld 或 .zip 文件。",
+        "zh-Hant": "選擇一個 .mcworld 或 .zip 檔案。"
+      },
+      "n5": {
+        "en": "For a world in an extracted folder (with level.dat).",
+        "zh-Hans": "用于已解压成文件夹（含 level.dat）的世界。",
+        "zh-Hant": "用於已解壓縮成資料夾（含 level.dat）的世界。"
+      }
+    }
+  },
+  "worlds-macos-02-backup": {
+    "title": {
+      "en": "The \"Worlds List\" page of LeviLauncher for macOS for the instance Survival and player Steve, listing Skyblock and Survival World, each with its action buttons including \"Backup\" and \"Edit\".",
+      "zh-Hans": "macOS 版 LeviLauncher 中实例 Survival、玩家 Steve 的“世界列表”页面，列出了 Skyblock 和 Survival World，每个世界都显示包括“备份”和“编辑”在内的操作按钮。",
+      "zh-Hant": "macOS 版 LeviLauncher 中實例 Survival、玩家 Steve 的「世界清單」頁面，列出了 Skyblock 和 Survival World，每個世界都顯示包括「備份」和「編輯」在內的操作按鈕。"
+    },
+    "labels": {
+      "n2": {
+        "en": "Saves a copy of the world as a .mcworld file.",
+        "zh-Hans": "将这个世界的副本保存为 .mcworld 文件。",
+        "zh-Hant": "將這個世界的副本儲存為 .mcworld 檔案。"
+      },
+      "n3": {
+        "en": "Changes the world's level.dat settings; back up first.",
+        "zh-Hans": "修改这个世界的 level.dat 设置；请先备份。",
+        "zh-Hant": "修改這個世界的 level.dat 設定；請先備份。"
+      }
+    }
+  },
+  "modpacks-00-sign-in": {
+    "title": {
+      "en": "The \"Download\" page of LeviLauncher with the \"Not signed in\" banner, its \"Sign in with Microsoft\" button, and the person icon at the top right.",
+      "zh-Hans": "LeviLauncher 的“下载”页面，带有“未登录”横幅、“登录微软账户”按钮，以及右上角的人物图标。",
+      "zh-Hant": "LeviLauncher 的「下載」頁面，帶有「未登入」橫幅、「登入 Microsoft 帳戶」按鈕，以及右上角的人物圖示。"
+    },
+    "labels": {
+      "signIn": {
+        "en": "Sign in with the account that owns Minecraft",
+        "zh-Hans": "登录拥有 Minecraft 的账户",
+        "zh-Hant": "登入擁有 Minecraft 的帳戶"
+      },
+      "avatar": {
+        "en": "The same sign-in, from the person icon.",
+        "zh-Hans": "从人物图标也能进行同样的登录。",
+        "zh-Hant": "從人物圖示也能進行同樣的登入。"
+      }
+    }
+  },
+  "modpacks-macos-00-sign-in": {
+    "title": {
+      "en": "The \"Download\" page of LeviLauncher for macOS with the \"Not signed in\" banner, its \"Sign in with Microsoft\" button, and the person icon at the top right.",
+      "zh-Hans": "macOS 版 LeviLauncher 的“下载”页面，带有“未登录”横幅、“登录微软账户”按钮，以及右上角的人物图标。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「下載」頁面，帶有「未登入」橫幅、「登入 Microsoft 帳戶」按鈕，以及右上角的人物圖示。"
+    },
+    "labels": {
+      "signIn": {
+        "en": "Sign in with the account that owns Minecraft",
+        "zh-Hans": "登录拥有 Minecraft 的账户",
+        "zh-Hant": "登入擁有 Minecraft 的帳戶"
+      },
+      "avatar": {
+        "en": "The same sign-in, from the person icon.",
+        "zh-Hans": "从人物图标也能进行同样的登录。",
+        "zh-Hant": "從人物圖示也能進行同樣的登入。"
+      }
+    }
+  },
+  "modpacks-macos-01-category": {
+    "title": {
+      "en": "The \"Marketplace\" page of LeviLauncher for macOS, with \"Filters\" open and \"Modpacks\" selected under \"Category\": Skyblock Starter by Steve, marked \"Modpack\".",
+      "zh-Hans": "macOS 版 LeviLauncher 的“资源市场”页面，打开了“筛选”并选中“整合包”：Skyblock Starter，作者是 Steve，标有“整合包”。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「資源市場」頁面，開啟了「篩選」並選取「整合包」：Skyblock Starter，作者是 Steve，標有「整合包」。"
+    },
+    "labels": {
+      "n1": {
+        "en": "Lists only modpacks.",
+        "zh-Hans": "只列出整合包。",
+        "zh-Hant": "只列出整合包。"
+      },
+      "n2": {
+        "en": "Every modpack in the list is marked \"Modpack\".",
+        "zh-Hans": "列表里的每个整合包都标有“整合包”。",
+        "zh-Hant": "清單中的每個整合包都標有「整合包」。"
+      }
+    }
+  },
+  "modpacks-macos-02-new-instance": {
+    "title": {
+      "en": "The dialog \"Select Target Instance\" in LeviLauncher for macOS for the modpack Survival Plus 1.1.0: Survival (1.26.60.05) is not compatible with Minecraft 1.26.51.01 and LeviLamina 26.51.9, with the button \"New instance for Minecraft 1.26.51.01\" below.",
+      "zh-Hans": "macOS 版 LeviLauncher 中整合包 Survival Plus 1.1.0 的“选择目标实例”对话框：Survival（1.26.60.05）与 Minecraft 1.26.51.01 和 LeviLamina 26.51.9 不兼容，下方有“新建 Minecraft 1.26.51.01 实例”按钮。",
+      "zh-Hant": "macOS 版 LeviLauncher 中整合包 Survival Plus 1.1.0 的「選擇目標實例」對話框：Survival（1.26.60.05）與 Minecraft 1.26.51.01 和 LeviLamina 26.51.9 不相容，下方有「新建 Minecraft 1.26.51.01 實例」按鈕。"
+    },
+    "labels": {
+      "n0": {
+        "en": "Pick an instance you already have, if its game version fits the modpack.",
+        "zh-Hans": "如果已有实例的游戏版本符合这个整合包，可以直接选它。",
+        "zh-Hant": "如果已有實例的遊戲版本符合這個整合包，可以直接選取它。"
+      },
+      "n2": {
+        "en": "Make a new instance for the modpack",
+        "zh-Hans": "为整合包新建一个实例",
+        "zh-Hant": "為整合包新建一個實例"
+      }
+    }
+  },
+  "modpacks-macos-03-import": {
+    "title": {
+      "en": "The dialog \"Import modpack\" in LeviLauncher for macOS for Survival Plus 1.1.0: it needs Minecraft 1.26.51.01 with LeviLamina 26.51.9, with the buttons \"Install into current instance\" and \"Download game and create\".",
+      "zh-Hans": "macOS 版 LeviLauncher 中 Survival Plus 1.1.0 的“导入整合包”对话框：需要 Minecraft 1.26.51.01 和 LeviLamina 26.51.9，按钮为“装入当前实例”和“下载游戏并创建”。",
+      "zh-Hant": "macOS 版 LeviLauncher 中 Survival Plus 1.1.0 的「匯入整合包」對話框：需要 Minecraft 1.26.51.01 和 LeviLamina 26.51.9，按鈕為「裝入目前實例」和「下載遊戲並建立」。"
+    },
+    "labels": {
+      "n1": {
+        "en": "The game version and LeviLamina version the modpack was made for.",
+        "zh-Hans": "这个整合包对应的游戏版本和 LeviLamina 版本。",
+        "zh-Hant": "這個整合包對應的遊戲版本和 LeviLamina 版本。"
+      },
+      "n2": {
+        "en": "Puts the modpack into the instance you have selected instead.",
+        "zh-Hans": "改为把整合包装入你当前选中的实例。",
+        "zh-Hant": "改為把整合包裝入你目前選取的實例。"
+      },
+      "n3": {
+        "en": "Create a new instance for it",
+        "zh-Hans": "为它创建一个新实例",
+        "zh-Hant": "為它建立一個新實例"
+      }
+    }
+  },
+  "modpacks-04-launch": {
+    "title": {
+      "en": "The \"Launch\" page of LeviLauncher: the \"Current Instance\" is Survival with LeviLamina, \"Launch\" starts the game, and the \"Mods\" card lists LeviOptimize v0.18.0 and Arke v0.1.9 by LiteLDev.",
+      "zh-Hans": "LeviLauncher 的“启动”页面：“当前实例”为装有 LeviLamina 的 Survival，“启动”按钮启动游戏，“模组”卡片列出了 LiteLDev 的 LeviOptimize v0.18.0 和 Arke v0.1.9。",
+      "zh-Hant": "LeviLauncher 的「啟動」頁面：「目前實例」為裝有 LeviLamina 的 Survival，「啟動」按鈕啟動遊戲，「模組」卡片列出了 LiteLDev 的 LeviOptimize v0.18.0 和 Arke v0.1.9。"
+    },
+    "labels": {
+      "launch": {
+        "en": "Start the game",
+        "zh-Hans": "启动游戏",
+        "zh-Hant": "啟動遊戲"
+      },
+      "mods": {
+        "en": "The mods the modpack installed.",
+        "zh-Hans": "整合包安装的模组。",
+        "zh-Hant": "整合包安裝的模組。"
+      }
+    }
+  },
+  "modpacks-macos-04-launch": {
+    "title": {
+      "en": "The \"Launch\" page of LeviLauncher for macOS: the \"Current Instance\" is Survival with LeviLamina, \"Launch\" starts the game, and the \"Mods\" card lists LeviWineBridge v0.1.7, LeviOptimize v0.18.0 and Arke v0.1.9.",
+      "zh-Hans": "macOS 版 LeviLauncher 的“启动”页面：“当前实例”为装有 LeviLamina 的 Survival，“启动”按钮启动游戏，“模组”卡片列出了 LeviWineBridge v0.1.7、LeviOptimize v0.18.0 和 Arke v0.1.9。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「啟動」頁面：「目前實例」為裝有 LeviLamina 的 Survival，「啟動」按鈕啟動遊戲，「模組」卡片列出了 LeviWineBridge v0.1.7、LeviOptimize v0.18.0 和 Arke v0.1.9。"
+    },
+    "labels": {
+      "launch": {
+        "en": "Start the game",
+        "zh-Hans": "启动游戏",
+        "zh-Hant": "啟動遊戲"
+      },
+      "mods": {
+        "en": "The mods the modpack installed, with LeviWineBridge.",
+        "zh-Hans": "整合包安装的模组，以及 LeviWineBridge。",
+        "zh-Hant": "整合包安裝的模組，以及 LeviWineBridge。"
+      }
+    }
+  },
+  "shaders-play-01-launch": {
+    "title": {
+      "en": "The \"Launch\" page of LeviLauncher: the \"Current Instance\" is Survival with LeviLamina, \"Launch\" starts the game, and the \"Mods\" card lists LeviOptimize and Arke v0.1.9 by LiteLDev.",
+      "zh-Hans": "LeviLauncher 的“启动”页面：“当前实例”为装有 LeviLamina 的 Survival，“启动”按钮启动游戏，“模组”卡片列出了 LeviOptimize 和 LiteLDev 的 Arke v0.1.9。",
+      "zh-Hant": "LeviLauncher 的「啟動」頁面：「目前實例」為裝有 LeviLamina 的 Survival，「啟動」按鈕啟動遊戲，「模組」卡片列出了 LeviOptimize 和 LiteLDev 的 Arke v0.1.9。"
+    },
+    "labels": {
+      "launch": {
+        "en": "Start the game",
+        "zh-Hans": "启动游戏",
+        "zh-Hant": "啟動遊戲"
+      },
+      "mods": {
+        "en": "Arke loads with the game and runs the shader pack.",
+        "zh-Hans": "Arke 会随游戏一起加载，用来运行光影包。",
+        "zh-Hant": "Arke 會隨遊戲一起載入，用來執行光影包。"
+      }
+    }
+  },
+  "export-modpack-00-isolation": {
+    "title": {
+      "en": "The \"Launch Options\" tab of the \"Instance Settings\" of Survival: the header shows \"GDK\" and \"Game Version: 1.26.60.05\", and \"Enable Isolation\" is on.",
+      "zh-Hans": "Survival 的“实例设置”中的“启动选项”标签页：顶部显示“GDK”和游戏版本 1.26.60.05，“启用实例隔离”已打开。",
+      "zh-Hant": "Survival 的「實例設定」中的「啟動」分頁：頂部顯示「GDK」和遊戲版本 1.26.60.05，「啟用實例隔離」已開啟。"
+    },
+    "labels": {
+      "type": {
+        "en": "A GDK instance: UWP instances cannot be exported.",
+        "zh-Hans": "这是一个 GDK 实例：UWP 实例无法导出。",
+        "zh-Hant": "這是一個 GDK 實例：UWP 實例無法匯出。"
+      },
+      "isolation": {
+        "en": "Keep isolation on: the export reads the instance's own folder.",
+        "zh-Hans": "保持隔离打开：导出会读取实例自己的文件夹。",
+        "zh-Hant": "保持隔離開啟：匯出會讀取實例自己的資料夾。"
+      }
+    }
+  },
+  "export-modpack-macos-00-isolation": {
+    "title": {
+      "en": "The \"Launch Options\" tab of the \"Instance Settings\" of Survival in LeviLauncher for macOS: the header shows \"GDK\", and \"Enable Isolation\" is on.",
+      "zh-Hans": "macOS 版 LeviLauncher 中，Survival“实例设置”的“启动选项”标签页：顶部显示“GDK”，“启用实例隔离”已打开。",
+      "zh-Hant": "macOS 版 LeviLauncher 中，Survival「實例設定」的「啟動」分頁：頂部顯示「GDK」，「啟用實例隔離」已開啟。"
+    },
+    "labels": {
+      "type": {
+        "en": "Every instance on macOS is a GDK instance.",
+        "zh-Hans": "macOS 上的每个实例都是 GDK 实例。",
+        "zh-Hant": "macOS 上的每個實例都是 GDK 實例。"
+      },
+      "isolation": {
+        "en": "Keep isolation on: the export reads the instance's own folder.",
+        "zh-Hans": "保持隔离打开：导出会读取实例自己的文件夹。",
+        "zh-Hant": "保持隔離開啟：匯出會讀取實例自己的資料夾。"
+      }
+    }
+  },
+  "export-modpack-macos-01-share": {
+    "title": {
+      "en": "The \"Management\" tab of the \"Instance Settings\" of Survival in LeviLauncher for macOS: the \"Share as modpack\" section with the button \"Export modpack\".",
+      "zh-Hans": "macOS 版 LeviLauncher 中，Survival“实例设置”的“管理”标签页：“分享为整合包”区域和“导出整合包”按钮。",
+      "zh-Hant": "macOS 版 LeviLauncher 中，Survival「實例設定」的「管理」分頁：「分享為整合包」區域和「匯出整合包」按鈕。"
+    },
+    "labels": {
+      "n2": {
+        "en": "Export this instance as a modpack",
+        "zh-Hans": "把这个实例导出为整合包",
+        "zh-Hant": "把這個實例匯出為整合包"
+      }
+    }
+  },
+  "export-modpack-04-test": {
+    "title": {
+      "en": "The dialog \"Import modpack\" in LeviLauncher after importing Survival.zip: Survival 1.0.0 for Minecraft 1.26.60.05 with LeviLamina 26.60.13, with the buttons \"Install into current instance\" and \"Download game and create\".",
+      "zh-Hans": "LeviLauncher 中导入 Survival.zip 后的“导入整合包”对话框：Survival 1.0.0，适用于 Minecraft 1.26.60.05 与 LeviLamina 26.60.13，有“装入当前实例”和“下载游戏并创建”按钮。",
+      "zh-Hant": "LeviLauncher 中匯入 Survival.zip 後的「匯入整合包」對話框：Survival 1.0.0，適用於 Minecraft 1.26.60.05 與 LeviLamina 26.60.13，有「裝入目前實例」和「下載遊戲並建立」按鈕。"
+    },
+    "labels": {
+      "create": {
+        "en": "Test it in a new instance",
+        "zh-Hans": "在新实例中测试",
+        "zh-Hant": "在新實例中測試"
+      }
+    }
+  },
+  "export-modpack-macos-04-test": {
+    "title": {
+      "en": "The dialog \"Import modpack\" in LeviLauncher for macOS after importing Survival.zip: Survival 1.0.0 for Minecraft 1.26.60.05 with LeviLamina 26.60.13, with the buttons \"Install into current instance\" and \"Download game and create\".",
+      "zh-Hans": "macOS 版 LeviLauncher 中导入 Survival.zip 后的“导入整合包”对话框：Survival 1.0.0，适用于 Minecraft 1.26.60.05 与 LeviLamina 26.60.13，有“装入当前实例”和“下载游戏并创建”按钮。",
+      "zh-Hant": "macOS 版 LeviLauncher 中匯入 Survival.zip 後的「匯入整合包」對話框：Survival 1.0.0，適用於 Minecraft 1.26.60.05 與 LeviLamina 26.60.13，有「裝入目前實例」和「下載遊戲並建立」按鈕。"
+    },
+    "labels": {
+      "create": {
+        "en": "Test it in a new instance",
+        "zh-Hans": "在新实例中测试",
+        "zh-Hant": "在新實例中測試"
+      }
+    }
+  }
+}

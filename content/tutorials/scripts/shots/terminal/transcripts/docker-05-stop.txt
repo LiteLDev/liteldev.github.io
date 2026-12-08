@@ -1,0 +1,6 @@
+levilamina
+[1;36m~[0m % docker logs --tail 4 levilamina
+[38;2;173;216;230m11:15:04.982[0m [38;2;32;178;170mIFO[0m [Server] Server started in (2.9s)! For help, type "help" or "?"
+[38;2;173;216;230m11:21:12.130[0m [38;2;32;178;170mIFO[0m [Server] Server stop requested.
+[38;2;173;216;230m11:21:12.197[0m [38;2;32;178;170mIFO[0m [Server] Stopping server...
+Quit correctly

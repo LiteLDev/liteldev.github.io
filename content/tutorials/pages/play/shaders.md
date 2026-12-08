@@ -1,4 +1,4 @@
-# Play with shaders
+# Install shader packs
 
 By the end of this tutorial, you will be playing Minecraft Bedrock Edition on Windows with a Java Edition shader pack installed from CurseForge through LeviLauncher and Arke. Arke (`github.com/LiteLDev/Arke`) is a LeviLamina client mod that runs Java Edition shader packs written for Iris and OptiFine on Bedrock's Direct3D 12 renderer.
 
@@ -49,6 +49,8 @@ You should see Arke's settings button in the upper-left corner of the game scree
 - If the settings button does not appear or the game crashes, close any frame generator software running on your PC and launch the game again.
 - If a shader pack fails to load, click Arke's settings button in the upper-left corner, check **Messages** in the settings window, and read `mods\arke\logs\arke.log` inside your instance folder.
 - If the game fails to start, open **Manage Mods** on the **Mods** card and disable Arke (or other recently added mods) with its toggle to see what caused the crash, then follow [Update & Troubleshooting](https://levimc.org/LeviLauncher/guide/update-troubleshooting).
+
+  ![The "Launch" page of LeviLauncher: the "Current Instance" is Survival with LeviLamina, "Launch" starts the game, and the "Mods" card lists LeviOptimize and Arke v0.1.9 by LiteLDev.](./images/en/shaders-play-01-launch.svg)
 
 ## 4. Switch or uninstall a shader pack
 

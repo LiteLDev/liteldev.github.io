@@ -46,6 +46,8 @@ LeviLauncher.exe instance list                      # check the result
 
 You should see an instance of that game version with LeviLamina as its loader in the list.
 
+![Windows Terminal running Windows PowerShell after LeviLauncher.exe instance list: one row for the default instance 1.26.60.05 (marked with *), with 26.60.7 in the "LOADER" column.](./images/en/bedd-02-instance-list.svg)
+
 If you prefer the LeviLauncher GUI, add that game version with LeviLamina there, as shown in step 1 of [Play with mods](../play/install-mods.md); the result is the same.
 
 ## 3. Start a game in the background
@@ -58,21 +60,32 @@ BeDD.exe launch --slot 1 --json
 
 1. It makes a **clone** of the base, named `<game version>-<slot>`. A clone has its own `mods\`, worlds, options, and logs; the game files are hard links to the base, so the clone takes almost no extra disk space.
 2. It installs the Be.D.D. mod into the clone.
-3. It starts the game in the background, opens the **manager window**, waits until the game is ready, prints one line of JSON, and exits. The game keeps running.
+3. It starts the game in the background, opens the **manager window**, waits until the game is ready, prints a JSON object, and exits. The game keeps running.
 
-You should see a line like:
+You should see JSON like:
 
 ```json
-{"pid":12345,"instance":"<game version>-1","instanceDir":"…","url":"ws://127.0.0.1:53021/v1","token":"9f3c…","label":"…"}
+{
+  "pid": 12345,
+  "instance": "<game version>-1",
+  "instanceDir": "…",
+  "url": "ws://127.0.0.1:53021/v1",
+  "token": "9f3c…",
+  "label": "…"
+}
 ```
 
 along with the manager window, which displays the game. A script uses `url` and `token` to talk to the game: each running game serves a WebSocket on `127.0.0.1` with a new token generated on every start.
+
+![Windows Terminal running Windows PowerShell after BeDD.exe launch --slot 1 --json: it prints a JSON object with pid 12345, instance "1.26.60.05-1", instanceDir, url "ws://127.0.0.1:53021/v1", token and label "you", then returns to the prompt while the game keeps running.](./images/en/bedd-03-launch.svg)
 
 `BeDD.exe ps` lists the running games at any time.
 
 ## 4. Write your first script
 
 A script sends one JSON request per message, such as `{"id": 1, "op": "ping"}`, and receives one reply with the same `id` once the game has handled it. Create a new folder, and inside it create a file named `hello-bedd.mjs`:
+
+![The file hello-bedd.mjs in Visual Studio Code: it runs BeDD.exe ps --json to find a running game, opens its WebSocket, defines call(op, fields), then calls ping, ui (to print the view) and screenshot (to write screen.png).](./images/en/bedd-04-script.svg)
 
 ```js
 import { execFileSync } from 'node:child_process';
@@ -133,6 +146,8 @@ screen start_screen
 
 along with `screen.png` saved next to the script, showing the title screen. The `[e1]` after a control is its **ref**: `call('ui', { action: 'click', ref: 'e1' })` would press **Play**.
 
+![Windows Terminal running Windows PowerShell after node hello-bedd.mjs: it prints the instance 1.26.60.05-1 and default mode bedboo, the title screen as text ("screen start_screen" with buttons "Play" [e1] and "Settings" [e2]), and last "saved screen.png (960x540)".](./images/en/bedd-05-run.svg)
+
 ## 5. Stop the game
 
 ```powershell
@@ -140,6 +155,8 @@ BeDD.exe stop <instance>
 ```
 
 Replace `<instance>` with the instance name that `launch` printed. You should see `stopped <instance> (pid …)`, and the game disappears from the manager window. Closing it from the manager window works too.
+
+![Windows Terminal running Windows PowerShell after BeDD.exe stop 1.26.60.05-1: it prints "stopped 1.26.60.05-1 (pid 12345)".](./images/en/bedd-06-stop.svg)
 
 The clone stays on disk for next time: `BeDD.exe launch --slot 1` starts it again in a few seconds. Passing `--slot 2` creates a second clone so you can run two games side by side.
 

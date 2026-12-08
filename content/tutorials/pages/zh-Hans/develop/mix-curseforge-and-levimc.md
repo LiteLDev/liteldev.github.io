@@ -1,4 +1,4 @@
-# 结合 CurseForge 与 LeviMC 内容的整合包
+# 结合 CurseForge 与 LeviMC 制作整合包
 
 完成本教程后，你将拥有一个将 LeviMC 资源市场的 LeviLamina 模组与 CurseForge 上的基岩版附加包、资源包、行为包或世界结合在一起的整合包，只需运行一条 `lip install` 命令或在 LeviLauncher 中导入一次，即可将全部内容一并安装。
 
@@ -8,8 +8,8 @@
 - 一个空白文件夹，用于测试安装你的整合包（例如 `my-test-server`）。
 - 可选（如果你希望无需手动编辑 `lip.toml` 就能组装并导出整合包）：Windows 版 LeviLauncher。
 
-::: warning 需要 lip 0.47.0 或更高版本
-CurseForge 依赖（`curseforge.com/<project id>`）需要 lip 0.47.0 或更高版本。请用 `lip -v` 检查版本，如有需要，请从 [lip 的最新发行版](https://github.com/LiteLDev/lip/releases/latest)安装新版本。如果要在游戏客户端中游玩该整合包，需要 Windows 版 LeviLauncher 1.2.0 或更高版本，或 Android 版 LeviLauncher 1.8.0 或更高版本。
+::: warning 需要 lip 0.46.0 或更高版本
+CurseForge 依赖（`curseforge.com/<project id>`）需要 lip 0.45.0 或更高版本，而本页使用的 `"@modpack"` 虚拟依赖需要 lip 0.46.0 或更高版本。请用 `lip -v` 检查版本，如有需要，请从 [lip 的最新发行版](https://github.com/LiteLDev/lip/releases/latest)安装新版本。如果要在游戏客户端中游玩该整合包，需要 Windows 版 LeviLauncher 1.2.0 或更高版本，或 Android 版 LeviLauncher 1.8.0 或更高版本。
 :::
 
 ## 1. 收集 LeviMC 和 CurseForge 的包 ID
@@ -21,6 +21,8 @@ CurseForge 依赖（`curseforge.com/<project id>`）需要 lip 0.47.0 或更高�
 1. 打开[资源市场](https://levimc.org/zh-Hans/mods/)，找到你要包含的各个模组。
 2. 在模组页面上查看**运行端**（服务端、客户端或双端）以及支持的游戏版本，确保整合包里的所有包都兼容同一个游戏版本。
 3. 记下每个包的 Go 模块风格 ID（即去掉 `https://` 后的仓库地址），例如 `github.com/LiteLDev/LeviOptimize`。如果包有多个变体，请在末尾加上 `#<variant>`，例如 `github.com/LiteLDev/LegacyScriptEngine#lua`。
+
+   ![levimc.org 上 LeviOptimize 的 Marketplace 页面：左侧是 README，右侧的“详情”面板显示“资源 ID”为 github.com/LiteLDev/LeviOptimize。](../../develop/images/zh-Hans/mix-curseforge-00-marketplace.svg)
 
 ### CurseForge 项目
 
@@ -137,6 +139,8 @@ lip install ../my-modpack/lip.toml
 3. 检查 `behavior_packs/<pack ID>/` 和 `resource_packs/<pack ID>/` 中是否已放入从 `.mcpack` 和 `.mcaddon` 安装的包（`<pack ID>` 为各包 `manifest.json` 中小写的 `header.uuid`）。
 4. 如果你包含了 `.mcworld` 项目，请检查 `worlds/<world name>/`（目录名取自 `levelname.txt` 的第一行；若无该文件，则取去掉扩展名后的文件名）。`lip` 只会在该文件夹尚不存在时解压世界，且这些文件不归任何包所有，因此卸载整合包不会删除你的世界。
 5. 打开 `server.properties` 中 `level-name` 指定世界（未设置时默认为 `Bedrock level`）内的 `world_behavior_packs.json` 和 `world_resource_packs.json`，以及通过 `.mcworld` 资源安装的任意世界内的同名文件。你应当能看到包含每个已安装包 `pack_id` 和 `version` 的条目——`lip` 会自动启用它们，并在你日后卸载包时将其移除。
+
+   ![在 Visual Studio Code 中打开的 worlds\Bedrock level\world_behavior_packs.json：包含一条记录，"pack_id" 为 "6eece0a6-45a9-4722-93fb-36b96b436fa2"（curseforge.com/1564118 中“Ore Boost V2.1”的 UUID），"version" 为 [2, 1, 0]。](../../develop/images/zh-Hans/mixed-modpack-02-packs.svg)
 
 如果安装中途失败，`lip` 会自动撤销所有文件更改。请查看报错信息：常见原因包括 CurseForge 压缩包中缺少有效的 `manifest.json` 或 `level.dat`，或者现有的 `world_behavior_packs.json`、`world_resource_packs.json` 文件不是合法的 JSON 数组。
 

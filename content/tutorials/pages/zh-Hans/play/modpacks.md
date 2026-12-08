@@ -1,4 +1,4 @@
-# 玩整合包
+# 安装并游玩整合包
 
 学完这篇教程，你会在 LeviLauncher 中安装好一个整合包——无论是来自资源市场，还是别人分享给你的 `.zip` 文件——并准备好一个可直接游玩的实例，包含对应的 Minecraft 版本、LeviLamina、模组、内容包和世界。
 
@@ -23,7 +23,7 @@
 
 == macOS
 - 搭载 Apple 芯片的 Mac，运行 macOS 15 或更高版本并已安装 Rosetta 2，以及 LeviLauncher 1.2.0 或更高版本（测试版，从 **Pre-release** 中的 `LeviLauncher-macos-arm64-installer.dmg` 安装；[安装 LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/install?platform=macos)）。
-- 在 LeviLauncher 中完成 Wine 设置（首次安装时或在**设置 → Wine** 中点击 **Install MetalSharp Wine**；如有提示，先点击 **Install Rosetta**）。
+- 在 LeviLauncher 中完成 Wine 设置（在**设置 → Wine** 中，或通过**安装实例**页面上**设置 Wine** 卡片里的**去 Wine 设置**：点击**安装 MetalSharp Wine**；在未安装 Rosetta 2 的 Mac 上，这会打开**安装 Rosetta** 对话框，点击**同意并安装**）。
 - 拥有正版 Minecraft 基岩版的 Microsoft 账户（LeviLauncher 通过 Wine 运行 Windows GDK 版游戏；UWP 实例仅限 Windows）。
 
 == Android
@@ -44,12 +44,18 @@
 
 完成后，**未登录**横幅会消失，你的账户会处于已登录状态。如果跳过这一步，LeviLauncher 将无法为新的整合包实例下载游戏版本。
 
+![LeviLauncher 的“下载”页面，带有“未登录”横幅、“登录微软账户”按钮，以及右上角的人物图标。](../../play/images/zh-Hans/modpacks-00-sign-in.svg)
+
 == macOS
 与 Windows 相同：Microsoft 登录在 LeviLauncher 中原生运行，且仅提供 Windows（GDK）游戏版本（UWP 实例仅限 Windows）。
+
+![macOS 版 LeviLauncher 的“下载”页面，带有“未登录”横幅、“登录微软账户”按钮，以及右上角的人物图标。](../../play/images/zh-Hans/modpacks-macos-00-sign-in.svg)
 
 == Android
 1. 在顶部导航栏打开**下载**。
 2. 点击**登录**，用你在 Google Play 上购买了 Minecraft 的 Google 账号登录。
+
+   ![Android 版 LeviLauncher 未登录时的“下载”页面：顶栏选中“下载”，下方是“尚未连接 Google Play”、右上角绿色的“登录”按钮，以及“连接 Google Play”和“使用 Google 登录”按钮。](../../play/images/zh-Hans/modpacks-android-03-sign-in.svg)
 
 完成后，你的 Google Play 账号会在**下载**页面显示为已登录。如果跳过这一步并安装了适配其他游戏版本的整合包，LeviLauncher 会先将你带回**下载**页面进行登录。
 
@@ -91,8 +97,12 @@
 与 Windows 相同，但有以下区别：
 
 - 创建带 LeviLamina 的新实例时，保持 **Install LeviWineBridge**（**推荐**）处于开启状态（你也可以稍后在**实例设置 → 加载器**中安装、启用或更新它）。
-- 如果尚未完成 Wine 设置，LeviLauncher 会提示你安装（**Install MetalSharp Wine**，如有需要请先点击 **Install Rosetta**）。
+- 如果 Wine 尚未就绪，**安装实例**页面会显示带有**去 Wine 设置**的**设置 Wine** 卡片，且在 Wine 就绪前**安装**按钮会保持禁用状态。点击**去 Wine 设置**，然后点击**安装 MetalSharp Wine**（在未安装 Rosetta 2 的 Mac 上，这会打开**安装 Rosetta** 对话框，点击**同意并安装**）。
 - 包的安装脚本和模组会通过 Wine 运行。
+
+  ![macOS 版 LeviLauncher 的“资源市场”页面，打开了“筛选”并选中“整合包”：Skyblock Starter，作者是 Steve，标有“整合包”。](../../play/images/zh-Hans/modpacks-macos-01-category.svg)
+
+  ![macOS 版 LeviLauncher 中整合包 Survival Plus 1.1.0 的“选择目标实例”对话框：Survival（1.26.60.05）与 Minecraft 1.26.51.01 和 LeviLamina 26.51.9 不兼容，下方有“新建 Minecraft 1.26.51.01 实例”按钮。](../../play/images/zh-Hans/modpacks-macos-02-new-instance.svg)
 
 == Android
 1. 点击你要安装的整合包版本（整合包版本带有**整合包**标记）。
@@ -135,11 +145,18 @@
 - 命令行模式在 macOS 上同样可用，可通过 `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher` 调用。
 - 包的安装脚本和游戏会通过 Wine 运行。
 
+  ![macOS 版 LeviLauncher 中 Survival Plus 1.1.0 的“导入整合包”对话框：需要 Minecraft 1.26.51.01 和 LeviLamina 26.51.9，按钮为“装入当前实例”和“下载游戏并创建”。](../../play/images/zh-Hans/modpacks-macos-03-import.svg)
+
 == Android
-1. 在文件管理器中打开 `.zip` 文件并选择用 LeviLauncher 打开，或在**启动**页面（首页）导入它。
+1. 用 LeviLauncher 打开 `.zip` 文件（例如从文件管理器或下载列表中打开），或打开**模组**页面（点击**模组**卡片上的**管理**）并点击**添加模组**。
 2. LeviLauncher 会检查 `.zip` 根目录下的 `lip.toml`：
    - **如果包含 `"@modpack" = "*"`**：LeviLauncher 会选中匹配的 Minecraft 和 LeviLamina 版本并请你确认。确认后，它会从 Google Play 下载游戏（或复用已有下载），将其导入为新实例并选中，然后安装 LeviLamina 和该整合包。
+
+     ![Android 版 LeviLauncher 启动页面上的“导入包”对话框：提示 Skyblock Pack 1.2.0 是整合包，将新建 Minecraft 1.26.50.2 实例并安装 LeviLamina 26.50.4，按钮为“取消”和“新建实例”。](../../play/images/zh-Hans/modpacks-android-04-import.svg)
+
    - **如果不包含 `"@modpack" = "*"`**（例如不含 LeviLamina 的纯内容包）：LeviLauncher 会让你选择一个已有实例，并将该包安装进去。
+
+     ![Android 版 LeviLauncher 的“将 Survival Tweaks 1.0.0 安装到”对话框，列出了“Minecraft”和“Skyblock_Pack_1.26.50.2”两个实例，按钮为“取消”。](../../play/images/zh-Hans/modpacks-android-05-choose-instance.svg)
 
 完成后，实例里就已安装好该包的模组、配置、内容包和世界，且其中的内容包已在实例的世界中自动启用。
 
@@ -163,6 +180,8 @@
 - 如果提示“当前账户没有此版本的授权。”，请点击右上角的人像图标，登录购买了 Minecraft 的 Microsoft 账户，然后重新启动。
 - 如果游戏无法启动，可在**模组**页面逐个禁用模组以排查问题，或查看[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting)。
 
+  ![LeviLauncher 的“启动”页面：“当前实例”为装有 LeviLamina 的 Survival，“启动”按钮启动游戏，“模组”卡片列出了 LiteLDev 的 LeviOptimize v0.18.0 和 Arke v0.1.9。](../../play/images/zh-Hans/modpacks-04-launch.svg)
+
 == macOS
 在查看模组（**模组** / **管理模组**）、查看包（**资源管理** → **包**）以及登录购买了 Minecraft 的 Microsoft 账户方面与 Windows 相同，但有以下区别：
 
@@ -170,8 +189,13 @@
 - 当游戏要求你登录 Xbox 时，LeviLauncher 会显示 **Minecraft 登录**界面并提供一个 Microsoft 登录代码——请在浏览器的 Microsoft 验证页面上确认你的账户。
 - 如果 Minecraft 无法启动，打开**设置 → Wine** 安装或重试 **Install MetalSharp Wine**（或在终端中运行 `/Applications/LeviLauncher.app/Contents/MacOS/LeviLauncher doctor --fix wine`），并运行**设置 → 其他 → 故障排查 → 运行诊断**。你也可以在**模组**页面逐个禁用模组，在 `~/Library/Logs/LeviLauncher/` 中查看启动器日志（数据根目录为 `~/Library/Application Support/LeviLauncher/`），或查看[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=macos)。
 
+  ![macOS 版 LeviLauncher 的“启动”页面：“当前实例”为装有 LeviLamina 的 Survival，“启动”按钮启动游戏，“模组”卡片列出了 LeviWineBridge v0.1.7、LeviOptimize v0.18.0 和 Arke v0.1.9。](../../play/images/zh-Hans/modpacks-macos-04-launch.svg)
+
 == Android
 - 点击**模组**卡片上的**管理**，可以查看或开关实例中已安装的模组。
+
+  ![Android 版 LeviLauncher 的“启动”页面：“当前实例”为“Skyblock_Pack_1.26.50.2”，“基岩版”旁有“LeviLamina”标签，还有绿色的“启动”按钮，以及列出 AppleSkin、右上角为“管理”的“模组”卡片。](../../play/images/zh-Hans/modpacks-android-06-launch.svg)
+
 - 如果 LeviLauncher 显示**需要 Play 商店版本**，请使用购买了游戏的账号从 Google Play 安装 Minecraft，然后重新启动。
 - 如果整合包里的世界或内容包没有出现在游戏中，请注意 LeviLauncher 会将基岩版内容存放在内容页面所示的存储位置（默认为内部存储）；如果 Minecraft 设置为使用另一个存储位置，将无法读取到它们。
 - 如果游戏无法启动，可在**模组**页面逐个关闭模组，或查看[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting?platform=android)。

@@ -1,4 +1,4 @@
-# 玩光影
+# 安装并开启光影
 
 学完这篇教程，你会在 Windows 上用 LeviLauncher 和 Arke 玩到 Minecraft 基岩版，并加载从 CurseForge 安装的 Java 版光影包。Arke（`github.com/LiteLDev/Arke`）是一个 LeviLamina 客户端模组，可以在基岩版的 Direct3D 12 渲染器上运行为 Iris 和 OptiFine 编写的 Java 版光影包。
 
@@ -49,6 +49,8 @@ Arke 是为 Windows（x64、Direct3D 12）构建的，因此本教程仅适用�
 - 如果没有出现设置按钮或游戏崩溃，请关闭电脑上正在运行的补帧软件，然后重新启动游戏。
 - 如果光影包加载失败，点击左上角的 Arke 设置按钮，在设置窗口中查看**消息**，并检查实例文件夹内的 `mods\arke\logs\arke.log`。
 - 如果游戏无法启动，在**模组**卡片上打开**管理模组**，用开关禁用 Arke（或其他最近添加的模组）以排查崩溃原因，然后参考[更新与故障排查](https://levimc.org/zh-Hans/LeviLauncher/guide/update-troubleshooting)。
+
+  ![LeviLauncher 的“启动”页面：“当前实例”为装有 LeviLamina 的 Survival，“启动”按钮启动游戏，“模组”卡片列出了 LeviOptimize 和 LiteLDev 的 Arke v0.1.9。](../../play/images/zh-Hans/shaders-play-01-launch.svg)
 
 ## 4. 切换或卸载光影包
 

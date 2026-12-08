@@ -1,7 +1,7 @@
 // Refreshes data/: the real catalogues the pictures show, as they are today. The pictures are made from this snapshot,
 // not from the network, so that making them again gives the same pictures until somebody refreshes it on purpose.
 //
-//   node scripts/shots/levilauncher-windows/refresh-data.mjs [catalogues] [mods] [marketplace] [curseforge]
+//   node scripts/shots/levilauncher-windows/refresh-data.mjs [catalogues] [mods] [marketplace] [curseforge] [macos]
 //
 // With no part named, every part is refreshed.
 //
@@ -18,6 +18,10 @@
 //              Minecraft (Java) (api.curseforge.com, which answers these without a key), and the projects of PROJECTS
 //              with their newest files, as cfwidget.com publishes them (CurseForge's search needs a key: the projects
 //              are named here instead); their thumbnails and the icons of their categories in data/media.forgecdn.net/.
+// macos        what the pictures of macOS add: LeviWineBridge's detail in the catalogue (data/marketplace/github.com/
+//              wzyyyyyyy/LeviWineBridge/, which LeviLauncher reads directly, without the index: the index is not
+//              changed) with its icon, and the releases of MetalSharp Wine as LeviLauncher lists them in Settings → Wine
+//              (data/macos/wine-releases.json: gameruntime.parseMetalSharpReleases, from GitHub's API).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -150,4 +154,37 @@ if (want('curseforge')) {
     if (url.hostname !== 'media.forgecdn.net') throw new Error(`A category icon moved: ${icon}`);
     write(`media.forgecdn.net${url.pathname}`, await get(icon, 'bytes'));
   }
+}
+
+if (want('macos')) {
+  await writeDetail('marketplace', 'github.com/wzyyyyyyy/LeviWineBridge');
+  // internal/gameruntime/install_unix.go: the 20 newest releases of metalsharp/MetalSharp-Wine; neither drafts nor
+  // prereleases, those with a MetalSharp-Wine-<version>-x86_64.zip; the first is the newest ("Latest").
+  // GitHub's API wants a User-Agent, and limits the calls without a token (GITHUB_TOKEN, if set, is sent).
+  const response = await fetch('https://api.github.com/repos/metalsharp/MetalSharp-Wine/releases?per_page=20', {
+    headers: { 'user-agent': 'levimc-shots', ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) },
+  });
+  if (!response.ok) throw new Error(`GitHub's releases of MetalSharp Wine: HTTP ${response.status}`);
+  const raw = await response.json();
+  /**
+   * @type {{
+   *   tag: string, version: string, name: string, publishedAt: string, assetName: string, downloadUrl: string,
+   *   sha256Url: string, sha256: string, sizeBytes: number, isLatest?: boolean,
+   * }[]}
+   */
+  const releases = [];
+  for (const item of raw) {
+    if (item.draft || item.prerelease) continue;
+    const zip = item.assets.find((a) => a.name.startsWith('MetalSharp-Wine-') && a.name.endsWith('-x86_64.zip'));
+    const sums = item.assets.find((a) => a.name === 'SHA256SUMS');
+    const version = item.tag_name.trim().replace(/^v/i, '');
+    if (!zip || !version) continue;
+    releases.push({
+      tag: item.tag_name, version, name: item.name.trim() || `MetalSharp Wine ${version}`, publishedAt: item.published_at,
+      assetName: zip.name, downloadUrl: zip.browser_download_url, sha256Url: sums?.browser_download_url || '',
+      sha256: String(zip.digest || '').replace(/^sha256:/, ''), sizeBytes: zip.size,
+    });
+  }
+  if (releases.length) releases[0].isLatest = true;
+  write('macos/wine-releases.json', `${JSON.stringify(releases, null, 2)}\n`);
 }

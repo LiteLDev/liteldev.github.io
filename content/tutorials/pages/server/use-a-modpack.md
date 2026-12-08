@@ -1,4 +1,4 @@
-# Run a server from a modpack
+# Run from a modpack
 
 By the end of this tutorial, you will have a Minecraft Bedrock Dedicated Server set up from a modpack in an empty folder, with `lip` installing the game, LeviLamina, and every mod, pack, world, and configuration file the modpack brings. You will also learn how to start, stop, and update the server, and how to export an existing server as a modpack ZIP to copy or move it to another machine.
 
@@ -17,17 +17,34 @@ Modpacks that carry their own worlds, packs, and configuration files require `li
 
 Every `lip` command operates on the current folder, which `lip` calls the **workspace**. Create a new, empty folder for the modpack server and change into it:
 
-::: code-group
+::: tabs
 
-```powershell [Windows]
+== Windows
+
+```powershell
 mkdir D:\servers\modpack
 cd D:\servers\modpack
 ```
 
-```bash [Linux and macOS]
+![Windows Terminal with Windows PowerShell in C:\Users\you: "mkdir D:\servers\modpack" prints "Directory: D:\servers" with the folder "modpack", then "cd D:\servers\modpack" changes the prompt to "PS D:\servers\modpack>".](./images/en/use-a-modpack-00-folder-windows.svg)
+
+== macOS
+
+```bash
 mkdir -p ~/servers/modpack
 cd ~/servers/modpack
 ```
+
+![Terminal on macOS (zsh): "mkdir -p ~/servers/modpack" prints nothing, then "cd ~/servers/modpack", and the prompt is now "steve@Steves-Mac modpack %".](./images/en/use-a-modpack-00-folder-macos.svg)
+
+== Linux
+
+```bash
+mkdir -p ~/servers/modpack
+cd ~/servers/modpack
+```
+
+![GNOME Terminal on Ubuntu (bash): "mkdir -p ~/servers/modpack" prints nothing, then "cd ~/servers/modpack", and the prompt is now "steve@ubuntu:~/servers/modpack$".](./images/en/use-a-modpack-00-folder-linux.svg)
 
 :::
 
@@ -43,9 +60,11 @@ A server modpack is a `lip` package whose `deps` include `"@modpack" = "*"` and 
 
 Before making any changes, run a dry run with `--dry-run` (or `-n`) to see what `lip` will install:
 
-::: code-group
+::: tabs
 
-```powershell [Windows]
+== Windows
+
+```powershell
 # From the Marketplace or a Git repository
 lip install github.com/user/modpack --dry-run
 
@@ -53,7 +72,11 @@ lip install github.com/user/modpack --dry-run
 lip install C:\Downloads\my-server-1.0.0.zip --dry-run
 ```
 
-```bash [Linux and macOS]
+![Windows PowerShell in D:\servers\modpack after "lip install C:\Downloads\my-server-1.0.0.zip --dry-run": "Setting up the game 1.26.60 (windows) with LeviLamina 26.60.13.", "Dry run:" lines for bds, LeviLamina, the mods, and the modpack "github.com/steve-example/my-server 1.0.0", ending with "Dry run: nothing was changed."](./images/en/use-a-modpack-01-dry-run-windows.svg)
+
+== macOS
+
+```bash
 # From the Marketplace or a Git repository
 lip install github.com/user/modpack --dry-run
 
@@ -61,11 +84,23 @@ lip install github.com/user/modpack --dry-run
 lip install ./my-server-1.0.0.zip --dry-run
 ```
 
+![Terminal on macOS in ~/servers/modpack after "lip install ./my-server-1.0.0.zip --dry-run": "Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.", "Dry run:" lines for bds 1.26.60, LeviLamina 26.60.14, the mods (LegacyScriptEngine#lua 0.23.3, LeviOptimize 0.18.0 and their dependencies) and "github.com/steve-example/my-server 1.0.0 from file:///Users/steve/servers/modpack/my-server-1.0.0.zip", ending with "Dry run: nothing was changed."](./images/en/use-a-modpack-01-dry-run-macos.svg)
+
+== Linux
+
+```bash
+# From the Marketplace or a Git repository
+lip install github.com/user/modpack --dry-run
+
+# Or from a local modpack ZIP file
+lip install ./my-server-1.0.0.zip --dry-run
+```
+
+![GNOME Terminal on Ubuntu in ~/servers/modpack after "lip install ./my-server-1.0.0.zip --dry-run": "Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.", "Dry run:" lines for bds 1.26.60, LeviLamina 26.60.14, the mods and "github.com/steve-example/my-server 1.0.0 from file:///home/steve/servers/modpack/my-server-1.0.0.zip", ending with "Dry run: nothing was changed."](./images/en/use-a-modpack-01-dry-run-linux.svg)
+
 :::
 
 You should see dry-run messages listing the packages that would be installed—including `github.com/LiteLDev/bds`, `github.com/LiteLDev/LeviLamina` (if the modpack depends on it), the modpack itself, and its dependencies—without changing any files in your folder.
-
-![A terminal after "lip install ./my-server-1.0.0.zip --dry-run": lip picks game 1.26.60 (windows) with LeviLamina 26.60.13, lists bds 1.26.60, LeviLamina 26.60.13, the mods and the modpack github.com/steve-example/my-server 1.0.0, and ends with "Dry run: nothing was changed."](./images/en/use-a-modpack-01-dry-run.svg)
 
 If the dry run fails, nothing is changed. Common reasons:
 
@@ -86,6 +121,9 @@ lip install <modpack>
    - It chooses the `linux` server build if the modpack depends on `github.com/LiteLDev/bds#linux`, or the `windows` build if it depends on `github.com/LiteLDev/bds` (or `bds#windows`).
    - If the modpack depends on LeviLamina, `lip` selects the highest LeviLamina within the modpack's range that supports a game version in its range, along with the highest such game version. If the modpack does not depend on LeviLamina, `lip` installs no loader and the highest game version in the modpack's range.
 2. `lip` displays the Minecraft End User License Agreement and the Microsoft Privacy Policy and asks you to accept them. Read them, then type `yes` and press `Enter`. Any other answer cancels the command without making any changes.
+
+   ![A terminal in ~/servers/modpack after "lip install ./my-server-1.0.0.zip": "Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.", links to the Minecraft End User License Agreement and the Microsoft Privacy Policy, and the prompt "Enter yes to accept the Minecraft EULA and the Privacy Policy:".](./images/en/use-a-modpack-02-eula.svg)
+
 3. Wait for the downloads to finish. On the first run, `lip` may also download the Visual C++ runtime on Windows (for your user only, with no administrator prompt), or its own Wine on Linux and macOS.
 4. `lip` installs the game, LeviLamina (if required), the modpack's mods, and any bundled content:
    - Bedrock packs are placed in `behavior_packs/` and `resource_packs/` and activated in `world_behavior_packs.json` and `world_resource_packs.json` for the world in `server.properties` (`level-name`, defaulting to `Bedrock level`) and for each world the modpack installs.
@@ -130,6 +168,8 @@ lip install <modpack> --accept-eula --accept-rosetta-license
 
 3. Stop the server by pressing `Ctrl+C`. `lip` sends `stop` to the server, the server saves the world and exits, and then `lip` exits. If the server does not exit, press `Ctrl+C` again at least 10 seconds after the first: `lip` then ends the server at once, without letting it save. A second `Ctrl+C` within those 10 seconds only makes `lip` say that it is waiting.
 
+   ![A terminal in ~/servers/modpack after "lip run": "5 mod(s) loaded", "Server started in (2.9s)!", "list" answering "There are 0/10 players online:", and "^C" followed by "Server stop requested.", "Disabling mods...", and "Quit correctly".](./images/en/use-a-modpack-03-run.svg)
+
 Closing the terminal window also stops a server started with a plain `lip run`.
 
 ::: tip Keep the server running after you close the terminal
@@ -152,6 +192,8 @@ lip update
 
 You can also target just the modpack with `lip update <modpack>`.
 
+![A terminal in ~/servers/modpack after "lip update --dry-run" with version 1.1.0 available: "Dry run: would uninstall github.com/steve-example/my-server 1.0.0", "Dry run: would install" lines for the added mods and "github.com/steve-example/my-server 1.1.0", and "Dry run: nothing was changed."](./images/en/use-a-modpack-04-update.svg)
+
 Unlike updating individual mods—which never changes the game or LeviLamina—updating a modpack **can** update the game and LeviLamina to match the new version of the modpack. If the update fails, `lip` undoes the changes and leaves your previous setup intact.
 
 ## 6. Copy or move a server with `lip pkg export`
@@ -168,6 +210,8 @@ You can turn any existing `lip` server workspace into a modpack ZIP archive with
 
    `lip` prints every pinned package with its version, along with each pack, world, bundled mod, bundled file, and configuration file it would include.
 
+   ![A terminal in ~/servers/my-server after "lip pkg export --dry-run": "Packages pinned by version (3):" (bds 1.26.60, LeviLamina 26.60.14, LeviOptimize 0.18.0), "Worlds (1): worlds/Bedrock level/ (2 files)", "Mod configuration files (1): mods/LeviOptimize/config/config.json", and "✓ Would write the modpack ~/servers/my-server/my-server-1.0.0.zip."](./images/en/use-a-modpack-05-export-dry-run.svg)
+
 3. Export the modpack ZIP:
 
    ```bash
@@ -175,6 +219,8 @@ You can turn any existing `lip` server workspace into a modpack ZIP archive with
    ```
 
    By default, `lip` creates `<name>-<version>.zip` in the current folder (using the folder name and version `1.0.0`). To choose the output path, set custom metadata, or leave world saves out, pass options:
+
+   ![A terminal in ~/servers/my-server after "lip pkg export": the exported package, world, and configuration lists, ending with "✓ Wrote the modpack ~/servers/my-server/my-server-1.0.0.zip. Install it elsewhere with 'lip install <path to it>'."](./images/en/use-a-modpack-06-export.svg)
 
    ```bash
    lip pkg export ../survival-2.0.0.zip --id github.com/example/survival --version 2.0.0 --name "Survival" --no-worlds
@@ -184,19 +230,37 @@ You can turn any existing `lip` server workspace into a modpack ZIP archive with
 
 4. Copy the ZIP file to the new machine, create an empty folder there, and install it:
 
-   ::: code-group
+   ::: tabs
 
-   ```powershell [Windows]
+   == Windows
+
+   ```powershell
    mkdir D:\servers\new-server
    cd D:\servers\new-server
    lip install C:\path\to\my-server-1.0.0.zip
    ```
 
-   ```bash [Linux and macOS]
+   ![Windows PowerShell in D:\servers\new-server after "lip install C:\path\to\my-server-1.0.0.zip": "Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.", links to the Minecraft EULA and the Microsoft Privacy Policy, and the prompt "Enter yes to accept the Minecraft EULA and the Privacy Policy:".](./images/en/use-a-modpack-07-copy-windows.svg)
+
+   == macOS
+
+   ```bash
    mkdir -p ~/servers/new-server
    cd ~/servers/new-server
    lip install /path/to/my-server-1.0.0.zip
    ```
+
+   ![Terminal on macOS in ~/servers/new-server after "lip install ~/servers/my-server/my-server-1.0.0.zip": "Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.", the links to the Minecraft EULA and the Microsoft Privacy Policy, and the prompt "Enter yes to accept the Minecraft EULA and the Privacy Policy:".](./images/en/use-a-modpack-07-copy-macos.svg)
+
+   == Linux
+
+   ```bash
+   mkdir -p ~/servers/new-server
+   cd ~/servers/new-server
+   lip install /path/to/my-server-1.0.0.zip
+   ```
+
+   ![GNOME Terminal on Ubuntu in ~/servers/new-server after "lip install /home/steve/my-server/my-server-1.0.0.zip": "Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.", the links to the Minecraft EULA and the Microsoft Privacy Policy, and the prompt "Enter yes to accept the Minecraft EULA and the Privacy Policy:".](./images/en/use-a-modpack-07-copy-linux.svg)
 
    :::
 

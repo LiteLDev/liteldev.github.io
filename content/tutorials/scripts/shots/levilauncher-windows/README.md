@@ -8,6 +8,7 @@ of LeviLauncher (`REVISIONS` in `capture.mjs`):
 |---|---|---|
 | `play-with-mods-*` (without the `play-with-mods-android-*` ones) | [Play with mods](../../../pages/play/install-mods.md) | **v1.2.0-beta.5** (`TAG`), the newest release, a prerelease |
 | `add-ons-*`, `worlds-*`, `shaders-*`, `modpacks-*` | [Add-ons](../../../pages/play/add-ons.md), [Worlds](../../../pages/play/worlds.md), [Shaders](../../../pages/play/shaders.md), [Modpacks](../../../pages/play/modpacks.md) | its **main** branch at commit **e83f8c4** (`MAIN_COMMIT`), ahead of 1.2.0 |
+| `get-started-*`, the pictures of macOS (`*-macos-*`), `*-00-*`, `add-ons-04-*`, `worlds-play-*`, `modpacks-04-*`, `shaders-play-*`, `export-modpack-04-*` | [Get started](../../../pages/play/get-started.md) and the pages above, their macOS tabs | the same (below: "The pictures of macOS") |
 | `export-modpack-*`, `mix-curseforge-*` | [Export a modpack](../../../pages/develop/export-modpack-from-levilauncher.md), [CurseForge and LeviMC](../../../pages/develop/mix-curseforge-and-levimc.md) | the same |
 
 The pictures of main show what 1.2.0 adds after v1.2.0-beta.5: the one "Import" button with its menu, the "All
@@ -29,6 +30,58 @@ draws every window as an SVG with [`../dom-to-svg.mjs`](../dom-to-svg.mjs) (see 
 | `data/` | the real catalogues the pictures show, as they were on the day of the capture: Minecraft's GDK releases and the LeviLamina versions (`catalogues.json`), LeviOptimize in the LeviMC Mods catalogue (`mods/`, for the pictures of v1.2.0-beta.5), LeviOptimize and Arke in it with the made-up modpacks of `marketplace-modpacks.json` (`marketplace/`, for those of main), and CurseForge's classes and some of its projects, add-ons and shader packs, with their files (`curseforge/`); the pictures they show go under the name of their host (`media.forgecdn.net/`, `raw.githubusercontent.com/`), which are not committed (`.gitignore`): run `refresh-data.mjs curseforge mods` before capturing the pictures of main. `refresh-data.mjs` fetches everything again. |
 | `shots.json` | the specs the last run wrote: the targets, read from the live interface, and the annotations; `vector` names the screens. |
 | `screens/` | the vector screens (`<lang>/<name>.svg`), not committed: the pictures include them. |
+
+## The pictures of macOS
+
+LeviLauncher for macOS (beta) is the same React interface in a WKWebView, so its pictures are made here too, with
+`platform: 'macos'` in a shot (`get-started-macos-*`, `play-with-mods-macos-*`, `add-ons-macos-*`, `worlds-macos-*`,
+`modpacks-macos-*`, `export-modpack-macos-*`), all of main (`MAIN_COMMIT`, `MAIN_DATE`), with the same instance
+"Survival", player "Steve" and data. A shot of macOS that shows the same screen as one of Windows names it (`from`):
+it takes its scene, steps and targets. One code path draws both; what differs on macOS:
+
+- The interface is told it runs on macOS: `fixture.js` sets `window._wails.environment.OS` to `darwin` (`os=darwin`
+  in the URL; the pictures of Windows set `windows`), which `System.IsMac()` reads. That is what the macOS branches of
+  the interface follow: the Wine tab of Settings, "Set up Wine" on "Install Instance", "Install LeviWineBridge"
+  (Recommended) under "Install LeviLamina", the LeviWineBridge row of the Loader tab, the "Minecraft sign-in" notice
+  of the game's Xbox sign-in, no package type on the Download page, the actions of a world always shown, and the top
+  bar that leaves 78 pixels for the traffic lights.
+- The bindings are the same: `GOOS=darwin wails3 generate bindings` gives the same functions as the Windows build
+  (only parameter names differ; Windows has stubs of the Wine calls), so the bindings of the Windows build serve
+  both. `fixture.js` answers the calls of macOS: the Wine settings (`wine=none`: not set up, `wine=consent`: Rosetta
+  is asked for, the default: MetalSharp Wine set up), the releases of MetalSharp Wine (`data/macos/wine-releases.json`),
+  LeviWineBridge installed with LeviLamina (its detail from the catalogue: `data/marketplace/github.com/wzyyyyyyy/
+  LeviWineBridge/`), and the game's sign-in (`signin=pending`, with the made-up code K7QM4XPB). `refresh-data.mjs
+  macos` fetches the first two again.
+- The data root is `~/Library/Application Support/LeviLauncher`, written with `~` as the tutorials write it (the real
+  window shows the full path, with the user's name); its paths use `/`. The interface joins a path with `/` only below
+  a root that starts with `/`, so `fixture.js` compares the paths it is asked for with `/`.
+- Monospace text is SF Mono, the font `ui-monospace` gives in WKWebView, from `/System/Library/Fonts/SFNSMono.ttf`
+  (`LEVIMC_SHOTS_MAC_MONO`), given to the window by name as Consolas is on Windows: a run of the pictures of macOS
+  needs a Mac (or a copy of that file).
+- The traffic lights: the window has a hidden, transparent title bar over the interface (`main_darwin.go`:
+  `MacTitleBarHiddenInsetUnified`), and macOS draws its close, minimize and zoom buttons over the top left corner.
+  They are not part of the WebView, so `withTrafficLights` in `capture.mjs` adds them to every screen of macOS: three
+  circles of 14 pixels whose place was measured on macOS (an `NSWindow` of the same style, with a unified toolbar:
+  buttons at x 19, 42 and 65, y 19, 14 × 14), in the colours of the buttons of a window in front.
+- The window is drawn at 1024 × 640 like the pictures of Windows (LeviLauncher opens at 1180 × 780 on macOS the first
+  time; the window can be resized), in a frame with rounded corners.
+
+The texts of these pictures (and of the pictures of Windows that came with them) are in `texts.json`, generated; a
+picture without its texts is not written.
+
+## The release page
+
+`github-release.mjs` draws step 1 of [Get started](../../../pages/play/get-started.md): the GitHub page of the release
+`RELEASE` of LeviLauncher (a pre-release with the installers of Windows and macOS), signed out, cropped to its title
+and its files, once for each OS (`get-started-01-releases`: the `.exe`; `get-started-macos-01-releases`: the `.dmg`).
+The page of macOS is drawn in San Francisco and SF Mono (the Mac's own fonts); the page of Windows in Segoe UI and
+Consolas from `LEVIMC_SHOTS_WINDOWS_FONTS` when Segoe UI is there, else in Arial (the next font of GitHub's stack that
+Windows has): the committed picture of Windows was drawn on a Mac without Segoe UI, in Arial.
+
+```sh
+LEVIMC_SHOTS_WINDOWS_FONTS=<folder with Consolas> LEVIMC_FONTKIT_DIR=<folder with fontkit> \
+  node scripts/shots/levilauncher-windows/github-release.mjs
+```
 
 ## Making the pictures
 

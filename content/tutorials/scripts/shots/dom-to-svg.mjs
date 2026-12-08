@@ -294,8 +294,10 @@ function collectInPage(options) {
         if (!['solid', 'none', 'hidden'].includes(style[side])) warn(`border-style ${style[side]} drawn solid (${el.className})`);
       }
     }
-    const bg = parseColor(s.backgroundColor);
-    const grads = gradients(s.backgroundImage, b.width, b.height);
+    // A background clipped to the text is drawn with the text (textItem), not as the box's.
+    const clipText = s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text';
+    const bg = clipText ? null : parseColor(s.backgroundColor);
+    const grads = clipText ? [] : gradients(s.backgroundImage, b.width, b.height);
     if (/url\(/.test(s.backgroundImage)) warn(`background image url() not drawn on ${el.tagName}.${el.className}`);
     const sh = shadows(s.boxShadow);
     if (!bg && !grads.length && !Object.keys(borders).length && !sh.length) return null;
@@ -706,6 +708,24 @@ function collectInPage(options) {
     return c === null ? chain : [...chain, c];
   }
 
+  const hoisted = new WeakSet();
+  function hoist(parent, chain, deferred) {
+    for (const el of parent.children) {
+      const s = getComputedStyle(el);
+      if (s.display === 'none') continue;
+      if (hoisted.has(el)) continue;
+      if (isStackingContext(el, s)) {
+        const z = s.zIndex === 'auto' ? 0 : Number(s.zIndex);
+        if (z !== 0) {
+          hoisted.add(el);
+          deferred.push({ el, z, order: order++, chain: s.position === 'fixed' ? [] : chain });
+        }
+        continue;
+      }
+      hoist(el, chain, deferred);
+    }
+  }
+
   function walk(parent, chain, flow, deferred) {
     const start = flow.length;
     for (const node of parent.childNodes) {
@@ -726,8 +746,12 @@ function collectInPage(options) {
         continue;
       }
       const ownChain = s.position === 'fixed' ? [] : chain;
+      if (hoisted.has(el)) continue; // painted in an enclosing stacking context, by its z-index
       if (isStackingContext(el, s) || isPositioned(s)) {
         deferred.push({ el, z: s.zIndex === 'auto' ? 0 : Number(s.zIndex), order: order++, chain: ownChain });
+        // A positioned element with z-index auto is no stacking context: the stacking contexts with a z-index other
+        // than 0 in it are painted in the enclosing one, by their z-index (a menu with z-index 70 above what follows).
+        if (!isStackingContext(el, s)) hoist(el, ownChain, deferred);
         continue;
       }
       if (tag === 'svg') {
@@ -1167,7 +1191,7 @@ export async function domToSvg(page, options) {
     return id('c', d, (name) => `<clipPath id="${name}"><path d="${d}"/></clipPath>`);
   };
 
-  function gradientDef(g, x, y, w, h) {
+  function gradientDef(g, x, y, w, h, transform = '') {
     // The gradient line of CSS: through the centre, at the angle, long enough to reach the corners.
     const a = (g.angle * Math.PI) / 180;
     const len = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
@@ -1188,9 +1212,9 @@ export async function domToSvg(page, options) {
       return `<stop offset="${fmt3(off)}" stop-color="${hex(c)}"${c.a < 1 ? ` stop-opacity="${fmt3(c.a)}"` : ''}/>`;
     });
     // A transparent stop takes the colour of its neighbour (premultiplied interpolation, as browsers do).
-    const key = `${fmt(cx - dx)},${fmt(cy - dy)},${fmt(cx + dx)},${fmt(cy + dy)},${stops.join('')}`;
+    const key = `${fmt(cx - dx)},${fmt(cy - dy)},${fmt(cx + dx)},${fmt(cy + dy)},${stops.join('')}${transform}`;
     return id('g', key, (name) =>
-      `<linearGradient id="${name}" gradientUnits="userSpaceOnUse" x1="${fmt(cx - dx)}" y1="${fmt(cy - dy)}" x2="${fmt(cx + dx)}" y2="${fmt(cy + dy)}">${stops.join('')}</linearGradient>`,
+      `<linearGradient id="${name}" gradientUnits="userSpaceOnUse"${transform ? ` gradientTransform="${transform}"` : ''} x1="${fmt(cx - dx)}" y1="${fmt(cy - dy)}" x2="${fmt(cx + dx)}" y2="${fmt(cy + dy)}">${stops.join('')}</linearGradient>`,
     );
   }
 
@@ -1268,20 +1292,45 @@ export async function domToSvg(page, options) {
     const font = f.font;
     const scale = size / font.unitsPerEm;
     let paint;
+    let gradientBox = null;
     if (item.gradient && item.gradient.grads.length) {
       const xs = item.chars.map((c) => c.x);
       const x0 = Math.min(...xs);
       const x1 = Math.max(...item.chars.map((c) => c.x + c.w));
       const y0 = Math.min(...item.chars.map((c) => c.y));
       const y1 = Math.max(...item.chars.map((c) => c.y + c.h));
+      // The text is a clip of a rectangle painted with the gradient, in CSS pixels (a gradient filling the glyphs
+      // themselves would start again at each <use>, whose x and y move its user space).
       paint = `fill="url(#${gradientDef(item.gradient.grads[0], x0, y0, x1 - x0, y1 - y0)})"`;
+      gradientBox = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     } else paint = colorAttr(item.color);
     let uses = '';
     const missing = [];
+    // A character the font lacks is drawn, as the browser does, in the next font of the stack that has it and whose
+    // file options.fonts gives; without one, the capture fails.
+    const others = new Map();
+    const fallbackFor = (cp) => {
+      for (const name of item.font.stack.split(',').map((x) => x.trim().replace(/^["']|["']$/g, ''))) {
+        if (name === item.font.family || !fonts.spec[name]) continue;
+        const o = fonts.pick({ ...item.font, family: name });
+        if (o.font.hasGlyphForCodePoint(cp)) return o;
+      }
+      return null;
+    };
     for (const ch of item.chars) {
       const cp = ch.c.codePointAt(0);
       if (!font.hasGlyphForCodePoint(cp)) {
-        missing.push(ch.c);
+        const o = fallbackFor(cp);
+        if (!o) {
+          missing.push(ch.c);
+          continue;
+        }
+        const glyph = o.font.glyphForCodePoint(cp);
+        if (!glyph.path.commands.length) continue;
+        const oscale = size / o.font.unitsPerEm;
+        const gid = id('t', `${o.key}:${glyph.id}`, (name) => `<path id="${name}" d="${glyphPath(glyph)}"/>`);
+        if (!others.has(o.key)) others.set(o.key, { scale: oscale, bold: o.bold, uses: '' });
+        others.get(o.key).uses += `<use href="#${gid}" x="${fmt(ch.x / oscale)}" y="${fmt(-Math.round(ch.y + item.baseline) / oscale)}"/>`;
         continue;
       }
       const glyph = font.glyphForCodePoint(cp);
@@ -1291,7 +1340,7 @@ export async function domToSvg(page, options) {
       uses += `<use href="#${gid}" x="${fmt(ch.x / scale)}" y="${fmt(-Math.round(ch.y + item.baseline) / scale)}"/>`;
     }
     if (missing.length) throw new Error(`${f.key} (${item.font.family}) has no glyph for ${JSON.stringify(missing.join(''))}.`);
-    if (!uses) return '';
+    if (!uses && !others.size) return '';
     let stroke = '';
     // How much heavier the browser draws the outlines than they are (its synthetic bold, the dilation of its
     // rasterizer): measured (calibrateText), or Skia's synthetic bold alone.
@@ -1300,7 +1349,20 @@ export async function domToSvg(page, options) {
       const c = item.color ?? { r: 0, g: 0, b: 0, a: 1 };
       stroke = ` stroke="${hex(c)}"${c.a < 1 ? ` stroke-opacity="${fmt3(c.a)}"` : ''} stroke-width="${fmt(width / scale)}"`;
     }
-    const g = `<g transform="matrix(${Number(scale.toFixed(6))} 0 0 ${-Number(scale.toFixed(6))} 0 0)" ${paint}${stroke}>${uses}</g>`;
+    let g = '';
+    if (uses && gradientBox) {
+      const m = `matrix(${Number(scale.toFixed(6))} 0 0 ${-Number(scale.toFixed(6))} 0 0)`;
+      const shapes = uses.replace(/<use /g, `<use transform="${m}" `);
+      const clip = id('c', `text:${shapes}`, (name) => `<clipPath id="${name}">${shapes}</clipPath>`);
+      const b = gradientBox;
+      g = `<rect x="${fmt(b.x)}" y="${fmt(b.y)}" width="${fmt(b.w)}" height="${fmt(b.h)}" ${paint} clip-path="url(#${clip})"/>`;
+    } else if (uses) g = `<g transform="matrix(${Number(scale.toFixed(6))} 0 0 ${-Number(scale.toFixed(6))} 0 0)" ${paint}${stroke}>${uses}</g>`;
+    for (const o of others.values()) {
+      const w = o.bold ? fakeBoldWidth(size) : 0;
+      const c = item.color ?? { r: 0, g: 0, b: 0, a: 1 };
+      const ostroke = w > 0 ? ` stroke="${hex(c)}"${c.a < 1 ? ` stroke-opacity="${fmt3(c.a)}"` : ''} stroke-width="${fmt(w / o.scale)}"` : '';
+      g += `<g transform="matrix(${Number(o.scale.toFixed(6))} 0 0 ${-Number(o.scale.toFixed(6))} 0 0)" ${paint}${ostroke}>${o.uses}</g>`;
+    }
     if (item.clip) {
       const d = roundRect(item.clip.x, item.clip.y, item.clip.w, item.clip.h);
       const c = id('c', d, (name) => `<clipPath id="${name}"><path d="${d}"/></clipPath>`);

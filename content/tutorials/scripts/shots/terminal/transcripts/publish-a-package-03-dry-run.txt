@@ -1,0 +1,3 @@
+Resolving github.com/steve-example/my-mod...
+Dry run: would install github.com/steve-example/my-mod 0.1.0 (3 files)
+Dry run: nothing was changed.

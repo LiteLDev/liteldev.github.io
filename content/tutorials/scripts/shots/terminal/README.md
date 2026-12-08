@@ -25,8 +25,22 @@ where its transcript comes from:
   a dry run prints the same lines on Windows.
 - `docs`: a command that cannot run on the machine that made the picture (`BeDD.exe` runs on Windows only). Its
   transcript is the output that the project's own documentation prints for it, word for word (`source` names the page).
+- `constructed from`: a command whose output no documentation prints and that cannot run here (BeDD.exe, a running
+  Bedrock server, a bot that needs one): its transcript is written from the program's own source (the strings and
+  formats it prints) and its documentation, and `source` names both. The sessions of `sessions/automate.json`
+  (automate/*.md) are of this kind, but for those of bedboo, recorded: `pnpm install` and `node -e …` in a clone of
+  bedboo (`record.prepare` clones it, at a fixed commit; `record.files` writes the package of the step). The output of
+  `@bedboo/agent` is written by its own `formatEvent` and planner, over a world model made by hand.
+- The sessions of `sessions/server.json` (server/*.md): the commands of `lip` that change a workspace are recorded in
+  a workspace whose `.lip/state.json` is written for the picture (`record.files`): it records the game and
+  LeviLamina as installed, without their files, so that `lip install`, `lip update`, `lip uninstall` and
+  `lip pkg export` run for real, and nothing of the game is downloaded and no licence is accepted. The output of a
+  server (BDS with LeviLamina) is constructed from LeviLamina's source (its console format, its messages) and the BDS
+  lines of lip's own pictures; the Docker pull is the final screen of a real `docker pull`; the install script for
+  Linux was recorded in an Ubuntu container. `source` says which, picture by picture.
 
-Nothing is installed by `--record`: the commands are dry runs, or stop at a question. The session
+Nothing is installed by `--record` outside its sandbox: the commands of `lip` are dry runs, or stop at a question
+(bedboo's `pnpm install` installs into the sandbox's clone). The session
 `command-line-02-eula` answers `no` to the Minecraft EULA after 40 seconds, and its transcript is cut at the question
 (`record.cut`), so that the picture shows the question waiting for an answer.
 
@@ -42,7 +56,8 @@ node scripts/shots/terminal/capture.mjs [<name>...]
 On Windows, `LEVIMC_SHOTS_WINDOWS_FONTS` defaults to `C:\Windows\Fonts`. On a Mac with Microsoft Office, the same
 fonts are in `/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts` (named `Consola.ttf`, `Consolab.ttf`).
 Never commit the fonts. Consolas draws the text; Microsoft YaHei, whose Latin letters are those of Segoe UI, draws the
-title of the tab of Windows Terminal. Install the node modules anywhere outside the repository:
+title of the tab of Windows Terminal; a character Consolas lacks (pnpm's ✓) is drawn in Segoe UI Symbol
+(`seguisym.ttf`, in the same folder), in its one cell, as Windows Terminal falls back to it. Install the node modules anywhere outside the repository:
 `npm i --no-save fontkit@2.0.4 @xterm/headless@5.5.0`.
 
 To record the transcripts again (when a new release of `lip` prints something else), install `lip` into a sandbox and
@@ -73,6 +88,14 @@ page and the characters the screen draws (SHOTS.md, "Desensitizing").
 |---|---|---|
 | `windows` | Windows Terminal with Windows PowerShell: the tab bar of Windows 11, the Campbell colours, the command coloured as PSReadLine colours it | `PS <cwd>> ` |
 | `unix` | a plain dark terminal on Linux and macOS, in the colours of lip's own pictures | `<cwd> % ` |
+| `macos` | Terminal on macOS with its default profile (Basic, light) and zsh's default prompt; the title names the folder, `-zsh` and the size | `steve@Steves-Mac <folder> % ` |
+| `linux` | GNOME Terminal on Ubuntu with its default profile (the Tango colours on aubergine) and bash's default prompt | `steve@ubuntu:<cwd>$ ` |
+
+Use `macos` and `linux` where a step is for one of those systems (a tab of its own); `unix` where it is for both.
+
+`rows` makes the window that many rows high, as a terminal window of that height: it shows the last `rows` rows of the
+screen, the first ones (the prompt, the start of a long output) having scrolled off; the notes match only the rows it
+shows. It is also the height of the terminal that `--record` runs the command in (40 without it).
 
 `endPrompt` draws the next prompt after the output, with the cursor; without it, the cursor stays where the output
 left it (at a question).

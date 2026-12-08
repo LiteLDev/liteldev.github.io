@@ -1,10 +1,16 @@
-// The data of the pictures of the tutorial "Play with mods on Windows", over LeviLauncher's own UI preview fixture
+// The data of the pictures of LeviLauncher for Windows and macOS, over LeviLauncher's own UI preview fixture
 // (frontend/e2e/support/ui-fixture.js, window.__audit). It runs right after that fixture, before the app: it sets the
-// language, the theme and the state of the launcher for the scene in the URL, and answers the calls of the bindings
-// it knows with fake data (an instance "Survival" under D:\LeviLauncher, no Microsoft account signed in, the real
-// catalogues of data/catalogues.json), passing every other call to LeviLauncher's fixture.
+// OS, the language, the theme and the state of the launcher for the scene in the URL, and answers the calls of the
+// bindings it knows with fake data (an instance "Survival" under D:\LeviLauncher on Windows or
+// ~/Library/Application Support/LeviLauncher on macOS, no Microsoft account signed in, the real catalogues of
+// data/catalogues.json), passing every other call to LeviLauncher's fixture.
 //
-// URL parameters: ?scenario=normal&lang=en_US&scene=<scene>. Scenes (see capture.mjs):
+// URL parameters: ?scenario=normal&lang=en_US&scene=<scene>&os=<windows|darwin>[&wine=<none|consent|ready>]
+// [&signin=pending][&modpack=exported]. modpack=exported: in the scene "content", "Import" picks the modpack the
+// instance was exported as (Survival.zip) instead of Survival Plus. os: the OS the interface is told it runs on (window._wails.environment.OS, which System.IsMac()
+// reads). On macOS, wine: the state of Wine (not set up; set up but Rosetta asked for; MetalSharp Wine ready, the
+// default), and signin=pending: the game asks for an Xbox sign-in ("Minecraft sign-in" with a made-up code). Scenes
+// (see capture.mjs):
 //   onboarding     first launch: nothing set up yet
 //   prerequisite   installed (below), but GameInput is missing
 //   fresh          set up, nothing downloaded or installed
@@ -24,13 +30,23 @@
   const fixtureCall = audit.call;
   const data = /** @type {any} */ (window).__levimcShotsData; // set by capture.mjs (versions, the instance, the mod)
   if (!data) throw new Error('levimc-shots: no window.__levimcShotsData; run capture.mjs.');
-  const ROOT = 'D:\\LeviLauncher';
+  // The OS: before the app, whose polyfill (src/polyfills/wails.ts) keeps an OS already set.
+  const os = params.get('os') || 'windows';
+  const mac = os === 'darwin';
+  const w = /** @type {any} */ (window);
+  w._wails = { ...(w._wails || {}), environment: { ...(w._wails?.environment || {}), OS: os, Arch: mac ? 'arm64' : 'amd64' } };
+  const ROOT = data.root; // D:\LeviLauncher, or ~/Library/Application Support/LeviLauncher
+  const SEP = data.sep; // the separator of the paths of the OS
+  const join = (...parts) => parts.join(SEP);
+  // A path the interface built: it joins with "/" only below a root that starts with "/" (src/utils/content.ts), and
+  // the root of the pictures of macOS starts with "~", as the tutorials write it; the paths are compared with "/".
+  const norm = (path) => (mac ? String(path || '').replace(/\\/g, '/') : String(path || ''));
   const INSTANCE = data.instance; // { name, gameVersion, leviLamina }
   const installedScenes = ['prerequisite', 'installed', 'mod', 'content', 'shaders'];
   const installed = installedScenes.includes(scene);
   // The name the Download page gives the file: "<type> <version>.msixvc", in the folder of the installers.
   const downloadedName = `Release ${INSTANCE.gameVersion}.msixvc`;
-  const downloadedFile = `${ROOT}\\installers\\${downloadedName}`;
+  const downloadedFile = join(ROOT, 'installers', downloadedName);
 
   // The launcher: its language and the light theme. LeviLauncher's fixture has already answered the terms and the
   // analytics, and set no wallpaper.
@@ -54,8 +70,8 @@
     name: 'LeviOptimize', entry: 'LeviOptimize.dll', version: data.mod.version, type: 'native', author: 'LiteLDev',
     folder: 'LeviOptimize', description: data.mod.description,
   }] : []);
-  const contentRoot = `${ROOT}\\versions\\${INSTANCE.name}\\Minecraft Bedrock`;
-  const usersRoot = `${contentRoot}\\users`;
+  const contentRoot = join(ROOT, 'versions', INSTANCE.name, 'Minecraft Bedrock');
+  const usersRoot = join(contentRoot, 'users');
 
   // A finished download, as LeviLauncher keeps it in its downloads list.
   if (scene === 'downloaded') {
@@ -77,9 +93,10 @@
     SetBaseRoot: (root) => { audit.baseRoot = root; return ''; },
     ResetBaseRoot: () => { audit.baseRoot = ROOT; return ''; },
     CanWriteToDir: () => true,
-    GetInstallerDir: () => `${ROOT}\\installers`,
-    GetVersionsDir: () => `${ROOT}\\versions`,
-    GetLogsDir: () => `${ROOT}\\logs`,
+    GetInstallerDir: () => join(ROOT, 'installers'),
+    GetVersionsDir: () => join(ROOT, 'versions'),
+    // The logs of the launcher: in the data root on Windows, ~/Library/Logs/LeviLauncher on macOS (apppath).
+    GetLogsDir: () => (mac ? '~/Library/Logs/LeviLauncher' : join(ROOT, 'logs')),
     GetLanguageNames: () => data.languages.map(([code, language]) => ({ code, language })),
     GetDriveStats: () => ({ total: 512 * 2 ** 30, free: 300 * 2 ** 30 }),
     // No Microsoft account is signed in.
@@ -118,10 +135,10 @@
     GetVersionLogoDataUrl: () => '',
     ValidateVersionFolderName: () => '',
     GetContentRoots: () => ({
-      base: contentRoot, comMojangRoot: `${contentRoot}\\games\\com.mojang`, usersRoot,
+      base: contentRoot, comMojangRoot: join(contentRoot, 'games', 'com.mojang'), usersRoot,
       isIsolation: true, isPreview: false, packageType: 'gdk',
-      worlds: `${contentRoot}\\games\\com.mojang\\minecraftWorlds`, resourcePacks: `${contentRoot}\\resource_packs`,
-      behaviorPacks: `${contentRoot}\\behavior_packs`, skinPacks: `${contentRoot}\\skin_packs`, screenshots: `${contentRoot}\\Screenshots`,
+      worlds: join(contentRoot, 'games', 'com.mojang', 'minecraftWorlds'), resourcePacks: join(contentRoot, 'resource_packs'),
+      behaviorPacks: join(contentRoot, 'behavior_packs'), skinPacks: join(contentRoot, 'skin_packs'), screenshots: join(contentRoot, 'Screenshots'),
     }),
     GetContentCounts: () => ({
       worlds: content ? content.worlds.length : 0, resourcePacks: content ? content.resourcePacks.length : 0,
@@ -131,9 +148,12 @@
     // "Steve") and its worlds.
     ListDir: (dir) => {
       if (!content) return [];
-      const path = String(dir || '');
-      if (path === usersRoot) return [{ name: content.player.folder, path: `${usersRoot}\\${content.player.folder}`, isDir: true }];
-      if (path === worldsDir()) return content.worlds.map((w) => ({ name: w.folder, path: `${path}\\${w.folder}`, isDir: true }));
+      const path = norm(dir);
+      if (path === usersRoot) return [{ name: content.player.folder, path: join(usersRoot, content.player.folder), isDir: true }];
+      if (path === worldsDir()) return content.worlds.map((w) => ({ name: w.folder, path: join(path, w.folder), isDir: true }));
+      // The packs of the instance, which the Launch page counts by their folders.
+      const packsIn = { [norm(join(contentRoot, 'resource_packs'))]: content.resourcePacks, [norm(join(contentRoot, 'behavior_packs'))]: content.behaviorPacks }[path];
+      if (packsIn) return packsIn.map((p) => ({ name: p.name, path: p.path, isDir: true }));
       return [];
     },
     ListServers: () => [],
@@ -184,10 +204,12 @@
   }
 
   // The scene "content": the packs, worlds and packages of the instance, and the modpack of the pictures.
-  const worldsDir = () => (content ? `${usersRoot}\\${content.player.folder}\\games\\com.mojang\\minecraftWorlds` : '');
+  const worldsDir = () => (content ? join(usersRoot, content.player.folder, 'games', 'com.mojang', 'minecraftWorlds') : '');
   if (content) {
-    const world = (path) => content.worlds.find((w) => String(path).endsWith(`\\${w.folder}`));
-    const pack = (path) => [...content.behaviorPacks, ...content.resourcePacks].find((p) => p.path === path);
+    const world = (path) => content.worlds.find((w) => norm(path).endsWith(`${SEP}${w.folder}`));
+    // modpack=exported: "Import" picks the modpack the instance was exported as (the test of export-modpack).
+    const imported = params.get('modpack') === 'exported' ? content.exportedImport : content.modpackImport;
+    const pack = (path) => [...content.behaviorPacks, ...content.resourcePacks].find((p) => p.path === norm(path));
     const packages = scene === 'shaders' ? content.packages.filter((p) => content.shaderPackages.includes(p.identifierKey)) : content.packages;
     const packs = (kind) => (kind === 4 ? content.behaviorPacks : kind === 6 ? content.resourcePacks : []);
     Object.assign(handlers, {
@@ -207,11 +229,11 @@
       GetResourceMetas: (ids) => content.metas.filter((m) => (ids || []).includes(m.id)),
       PlanModpackExport: () => content.modpackExport,
       // "Import" picks the modpack ZIP of the pictures, which LeviLauncher reads as a LeviMC modpack.
-      OpenImportFiles: () => [content.modpackImport.path],
+      OpenImportFiles: () => [imported.path],
       ClassifyImportPaths: (paths) => (paths || []).map((path) => ({
-        path, name: String(path).split('\\').pop(), kind: 'levimc', skin: false, modpack: true, err: '',
+        path, name: String(path).split(SEP).pop(), kind: 'levimc', skin: false, modpack: true, err: '',
       })),
-      PrepareModpackImport: () => content.modpackImport,
+      PrepareModpackImport: () => imported,
     });
     const packageState = handlers.GetPackageInstallState;
     handlers.GetPackageInstallState = (target, identifierKey) => {
@@ -219,6 +241,75 @@
       const found = packages.find((p) => p.identifierKey.toLowerCase() === key);
       return found ? { installed: true, explicitInstalled: found.state.explicitInstalled, installedVersion: found.state.installedVersion, error: '' } : packageState(target, identifierKey);
     };
+  }
+
+  // macOS: Wine, LeviWineBridge, and the Xbox sign-in of the game.
+  if (mac) {
+    const wine = params.get('wine') || 'ready';
+    const bridge = data.wineBridge; // { id, name, version, description }: LeviWineBridge in data/marketplace
+    const releases = data.wineReleases; // the releases of MetalSharp Wine (data/macos/wine-releases.json)
+    const latest = releases[0];
+    // Where LeviLauncher keeps MetalSharp Wine (apppath.LocalDir()/Runtimes/MetalSharp), and the bundle of the
+    // runtime it selects when nothing is set up (gameruntime.resolveSettings): only their names are ever shown.
+    const runtimeApp = join(ROOT, 'Runtimes', 'MetalSharp', latest.tag, 'MetalSharp-Wine-x86_64.app');
+    const settings = () => ({
+      app: wine === 'ready' ? runtimeApp : '~/Applications/Minecraft Wine/Minecraft Wine.app',
+      executable: wine === 'ready' ? `${runtimeApp}/Contents/Resources/wine/bin/wine` : '~/Applications/Minecraft Wine/Minecraft Wine.app/Contents/Resources/wine/bin/wine',
+      prefix: wine === 'ready' ? join(ROOT, 'Runtimes', 'MetalSharp', 'prefix') : '~/Applications/Minecraft Wine/Minecraft Wine.app/Contents/SharedSupport/prefix',
+      graphics: 'auto', d3dMetalVersion: 'auto', sync: 'auto', threadQos: 'balanced', vsync: 'auto', metalFxScale: 'off',
+      metalFxSharpness: 'auto', dlssQuality: 'auto',
+      ...(wine === 'ready' ? { runtime: 'metalsharp', runtimeVersion: latest.version, d3dMetalVersions: ['auto', 'gptk3', 'gptk4'] } : {}),
+    });
+    const bridgeMod = { name: bridge.name, entry: 'LeviWineBridge.dll', version: bridge.version, type: 'native', author: 'wzyyyyyyy', folder: bridge.name, description: bridge.description };
+    const windowsMods = handlers.GetMods;
+    const packageState = handlers.GetPackageInstallState;
+    const installedPackages = handlers.GetInstalledPackageStates;
+    Object.assign(handlers, {
+      GetWineSettings: () => settings(),
+      // Not set up: the check of the settings fails, as for a bundle that is not there.
+      CheckWineSettings: () => {
+        if (wine !== 'ready') throw new Error('ERR_WINE_RUNTIME: Wine is not installed');
+        return `wine-${latest.version}`;
+      },
+      ScanWineInstallations: () => [],
+      GetWineDownloadSettings: () => ({ mirror: false, githubProxy: '' }),
+      GetLegacyWineInfo: () => ({ active: false, present: false, path: '', sizeBytes: 0 }),
+      GetWineShaderCacheInfo: () => ({ path: '', sizeBytes: 0, fileCount: 0 }),
+      ListWineRuntimeReleases: () => releases,
+      ListInstalledWineVersions: () => (wine === 'ready' ? [{ tag: latest.tag, version: latest.version, path: runtimeApp, sizeBytes: 3_221_225_472, active: true }] : []),
+      WineNeedsRosetta: () => wine === 'consent',
+      // "Install MetalSharp Wine" on a Mac without Rosetta: LeviLauncher asks for the consent to Apple's licence first
+      // (wineInstallStore.ts). The pictures never go further.
+      StartWineInstaller: () => {
+        if (wine === 'consent') throw new Error('ERR_WINE_ROSETTA_CONSENT');
+        return new Promise(() => {});
+      },
+      InstallWineVersion: (consent) => handlers.StartWineInstaller(consent),
+      // LeviWineBridge is installed with LeviLamina (the default of "Install Instance" on macOS).
+      GetMods: () => (installed ? [bridgeMod, ...windowsMods()] : windowsMods()),
+      GetPackageInstallState: (target, identifierKey) => {
+        const key = String(identifierKey || '').replace(/#.*$/, '').toLowerCase();
+        if (key === bridge.id.toLowerCase()) {
+          return { installed, explicitInstalled: installed, installedVersion: installed ? bridge.version : '', error: '' };
+        }
+        return packageState(target, identifierKey);
+      },
+      // ... and so it is one of the packages of the instance.
+      ...(content ? {
+        GetInstalledPackageStates: async () => [
+          ...(await installedPackages()),
+          { identifierKey: bridge.id, state: { identifier: bridge.id, installed: true, explicitInstalled: true, installedVersion: bridge.version, name: bridge.name, folders: [bridge.name], content: [] } },
+        ],
+      } : {}),
+      // The game asks for an Xbox sign-in: "Minecraft sign-in" with a made-up code, which expires in 15 minutes.
+      GetGameSignInState: () => (params.get('signin') === 'pending'
+        ? {
+            revision: 1, requestID: 'levimc-shots', instance: INSTANCE.name, phase: 'pending', userCode: 'K7QM4XPB',
+            verificationURL: 'https://www.microsoft.com/link', expiresAt: Math.floor(Date.now() / 1000) + 14 * 60 + 32,
+            errorCode: '', browserError: false,
+          }
+        : { revision: 0, phase: 'idle' }),
+    });
   }
 
   audit.call = async (name, ...args) => {

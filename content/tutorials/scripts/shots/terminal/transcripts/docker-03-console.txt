@@ -1,0 +1,2 @@
+list
+[38;2;173;216;230m11:17:39.404[0m [38;2;32;178;170mIFO[0m [Server] There are 0/10 players online:

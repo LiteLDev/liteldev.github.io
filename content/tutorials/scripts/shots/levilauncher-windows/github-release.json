@@ -1,0 +1,120 @@
+[
+  {
+    "name": "get-started-01-releases",
+    "title": {
+      "en": "The \"Assets\" list on a LeviLauncher GitHub release page: the Windows installer LeviLauncher-amd64-installer.exe is highlighted among the release files.",
+      "zh-Hans": "GitHub 上 LeviLauncher 发布页面的“Assets”列表：发布文件中标出了 Windows 安装程序 LeviLauncher-amd64-installer.exe。",
+      "zh-Hant": "GitHub 上 LeviLauncher 發布頁面的「Assets」清單：發布檔案中標出了 Windows 安裝程式 LeviLauncher-amd64-installer.exe。"
+    },
+    "vector": "screens/get-started-01-releases.svg",
+    "crop": {
+      "x": 33,
+      "y": 1261.52,
+      "width": 1214,
+      "height": 323
+    },
+    "frame": "windows",
+    "out": "../../../pages/play/images",
+    "notes": [
+      {
+        "kind": "box",
+        "target": {
+          "x": 17,
+          "y": 62,
+          "width": 1180,
+          "height": 45
+        }
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "left",
+        "target": {
+          "x": 17,
+          "y": 62,
+          "width": 1180,
+          "height": 45
+        },
+        "label": {
+          "en": "Newer releases can be marked \"Pre-release\"; their Windows installer is used the same way.",
+          "zh-Hans": "较新的版本可能标有“Pre-release”，其中的 Windows 安装程序用法相同。",
+          "zh-Hant": "較新的版本可能標有「Pre-release」，其中的 Windows 安裝程式用法相同。"
+        }
+      },
+      {
+        "kind": "arrow",
+        "side": "right",
+        "target": {
+          "x": 17,
+          "y": 62,
+          "width": 1180,
+          "height": 45
+        },
+        "label": {
+          "en": "Download this installer for Windows",
+          "zh-Hans": "下载这个 Windows 安装程序",
+          "zh-Hant": "下載這個 Windows 安裝程式"
+        }
+      }
+    ]
+  },
+  {
+    "name": "get-started-macos-01-releases",
+    "title": {
+      "en": "The \"Assets\" list on a LeviLauncher GitHub release page: the macOS disk image LeviLauncher-macos-arm64-installer.dmg is highlighted among the release files.",
+      "zh-Hans": "GitHub 上 LeviLauncher 发布页面的“Assets”列表：发布文件中标出了 macOS 磁盘映像 LeviLauncher-macos-arm64-installer.dmg。",
+      "zh-Hant": "GitHub 上 LeviLauncher 發布頁面的「Assets」清單：發布檔案中標出了 macOS 磁碟映像檔 LeviLauncher-macos-arm64-installer.dmg。"
+    },
+    "vector": "screens/get-started-macos-01-releases.svg",
+    "crop": {
+      "x": 33,
+      "y": 1281.31,
+      "width": 1214,
+      "height": 323
+    },
+    "frame": "windows",
+    "out": "../../../pages/play/images",
+    "notes": [
+      {
+        "kind": "box",
+        "target": {
+          "x": 17,
+          "y": 106,
+          "width": 1180,
+          "height": 45
+        }
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "left",
+        "target": {
+          "x": 17,
+          "y": 106,
+          "width": 1180,
+          "height": 45
+        },
+        "label": {
+          "en": "The macOS version is in beta: look for a release marked \"Pre-release\" that has this .dmg file.",
+          "zh-Hans": "macOS 版处于测试阶段：找一个标有“Pre-release”且包含这个 .dmg 文件的版本。",
+          "zh-Hant": "macOS 版處於測試階段：找一個標有「Pre-release」且包含這個 .dmg 檔案的版本。"
+        }
+      },
+      {
+        "kind": "arrow",
+        "side": "right",
+        "target": {
+          "x": 17,
+          "y": 106,
+          "width": 1180,
+          "height": 45
+        },
+        "label": {
+          "en": "Download the disk image for Mac",
+          "zh-Hans": "下载 Mac 磁盘映像",
+          "zh-Hant": "下載 Mac 磁碟映像檔"
+        }
+      }
+    ]
+  }
+]

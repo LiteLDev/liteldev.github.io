@@ -1,0 +1,907 @@
+[
+  {
+    "name": "bedd-02-instance-list",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": "LeviLauncher.exe instance list",
+    "endPrompt": true,
+    "transcript": "transcripts/bedd-02-instance-list.txt",
+    "source": "constructed from: the source of LeviLauncher (LiteLDev/LeviLauncher d246a01, internal/cli/cmd_instance_list.go and output.go); LeviLauncher installs a GDK build only for a signed-in account",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell after LeviLauncher.exe instance list: one row for the default instance 1.26.60.05 (marked with *), with 26.60.7 in the \"LOADER\" column.",
+      "zh-Hans": "Windows Terminal 中的 Windows PowerShell 执行 LeviLauncher.exe instance list 后：表格里有一行默认实例 1.26.60.05（带 * 标记），“LOADER”一栏显示 26.60.7。",
+      "zh-Hant": "Windows Terminal 中的 Windows PowerShell 執行 LeviLauncher.exe instance list 後：表格裡有一列預設實例 1.26.60.05（以 * 標記），「LOADER」一欄顯示 26.60.7。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "* 1.26.60.05",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "26.60.7",
+        "label": {
+          "en": "The \"LOADER\" column shows the LeviLamina version (26.60.7): the instance has LeviLamina as its loader.",
+          "zh-Hans": "“LOADER”一栏显示了 LeviLamina 版本（26.60.7）：这个实例的加载器是 LeviLamina。",
+          "zh-Hant": "「LOADER」一欄顯示了 LeviLamina 版本（26.60.7）：這個實例的載入器是 LeviLamina。"
+        },
+        "whole": true
+      }
+    ]
+  },
+  {
+    "name": "bedd-03-launch",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": "BeDD.exe launch --slot 1 --json",
+    "endPrompt": true,
+    "transcript": "transcripts/bedd-03-launch.txt",
+    "source": "constructed from: the source of Be.D.D. (LiteLDev/BeDD 5a66c49, app/BeDD/Cli/*.cs) and its docs (content/BeDD/pages); BeDD.exe runs on Windows only (launch: Cli/LaunchCommands.cs, Ctx.Json writes indented JSON)",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell after BeDD.exe launch --slot 1 --json: it prints a JSON object with pid 12345, instance \"1.26.60.05-1\", instanceDir, url \"ws://127.0.0.1:53021/v1\", token and label \"you\", then returns to the prompt while the game keeps running.",
+      "zh-Hans": "Windows Terminal 中的 Windows PowerShell 执行 BeDD.exe launch --slot 1 --json 后：输出包含 pid 12345、instance“1.26.60.05-1”、instanceDir、url“ws://127.0.0.1:53021/v1”、token 和 label“you”的 JSON 对象，随后回到提示符，游戏继续运行。",
+      "zh-Hant": "Windows Terminal 中的 Windows PowerShell 執行 BeDD.exe launch --slot 1 --json 後：輸出包含 pid 12345、instance「1.26.60.05-1」、instanceDir、url「ws://127.0.0.1:53021/v1」、token 與 label「you」的 JSON 物件，隨後回到提示字元，遊戲繼續執行。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "\"url\"",
+        "to": "\"token\"",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "\"url\"",
+        "to": "\"token\"",
+        "whole": true,
+        "label": {
+          "en": "A script connects to the game with url and token; the token is new on every start.",
+          "zh-Hans": "脚本通过 url 和 token 连接到游戏；每次启动时 token 都是新的。",
+          "zh-Hant": "腳本透過 url 與 token 連線到遊戲；每次啟動時 token 都是新的。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "bedd-05-run",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you\\hello-bedd",
+    "command": "node hello-bedd.mjs",
+    "endPrompt": true,
+    "transcript": "transcripts/bedd-05-run.txt",
+    "source": "constructed from: the source of Be.D.D. (LiteLDev/BeDD 5a66c49, app/BeDD/Cli/*.cs) and its docs (content/BeDD/pages); BeDD.exe runs on Windows only (the view: reference/ui.md; screenshot maxWidth 960: reference/websocket.md)",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell after node hello-bedd.mjs: it prints the instance 1.26.60.05-1 and default mode bedboo, the title screen as text (\"screen start_screen\" with buttons \"Play\" [e1] and \"Settings\" [e2]), and last \"saved screen.png (960x540)\".",
+      "zh-Hans": "Windows Terminal 中的 Windows PowerShell 执行 node hello-bedd.mjs 后：输出实例 1.26.60.05-1 和默认模式 bedboo、文本形式的标题画面（“screen start_screen”，包含“Play”[e1] 和“Settings”[e2] 按钮），以及最后的“saved screen.png (960x540)”。",
+      "zh-Hant": "Windows Terminal 中的 Windows PowerShell 執行 node hello-bedd.mjs 後：輸出實例 1.26.60.05-1 與預設模式 bedboo、文字形式的標題畫面（「screen start_screen」，包含「Play」[e1] 與「Settings」[e2] 按鈕），以及最後的「saved screen.png (960x540)」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "screen start_screen",
+        "to": "under:",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "[e1]",
+        "label": {
+          "en": "[e1] is the ref of the \"Play\" button: a ui click with ref e1 presses it.",
+          "zh-Hans": "[e1] 是“Play”按钮的 ref：用 ref e1 执行 ui click 就能按下它。",
+          "zh-Hant": "[e1] 是「Play」按鈕的 ref：以 ref e1 執行 ui click 就能按下它。"
+        },
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "saved screen.png (960x540)",
+        "label": {
+          "en": "The screenshot, saved next to the script.",
+          "zh-Hans": "截图，保存在脚本旁边。",
+          "zh-Hant": "截圖，儲存在腳本旁邊。"
+        },
+        "whole": true
+      }
+    ]
+  },
+  {
+    "name": "bedd-06-stop",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": "BeDD.exe stop 1.26.60.05-1",
+    "endPrompt": true,
+    "transcript": "transcripts/bedd-06-stop.txt",
+    "source": "constructed from: the source of Be.D.D. (LiteLDev/BeDD 5a66c49, app/BeDD/Cli/*.cs) and its docs (content/BeDD/pages); BeDD.exe runs on Windows only (stop: Cli/ProcessCommands.cs)",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell after BeDD.exe stop 1.26.60.05-1: it prints \"stopped 1.26.60.05-1 (pid 12345)\".",
+      "zh-Hans": "Windows Terminal 中的 Windows PowerShell 执行 BeDD.exe stop 1.26.60.05-1 后：输出“stopped 1.26.60.05-1 (pid 12345)”。",
+      "zh-Hant": "Windows Terminal 中的 Windows PowerShell 執行 BeDD.exe stop 1.26.60.05-1 後：輸出「stopped 1.26.60.05-1 (pid 12345)」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "stopped 1.26.60.05-1 (pid 12345)"
+      }
+    ]
+  },
+  {
+    "name": "first-bedboo-bot-01-install",
+    "out": "../../../pages/automate/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/bedboo",
+    "command": "pnpm install",
+    "endPrompt": true,
+    "transcript": "transcripts/first-bedboo-bot-01-install.txt",
+    "source": "recorded: bedboo 1d8d2ae with pnpm 12.14.0 (corepack) and Node.js 24 on macOS",
+    "record": {
+      "cwd": "bedboo",
+      "prepare": "rm -rf bedboo Library/pnpm/store && git clone -q https://github.com/LiteLDev/bedboo && git -C bedboo checkout -q 1d8d2ae && cd bedboo && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm --version",
+      "timeout": 900
+    },
+    "title": {
+      "en": "A terminal (zsh) in ~/bedboo after pnpm install in the bedboo repository: pnpm installs 488 packages, lists bedboo and standard under \"devDependencies:\", and finishes with \"Done in 39.3s using pnpm v12.14.0\" and no error.",
+      "zh-Hans": "在 bedboo 仓库 ~/bedboo 中执行 pnpm install 后的终端（zsh）：pnpm 安装了 488 个包，在“devDependencies:”下列出 bedboo 和 standard，最后显示“Done in 39.3s using pnpm v12.14.0”，没有错误。",
+      "zh-Hant": "在 bedboo 儲存庫 ~/bedboo 中執行 pnpm install 後的終端機（zsh）：pnpm 安裝了 488 個套件，在「devDependencies:」下列出 bedboo 與 standard，最後顯示「Done in 39.3s using pnpm v12.14.0」，沒有錯誤。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "devDependencies:",
+        "to": "Done in",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Done in",
+        "whole": true,
+        "label": {
+          "en": "The installed packages, and pnpm finished with no error.",
+          "zh-Hans": "已安装的包，pnpm 已完成且没有错误。",
+          "zh-Hant": "已安裝的套件，pnpm 已完成且沒有錯誤。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "first-bedboo-bot-03-install",
+    "out": "../../../pages/automate/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/bedboo",
+    "command": "pnpm install",
+    "endPrompt": true,
+    "transcript": "transcripts/first-bedboo-bot-03-install.txt",
+    "source": "recorded: bedboo 1d8d2ae with pnpm 12.14.0 (corepack) and Node.js 24 on macOS",
+    "record": {
+      "cwd": "bedboo",
+      "files": {
+        "bedboo/packages/my-bot/package.json": "{\n  \"name\": \"my-bot\",\n  \"private\": true,\n  \"dependencies\": {\n    \"bedboo\": \"workspace:*\",\n    \"mineflayer-pathfinder\": \"2.4.5\"\n  }\n}\n"
+      },
+      "prepare": "rm -rf bedboo/packages/my-agent bedboo/packages/my-mod-test",
+      "timeout": 900
+    },
+    "title": {
+      "en": "A terminal (zsh) in ~/bedboo after running pnpm install again with the new package: \"Scope: all 5 workspace projects\", \"Already up to date\", and \"Done in 4.7s using pnpm v12.14.0\".",
+      "zh-Hans": "加入新包后在 ~/bedboo 中再次执行 pnpm install 的终端（zsh）：显示“Scope: all 5 workspace projects”、“Already up to date”和“Done in 4.7s using pnpm v12.14.0”。",
+      "zh-Hant": "加入新套件後在 ~/bedboo 中再次執行 pnpm install 的終端機（zsh）：顯示「Scope: all 5 workspace projects」、「Already up to date」與「Done in 4.7s using pnpm v12.14.0」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "Already up to date"
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Already up to date",
+        "label": {
+          "en": "Nothing to download: pnpm only links the new package.",
+          "zh-Hans": "无需下载：pnpm 只链接新包。",
+          "zh-Hant": "無須下載：pnpm 只連結新套件。"
+        },
+        "whole": true
+      }
+    ]
+  },
+  {
+    "name": "first-bedboo-bot-05-server",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "D:\\servers\\survival",
+    "command": "lip run",
+    "endPrompt": false,
+    "transcript": "transcripts/first-bedboo-bot-05-server.txt",
+    "source": "constructed from: the output of lip run as lip's own picture first-server-21-running shows it (levimc.org/lip/screenshots) and bedboo's BDS notes (content/bedboo/pages/reference/bds.md); BDS is not run here",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell in D:\\servers\\survival with lip run: the server output shows \"Starting Server\", \"Version: 1.26.60.6\", LeviLamina 26.60.13 loading mods, ports 19132 and 19133, and last \"Server started.\".",
+      "zh-Hans": "在 D:\\servers\\survival 中用 Windows PowerShell 运行 lip run 的 Windows Terminal：服务器输出显示“Starting Server”、“Version: 1.26.60.6”、LeviLamina 26.60.13 加载模组、端口 19132 和 19133，最后是“Server started.”。",
+      "zh-Hant": "在 D:\\servers\\survival 中以 Windows PowerShell 執行 lip run 的 Windows Terminal：伺服器輸出顯示「Starting Server」、「Version: 1.26.60.6」、LeviLamina 26.60.13 載入模組、連接埠 19132 和 19133，最後是「Server started.」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "Version: 1.26.60.6"
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Version: 1.26.60.6",
+        "label": {
+          "en": "The game version: the bot needs it.",
+          "zh-Hans": "游戏版本：机器人需要它。",
+          "zh-Hant": "遊戲版本：機器人需要它。"
+        },
+        "whole": true
+      },
+      {
+        "kind": "box",
+        "match": "Server started."
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "Server started.",
+        "label": {
+          "en": "The server is ready.",
+          "zh-Hans": "服务器已就绪。",
+          "zh-Hant": "伺服器已就緒。"
+        },
+        "whole": true
+      }
+    ]
+  },
+  {
+    "name": "first-bedboo-bot-07-run",
+    "out": "../../../pages/automate/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/bedboo",
+    "command": "node packages/my-bot/index.js 127.0.0.1 19132 1.26.60.6",
+    "endPrompt": false,
+    "transcript": "transcripts/first-bedboo-bot-07-run.txt",
+    "source": "constructed from: the bot of step 4 (its console.log on spawn) and bedboo's supported versions (content/bedboo/pages/reference/versions); it needs a server, and on this Mac (arm64) RakNet has no backend",
+    "title": {
+      "en": "A dark zsh terminal in ~/bedboo after running node packages/my-bot/index.js 127.0.0.1 19132 1.26.60.6: the bot prints \"spawned at (12.5, 71, -3.5) in overworld (survival)\" and keeps running.",
+      "zh-Hans": "在 ~/bedboo 中运行 node packages/my-bot/index.js 127.0.0.1 19132 1.26.60.6 后的深色 zsh 终端：机器人输出“spawned at (12.5, 71, -3.5) in overworld (survival)”并保持运行。",
+      "zh-Hant": "在 ~/bedboo 中執行 node packages/my-bot/index.js 127.0.0.1 19132 1.26.60.6 後的深色 zsh 終端機：機器人輸出「spawned at (12.5, 71, -3.5) in overworld (survival)」並保持執行。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "spawned at",
+        "whole": true
+      }
+    ]
+  },
+  {
+    "name": "first-bedboo-bot-08-list",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "D:\\servers\\survival",
+    "command": "lip run",
+    "endPrompt": false,
+    "transcript": "transcripts/first-bedboo-bot-08-list.txt",
+    "source": "constructed from: the output of lip run as lip's own picture first-server-21-running shows it (levimc.org/lip/screenshots) and bedboo's BDS notes (content/bedboo/pages/reference/bds.md); BDS is not run here (list: reference/bds.md)",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell in D:\\servers\\survival with the server running (lip run): after \"Server started.\", list was typed and the server answers \"There are 1/10 players online:\" and \"Bot\".",
+      "zh-Hans": "在 D:\\servers\\survival 中运行服务器（lip run）的 Windows Terminal（Windows PowerShell）：在“Server started.”之后输入了 list，服务器回复“There are 1/10 players online:”和“Bot”。",
+      "zh-Hant": "在 D:\\servers\\survival 中執行伺服器（lip run）的 Windows Terminal（Windows PowerShell）：在「Server started.」之後輸入了 list，伺服器回覆「There are 1/10 players online:」和「Bot」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "There are 1/10 players online:",
+        "to": "Bot",
+        "whole": true,
+        "line": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "There are 1/10 players online:",
+        "to": "Bot",
+        "whole": true,
+        "line": true,
+        "label": {
+          "en": "The bot is on the server.",
+          "zh-Hans": "机器人已在服务器上。",
+          "zh-Hant": "機器人已在伺服器上。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "first-bedboo-bot-09-chat",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "D:\\servers\\survival",
+    "command": "lip run",
+    "endPrompt": false,
+    "transcript": "transcripts/first-bedboo-bot-09-chat.txt",
+    "source": "constructed from: the output of lip run as lip's own picture first-server-21-running shows it (levimc.org/lip/screenshots) and bedboo's BDS notes (content/bedboo/pages/reference/bds.md); BDS is not run here (list: reference/bds.md)",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell in D:\\servers\\survival with the server running (lip run): after you joined from Minecraft (as Steve) and typed list, the server answers \"There are 2/10 players online:\" and \"Bot, Steve\".",
+      "zh-Hans": "在 D:\\servers\\survival 中运行服务器（lip run）的 Windows Terminal（Windows PowerShell）：从 Minecraft 加入（玩家名为 Steve）并输入 list 后，服务器回复“There are 2/10 players online:”和“Bot, Steve”。",
+      "zh-Hant": "在 D:\\servers\\survival 中執行伺服器（lip run）的 Windows Terminal（Windows PowerShell）：從 Minecraft 加入（玩家名稱為 Steve）並輸入 list 後，伺服器回覆「There are 2/10 players online:」和「Bot, Steve」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "There are 2/10 players online:",
+        "to": "Bot, Steve",
+        "whole": true,
+        "line": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "There are 2/10 players online:",
+        "to": "Bot, Steve",
+        "whole": true,
+        "line": true,
+        "label": {
+          "en": "Both you and the bot are on the server: chat with it in the game.",
+          "zh-Hans": "你和机器人都在服务器上：在游戏里和它聊天。",
+          "zh-Hant": "你和機器人都在伺服器上：在遊戲裡和它聊天。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "survival-agent-01-check",
+    "out": "../../../pages/automate/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/bedboo",
+    "command": "node -e \"console.log(typeof require('bedboo').createBot)\"",
+    "endPrompt": true,
+    "transcript": "transcripts/survival-agent-01-check.txt",
+    "source": "recorded: bedboo 1d8d2ae with pnpm 12.14.0 (corepack) and Node.js 24 on macOS",
+    "record": {
+      "cwd": "bedboo",
+      "prepare": "rm -rf bedboo/packages/my-bot bedboo/packages/my-agent bedboo/packages/my-mod-test",
+      "timeout": 900
+    },
+    "title": {
+      "en": "A dark zsh terminal in ~/bedboo after running node -e \"console.log(typeof require('bedboo').createBot)\": it prints \"function\".",
+      "zh-Hans": "在 ~/bedboo 中运行 node -e \"console.log(typeof require('bedboo').createBot)\" 后的深色 zsh 终端：输出“function”。",
+      "zh-Hant": "在 ~/bedboo 中執行 node -e \"console.log(typeof require('bedboo').createBot)\" 後的深色 zsh 終端機：輸出「function」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "function",
+        "nth": 1,
+        "line": true
+      }
+    ]
+  },
+  {
+    "name": "survival-agent-03-install",
+    "out": "../../../pages/automate/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/bedboo",
+    "command": "pnpm install",
+    "endPrompt": true,
+    "transcript": "transcripts/survival-agent-03-install.txt",
+    "source": "recorded: bedboo 1d8d2ae with pnpm 12.14.0 (corepack) and Node.js 24 on macOS",
+    "record": {
+      "cwd": "bedboo",
+      "files": {
+        "bedboo/packages/my-agent/package.json": "{\n  \"name\": \"my-agent\",\n  \"private\": true,\n  \"dependencies\": {\n    \"bedboo\": \"workspace:*\",\n    \"@bedboo/agent\": \"workspace:*\"\n  }\n}\n"
+      },
+      "prepare": "rm -rf bedboo/packages/my-bot bedboo/packages/my-mod-test",
+      "timeout": 900
+    },
+    "title": {
+      "en": "A dark zsh terminal in ~/bedboo after running pnpm install with the new package: \"Scope: all 5 workspace projects\", a WARN about 14 deprecated subdependencies, \"Already up to date\", and \"Done in 1.6s using pnpm v12.14.0\", with no errors.",
+      "zh-Hans": "加入新包后在 ~/bedboo 中运行 pnpm install 的深色 zsh 终端：显示“Scope: all 5 workspace projects”、一条关于 14 个已弃用子依赖的 WARN、“Already up to date”以及“Done in 1.6s using pnpm v12.14.0”，没有报错。",
+      "zh-Hant": "加入新套件後在 ~/bedboo 中執行 pnpm install 的深色 zsh 終端機：顯示「Scope: all 5 workspace projects」、一則關於 14 個已棄用子相依套件的 WARN、「Already up to date」以及「Done in 1.6s using pnpm v12.14.0」，沒有錯誤。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "Scope: all 5 workspace projects"
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Scope: all 5 workspace projects",
+        "label": {
+          "en": "5 projects: my-agent is now part of the workspace.",
+          "zh-Hans": "5 个项目：my-agent 现已加入工作区。",
+          "zh-Hant": "5 個專案：my-agent 現已加入工作區。"
+        },
+        "whole": true
+      },
+      {
+        "kind": "box",
+        "match": "Already up to date"
+      }
+    ]
+  },
+  {
+    "name": "survival-agent-05-server",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "D:\\servers\\survival",
+    "command": "lip run",
+    "endPrompt": false,
+    "transcript": "transcripts/first-bedboo-bot-05-server.txt",
+    "source": "constructed from: the output of lip run as lip's own picture first-server-21-running shows it (levimc.org/lip/screenshots) and bedboo's BDS notes (content/bedboo/pages/reference/bds.md); BDS is not run here",
+    "title": {
+      "en": "Windows Terminal (Windows PowerShell) in D:\\servers\\survival running lip run: the server output shows \"Starting Server\", \"Version: 1.26.60.6\", LeviLamina 26.60.13 loading mods, ports 19132 and 19133, and \"Server started.\"",
+      "zh-Hans": "Windows Terminal（Windows PowerShell）在 D:\\servers\\survival 中运行 lip run：服务器输出显示“Starting Server”、“Version: 1.26.60.6”、LeviLamina 26.60.13 加载模组、端口 19132 和 19133，最后是“Server started.”。",
+      "zh-Hant": "Windows Terminal（Windows PowerShell）在 D:\\servers\\survival 中執行 lip run：伺服器輸出顯示「Starting Server」、「Version: 1.26.60.6」、LeviLamina 26.60.13 載入模組、連接埠 19132 和 19133，最後是「Server started.」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "Version: 1.26.60.6"
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Version: 1.26.60.6",
+        "label": {
+          "en": "The game version, if the agent needs it.",
+          "zh-Hans": "游戏版本，供代理在需要时使用。",
+          "zh-Hant": "遊戲版本，供代理在需要時使用。"
+        },
+        "whole": true
+      },
+      {
+        "kind": "box",
+        "match": "Server started."
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "Server started.",
+        "label": {
+          "en": "The server is ready.",
+          "zh-Hans": "服务器已就绪。",
+          "zh-Hant": "伺服器已就緒。"
+        },
+        "whole": true
+      }
+    ]
+  },
+  {
+    "name": "survival-agent-07-run",
+    "out": "../../../pages/automate/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/bedboo",
+    "command": "node packages/my-agent/index.js",
+    "endPrompt": false,
+    "transcript": "transcripts/survival-agent-07-run.txt",
+    "source": "constructed from: @bedboo/agent (bedboo 1d8d2ae): the lines are written by its own formatEvent, the plans by its own planner over a hand-made world model, the events are those its skills emit; it needs a server, and on this Mac (arm64) RakNet has no backend",
+    "title": {
+      "en": "A terminal (zsh) in ~/bedboo after node packages/my-agent/index.js: the agent's log lines with elapsed seconds show \"start\" (username Agent, position, survival mode), \"task-start\" for obtain (iron_pickaxe), its plan, \"mine\" lines for oak_log, a new plan, and \"craft\" for oak_planks.",
+      "zh-Hans": "在 ~/bedboo 的终端（zsh）中运行 node packages/my-agent/index.js：带启动后秒数的代理日志显示“start”（用户名 Agent、位置和生存模式）、obtain（iron_pickaxe）的“task-start”、它的计划、oak_log 的“mine”日志、新计划，以及 oak_planks 的“craft”日志。",
+      "zh-Hant": "在 ~/bedboo 的終端機（zsh）中執行 node packages/my-agent/index.js：附帶啟動後秒數的代理日誌顯示「start」（使用者名稱 Agent、位置和生存模式）、obtain（iron_pickaxe）的「task-start」、它的計畫、oak_log 的「mine」日誌、新計畫，以及 oak_planks 的「craft」日誌。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "   1.4s start",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "   1.4s start",
+        "whole": true,
+        "label": {
+          "en": "The agent joined and spawned.",
+          "zh-Hans": "代理已加入并生成。",
+          "zh-Hant": "代理已加入並生成。"
+        }
+      },
+      {
+        "kind": "box",
+        "match": "task-start",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "task-start",
+        "whole": true,
+        "label": {
+          "en": "Its first task: obtain an iron pickaxe.",
+          "zh-Hans": "它的第一个任务：获取一把铁镐。",
+          "zh-Hant": "它的第一個任務：取得一把鐵鎬。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "survival-agent-09-events",
+    "out": "../../../pages/automate/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/bedboo",
+    "command": "node packages/my-agent/index.js",
+    "endPrompt": false,
+    "transcript": "transcripts/survival-agent-09-events.txt",
+    "source": "constructed from: @bedboo/agent (bedboo 1d8d2ae), as survival-agent-07-run, with agent.on('event', (e) => console.log(e.type, e)) printing each event after its log line (util.formatWithOptions with colours, as console.log on a terminal)",
+    "title": {
+      "en": "A terminal (zsh) in ~/bedboo after node packages/my-agent/index.js with agent.on('event', …) added: after each log line, console.log prints the event object itself, starting with start and followed by task-start, log, and mine.",
+      "zh-Hans": "在 ~/bedboo 的终端（zsh）中运行加上 agent.on('event', …) 的 node packages/my-agent/index.js：每条日志后都有 console.log 输出的事件对象本身，先是 start，接着是 task-start、log 和 mine。",
+      "zh-Hant": "在 ~/bedboo 的終端機（zsh）中執行加上 agent.on('event', …) 的 node packages/my-agent/index.js：每條日誌後都有 console.log 輸出的事件物件本身，先是 start，接著是 task-start、log 和 mine。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "start {",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "start {",
+        "whole": true,
+        "label": {
+          "en": "Each event as an object: t (milliseconds since the start), type, and its data.",
+          "zh-Hans": "以对象形式输出的每个事件：t（自启动起的毫秒数）、type 及其数据。",
+          "zh-Hant": "以物件形式輸出的每個事件：t（自啟動起的毫秒數）、type 及其資料。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "test-a-mod-with-bedd-01-clone",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": "BeDD.exe instance clone --slot 2",
+    "endPrompt": true,
+    "transcript": "transcripts/test-a-mod-with-bedd-01-clone.txt",
+    "source": "constructed from: the source of Be.D.D. (LiteLDev/BeDD 5a66c49, app/BeDD/Cli/*.cs) and its docs (content/BeDD/pages); BeDD.exe runs on Windows only (instance clone and path: Cli/InstanceCommands.cs, Core/Instances.cs, Core/Cloner.cs; the \"copying <folder>\" lines for the folders of the game that are copied, not linked, are left out)",
+    "title": {
+      "en": "Windows Terminal (Windows PowerShell) in C:\\Users\\you after BeDD.exe instance clone --slot 2 and BeDD.exe instance path 1.26.60.05-2: clone 1.26.60.05-2 is created from base 1.26.60.05 (LeviLamina 26.60.7, status mod-missing), and its path C:\\Users\\you\\AppData\\Local\\BeDD\\instances\\1.26.60.05-2 is printed.",
+      "zh-Hans": "Windows Terminal（Windows PowerShell）在 C:\\Users\\you 中运行 BeDD.exe instance clone --slot 2 和 BeDD.exe instance path 1.26.60.05-2：从基础实例 1.26.60.05 克隆出 1.26.60.05-2（LeviLamina 26.60.7，状态为 mod-missing），并输出路径 C:\\Users\\you\\AppData\\Local\\BeDD\\instances\\1.26.60.05-2。",
+      "zh-Hant": "Windows Terminal（Windows PowerShell）在 C:\\Users\\you 中執行 BeDD.exe instance clone --slot 2 和 BeDD.exe instance path 1.26.60.05-2：從基礎實例 1.26.60.05 複製出 1.26.60.05-2（LeviLamina 26.60.7，狀態為 mod-missing），並輸出路徑 C:\\Users\\you\\AppData\\Local\\BeDD\\instances\\1.26.60.05-2。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "C:\\Users\\you\\AppData\\Local\\BeDD\\instances\\1.26.60.05-2",
+        "nth": 4,
+        "line": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "C:\\Users\\you\\AppData\\Local\\BeDD\\instances\\1.26.60.05-2",
+        "nth": 4,
+        "line": true,
+        "label": {
+          "en": "The folder of the clone.",
+          "zh-Hans": "这个克隆实例的文件夹。",
+          "zh-Hant": "這個複製實例的資料夾。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "test-a-mod-with-bedd-02-copy",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": "$instance = \"1.26.60.05-2\"",
+    "endPrompt": true,
+    "transcript": "transcripts/test-a-mod-with-bedd-02-copy.txt",
+    "source": "constructed from: the source of Be.D.D. (LiteLDev/BeDD 5a66c49, app/BeDD/Cli/*.cs) and its docs (content/BeDD/pages); BeDD.exe runs on Windows only (instance path); Get-ChildItem as Windows PowerShell 5.1 prints it",
+    "title": {
+      "en": "Windows Terminal (Windows PowerShell) in C:\\Users\\you copying D:\\my-mod\\bin\\my-mod into the mods folder of clone 1.26.60.05-2: Get-ChildItem lists CrashLogger, LeviLamina, and my-mod.",
+      "zh-Hans": "Windows Terminal（Windows PowerShell）在 C:\\Users\\you 中将 D:\\my-mod\\bin\\my-mod 复制到克隆实例 1.26.60.05-2 的 mods 文件夹：Get-ChildItem 列出了 CrashLogger、LeviLamina 和 my-mod。",
+      "zh-Hant": "Windows Terminal（Windows PowerShell）在 C:\\Users\\you 中將 D:\\my-mod\\bin\\my-mod 複製到複製實例 1.26.60.05-2 的 mods 資料夾：Get-ChildItem 列出了 CrashLogger、LeviLamina 和 my-mod。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "my-mod",
+        "nth": 3,
+        "line": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "my-mod",
+        "nth": 3,
+        "line": true,
+        "label": {
+          "en": "Your mod is in the clone's mods folder.",
+          "zh-Hans": "你的模组已经在克隆实例的 mods 文件夹里了。",
+          "zh-Hant": "你的模組已經在複製實例的 mods 資料夾裡了。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "test-a-mod-with-bedd-03-world",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": "BeDD.exe world singleplayer 1.26.60.05-2 kJsYZ3w5AQA=",
+    "endPrompt": true,
+    "transcript": "transcripts/test-a-mod-with-bedd-03-world.txt",
+    "source": "constructed from: the source of Be.D.D. (LiteLDev/BeDD 5a66c49, app/BeDD/Cli/*.cs) and its docs (content/BeDD/pages); BeDD.exe runs on Windows only (world singleplayer: Cli/WorldCommands.cs, Core/Worlds.cs)",
+    "title": {
+      "en": "Windows Terminal (Windows PowerShell) in C:\\Users\\you after BeDD.exe world singleplayer 1.26.60.05-2 kJsYZ3w5AQA=: it prints that MultiplayerGame, MultiplayerGameIntent, LANBroadcast, LANBroadcastIntent, XBLBroadcastIntent, and PlatformBroadcastIntent were cleared, and $LASTEXITCODE is 0.",
+      "zh-Hans": "Windows Terminal（Windows PowerShell）在 C:\\Users\\you 中运行 BeDD.exe world singleplayer 1.26.60.05-2 kJsYZ3w5AQA=：输出已清除 MultiplayerGame、MultiplayerGameIntent、LANBroadcast、LANBroadcastIntent、XBLBroadcastIntent 和 PlatformBroadcastIntent，随后 $LASTEXITCODE 为 0。",
+      "zh-Hant": "Windows Terminal（Windows PowerShell）在 C:\\Users\\you 中執行 BeDD.exe world singleplayer 1.26.60.05-2 kJsYZ3w5AQA=：輸出已清除 MultiplayerGame、MultiplayerGameIntent、LANBroadcast、LANBroadcastIntent、XBLBroadcastIntent 和 PlatformBroadcastIntent，隨後 $LASTEXITCODE 為 0。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "kJsYZ3w5AQA=: cleared",
+        "to": "PlatformBroadcastIntent",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "kJsYZ3w5AQA=: cleared",
+        "to": "PlatformBroadcastIntent",
+        "whole": true,
+        "label": {
+          "en": "The multiplayer settings of the world are cleared.",
+          "zh-Hans": "这个世界的多人游戏设置已清除。",
+          "zh-Hant": "這個世界的多人遊戲設定已清除。"
+        }
+      },
+      {
+        "kind": "box",
+        "match": "$LASTEXITCODE",
+        "to": "0",
+        "line": true
+      }
+    ]
+  },
+  {
+    "name": "test-a-mod-with-bedd-04-launch",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": "$game = BeDD.exe launch --slot 2 --label my-mod --json | ConvertFrom-Json",
+    "endPrompt": true,
+    "transcript": "transcripts/test-a-mod-with-bedd-04-launch.txt",
+    "source": "constructed from: the source of Be.D.D. (LiteLDev/BeDD 5a66c49, app/BeDD/Cli/*.cs) and its docs (content/BeDD/pages); BeDD.exe runs on Windows only (launch: Cli/LaunchCommands.cs); $game as Windows PowerShell 5.1 lists an object of 6 properties",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell in C:\\Users\\you after $game = BeDD.exe launch --slot 2 --label my-mod --json | ConvertFrom-Json and $game: pid 12345, instance 1.26.60.05-2, instanceDir, url ws://127.0.0.1:53021/v1, a long hex token and label my-mod.",
+      "zh-Hans": "Windows Terminal 在 C:\\Users\\you 中运行 Windows PowerShell，执行 $game = BeDD.exe launch --slot 2 --label my-mod --json | ConvertFrom-Json 并输出 $game：pid 12345、instance 1.26.60.05-2、instanceDir、url ws://127.0.0.1:53021/v1、一长串十六进制 token 以及 label my-mod。",
+      "zh-Hant": "Windows Terminal 在 C:\\Users\\you 中執行 Windows PowerShell，執行 $game = BeDD.exe launch --slot 2 --label my-mod --json | ConvertFrom-Json 並輸出 $game：pid 12345、instance 1.26.60.05-2、instanceDir、url ws://127.0.0.1:53021/v1、一長串十六進位 token 以及 label my-mod。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "pid         :",
+        "to": "label       :",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "url         :",
+        "to": "token       :",
+        "whole": true,
+        "label": {
+          "en": "The test script connects with url and token.",
+          "zh-Hans": "测试脚本用 url 和 token 连接。",
+          "zh-Hant": "測試腳本以 url 和 token 連線。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "test-a-mod-with-bedd-06-install",
+    "out": "../../../pages/automate/images",
+    "look": "unix",
+    "cols": 100,
+    "cwd": "~/bedboo",
+    "command": "pnpm install",
+    "endPrompt": true,
+    "transcript": "transcripts/test-a-mod-with-bedd-06-install.txt",
+    "source": "recorded: bedboo 1d8d2ae with pnpm 12.14.0 (corepack) and Node.js 24 on macOS",
+    "record": {
+      "cwd": "bedboo",
+      "files": {
+        "bedboo/packages/my-mod-test/package.json": "{\n  \"name\": \"my-mod-test\",\n  \"private\": true,\n  \"dependencies\": {\n    \"bedboo\": \"workspace:*\"\n  }\n}\n"
+      },
+      "prepare": "rm -rf bedboo/packages/my-bot bedboo/packages/my-agent",
+      "timeout": 900
+    },
+    "title": {
+      "en": "A dark terminal running zsh on Linux or macOS in ~/bedboo after pnpm install with the new package: \"Scope: all 5 workspace projects\", a WARN about 14 deprecated subdependencies, \"Already up to date\", and \"Done in 1.9s using pnpm v12.14.0\".",
+      "zh-Hans": "Linux 或 macOS 上的深色终端（zsh），在 ~/bedboo 中加入新包后运行 pnpm install：显示“Scope: all 5 workspace projects”、一条关于 14 个已弃用子依赖的 WARN、“Already up to date”，以及“Done in 1.9s using pnpm v12.14.0”。",
+      "zh-Hant": "Linux 或 macOS 上的深色終端機（zsh），在 ~/bedboo 中加入新套件後執行 pnpm install：顯示「Scope: all 5 workspace projects」、一則關於 14 個已棄用子相依套件的 WARN、「Already up to date」，以及「Done in 1.9s using pnpm v12.14.0」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "Already up to date"
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "Already up to date",
+        "label": {
+          "en": "Finished without errors.",
+          "zh-Hans": "完成，没有错误。",
+          "zh-Hant": "完成，沒有錯誤。"
+        },
+        "whole": true
+      }
+    ]
+  },
+  {
+    "name": "test-a-mod-with-bedd-08-run",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you\\bedboo",
+    "command": "node packages/my-mod-test/test.js $game.url $game.token \"Mod Test\"",
+    "endPrompt": true,
+    "transcript": "transcripts/test-a-mod-with-bedd-08-run.txt",
+    "source": "constructed from: the test script of step 5 (its console output and exit code) and bedboo's chat events (content/bedboo/pages/reference/differences/chat.md); it needs BeDD.exe and the game, on Windows",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell in C:\\Users\\you\\bedboo after node packages/my-mod-test/test.js $game.url $game.token \"Mod Test\": it prints \"spawned at (4.5, 64, -2.5)\" and \"PASS: received \\\"<Steve> hello from test\\\"\", and $LASTEXITCODE is 0.",
+      "zh-Hans": "Windows Terminal 在 C:\\Users\\you\\bedboo 中运行 Windows PowerShell，执行 node packages/my-mod-test/test.js $game.url $game.token \"Mod Test\" 后输出“spawned at (4.5, 64, -2.5)”和“PASS: received \"<Steve> hello from test\"”，随后的 $LASTEXITCODE 为 0。",
+      "zh-Hant": "Windows Terminal 在 C:\\Users\\you\\bedboo 中執行 Windows PowerShell，執行 node packages/my-mod-test/test.js $game.url $game.token \"Mod Test\" 後輸出「spawned at (4.5, 64, -2.5)」和「PASS: received \"<Steve> hello from test\"」，接著 $LASTEXITCODE 為 0。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "PASS: received",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "PASS: received",
+        "whole": true,
+        "label": {
+          "en": "The expected text came back: the test passed.",
+          "zh-Hans": "收到了期望的文本：测试通过了。",
+          "zh-Hant": "收到了預期的文字：測試通過了。"
+        }
+      },
+      {
+        "kind": "box",
+        "match": "$LASTEXITCODE",
+        "to": "0",
+        "line": true
+      }
+    ]
+  },
+  {
+    "name": "test-a-mod-with-bedd-09-stop",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": "BeDD.exe stop --pid $game.pid",
+    "endPrompt": true,
+    "transcript": "transcripts/test-a-mod-with-bedd-09-stop.txt",
+    "source": "constructed from: the source of Be.D.D. (LiteLDev/BeDD 5a66c49, app/BeDD/Cli/*.cs) and its docs (content/BeDD/pages); BeDD.exe runs on Windows only (stop: Cli/ProcessCommands.cs)",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell in C:\\Users\\you after BeDD.exe stop --pid $game.pid: it prints \"stopped 1.26.60.05-2 (pid 12345)\".",
+      "zh-Hans": "Windows Terminal 在 C:\\Users\\you 中运行 Windows PowerShell，执行 BeDD.exe stop --pid $game.pid 后输出“stopped 1.26.60.05-2 (pid 12345)”。",
+      "zh-Hant": "Windows Terminal 在 C:\\Users\\you 中執行 Windows PowerShell，執行 BeDD.exe stop --pid $game.pid 後輸出「stopped 1.26.60.05-2 (pid 12345)」。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "stopped 1.26.60.05-2 (pid 12345)"
+      }
+    ]
+  },
+  {
+    "name": "test-a-mod-with-bedd-11-run-script",
+    "out": "../../../pages/automate/images",
+    "look": "windows",
+    "cols": 100,
+    "cwd": "C:\\Users\\you",
+    "command": ".\\run-mod-test.ps1 -Instance \"1.26.60.05-2\" `",
+    "endPrompt": true,
+    "transcript": "transcripts/test-a-mod-with-bedd-11-run-script.txt",
+    "source": "constructed from: the source of Be.D.D. (LiteLDev/BeDD 5a66c49, app/BeDD/Cli/*.cs) and its docs (content/BeDD/pages); BeDD.exe runs on Windows only; the output of run-mod-test.ps1 of step 8: world singleplayer (stdout), the test script, and the notice of stop on stderr, which | Out-Null does not hide",
+    "title": {
+      "en": "Windows Terminal running Windows PowerShell in C:\\Users\\you after .\\run-mod-test.ps1 with -Instance \"1.26.60.05-2\", -ModPath, -WorldBackup, -WorldsDir, -WorldName \"Mod Test\" and -BedbooDir: the world's multiplayer settings are cleared, followed by \"spawned at (4.5, 64, -2.5)\", \"PASS: received \\\"<Steve> hello from test\\\"\" and \"stopped 1.26.60.05-2 (pid 12345)\", and $LASTEXITCODE is 0.",
+      "zh-Hans": "Windows Terminal 在 C:\\Users\\you 中运行 Windows PowerShell，带上 -Instance \"1.26.60.05-2\"、-ModPath、-WorldBackup、-WorldsDir、-WorldName \"Mod Test\" 和 -BedbooDir 执行 .\\run-mod-test.ps1：清除世界的多人游戏设置后，依次输出“spawned at (4.5, 64, -2.5)”、“PASS: received \"<Steve> hello from test\"”和“stopped 1.26.60.05-2 (pid 12345)”，随后的 $LASTEXITCODE 为 0。",
+      "zh-Hant": "Windows Terminal 在 C:\\Users\\you 中執行 Windows PowerShell，帶上 -Instance \"1.26.60.05-2\"、-ModPath、-WorldBackup、-WorldsDir、-WorldName \"Mod Test\" 和 -BedbooDir 執行 .\\run-mod-test.ps1：清除世界的多人遊戲設定後，依序輸出「spawned at (4.5, 64, -2.5)」、「PASS: received \"<Steve> hello from test\"」和「stopped 1.26.60.05-2 (pid 12345)」，接著 $LASTEXITCODE 為 0。"
+    },
+    "notes": [
+      {
+        "kind": "box",
+        "match": "PASS: received",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "match": "PASS: received",
+        "whole": true,
+        "label": {
+          "en": "The test passed.",
+          "zh-Hans": "测试通过了。",
+          "zh-Hant": "測試通過了。"
+        }
+      },
+      {
+        "kind": "box",
+        "match": "stopped 1.26.60.05-2",
+        "whole": true
+      },
+      {
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "match": "stopped 1.26.60.05-2",
+        "whole": true,
+        "label": {
+          "en": "The game was stopped by the script.",
+          "zh-Hans": "脚本已停止游戏。",
+          "zh-Hant": "腳本已停止遊戲。"
+        }
+      },
+      {
+        "kind": "box",
+        "match": "$LASTEXITCODE",
+        "to": "0",
+        "line": true
+      }
+    ]
+  }
+]

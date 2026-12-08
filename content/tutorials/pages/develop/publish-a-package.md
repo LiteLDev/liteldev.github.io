@@ -1,4 +1,4 @@
-# Publish your mod with lip
+# Publish a mod with lip
 
 By the end of this tutorial, your mod will have its first release on GitHub, and anyone will be able to install it on their server with a single command: `lip install github.com/<you>/my-mod`. You will describe the mod in `lip.toml`, let GitHub Actions build the release, verify that `lip` sees it, install it on your own server, and get it listed on the [Marketplace](https://levimc.org/mods/).
 
@@ -40,6 +40,8 @@ Then, in both `[[variants.""]]` entries (one with `side = "server"` and one with
 
 If your mod is for the server only, delete the entire client entry: the `[[variants.""]]` section with `side = "client"`, along with the `deps` and `assets` below it.
 
+![lip.toml of the mod open in Visual Studio Code: id is github.com/<you>/my-mod, version is 0.1.0, followed by [info] and two [[variants.""]] entries for server (with LeviLamina 26.60.*) and client, each with urls and place.](./images/en/publish-a-package-00-lip-toml.svg)
+
 ::: tip `{{id}}` and `{{version}}`
 Every string in `lip.toml` is a template. `{{version}}` expands to the `version` field above, so a new release only requires updating `version`. `{{id}}` expands to the package id.
 :::
@@ -74,6 +76,8 @@ The release workflow copies the latest section of `CHANGELOG.md` into the releas
 - The `/hello` command.
 ```
 
+![CHANGELOG.md open in Visual Studio Code: the heading "# Changelog" and template lines, followed by the new section "## [0.1.0] - 2026-11-16" with "### Added" and "- The `/hello` command."](./images/en/publish-a-package-01-changelog.svg)
+
 Commit and push everything:
 
 ```shell
@@ -89,6 +93,8 @@ git push
 3. Give the release a title, such as `0.1.0`, and press **Publish release**.
 4. Open the **Actions** tab. A workflow run has started for the release: it builds the server and client mods and then uploads them. Wait a few minutes until it shows a green tick.
 5. Open the release again. Under **Assets**, you should see two files—`my-mod-server-windows-x64.zip` and `my-mod-client-windows-x64.zip`—and your changelog as the release notes.
+
+   ![The GitHub page of release v0.18.0 of LiteLDev/LeviOptimize ("v0.18.0 Latest"): its changelog release notes, and under "Assets", LeviOptimize-client-windows-x64.zip and LeviOptimize-server-windows-x64.zip followed by "Source code (zip)" and "Source code (tar.gz)".](./images/en/publish-a-package-02-release.svg)
 
 ::: warning The tag must match `version`
 The tag must be `v` followed by a full [semantic version](https://semver.org/): `v0.1.0`, not `0.1.0` or `v0.1`. At the tag `v0.1.0`, `lip.toml` must contain `version = "0.1.0"`, or `lip`, the Marketplace, and LeviLauncher will skip the tag.
@@ -106,6 +112,8 @@ The tag must be `v` followed by a full [semantic version](https://semver.org/): 
 
    You should see lines starting with `Dry run:`, one of which would install your mod at version `0.1.0`. If `lip` finds no version, check that the tag and `version` match (step 4).
 
+   ![Windows Terminal with Windows PowerShell in D:\servers\survival after "lip install github.com/steve-example/my-mod --dry-run": "Resolving github.com/steve-example/my-mod...", "Dry run: would install github.com/steve-example/my-mod 0.1.0 (3 files)", and "Dry run: nothing was changed."](./images/en/publish-a-package-03-dry-run.svg)
+
 ## 6. Install it like your users will
 
 1. In the server folder, install your package:
@@ -116,6 +124,8 @@ The tag must be `v` followed by a full [semantic version](https://semver.org/): 
    ```
 
    `lip list` should show `github.com/<you>/my-mod@0.1.0`.
+
+   ![Windows Terminal with Windows PowerShell in D:\servers\survival after "lip list": "User-Requested" lists github.com/LiteLDev/bds@1.26.60, github.com/LiteLDev/LeviLamina@26.60.13, and github.com/steve-example/my-mod@0.1.0; "Dependencies" lists bedrock-runtime-data, CrashLogger, levilamina-loc, PeEditor, and PreLoader.](./images/en/publish-a-package-04-list.svg)
 
 2. Start the server. You should see `Hello from my first mod!` again, now coming from the files `lip` downloaded.
 
@@ -136,6 +146,8 @@ The catalog lists a package when:
 - the repository is not a GitHub template, and its name does not end in `-template`, `-example`, `-demo`, `-sample`, or `-test`.
 
 You will then find your mod at `https://levimc.org/mods/github.com/<you>/my-mod/`, complete with its name, description, logo, tags, and installation command.
+
+![The top of the Marketplace page of LeviOptimize on levimc.org: its logo, "LeviOptimize", "By LiteLDev", its description from lip.toml, version 0.18.0 ("Latest"), and the "Install" button.](./images/en/publish-a-package-05-marketplace.svg)
 
 ## Releasing the next version
 
