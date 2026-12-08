@@ -200,7 +200,7 @@ LeviLauncher (React in WebView2) and of web pages. In the page, it walks the DOM
 | What the page draws | In the SVG |
 |---|---|
 | backgrounds, linear gradients, borders, rounded corners | paths and `<linearGradient>`s |
-| box shadows, backdrop blurs (blurred within the box, mirrored at its edges, as Chromium does) | shapes with `feGaussianBlur` filters; a blur copies what was drawn before with `<use>` |
+| box shadows, backdrop blurs (blurred within the box; near its edges with what is around it, where Chromium mirrors what is inside, which a viewer would take seconds to paint) | shapes with `feGaussianBlur` filters; a blur copies what was drawn before with `<use>` |
 | opacity, `overflow` clipping, `clip-path: path()` and `inset()`, transforms | `<g opacity>`, `<clipPath>`s, `transform` |
 | inline `<svg>` icons | copied as they are, with the colours and strokes the page computed |
 | text, the values and placeholders of inputs, the text of `::before`/`::after`, ellipses of overflowing text | the outlines of the glyphs of the font the browser used, each glyph defined once (`<defs>`) and drawn with `<use>` at the position the browser gave each character (`Range.getClientRects`), on a baseline rounded to a pixel as Blink does |

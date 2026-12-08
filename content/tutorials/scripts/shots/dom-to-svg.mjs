@@ -1447,38 +1447,33 @@ export async function domToSvg(page, options) {
         } else out += render(item.items, null);
         continue;
       }
-      if (item.kind === 'box' && item.backdropBlur) {
+      // A backdrop blur copies everything drawn before it, which costs a viewer time to paint: draw none for a box
+      // outside the screen, where it cannot be seen.
+      const onScreen = (b) => b.x < data.width && b.x + b.w > 0 && b.y < data.height && b.y + b.h > 0;
+      if (item.kind === 'box' && item.backdropBlur && onScreen(item)) {
         // What is behind the box, blurred, in the box: a copy (<use>) of everything drawn before, closed into a group.
         if (!pieces) throw new Error('A backdrop blur inside a group with opacity is not supported.');
         flush();
         const name = `${prefix}b${backdrops++}`;
         const before = pieces.splice(0).join('');
         pieces.push(`<g id="${name}">${before}</g>`);
-        // Chromium blurs what is behind the box within the box only, mirrored at its edges: the copy is clipped to the
-        // box, eight mirror images of it surround it, and the whole is blurred, then clipped to the shape of the box.
+        // Chromium blurs what is behind the box within the box only, mirrored at its edges. Mirroring would take eight
+        // more copies of everything drawn before (and nested blurs multiply them), which a viewer takes seconds to
+        // paint; instead the one copy reaches 3σ past the box, so that the blur near its edges takes what is really
+        // around it. Then the whole is blurred and clipped to the shape of the box.
         const { x, y, w, h } = item;
         const sigma = item.backdropBlur;
-        const rect = roundRect(x, y, w, h);
-        const rectClip = id('c', rect, (n) => `<clipPath id="${n}"><path d="${rect}"/></clipPath>`);
-        defs.push(`<g id="${name}m" clip-path="url(#${rectClip})"><use href="#${name}"/></g>`);
-        let mirrors = '';
-        for (const i of [-1, 0, 1]) {
-          for (const j of [-1, 0, 1]) {
-            const e = i === -1 ? 2 * x : i === 1 ? 2 * (x + w) : 0;
-            const f = j === -1 ? 2 * y : j === 1 ? 2 * (y + h) : 0;
-            mirrors += i || j
-              ? `<use href="#${name}m" transform="matrix(${i ? -1 : 1} 0 0 ${j ? -1 : 1} ${fmt(e)} ${fmt(f)})"/>`
-              : `<use href="#${name}m"/>`;
-          }
-        }
         const pad = sigma * 3;
+        const near = roundRect(x - pad, y - pad, w + 2 * pad, h + 2 * pad);
+        const nearClip = id('c', near, (n) => `<clipPath id="${n}"><path d="${near}"/></clipPath>`);
+        const behind = `<g clip-path="url(#${nearClip})"><use href="#${name}"/></g>`;
         const f = id('f', `bd${sigma}|${fmt(x)},${fmt(y)},${fmt(w)},${fmt(h)}`, (n) =>
           `<filter id="${n}" filterUnits="userSpaceOnUse" x="${fmt(x - pad)}" y="${fmt(y - pad)}" width="${fmt(w + 2 * pad)}" height="${fmt(h + 2 * pad)}"><feGaussianBlur stdDeviation="${fmt(sigma)}"/></filter>`,
         );
         const d = roundRect(x, y, w, h, item.r);
         const clip = id('c', d, (n) => `<clipPath id="${n}"><path d="${d}"/></clipPath>`);
         enter(item.chain);
-        out += `<g clip-path="url(#${clip})"><g filter="url(#${f})">${mirrors}</g></g>`;
+        out += `<g clip-path="url(#${clip})"><g filter="url(#${f})">${behind}</g></g>`;
       }
       enter(item.chain);
       if (item.kind === 'box') out += boxSvg(item);
