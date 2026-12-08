@@ -1,4 +1,4 @@
-# 开你的第一个服务器
+# 用 lip 搭建服务器
 
 学完这篇教程，你的电脑上会有一个装好 LeviLamina（运行模组所需的加载器）的 Minecraft 基岩版专用服务器（BDS），放在自己单独的文件夹里。安装、启动、发命令、停止，都在 LeviMC 的包管理器 `lip` 的界面里完成，除了启动 `lip` 本身，不需要输入任何其他命令。
 
@@ -27,9 +27,9 @@
 
 打开 [lip 的最新发行版](https://github.com/LiteLDev/lip/releases/latest)，下载 `lip-<version>-win-x64.msi`（ARM 处理器的电脑下载 `lip-<version>-win-arm64.msi`）并运行。安装程序会装好 `lip` 并把它加入 `PATH`。
 
-== macOS / Linux
+== macOS
 
-打开终端（Mac 上是“应用程序” › “实用工具”里的“终端”），运行：
+打开终端（“应用程序” › “实用工具”里的“终端”），运行：
 
 ```shell
 curl -fsSL https://levimc.org/lip/install.sh | sh
@@ -38,6 +38,17 @@ curl -fsSL https://levimc.org/lip/install.sh | sh
 这个脚本会把 `lip` 放进 `~/.local/bin`，不需要管理员密码，也不需要 root 权限。如果这个文件夹还不在 `PATH` 里，脚本会询问是否添加，回答是即可。
 
 在 Apple 芯片的 Mac 上，`lip` 第一次安装或启动服务器时会询问是否安装 Rosetta 2。安装即表示接受 Apple 的 Rosetta 2 许可协议。
+
+== Linux
+
+打开终端，运行：
+
+```shell
+curl -fsSL https://levimc.org/lip/install.sh | sh
+```
+
+这个脚本会把 `lip` 放进 `~/.local/bin`，不需要管理员密码，也不需要 root 权限。如果这个文件夹还不在 `PATH` 里，脚本会询问是否添加，回答是即可。
+
 
 :::
 

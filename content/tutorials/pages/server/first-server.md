@@ -1,4 +1,4 @@
-# Your first server
+# Set up a server with lip
 
 By the end of this tutorial, you will have a Minecraft Bedrock Dedicated Server (BDS) with LeviLamina, the mod loader, running in its own folder on your computer. You will install it, start it, send it a command, and stop it, all from the interface of `lip`, the LeviMC package installer. The only command you need to type is `lip` itself.
 
@@ -27,9 +27,9 @@ Select your system below. This page has preselected the one you are browsing fro
 
 Go to the [latest release of lip](https://github.com/LiteLDev/lip/releases/latest), download `lip-<version>-win-x64.msi` (or `lip-<version>-win-arm64.msi` on a PC with an ARM processor), and run it. The installer sets up `lip` and adds it to your `PATH`.
 
-== macOS / Linux
+== macOS
 
-Open a terminal (on a Mac: **Terminal**, in **Applications** › **Utilities**) and run:
+Open **Terminal** (in **Applications** › **Utilities**) and run:
 
 ```shell
 curl -fsSL https://levimc.org/lip/install.sh | sh
@@ -38,6 +38,17 @@ curl -fsSL https://levimc.org/lip/install.sh | sh
 The script installs `lip` in `~/.local/bin` without requiring an administrator password or root access. If that folder is not in your `PATH` yet, the script asks whether to add it; answer yes.
 
 On a Mac with Apple silicon, `lip` prompts you to install Rosetta 2 the first time it sets up or starts a server. Installing it accepts Apple's license for Rosetta 2.
+
+== Linux
+
+Open a terminal and run:
+
+```shell
+curl -fsSL https://levimc.org/lip/install.sh | sh
+```
+
+The script installs `lip` in `~/.local/bin` without requiring an administrator password or root access. If that folder is not in your `PATH` yet, the script asks whether to add it; answer yes.
+
 
 :::
 

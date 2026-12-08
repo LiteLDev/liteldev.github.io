@@ -24,7 +24,7 @@
 从同一发行版页面下载 `lip-<version>-win-x64.zip`（或 `win-arm64`），将 `lip.exe` 解压到指定文件夹，再将该文件夹添加到 `PATH`。当安装程序无法使用或安装失败时，可以使用这种方式。
 :::
 
-== macOS / Linux
+== macOS
 
 在终端中运行：
 
@@ -34,7 +34,7 @@ curl -fsSL https://levimc.org/lip/install.sh | sh
 
 该脚本会执行以下操作：
 
-1. 选择适合你系统的 `lip` 版本：Apple 芯片的 Mac 使用 `osx-arm64`，Intel 的 Mac 使用 `osx-x64`，x64 的 Linux 使用 `linux-x64`。在其他系统上脚本会停止运行；
+1. 选择适合你系统的 `lip` 版本：Apple 芯片的 Mac 使用 `osx-arm64`，Intel 的 Mac 使用 `osx-x64`。在其他系统上脚本会停止运行；
 2. 从 GitHub 下载最新发行版中对应的文件；
 3. 将 `lip` 放入 `~/.local/bin`，替换其中已有的 `lip`；
 4. 如果该文件夹不在 `PATH` 中，询问是否将其添加到你的 shell 配置文件中。
@@ -57,17 +57,58 @@ curl -fsSL https://levimc.org/lip/install.sh | LIP_VERSION=0.42.0 sh
 Apple 芯片的 Mac 通过 Rosetta 2 运行 `lip` 的 Wine。`lip` 在首次部署或启动服务器时会询问是否安装它，详见 [Linux 与 macOS](guides/linux_macos.md#apple-芯片的-macos)。
 
 ::: details 不用脚本：压缩包
-从[最新发行版](https://github.com/LiteLDev/lip/releases/latest)下载对应系统的压缩包：`lip-<version>-osx-arm64.zip`（Apple 芯片的 Mac）、`lip-<version>-osx-x64.zip`（Intel 的 Mac）或 `lip-<version>-linux-x64.tar.xz`（Linux）。将其解压到 `PATH` 中的某个文件夹：
+从[最新发行版](https://github.com/LiteLDev/lip/releases/latest)下载对应系统的压缩包：`lip-<version>-osx-arm64.zip`（Apple 芯片的 Mac）或 `lip-<version>-osx-x64.zip`（Intel 的 Mac）。将其解压到 `PATH` 中的某个文件夹：
 
 ```shell
 mkdir -p ~/.local/bin
-unzip lip-<version>-osx-arm64.zip -d ~/.local/bin        # macOS（或 osx-x64）
-xattr -d com.apple.quarantine ~/.local/bin/lip           # macOS
-tar -xJf lip-<version>-linux-x64.tar.xz -C ~/.local/bin  # Linux
+unzip lip-<version>-osx-arm64.zip -d ~/.local/bin  # 或 osx-x64
+xattr -d com.apple.quarantine ~/.local/bin/lip
 ```
 
-在 macOS 上，`xattr` 那行命令用于移除 macOS 为浏览器下载的文件添加的隔离标记；如果不移除，macOS 会拒绝运行 `lip`。如果 `~/.local/bin` 不在 `PATH` 中，请将 `export PATH="$HOME/.local/bin:$PATH"` 添加到 `~/.zshrc`（macOS）或 `~/.profile`（Linux）。
+`xattr` 那行命令用于移除 macOS 为浏览器下载的文件添加的隔离标记；如果不移除，macOS 会拒绝运行 `lip`。如果 `~/.local/bin` 不在 `PATH` 中，请将 `export PATH="$HOME/.local/bin:$PATH"` 添加到 `~/.zshrc`。
 :::
+
+== Linux
+
+在终端中运行：
+
+```shell
+curl -fsSL https://levimc.org/lip/install.sh | sh
+```
+
+该脚本会执行以下操作：
+
+1. 选择适合你系统的 `lip` 版本：x64 的 Linux 使用 `linux-x64`。在其他系统上脚本会停止运行；
+2. 从 GitHub 下载最新发行版中对应的文件；
+3. 将 `lip` 放入 `~/.local/bin`，替换其中已有的 `lip`；
+4. 如果该文件夹不在 `PATH` 中，询问是否将其添加到你的 shell 配置文件中。
+
+整个过程不需要 root 权限或管理员密码，除了上述文件夹和配置文件外，不会改动任何其他内容。
+
+以下环境变量可以调整脚本的行为。将它们传给 `|` 后面的 `sh` 即可：
+
+```shell
+curl -fsSL https://levimc.org/lip/install.sh | LIP_VERSION=0.42.0 sh
+```
+
+| 变量 | 脚本怎样使用它 |
+| --- | --- |
+| `LIP_VERSION` | 安装指定版本（例如 `0.42.0`），而非最新版。 |
+| `LIP_INSTALL_DIR` | 将 `lip` 安装到指定文件夹（绝对路径），而非 `~/.local/bin`。 |
+| `LIP_GITHUB_PROXY` | 通过指定的 GitHub 代理从 GitHub 下载，格式与 `lip` 的 [`github_proxy`](guides/configuration.md#github-proxy) 设置相同：代理地址后跟 `/`，再跟 GitHub 地址。 |
+| `LIP_NO_MODIFY_PATH` | 设为 `1` 时，不修改 shell 配置文件，而是直接输出需要添加的那行配置。 |
+
+::: details 不用脚本：压缩包
+从[最新发行版](https://github.com/LiteLDev/lip/releases/latest)下载对应系统的压缩包：`lip-<version>-linux-x64.tar.xz`。将其解压到 `PATH` 中的某个文件夹：
+
+```shell
+mkdir -p ~/.local/bin
+tar -xJf lip-<version>-linux-x64.tar.xz -C ~/.local/bin
+```
+
+如果 `~/.local/bin` 不在 `PATH` 中，请将 `export PATH="$HOME/.local/bin:$PATH"` 添加到 `~/.profile`。
+:::
+
 
 ::::
 

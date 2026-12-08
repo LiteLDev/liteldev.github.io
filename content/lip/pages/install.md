@@ -24,7 +24,7 @@ Select your system below (yours is selected automatically).
 Download `lip-<version>-win-x64.zip` (or `win-arm64`) from the same release, extract `lip.exe` into a folder of your choice, and add that folder to your `PATH`. Use this if the installer is blocked or fails.
 :::
 
-== macOS / Linux
+== macOS
 
 In a terminal, run:
 
@@ -34,7 +34,7 @@ curl -fsSL https://levimc.org/lip/install.sh | sh
 
 The script:
 
-1. selects the `lip` build for your system: `osx-arm64` on a Mac with Apple silicon, `osx-x64` on an Intel Mac, or `linux-x64` on x64 Linux, and stops on any other system;
+1. selects the `lip` build for your system: `osx-arm64` on a Mac with Apple silicon or `osx-x64` on an Intel Mac, and stops on any other system;
 2. downloads that build from the latest GitHub release;
 3. places `lip` in `~/.local/bin`, replacing any existing `lip` there;
 4. offers to add that folder to your shell profile if it is not already on your `PATH`.
@@ -57,17 +57,58 @@ curl -fsSL https://levimc.org/lip/install.sh | LIP_VERSION=0.42.0 sh
 Macs with Apple silicon run `lip`'s bundled Wine through Rosetta 2. `lip` prompts you to install it the first time it sets up or starts a server; see [Linux and macOS](guides/linux_macos.md#macos-on-apple-silicon).
 
 ::: details Without the script: the archive
-Download the archive for your system from the [latest release](https://github.com/LiteLDev/lip/releases/latest): `lip-<version>-osx-arm64.zip` (Mac with Apple silicon), `lip-<version>-osx-x64.zip` (Intel Mac), or `lip-<version>-linux-x64.tar.xz` (Linux). Extract it into a folder on your `PATH`:
+Download the archive for your system from the [latest release](https://github.com/LiteLDev/lip/releases/latest): `lip-<version>-osx-arm64.zip` (Mac with Apple silicon) or `lip-<version>-osx-x64.zip` (Intel Mac). Extract it into a folder on your `PATH`:
 
 ```shell
 mkdir -p ~/.local/bin
-unzip lip-<version>-osx-arm64.zip -d ~/.local/bin        # macOS (or osx-x64)
-xattr -d com.apple.quarantine ~/.local/bin/lip           # macOS
-tar -xJf lip-<version>-linux-x64.tar.xz -C ~/.local/bin  # Linux
+unzip lip-<version>-osx-arm64.zip -d ~/.local/bin  # or osx-x64
+xattr -d com.apple.quarantine ~/.local/bin/lip
 ```
 
-On macOS, the `xattr` command removes the quarantine attribute that macOS adds to files downloaded in a browser; without it, macOS refuses to run `lip`. If `~/.local/bin` is not on your `PATH`, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc` (macOS) or `~/.profile` (Linux).
+The `xattr` command removes the quarantine attribute that macOS adds to files downloaded in a browser; without it, macOS refuses to run `lip`. If `~/.local/bin` is not on your `PATH`, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc`.
 :::
+
+== Linux
+
+In a terminal, run:
+
+```shell
+curl -fsSL https://levimc.org/lip/install.sh | sh
+```
+
+The script:
+
+1. selects the `lip` build for your system: `linux-x64` on x64 Linux, and stops on any other system;
+2. downloads that build from the latest GitHub release;
+3. places `lip` in `~/.local/bin`, replacing any existing `lip` there;
+4. offers to add that folder to your shell profile if it is not already on your `PATH`.
+
+It requires no root or administrator password and modifies nothing outside that folder and your shell profile.
+
+You can customize the script with these variables. Pass them to `sh` after the `|`:
+
+```shell
+curl -fsSL https://levimc.org/lip/install.sh | LIP_VERSION=0.42.0 sh
+```
+
+| Variable | What the script does with it |
+| --- | --- |
+| `LIP_VERSION` | Installs this version (such as `0.42.0`) instead of the latest. |
+| `LIP_INSTALL_DIR` | Installs `lip` in this folder (an absolute path) instead of `~/.local/bin`. |
+| `LIP_GITHUB_PROXY` | Downloads from GitHub through this proxy, just like `lip`'s [`github_proxy`](guides/configuration.md#github-proxy) setting: the proxy URL, followed by `/`, followed by the GitHub URL. |
+| `LIP_NO_MODIFY_PATH` | When set to `1`, leaves your shell profile untouched and prints the line to add instead. |
+
+::: details Without the script: the archive
+Download the archive for your system from the [latest release](https://github.com/LiteLDev/lip/releases/latest): `lip-<version>-linux-x64.tar.xz`. Extract it into a folder on your `PATH`:
+
+```shell
+mkdir -p ~/.local/bin
+tar -xJf lip-<version>-linux-x64.tar.xz -C ~/.local/bin
+```
+
+If `~/.local/bin` is not on your `PATH`, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.profile`.
+:::
+
 
 ::::
 
