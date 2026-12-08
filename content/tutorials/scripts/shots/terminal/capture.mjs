@@ -11,67 +11,17 @@
 // terminal would show it, and the window is drawn from its screen.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertDesensitized, writeShots } from '../annotate.mjs';
 import { domToSvg } from '../dom-to-svg.mjs';
+import { esc, FONT_FACES, gridTarget, requireFrom, routeFonts, windowsFonts } from '../text-screen.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const tutorials = path.resolve(here, '../../..');
-/** Consolas, and Microsoft YaHei (whose Latin letters are Segoe UI's) for the tab of Windows Terminal: fonts of Windows. */
-const WINDOWS_FONTS = process.env.LEVIMC_SHOTS_WINDOWS_FONTS || 'C:/Windows/Fonts';
-const FONT_FILES = { consolas: 'consola.ttf', consolasBold: 'consolab.ttf', yahei: 'msyh.ttc' };
 /** Where --record runs the commands: its own HOME, with lip installed in bin/ (README.md). */
 const SANDBOX = path.resolve(process.env.LEVIMC_SHOTS_SANDBOX || path.join(os.tmpdir(), 'levimc-terminal-shots'));
-
-/** The node modules the script needs, from LEVIMC_FONTKIT_DIR (npm i fontkit@2.0.4 @xterm/headless@5.5.0 there). */
-function requireFrom(name) {
-  const dir = process.env.LEVIMC_FONTKIT_DIR || process.cwd();
-  return createRequire(path.join(dir, 'noop.js'))(name);
-}
-
-/** A font file of the folder, whatever the case of its name (consola.ttf on Windows, Consola.ttf in Office for Mac). */
-function fontFile(name) {
-  const found = readdirSync(WINDOWS_FONTS).find((f) => f.toLowerCase() === name.toLowerCase());
-  if (!found) throw new Error(`${name} is not in ${WINDOWS_FONTS}: set LEVIMC_SHOTS_WINDOWS_FONTS.`);
-  return path.join(WINDOWS_FONTS, found);
-}
-
-/** The font without its empty tables, which Chromium's font sanitizer refuses (the Consolas of Office for Mac has one). */
-function dropEmptyTables(buf) {
-  if (buf.toString('latin1', 0, 4) === 'ttcf') return buf;
-  const n = buf.readUInt16BE(4);
-  const tables = [];
-  for (let i = 0; i < n; i++) {
-    const o = 12 + i * 16;
-    tables.push({ tag: buf.toString('latin1', o, o + 4), sum: buf.readUInt32BE(o + 4), off: buf.readUInt32BE(o + 8), len: buf.readUInt32BE(o + 12) });
-  }
-  const kept = tables.filter((t) => t.len > 0);
-  if (kept.length === n) return buf;
-  const head = 12 + kept.length * 16;
-  const dir = Buffer.alloc(head);
-  buf.copy(dir, 0, 0, 12);
-  dir.writeUInt16BE(kept.length, 4);
-  const p = 2 ** Math.floor(Math.log2(kept.length));
-  dir.writeUInt16BE(p * 16, 6);
-  dir.writeUInt16BE(Math.log2(p), 8);
-  dir.writeUInt16BE(kept.length * 16 - p * 16, 10);
-  const parts = [];
-  let off = head;
-  kept.forEach((t, i) => {
-    const o = 12 + i * 16;
-    dir.write(t.tag, o, 'latin1');
-    dir.writeUInt32BE(t.sum, o + 4);
-    dir.writeUInt32BE(off, o + 8);
-    dir.writeUInt32BE(t.len, o + 12);
-    const pad = (4 - (t.len % 4)) % 4;
-    parts.push(buf.subarray(t.off, t.off + t.len), Buffer.alloc(pad));
-    off += t.len + pad;
-  });
-  return Buffer.concat([dir, ...parts]);
-}
 
 // ---------------------------------------------------------------------------------------------------------------
 // Recording
@@ -103,7 +53,7 @@ function record(session) {
   let text = readFileSync(raw, 'latin1');
   text = Buffer.from(text, 'latin1').toString('utf8');
   // eslint-disable-next-line no-control-regex -- matches the EOT and backspaces that script echoes
-  text = text.replace(/^(\^D|\x04)\x08\x08/, ''); // the echo of the end of script's input (macOS)
+  text = text.replace(/(\^D|\x04)\x08\x08/g, ''); // the echo of the end of script's input (macOS), wherever the command was when it came
   if (r.cut) {
     const at = text.indexOf(r.cut);
     if (at < 0) throw new Error(`${session.name}: the output has no "${r.cut}".`);
@@ -175,7 +125,26 @@ const LOOKS = {
     palette: ['#1a1d24', '#e06c75', '#98c379', '#e5c07b', '#61afef', '#c678dd', '#56b6c2', '#d8dee9',
       '#5c6370', '#ff7b86', '#b5e890', '#ffd58a', '#7cc4ff', '#de95f0', '#7fd8e3', '#ffffff'],
   },
+  // Terminal on macOS with its default profile, Basic (light), and zsh's default prompt.
+  macos: {
+    background: '#ffffff',
+    foreground: '#000000',
+    palette: ['#000000', '#990000', '#00a600', '#999900', '#0000b2', '#b200b2', '#00a6b2', '#bfbfbf',
+      '#666666', '#e50000', '#00d900', '#e5e500', '#0000ff', '#e500e5', '#00e5e5', '#e5e5e5'],
+  },
+  // GNOME Terminal on Ubuntu with its default profile (the Tango colours on aubergine), and bash's default prompt.
+  linux: {
+    background: '#300a24',
+    foreground: '#ffffff',
+    palette: ['#2e3436', '#cc0000', '#4e9a06', '#c4a000', '#3465a4', '#75507b', '#06989a', '#d3d7cf',
+      '#555753', '#ef2929', '#8ae234', '#fce94f', '#729fcf', '#ad7fa8', '#34e2e2', '#eeeeec'],
+  },
 };
+
+/** The user and the machine in the prompts of the macos and linux looks. */
+const PROMPT_USER = { macos: 'steve@Steves-Mac', linux: 'steve@ubuntu' };
+/** The folder that zsh's default prompt (%1~) shows: the last part of the path, or ~. */
+const lastPart = (cwd) => (cwd === '~' || cwd === '/' ? cwd : cwd.split('/').filter(Boolean).at(-1));
 
 /** A colour of the 256 of xterm. */
 function color256(n, palette) {
@@ -188,8 +157,6 @@ function color256(n, palette) {
   const g = 8 + (n - 232) * 10;
   return `rgb(${g},${g},${g})`;
 }
-
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** The prompt and the command, in the colours the shell gives them (PSReadLine's on Windows). */
 function promptLine(session) {
@@ -205,6 +172,10 @@ function promptLine(session) {
           first = true;
           return w;
         }
+        // An assignment, `$x = command …`: the variable green, `=` dark grey, then a command again.
+        if (first && /^\$/.test(w)) return sgr('32', w);
+        if (first && w === '=') return sgr('90', w);
+        if (first && /^["']/.test(w)) return sgr('36', w);
         if (first) {
           first = false;
           return sgr('93', w);
@@ -217,6 +188,8 @@ function promptLine(session) {
       .join('');
     return `PS ${session.cwd}> ${cmd}`;
   }
+  if (session.look === 'macos') return `${PROMPT_USER.macos} ${lastPart(session.cwd)} % ${session.command}`;
+  if (session.look === 'linux') return `${sgr('01;32', PROMPT_USER.linux)}:${sgr('01;34', session.cwd)}$ ${session.command}`;
   return `${sgr('1;36', session.cwd)} % ${session.command}`;
 }
 
@@ -244,7 +217,10 @@ async function play(session, transcript) {
   }
   const rows = [];
   const cell = buffer.getNullCell();
-  for (let y = 0; y <= last; y++) {
+  // With `rows`, the window is that many rows high: it shows the last of them, the first ones having scrolled off.
+  const first = session.rows ? Math.max(0, last + 1 - session.rows) : 0;
+  cursor.y -= first;
+  for (let y = first; y <= last; y++) {
     const line = buffer.getLine(y);
     const runs = [];
     for (let x = 0; x < session.cols; x++) {
@@ -268,6 +244,11 @@ async function play(session, transcript) {
 }
 
 const CELL = { font: 15, line: 18 };
+/**
+ * Whether Consolas has no glyph for a character (set in main, once the fonts are open).
+ * @type {(c: string) => boolean}
+ */
+let consolasLacks = () => false;
 
 /** The HTML of the window: its title bar and the screen. */
 function windowHtml(session, screen) {
@@ -279,7 +260,9 @@ function windowHtml(session, screen) {
         .map((r) => {
           const s = r.style;
           const css = [`color:${s.fg}`, s.bg && `background:${s.bg}`, s.bold && 'font-weight:700', s.dim && 'opacity:.6', s.underline && 'text-decoration:underline'].filter(Boolean).join(';');
-          return `<span style="${css}">${esc(r.text)}</span>`;
+          // A character Consolas has no glyph for is drawn in Segoe UI Symbol, in its one cell, as the console does.
+          const text = [...r.text].map((c) => (consolasLacks(c) ? `<span class="fallback">${esc(c)}</span>` : esc(c))).join('');
+          return `<span style="${css}">${text}</span>`;
         })
         .join('');
       return `<div class="row">${spans || ' '}</div>`;
@@ -297,11 +280,13 @@ function windowHtml(session, screen) {
           <svg class="drop" viewBox="0 0 10 6" width="10" height="6"><path d="M0.5 0.5L5 5l4.5-4.5" fill="none" stroke="#e6e6e6" stroke-width="1"/></svg>
           <div class="caption"><b><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10" stroke="#fff" stroke-width="1"/></svg></b><b><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1" fill="none" stroke="#fff" stroke-width="1"/></svg></b><b><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9" stroke="#fff" stroke-width="1"/></svg></b></div>
         </div>`
+      : session.look === 'macos'
+      ? `<div class="bar mac"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="title">${esc(session.window ?? `${lastPart(session.cwd) === '~' ? 'steve' : lastPart(session.cwd)} — -zsh — ${session.cols}×${Math.max(24, screen.rows.length)}`)}</span></div>`
+      : session.look === 'linux'
+      ? `<div class="bar gnome"><span class="title">${esc(session.window ?? `${PROMPT_USER.linux}: ${session.cwd}`)}</span><div class="buttons"><b><svg viewBox="0 0 10 10" width="10" height="10"><path d="M1 5h8" stroke="#fff" stroke-width="1.2"/></svg></b><b><svg viewBox="0 0 10 10" width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="#fff" stroke-width="1.2"/></svg></b><b><svg viewBox="0 0 10 10" width="10" height="10"><path d="M2 2l6 6M8 2l-6 6" stroke="#fff" stroke-width="1.2"/></svg></b></div></div>`
       : `<div class="bar unix"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="title">${esc(session.window ?? 'zsh')}</span></div>`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-    @font-face{font-family:Consolas;src:url(https://levimc-shots.fonts/consolas);font-weight:400}
-    @font-face{font-family:Consolas;src:url(https://levimc-shots.fonts/consolasBold);font-weight:700}
-    @font-face{font-family:"Microsoft YaHei";src:url(https://levimc-shots.fonts/yahei)}
+    ${FONT_FACES}
     html,body{margin:0;background:${look.background}}
     #win{position:relative;width:calc(${session.cols}ch + 20px);padding:0;font-family:Consolas;font-size:${CELL.font}px;background:${look.background};box-sizing:content-box}
     .bar{position:relative;height:40px;display:flex;align-items:flex-end;font-family:"Microsoft YaHei"}
@@ -314,51 +299,24 @@ function windowHtml(session, screen) {
     .bar.unix{height:30px;align-items:center;background:#272b35;gap:8px;padding-left:12px;box-sizing:border-box;font-family:Consolas}
     .unix i{display:block;width:11px;height:11px;border-radius:50%}
     .unix .title{position:absolute;left:0;right:0;text-align:center;color:#9aa3b5;font-size:13px}
+    .bar.mac{height:28px;align-items:center;background:#ececec;border-bottom:1px solid #d1d1d1;gap:8px;padding-left:12px;box-sizing:border-box;font-family:"Microsoft YaHei"}
+    .mac i{display:block;width:12px;height:12px;border-radius:50%}
+    .mac .title{position:absolute;left:0;right:0;text-align:center;color:#4d4d4d;font-size:13px;font-weight:700}
+    .bar.gnome{height:38px;align-items:center;background:#303030;font-family:"Microsoft YaHei"}
+    .gnome .title{position:absolute;left:0;right:0;text-align:center;color:#ffffff;font-size:13px;font-weight:700}
+    .gnome .buttons{position:absolute;right:8px;top:7px;display:flex;gap:10px}
+    .gnome .buttons b{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#4a4a4a}
+    .gnome .buttons svg{display:block;width:10px;height:10px}
     .screen{position:relative;padding:10px;white-space:pre;line-height:${CELL.line}px}
     .row{height:${CELL.line}px}
+    .fallback{display:inline-block;width:1ch;font-family:"Segoe UI Symbol"}
     .cursor{position:absolute;width:1ch;height:${CELL.line}px}
     .cursor.unix{background:#d8dee9;opacity:.85}
+    .cursor.macos{background:#7f7f7f}
+    .cursor.linux{background:#ffffff}
     .cursor.windows{width:2px;background:#cccccc}
   </style></head><body><div id="win">${bar}<div class="screen" id="screen">${rowsHtml}${cursor}</div></div></body></html>`;
 }
-
-/** The rectangle of a note's text on the screen: `match` (its first occurrence, or the nth), to the end of `to`. */
-function noteTarget(note, screen, metrics) {
-  const find = (needle, from = 0, nth = 1) => {
-    let seen = 0;
-    for (let y = from; y < screen.text.length; y++) {
-      let at = -1;
-      while ((at = screen.text[y].indexOf(needle, at + 1)) >= 0) {
-        if (++seen === nth) return { y, x: at };
-      }
-    }
-    throw new Error(`Nothing on the screen says "${needle}".`);
-  };
-  const a = find(note.match, 0, note.nth ?? 1);
-  let x0 = a.x;
-  let x1 = a.x + (note.whole ? screen.text[a.y].length - a.x : note.match.length);
-  let y1 = a.y;
-  if (note.to) {
-    const b = find(note.to, a.y);
-    y1 = b.y;
-    x1 = Math.max(x1, b.x + note.to.length);
-    for (let y = a.y; y <= y1; y++) x1 = Math.max(x1, note.whole ? screen.text[y].length : 0);
-  }
-  if (note.line) {
-    x0 = 0;
-    for (let y = a.y; y <= y1; y++) x1 = Math.max(x1, screen.text[y].length);
-  }
-  // The text of the lines, without their leading: annotate.mjs draws a box 4 pixels wider and 2 higher at each side,
-  // which then stays between the lines above and below.
-  return {
-    x: round(metrics.left + x0 * metrics.ch),
-    y: round(metrics.top + a.y * CELL.line + 3),
-    width: round((x1 - x0) * metrics.ch),
-    height: round((y1 - a.y + 1) * CELL.line - 6),
-  };
-}
-
-const round = (v) => Math.round(v * 100) / 100;
 
 async function main() {
   const args = process.argv.slice(2);
@@ -373,9 +331,12 @@ async function main() {
   if (recording) {
     for (const s of sessions) if (s.record) record(s);
   }
-  const fontkit = requireFrom('fontkit');
-  const files = Object.fromEntries(Object.entries(FONT_FILES).map(([k, f]) => [k, fontFile(f)]));
-  const fonts = { Consolas: { 400: files.consolas, 700: files.consolasBold }, 'Microsoft YaHei': { 400: files.yahei } };
+  const { fontkit, files, fonts } = windowsFonts();
+  const consolas = fontkit.openSync(files.consolas);
+  consolasLacks = (c) => {
+    const code = c.codePointAt(0) ?? 0;
+    return code > 0x7e && !consolas.hasGlyphForCodePoint(code) && Boolean(files.symbol);
+  };
   const { chromium } = await import('playwright');
   const browser = await chromium.launch();
   try {
@@ -384,9 +345,7 @@ async function main() {
       check(session, transcript);
       const screen = await play(session, transcript);
       const page = await browser.newPage({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 1 });
-      await page.route('https://levimc-shots.fonts/**', (route) =>
-        route.fulfill({ body: dropEmptyTables(readFileSync(files[path.basename(new URL(route.request().url()).pathname)])), headers: { 'content-type': 'font/ttf' } }),
-      );
+      await routeFonts(page, files);
       await page.setContent(windowHtml(session, screen), { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       const box = await page.evaluate(() => {
@@ -417,7 +376,7 @@ async function main() {
         title: session.title,
         vector: file,
         frame: 'windows',
-        notes: (session.notes ?? []).map(({ match, to, nth, line, whole, ...note }) => (match ? { ...note, target: noteTarget({ match, to, nth, line, whole }, screen, box) } : note)),
+        notes: (session.notes ?? []).map(({ match, to, nth, line, whole, ...note }) => (match ? { ...note, target: gridTarget({ match, to, nth, line, whole }, screen.text, { ...box, line: CELL.line }) } : note)),
       };
       for (const result of await writeShots(spec, path.join(here, session.out), { baseDir: here })) {
         console.log(`${result.changed ? 'wrote    ' : 'unchanged'} ${path.relative(tutorials, result.file)}`);

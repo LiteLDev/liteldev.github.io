@@ -1,0 +1,13 @@
+cloning '1.26.60.05' into C:\Users\you\AppData\Local\BeDD\instances\1.26.60.05-2
+1.26.60.05-2 ready at C:\Users\you\AppData\Local\BeDD\instances\1.26.60.05-2
+name         1.26.60.05-2
+slot         2
+dir          C:\Users\you\AppData\Local\BeDD\instances\1.26.60.05-2
+base         1.26.60.05 (C:\Users\you\AppData\Local\LeviLauncher\Instances\1.26.60.05)
+game         1.26.60.05
+leviLamina   26.60.7
+mod          -
+running      no
+status       mod-missing
+PS C:\Users\you> [93mBeDD.exe[0m instance path 1.26.60.05-2
+C:\Users\you\AppData\Local\BeDD\instances\1.26.60.05-2

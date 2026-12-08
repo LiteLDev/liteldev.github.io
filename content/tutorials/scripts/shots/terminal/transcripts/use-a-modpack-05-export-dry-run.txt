@@ -1,0 +1,12 @@
+[?1h=Packages pinned by version (3):
+  github.com/LiteLDev/bds 1.26.60
+  github.com/LiteLDev/LeviLamina 26.60.14
+  github.com/LiteLDev/LeviOptimize 0.18.0
+Packs (0):
+Worlds (1):
+  worlds/Bedrock level/ (2 files)
+Mod folders (0):
+Other files (0):
+Mod configuration files (1):
+  mods/LeviOptimize/config/config.json
+[38;5;2m✓ Would write the modpack ~/servers/my-server/my-server-1.0.0.zip.[0m

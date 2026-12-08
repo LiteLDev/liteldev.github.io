@@ -1,0 +1,11 @@
+
+    Directory: D:\servers
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----          12/8/2026  10:15 AM                modpack
+
+
+PS C:\Users\you> [93mcd[0m D:\servers\modpack
+PS D:\servers\modpack> 

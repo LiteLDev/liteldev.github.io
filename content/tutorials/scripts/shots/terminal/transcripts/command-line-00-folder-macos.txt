@@ -1,0 +1,2 @@
+steve@Steves-Mac ~ % cd ~/servers/survival
+steve@Steves-Mac survival % 

@@ -1,0 +1,9 @@
+[1;36m~/servers/survival[0m % lip run --managed
+[38;2;173;216;230m11:15:02.267[0m [38;2;32;178;170mIFO[0m [Server] Session ID: 6f1c1c1e-0d0f-4a38-9a51-2f2b7c1d9e44
+[38;2;173;216;230m11:15:02.268[0m [38;2;32;178;170mIFO[0m [Server] Level Name: Bedrock level
+[38;2;173;216;230m11:15:02.270[0m [38;2;32;178;170mIFO[0m [Server] Game mode: 0 Survival
+[38;2;173;216;230m11:15:02.270[0m [38;2;32;178;170mIFO[0m [Server] Difficulty: 1 EASY
+[38;2;173;216;230m11:15:03.454[0m [38;2;32;178;170mIFO[0m [Server] opening worlds/Bedrock level/db
+[38;2;173;216;230m11:15:04.929[0m [38;2;32;178;170mIFO[0m [Server] IPv4 supported, port: 19132: Used for gameplay and LAN
+[38;2;173;216;230m11:15:04.930[0m [38;2;32;178;170mIFO[0m [Server] IPv6 supported, port: 19133: Used for gameplay
+[38;2;173;216;230m11:15:04.993[0m [38;2;32;178;170mIFO[0m [Server] Server started in (2.9s)! For help, type "help" or "?"

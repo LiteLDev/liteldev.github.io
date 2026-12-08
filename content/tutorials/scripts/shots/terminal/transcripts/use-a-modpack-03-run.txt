@@ -1,0 +1,42 @@
+[38;2;173;216;230m11:15:02.137[0m [38;2;32;178;170mIFO[0m [LeviLamina] Loading mods...
+[38;2;173;216;230m11:15:02.158[0m [38;2;32;178;170mIFO[0m [LeviLamina] Loading LegacyRemoteCall v0.23.0
+[38;2;173;216;230m11:15:02.173[0m [38;2;32;178;170mIFO[0m [LeviLamina] LegacyRemoteCall loaded
+[38;2;173;216;230m11:15:02.194[0m [38;2;32;178;170mIFO[0m [LeviLamina] Loading iListenAttentively v0.18.0
+[38;2;173;216;230m11:15:02.209[0m [38;2;32;178;170mIFO[0m [LeviLamina] iListenAttentively loaded
+[38;2;173;216;230m11:15:02.230[0m [38;2;32;178;170mIFO[0m [LeviLamina] Loading LegacyMoney v0.23.0
+[38;2;173;216;230m11:15:02.245[0m [38;2;32;178;170mIFO[0m [LeviLamina] LegacyMoney loaded
+[38;2;173;216;230m11:15:02.266[0m [38;2;32;178;170mIFO[0m [LeviLamina] Loading legacy-script-engine-lua v0.23.3
+[38;2;173;216;230m11:15:02.281[0m [38;2;32;178;170mIFO[0m [LeviLamina] legacy-script-engine-lua loaded
+[38;2;173;216;230m11:15:02.302[0m [38;2;32;178;170mIFO[0m [LeviLamina] Loading LeviOptimize v0.18.0
+[38;2;173;216;230m11:15:02.317[0m [38;2;32;178;170mIFO[0m [LeviLamina] LeviOptimize loaded
+[38;2;173;216;230m11:15:02.319[0m [38;2;32;178;170mIFO[0m [LeviLamina] 5 mod(s) loaded
+[38;2;173;216;230m11:15:02.323[0m [38;2;32;178;170mIFO[0m [LeviLamina] Configured 2 STUN server(s) for NetherNet.
+[38;2;173;216;230m11:15:02.435[0m [38;2;32;178;170mIFO[0m [Server] Starting Server
+[38;2;173;216;230m11:15:02.436[0m [38;2;32;178;170mIFO[0m [Server] Version: 1.26.60.6(ProtocolVersion 2225) with [38;2;135;206;250mLeviLamina-26.60.14[0m
+[38;2;173;216;230m11:15:02.436[0m [38;2;32;178;170mIFO[0m [Server] Session ID: 6f1c1c1e-0d0f-4a38-9a51-2f2b7c1d9e44
+[38;2;173;216;230m11:15:02.437[0m [38;2;32;178;170mIFO[0m [Server] Level Name: Bedrock level
+[38;2;173;216;230m11:15:02.439[0m [38;2;32;178;170mIFO[0m [Server] Game mode: 0 Survival
+[38;2;173;216;230m11:15:02.439[0m [38;2;32;178;170mIFO[0m [Server] Difficulty: 1 EASY
+[38;2;173;216;230m11:15:03.623[0m [38;2;32;178;170mIFO[0m [Server] opening worlds/Bedrock level/db
+[38;2;173;216;230m11:15:05.098[0m [38;2;32;178;170mIFO[0m [Server] IPv4 supported, port: 19132: Used for gameplay and LAN
+[38;2;173;216;230m11:15:05.099[0m [38;2;32;178;170mIFO[0m [Server] IPv6 supported, port: 19133: Used for gameplay
+[38;2;173;216;230m11:15:05.287[0m [38;2;32;178;170mIFO[0m [LeviLamina] Enabling mods...
+[38;2;173;216;230m11:15:05.290[0m [38;2;32;178;170mIFO[0m [LeviLamina] Enabling LegacyRemoteCall v0.23.0
+[38;2;173;216;230m11:15:05.293[0m [38;2;32;178;170mIFO[0m [LeviLamina] Enabling iListenAttentively v0.18.0
+[38;2;173;216;230m11:15:05.296[0m [38;2;32;178;170mIFO[0m [LeviLamina] Enabling LegacyMoney v0.23.0
+[38;2;173;216;230m11:15:05.299[0m [38;2;32;178;170mIFO[0m [LeviLamina] Enabling legacy-script-engine-lua v0.23.3
+[38;2;173;216;230m11:15:05.302[0m [38;2;32;178;170mIFO[0m [LeviLamina] Enabling LeviOptimize v0.18.0
+[38;2;173;216;230m11:15:05.311[0m [38;2;32;178;170mIFO[0m [LeviLamina] 5 mod(s) enabled in (0.0s)
+[38;2;173;216;230m11:15:05.374[0m [38;2;32;178;170mIFO[0m [Server] Server started in (2.9s)! For help, type "help" or "?"
+list
+[38;2;173;216;230m11:17:39.785[0m [38;2;32;178;170mIFO[0m [Server] There are 0/10 players online:
+^C
+[38;2;173;216;230m11:21:09.043[0m [38;2;32;178;170mIFO[0m [Server] Server stop requested.
+[38;2;173;216;230m11:21:09.110[0m [38;2;32;178;170mIFO[0m [Server] Stopping server...
+[38;2;173;216;230m11:21:09.122[0m [38;2;32;178;170mIFO[0m [LeviLamina] Disabling mods...
+[38;2;173;216;230m11:21:09.124[0m [38;2;32;178;170mIFO[0m [LeviLamina] Disabling LeviOptimize v0.18.0
+[38;2;173;216;230m11:21:09.126[0m [38;2;32;178;170mIFO[0m [LeviLamina] Disabling legacy-script-engine-lua v0.23.3
+[38;2;173;216;230m11:21:09.128[0m [38;2;32;178;170mIFO[0m [LeviLamina] Disabling LegacyMoney v0.23.0
+[38;2;173;216;230m11:21:09.130[0m [38;2;32;178;170mIFO[0m [LeviLamina] Disabling iListenAttentively v0.18.0
+[38;2;173;216;230m11:21:09.132[0m [38;2;32;178;170mIFO[0m [LeviLamina] Disabling LegacyRemoteCall v0.23.0
+Quit correctly

@@ -1,0 +1,12 @@
+Unable to find image 'ghcr.io/liteldev/levilamina-server:latest-wine' locally
+latest-wine: Pulling from liteldev/levilamina-server
+ceedfe5763ef: Pull complete 
+0890548176d3: Pull complete 
+a0a7f551ccf1: Pull complete 
+95ca0540dfad: Pull complete 
+3a0e87375a21: Pull complete 
+2b0b3da4f056: Pull complete 
+63de9e9adcc7: Download complete 
+Digest: sha256:dff7a492e763a7917e104325aafa5afff062bf4840f21150e62e3e5ed0a6736d
+Status: Downloaded newer image for ghcr.io/liteldev/levilamina-server:latest-wine
+0ecb6100a86e0aaf0f4dc3e0a8f493762dd4caa207e0a0641532e4ec43d2fdb9

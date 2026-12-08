@@ -1,0 +1,20 @@
+git version 2.56.0.windows.4
+PS C:\Users\you> [93mclang-cl[0m [90m--version[0m
+clang version 22.1.8
+Target: x86_64-pc-windows-msvc
+Thread model: posix
+InstalledDir: C:\Program Files\LLVM\bin
+PS C:\Users\you> [93mxmake[0m [90m--version[0m
+[0m[1mxmake v3.1.2+HEAD.5d21e9daf, A cross-platform build utility based on Lua[0m[0m
+[0mCopyright (C) 2015-present Ruki Wang, [4mhttps://xmake.io[0m[0m
+[0m                         _
+    __  ___ __  __  __ _| | ______
+    \ \/ / |  \/  |/ _  | |/ / __ \
+     >  <  | \__/ | /_| |   <  ___/
+    /_/\_\_|_|  |_|\__ \|_|\_\____|
+
+                         by ruki, xmake.io
+[0m
+[0m    👉  [1mManual[0m: [4mhttps://xmake.io/guide/quick-start[0m
+    🙏  [1mDonate[0m: [4mhttps://xmake.io/about/sponsor[0m
+[0m

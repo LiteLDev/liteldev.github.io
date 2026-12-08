@@ -1,0 +1,167 @@
+[
+  {
+    "name": "first-server-01-release",
+    "out": "../../../pages/server/images",
+    "url": "https://github.com/LiteLDev/lip/releases/latest",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "steps": [
+      {
+        "scroll": "text=Assets"
+      }
+    ],
+    "source": "recorded: the latest release of lip on GitHub (v0.47.0), signed out, 8 December 2026",
+    "title": {
+      "en": "The GitHub release page for lip v0.47.0, showing the \"Assets\" list with \"lip-0.47.0-win-x64.msi\" and \"lip-0.47.0-win-arm64.msi\" among the downloads.",
+      "zh-Hans": "lip v0.47.0 的 GitHub 发布页，显示“Assets”列表，其中包含“lip-0.47.0-win-x64.msi”和“lip-0.47.0-win-arm64.msi”等下载项。",
+      "zh-Hant": "lip v0.47.0 的 GitHub 發佈頁面，顯示「Assets」清單，其中包含「lip-0.47.0-win-x64.msi」和「lip-0.47.0-win-arm64.msi」等下載項目。"
+    },
+    "notes": [
+      {
+        "id": "n1",
+        "kind": "box",
+        "text": "lip-0.47.0-win-x64.msi",
+        "pad": 3
+      },
+      {
+        "id": "n1",
+        "kind": "callout",
+        "n": 1,
+        "side": "right",
+        "text": "lip-0.47.0-win-x64.msi",
+        "pad": 3,
+        "label": {
+          "en": "The installer for most PCs (x64): download and run it.",
+          "zh-Hans": "适用于大多数电脑（x64）的安装程序：下载并运行它。",
+          "zh-Hant": "適用於大多數電腦（x64）的安裝程式：下載並執行它。"
+        }
+      },
+      {
+        "id": "n2",
+        "kind": "callout",
+        "n": 2,
+        "side": "right",
+        "text": "lip-0.47.0-win-arm64.msi",
+        "pad": 3,
+        "label": {
+          "en": "The installer for a PC with an ARM processor.",
+          "zh-Hans": "适用于 ARM 处理器电脑的安装程序。",
+          "zh-Hant": "適用於 ARM 處理器電腦的安裝程式。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "install-mods-01-search",
+    "out": "../../../pages/server/images",
+    "url": {
+      "en": "https://levimc.org/mods/?q=LeviOptimize",
+      "zh-Hans": "https://levimc.org/zh-Hans/mods/?q=LeviOptimize",
+      "zh-Hant": "https://levimc.org/zh-Hant/mods/?q=LeviOptimize"
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 460
+    },
+    "hide": [
+      ".kit-hero-art",
+      ".kit-hero-brush",
+      ".kit-hero-paint",
+      ".kit-footer-paint"
+    ],
+    "source": "recorded: levimc.org/mods (the Marketplace), signed out, 8 December 2026; its decorative header art is hidden",
+    "title": {
+      "en": "The \"Marketplace\" on levimc.org, searched for \"LeviOptimize\": one result, \"LeviOptimize\" by LiteLDev, tagged \"Client & Server\".",
+      "zh-Hans": "levimc.org 的“资源市场”，搜索了“LeviOptimize”：一个结果，“LeviOptimize”，作者是 LiteLDev，标有“客户端和服务端”。",
+      "zh-Hant": "levimc.org 的「資源市場」，搜尋了「LeviOptimize」：一個結果，「LeviOptimize」，作者是 LiteLDev，標有「用戶端和伺服器端」。"
+    },
+    "notes": [
+      {
+        "id": "n1",
+        "kind": "box",
+        "selector": "label.mods-search-field"
+      },
+      {
+        "id": "n1",
+        "kind": "callout",
+        "n": 1,
+        "side": "bottom",
+        "selector": "label.mods-search-field",
+        "label": {
+          "en": "Search for the mod by name.",
+          "zh-Hans": "按名称搜索模组。",
+          "zh-Hant": "依名稱搜尋模組。"
+        }
+      },
+      {
+        "id": "n2",
+        "kind": "callout",
+        "n": 2,
+        "side": "left",
+        "text": "LeviOptimize",
+        "nth": 0,
+        "label": {
+          "en": "Open its page.",
+          "zh-Hans": "打开它的页面。",
+          "zh-Hant": "開啟它的頁面。"
+        }
+      }
+    ]
+  },
+  {
+    "name": "install-mods-02-install",
+    "out": "../../../pages/server/images",
+    "url": {
+      "en": "https://levimc.org/mods/github.com/LiteLDev/LeviOptimize/",
+      "zh-Hans": "https://levimc.org/zh-Hans/mods/github.com/LiteLDev/LeviOptimize/",
+      "zh-Hant": "https://levimc.org/zh-Hant/mods/github.com/LiteLDev/LeviOptimize/"
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "hide": [
+      ".kit-hero-art",
+      ".kit-hero-brush",
+      ".kit-hero-paint",
+      ".kit-footer-paint"
+    ],
+    "steps": [
+      {
+        "click": ".mods-install-btn"
+      },
+      {
+        "wait": 800
+      }
+    ],
+    "source": "recorded: the page of LeviOptimize on levimc.org/mods with its Install menu open, signed out, 8 December 2026; its decorative header art is hidden",
+    "title": {
+      "en": "The Marketplace page of LeviOptimize with the \"Install\" menu open for version 0.18.0: \"Client\" and \"Server\" options, and \"lip install github.com/LiteLDev/LeviOptimize@0.18.0\" under \"Or run this in your server folder:\".",
+      "zh-Hans": "资源市场上 LeviOptimize 的页面，已打开 0.18.0 版本的“安装”菜单：提供客户端和服务端选项，并在“或在服务器目录中运行：”下方列出命令“lip install github.com/LiteLDev/LeviOptimize@0.18.0”。",
+      "zh-Hant": "資源市場上 LeviOptimize 的頁面，已開啟 0.18.0 版本的「安裝」選單：提供用戶端和伺服器端選項，並在「或在伺服器目錄中執行：」下方列出指令「lip install github.com/LiteLDev/LeviOptimize@0.18.0」。"
+    },
+    "notes": [
+      {
+        "id": "n1",
+        "kind": "box",
+        "selector": "code.mods-install-command",
+        "pad": 2
+      },
+      {
+        "id": "n1",
+        "kind": "callout",
+        "n": 1,
+        "side": "left",
+        "selector": "code.mods-install-command",
+        "pad": 2,
+        "label": {
+          "en": "The command to run in the server folder.",
+          "zh-Hans": "在服务器文件夹中运行的命令。",
+          "zh-Hant": "在伺服器資料夾中執行的指令。"
+        }
+      }
+    ]
+  }
+]

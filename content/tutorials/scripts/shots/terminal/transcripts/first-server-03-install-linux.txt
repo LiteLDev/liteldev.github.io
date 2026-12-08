@@ -1,0 +1,11 @@
+Downloading lip 0.47.0 for linux-x64...
+Installed lip to /home/steve/.local/bin/lip
+0.47.0
+
+/home/steve/.local/bin is not on PATH in this shell, but /home/steve/.profile adds it to PATH in new shells:
+open a new terminal, or log out and in again (or run: exec "$SHELL" -l).
+Until then, run lip as /home/steve/.local/bin/lip.
+
+To set up a server, run:
+
+    mkdir servers && cd servers && lip

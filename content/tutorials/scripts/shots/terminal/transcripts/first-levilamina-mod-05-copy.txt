@@ -1,0 +1,4 @@
+PS D:\projects\my-mod> [93mGet-ChildItem[0m [90m-Name[0m D:\servers\survival\mods\my-mod
+manifest.json
+my-mod.dll
+my-mod.pdb

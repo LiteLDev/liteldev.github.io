@@ -1,0 +1,30 @@
+   1.4s start {"username":"Agent","position":{"x":12.5,"y":71,"z":-3.5},"gameMode":"survival","inventory":{}}
+start {
+  t: [33m1380[39m,
+  type: [32m'start'[39m,
+  username: [32m'Agent'[39m,
+  position: { x: [33m12.5[39m, y: [33m71[39m, z: [33m-3.5[39m },
+  gameMode: [32m'survival'[39m,
+  inventory: {}
+}
+   1.4s task-start {"task":"obtain","skill":"obtain","args":{"item":"iron_pickaxe"}}
+task-start {
+  t: [33m1380[39m,
+  type: [32m'task-start'[39m,
+  task: [32m'obtain'[39m,
+  skill: [32m'obtain'[39m,
+  args: { item: [32m'iron_pickaxe'[39m }
+}
+   1.4s log obtain 1 iron_pickaxe: gather 1 oak_log (oak_log/birch_log) → craft 4 oak_planks → craft 1 crafting_table → gather 1 oak_log (oak_log/birch_log) → craft 4 oak_planks → gather 1 oak_log (oak_log/birch_log) → craft 4 oak_planks → craft 4 stick → craft 1 wooden_pickaxe → mine 8 cobblestone (stone/cobblestone) → craft 1 furnace → mine 3 cobblestone (stone/cobblestone) → craft 1 stone_pickaxe → mine 3 raw_iron (iron_ore/deepslate_iron_ore) → smelt 3 iron_ingot → gather 1 oak_log (oak_log/birch_log) → craft 4 oak_planks → craft 4 stick → craft 1 iron_pickaxe (~239 s)
+log {
+  t: [33m1420[39m,
+  type: [32m'log'[39m,
+  msg: [32m'obtain 1 iron_pickaxe: gather 1 oak_log (oak_log/birch_log) → craft 4 oak_planks → craft 1 crafting_table → gather 1 oak_log (oak_log/birch_log) → craft 4 oak_planks → gather 1 oak_log (oak_log/birch_log) → craft 4 oak_planks → craft 4 stick → craft 1 wooden_pickaxe → mine 8 cobblestone (stone/cobblestone) → craft 1 furnace → mine 3 cobblestone (stone/cobblestone) → craft 1 stone_pickaxe → mine 3 raw_iron (iron_ore/deepslate_iron_ore) → smelt 3 iron_ingot → gather 1 oak_log (oak_log/birch_log) → craft 4 oak_planks → craft 4 stick → craft 1 iron_pickaxe (~239 s)'[39m
+}
+   4.5s mine {"block":"oak_log","at":{"x":15,"y":71,"z":-1}}
+mine {
+  t: [33m4520[39m,
+  type: [32m'mine'[39m,
+  block: [32m'oak_log'[39m,
+  at: { x: [33m15[39m, y: [33m71[39m, z: [33m-1[39m }
+}

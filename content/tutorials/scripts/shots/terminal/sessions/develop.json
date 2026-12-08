@@ -1,0 +1,458 @@
+[
+ {
+  "name": "first-levilamina-mod-00-tools",
+  "out": "../../../pages/develop/images",
+  "look": "windows",
+  "cols": 90,
+  "cwd": "C:\\Users\\you",
+  "command": "git --version",
+  "endPrompt": true,
+  "transcript": "transcripts/first-levilamina-mod-00-tools.txt",
+  "source": "constructed from: git 2.56.0.windows.4 and LLVM 22.1.8 as the GitHub Actions run 43124486885 of LiteLDev/levilamina-mod-template installs them (git version, LLVM release); xmake --version recorded in that run (xmake v3.1.2)",
+  "title": {
+   "en": "Windows Terminal with Windows PowerShell in C:\\Users\\you: \"git --version\" prints \"git version 2.56.0.windows.4\", \"clang-cl --version\" prints \"clang version 22.1.8\", and \"xmake --version\" prints \"xmake v3.1.2+HEAD.5d21e9daf\".",
+   "zh-Hans": "C:\\Users\\you 中的 Windows Terminal（Windows PowerShell）：“git --version”输出“git version 2.56.0.windows.4”，“clang-cl --version”输出“clang version 22.1.8”，“xmake --version”输出“xmake v3.1.2+HEAD.5d21e9daf”。",
+   "zh-Hant": "C:\\Users\\you 中的 Windows Terminal（Windows PowerShell）：「git --version」輸出「git version 2.56.0.windows.4」，「clang-cl --version」輸出「clang version 22.1.8」，「xmake --version」輸出「xmake v3.1.2+HEAD.5d21e9daf」。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "git version 2.56.0.windows.4"
+   },
+   {
+    "kind": "box",
+    "match": "clang version 22.1.8"
+   },
+   {
+    "kind": "box",
+    "match": "xmake v3.1.2+HEAD.5d21e9daf"
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "xmake v3.1.2+HEAD.5d21e9daf",
+    "label": {
+     "en": "A version number from each of the three tools: Git, LLVM (clang-cl) and xmake.",
+     "zh-Hans": "三个工具各自输出的版本号：Git、LLVM（clang-cl）和 xmake。",
+     "zh-Hant": "三個工具各自輸出的版本號：Git、LLVM（clang-cl）與 xmake。"
+    }
+   }
+  ]
+ },
+ {
+  "name": "first-levilamina-mod-04-build",
+  "out": "../../../pages/develop/images",
+  "look": "windows",
+  "cols": 120,
+  "cwd": "D:\\projects\\my-mod",
+  "command": "xmake",
+  "endPrompt": true,
+  "transcript": "transcripts/first-levilamina-mod-04-build.txt",
+  "source": "recorded: GitHub Actions run 43124486885 of LiteLDev/levilamina-mod-template (Windows, xmake 3.1.2, LLVM 22.1.8), \"xmake -v -y\" of the server build: the lines xmake prints without -v; the runner's folders replaced with C:\\Users\\you and D:\\projects\\my-mod",
+  "title": {
+   "en": "Windows Terminal with Windows PowerShell in D:\\projects\\my-mod after \"xmake\": my-mod.dll is compiled, linked and generated to D:\\projects\\my-mod\\bin\\my-mod, ending with \"[100%]: build ok, spent 11.859s\".",
+   "zh-Hans": "在 D:\\projects\\my-mod 中运行“xmake”后的 Windows Terminal（Windows PowerShell）：编译、链接 my-mod.dll 并生成到 D:\\projects\\my-mod\\bin\\my-mod，最后显示“[100%]: build ok, spent 11.859s”。",
+   "zh-Hant": "在 D:\\projects\\my-mod 中執行「xmake」後的 Windows Terminal（Windows PowerShell）：編譯、連結 my-mod.dll 並產生到 D:\\projects\\my-mod\\bin\\my-mod，最後顯示「[100%]: build ok, spent 11.859s」。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "[Mod Packer]: mod already generated to D:\\projects\\my-mod\\bin\\my-mod"
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "[Mod Packer]: mod already generated to D:\\projects\\my-mod\\bin\\my-mod",
+    "label": {
+     "en": "The mod is in bin\\my-mod: my-mod.dll and manifest.json.",
+     "zh-Hans": "模组在 bin\\my-mod 里：包含 my-mod.dll 和 manifest.json。",
+     "zh-Hant": "模組在 bin\\my-mod 裡：包含 my-mod.dll 與 manifest.json。"
+    }
+   },
+   {
+    "kind": "box",
+    "match": "build ok, spent 11.859s"
+   },
+   {
+    "kind": "arrow",
+    "side": "right",
+    "match": "build ok, spent 11.859s",
+    "label": {
+     "en": "The build worked",
+     "zh-Hans": "构建成功",
+     "zh-Hant": "建置成功"
+    }
+   }
+  ]
+ },
+ {
+  "name": "first-levilamina-mod-05-copy",
+  "out": "../../../pages/develop/images",
+  "look": "windows",
+  "cols": 90,
+  "cwd": "D:\\projects\\my-mod",
+  "command": "Copy-Item -Recurse -Force bin\\my-mod D:\\servers\\survival\\mods\\",
+  "endPrompt": true,
+  "transcript": "transcripts/first-levilamina-mod-05-copy.txt",
+  "source": "constructed: Copy-Item prints nothing; Get-ChildItem -Name lists the files that the modpacker rule of LeviBuildScript (rules/modpacker.lua) writes to bin\\my-mod (the DLL, its PDB, manifest.json)",
+  "title": {
+   "en": "Windows Terminal with Windows PowerShell in D:\\projects\\my-mod: Copy-Item copies bin\\my-mod to D:\\servers\\survival\\mods\\, and Get-ChildItem lists manifest.json, my-mod.dll and my-mod.pdb.",
+   "zh-Hans": "D:\\projects\\my-mod 中的 Windows Terminal（Windows PowerShell）：Copy-Item 将 bin\\my-mod 复制到 D:\\servers\\survival\\mods\\，Get-ChildItem 列出 manifest.json、my-mod.dll 和 my-mod.pdb。",
+   "zh-Hant": "D:\\projects\\my-mod 中的 Windows Terminal（Windows PowerShell）：Copy-Item 將 bin\\my-mod 複製到 D:\\servers\\survival\\mods\\，Get-ChildItem 列出 manifest.json、my-mod.dll 與 my-mod.pdb。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "manifest.json",
+    "to": "my-mod.pdb",
+    "line": true
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "manifest.json",
+    "to": "my-mod.pdb",
+    "line": true,
+    "label": {
+     "en": "The mod is now in the mods folder of the server.",
+     "zh-Hans": "模组现在已经在服务器的 mods 文件夹里了。",
+     "zh-Hant": "模組現在已經在伺服器的 mods 資料夾裡了。"
+    }
+   }
+  ]
+ },
+ {
+  "name": "first-levilamina-mod-06-console",
+  "out": "../../../pages/develop/images",
+  "look": "windows",
+  "cols": 90,
+  "cwd": "D:\\servers\\survival",
+  "command": "lip run",
+  "window": "Windows PowerShell",
+  "cursor": false,
+  "endPrompt": false,
+  "transcript": "transcripts/first-levilamina-mod-06-console.txt",
+  "source": "constructed from: LeviLamina src/common/common/ll/core/mod/ModRegistrar.cpp (its messages) and ll/api/io/ConsoleSink.cpp, PatternFormatter (the format and colours of a line), a real LeviLamina log (GroupMountain/GMLIB-LegacyRemoteCallApi issue 65), the version 0.0.0 that LeviBuildScript writes without a Git tag, and the code of step 4",
+  "title": {
+   "en": "The server console in Windows Terminal after \"lip run\": my-mod v0.0.0 loads and logs \"[my-mod] Hello from my first mod!\", the server starts, and \"hello\" answers \"[Server] Hello, console!\".",
+   "zh-Hans": "运行“lip run”后的服务器控制台（Windows Terminal）：my-mod v0.0.0 加载并输出“[my-mod] Hello from my first mod!”，服务器启动，输入“hello”后回复“[Server] Hello, console!”。",
+   "zh-Hant": "執行「lip run」後的伺服器主控台（Windows Terminal）：my-mod v0.0.0 載入並輸出「[my-mod] Hello from my first mod!」，伺服器啟動，輸入「hello」後回覆「[Server] Hello, console!」。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "[my-mod] Hello from my first mod!"
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "[my-mod] Hello from my first mod!",
+    "label": {
+     "en": "Your mod, enabled: the line from enable().",
+     "zh-Hans": "你的模组已启用：这是 enable() 输出的那一行。",
+     "zh-Hant": "你的模組已啟用：這是 enable() 輸出的那一行。"
+    }
+   },
+   {
+    "kind": "box",
+    "match": "hello",
+    "nth": 1,
+    "to": "Hello, console!",
+    "whole": true
+   },
+   {
+    "kind": "callout",
+    "n": 2,
+    "side": "right",
+    "match": "Hello, console!",
+    "label": {
+     "en": "\"hello\" typed in the console, without a /, and its answer.",
+     "zh-Hans": "在控制台里输入不带 / 的“hello”，以及它的回复。",
+     "zh-Hant": "在主控台裡輸入不帶 / 的「hello」，以及它的回覆。"
+    }
+   }
+  ]
+ },
+ {
+  "name": "first-android-mod-02-tools",
+  "out": "../../../pages/develop/images",
+  "look": "unix",
+  "cols": 90,
+  "cwd": "~",
+  "command": "cmake --version",
+  "run": "cmake --version; printf '\\033[1;36m~\\033[0m %% ninja --version\\r\\n'; ninja --version",
+  "endPrompt": true,
+  "transcript": "transcripts/first-android-mod-02-tools.txt",
+  "source": "recorded: CMake 3.22.1 and Ninja of the Android SDK (cmake;3.22.1) on macOS",
+  "record": {
+   "cwd": "."
+  },
+  "title": {
+   "en": "A macOS terminal in ~: \"cmake --version\" prints \"cmake version 3.22.1\", and \"ninja --version\" prints \"1.10.2\".",
+   "zh-Hans": "~ 目录下的 macOS 终端：“cmake --version”输出“cmake version 3.22.1”，“ninja --version”输出“1.10.2”。",
+   "zh-Hant": "~ 目錄下的 macOS 終端機：「cmake --version」輸出「cmake version 3.22.1」，「ninja --version」輸出「1.10.2」。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "cmake version 3.22.1-g37088a8"
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "cmake version 3.22.1-g37088a8",
+    "label": {
+     "en": "CMake 3.22 or later.",
+     "zh-Hans": "CMake 3.22 或更高版本。",
+     "zh-Hant": "CMake 3.22 或更新版本。"
+    }
+   },
+   {
+    "kind": "box",
+    "match": "1.10.2"
+   },
+   {
+    "kind": "callout",
+    "n": 2,
+    "side": "right",
+    "match": "1.10.2",
+    "label": {
+     "en": "Any version of Ninja.",
+     "zh-Hans": "任意版本的 Ninja。",
+     "zh-Hant": "任意版本的 Ninja。"
+    }
+   }
+  ]
+ },
+ {
+  "name": "first-android-mod-06-build",
+  "out": "../../../pages/develop/images",
+  "look": "unix",
+  "cols": 110,
+  "cwd": "~/projects/my-android-mod",
+  "command": "pwsh ./scripts/package.ps1 -Abi arm64-v8a",
+  "rows": 30,
+  "run": "export ANDROID_HOME=\"$HOME/Library/Android/sdk\"; R=$PWD; cmake -S $R -B $R/build-config -G Ninja 2>&1 && cmake --build $R/build-config --target levi_generate_config 2>&1 && cmake -S $R -B $R/build-arm64-v8a -G Ninja -DCMAKE_TOOLCHAIN_FILE=$ANDROID_HOME/ndk/28.2.13676358/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_shared -DLEVI_PACKAGE_CONFIG_DIR=$R/build-config/generated-config && cmake --build $R/build-arm64-v8a --target levi_package",
+  "endPrompt": true,
+  "transcript": "transcripts/first-android-mod-06-build.txt",
+  "source": "recorded: the commands that scripts/package.ps1 of QYCottage/levilauncher-android-mod-template (d7d9cd8) runs (it prints only their output), with the edits of steps 3 and 4, on macOS with the Android SDK (CMake 3.22.1, NDK 28.2.13676358); pwsh itself is not installed here. The transcript is the raw recording with the sandbox paths replaced, without the re-wrapping of --record (Ninja redraws one status line, which that re-wrapping breaks)",
+  "record": {
+   "cwd": "projects/my-android-mod",
+   "timeout": 3600,
+   "prepare": "rm -rf projects/my-android-mod && git clone -q https://github.com/QYCottage/levilauncher-android-mod-template projects/my-android-mod && git -C projects/my-android-mod checkout -q d7d9cd8 && cd projects/my-android-mod && sh ../../../edit-android.sh"
+  },
+  "title": {
+   "en": "A terminal in ~/projects/my-android-mod on macOS showing the last lines of \"pwsh ./scripts/package.ps1 -Abi arm64-v8a\": CMake writes the Android build files to ~/projects/my-android-mod/build-arm64-v8a, and Ninja finishes at \"[53/53] Packaging my_android_mod for LeviLauncher\".",
+   "zh-Hans": "macOS 上 ~/projects/my-android-mod 中的终端，显示“pwsh ./scripts/package.ps1 -Abi arm64-v8a”的最后几行：CMake 将 Android 构建文件写入 ~/projects/my-android-mod/build-arm64-v8a，随后 Ninja 结束于“[53/53] Packaging my_android_mod for LeviLauncher”。",
+   "zh-Hant": "macOS 上 ~/projects/my-android-mod 中的終端機，顯示「pwsh ./scripts/package.ps1 -Abi arm64-v8a」的最後幾行：CMake 將 Android 建置檔案寫入 ~/projects/my-android-mod/build-arm64-v8a，隨後 Ninja 結束於「[53/53] Packaging my_android_mod for LeviLauncher」。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "-- Build files have been written to: ~/projects/my-android-mod/build-arm64-v8a"
+   },
+   {
+    "kind": "box",
+    "match": "[53/53] Packaging my_android_mod for LeviLauncher"
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "[53/53] Packaging my_android_mod for LeviLauncher",
+    "label": {
+     "en": "The last step writes my_android_mod-0.1.0-arm64-v8a.levipack into build-arm64-v8a.",
+     "zh-Hans": "最后一步会把 my_android_mod-0.1.0-arm64-v8a.levipack 写入 build-arm64-v8a。",
+     "zh-Hant": "最後一步會把 my_android_mod-0.1.0-arm64-v8a.levipack 寫入 build-arm64-v8a。"
+    }
+   }
+  ]
+ },
+ {
+  "name": "first-android-mod-07-logcat",
+  "out": "../../../pages/develop/images",
+  "look": "unix",
+  "cols": 110,
+  "cwd": "~",
+  "command": "adb logcat | grep \"My Android Mod\"",
+  "endPrompt": false,
+  "transcript": "transcripts/first-android-mod-07-logcat.txt",
+  "source": "constructed from: the logger of the Preloader SDK (LiteLDev/preloader-android 0.2.2, include/pl/Logger.hpp: the tag is the mod's display name), src/mod/MyMod.cpp of the template (its messages), the mod folder of LeviLauncher for Android (util/LauncherStorage.java) and the threadtime format of adb logcat",
+  "title": {
+   "en": "A macOS terminal running adb logcat | grep \"My Android Mod\": lines with the tag \"My Android Mod\" show \"Loading...\", \"Loaded My Android Mod from /storage/emulated/0/Android/media/org.levimc.launcher/...\", \"Enabling...\", and \"Config message: Hello from my first Android mod!\".",
+   "zh-Hans": "运行 adb logcat | grep \"My Android Mod\" 的 macOS 终端：标签为“My Android Mod”的日志行显示“Loading...”、“Loaded My Android Mod from /storage/emulated/0/Android/media/org.levimc.launcher/...”、“Enabling...”和“Config message: Hello from my first Android mod!”。",
+   "zh-Hant": "執行 adb logcat | grep \"My Android Mod\" 的 macOS 終端機：標籤為「My Android Mod」的日誌行顯示「Loading...」、「Loaded My Android Mod from /storage/emulated/0/Android/media/org.levimc.launcher/...」、「Enabling...」與「Config message: Hello from my first Android mod!」。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "Config message: Hello from my first Android mod!"
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "Config message: Hello from my first Android mod!",
+    "label": {
+     "en": "Your mod ran: the message from its config, written by enable().",
+     "zh-Hans": "你的模组已运行：这是它配置里的消息，由 enable() 输出。",
+     "zh-Hant": "你的模組已執行：這是它設定裡的訊息，由 enable() 輸出。"
+    }
+   }
+  ]
+ },
+ {
+  "name": "make-a-modpack-05-tag",
+  "out": "../../../pages/develop/images",
+  "look": "unix",
+  "cols": 90,
+  "cwd": "~/modpacks/my-modpack",
+  "command": "git tag v0.1.0",
+  "endPrompt": true,
+  "transcript": "transcripts/make-a-modpack-05-tag.txt",
+  "source": "constructed from a recorded git push of a new tag to a local remote (git 2.50 on macOS), its address replaced with https://github.com/steve-example/my-modpack.git",
+  "title": {
+   "en": "A terminal in ~/modpacks/my-modpack: \"git tag v0.1.0\" prints nothing, and \"git push origin v0.1.0\" prints \"To https://github.com/steve-example/my-modpack.git\" and \" * [new tag]         v0.1.0 -> v0.1.0\".",
+   "zh-Hans": "位于 ~/modpacks/my-modpack 的终端：“git tag v0.1.0”没有输出，“git push origin v0.1.0”输出“To https://github.com/steve-example/my-modpack.git”和“ * [new tag]         v0.1.0 -> v0.1.0”。",
+   "zh-Hant": "位於 ~/modpacks/my-modpack 的終端機：「git tag v0.1.0」沒有輸出，「git push origin v0.1.0」輸出「To https://github.com/steve-example/my-modpack.git」與「 * [new tag]         v0.1.0 -> v0.1.0」。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "* [new tag]         v0.1.0 -> v0.1.0"
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "* [new tag]         v0.1.0 -> v0.1.0",
+    "label": {
+     "en": "The tag v0.1.0 is on GitHub: version 0.1.0 is published.",
+     "zh-Hans": "标签 v0.1.0 已在 GitHub 上：0.1.0 版本已发布。",
+     "zh-Hant": "標籤 v0.1.0 已在 GitHub 上：0.1.0 版本已發布。"
+    }
+   }
+  ]
+ },
+ {
+  "name": "publish-a-package-03-dry-run",
+  "out": "../../../pages/develop/images",
+  "look": "windows",
+  "cols": 90,
+  "cwd": "D:\\servers\\survival",
+  "command": "lip install github.com/steve-example/my-mod --dry-run",
+  "endPrompt": true,
+  "transcript": "transcripts/publish-a-package-03-dry-run.txt",
+  "source": "constructed from the recorded dry runs of lip 0.46.0 (terminal/transcripts/make-a-modpack-01-dry-run.txt: \"Resolving\", \"Dry run: would install <id> <version> (<n> files)\", \"Dry run: nothing was changed.\") for a server that has the game and LeviLamina already; 3 files: the my-mod folder of the release ZIP (DLL, PDB, manifest.json)",
+  "title": {
+   "en": "Windows Terminal with Windows PowerShell in D:\\servers\\survival after \"lip install github.com/steve-example/my-mod --dry-run\": \"Resolving github.com/steve-example/my-mod...\", \"Dry run: would install github.com/steve-example/my-mod 0.1.0 (3 files)\", and \"Dry run: nothing was changed.\"",
+   "zh-Hans": "D:\\servers\\survival 中的 Windows Terminal（Windows PowerShell）运行“lip install github.com/steve-example/my-mod --dry-run”后的输出：“Resolving github.com/steve-example/my-mod...”、“Dry run: would install github.com/steve-example/my-mod 0.1.0 (3 files)”和“Dry run: nothing was changed.”。",
+   "zh-Hant": "D:\\servers\\survival 中的 Windows Terminal（Windows PowerShell）執行「lip install github.com/steve-example/my-mod --dry-run」後的輸出：「Resolving github.com/steve-example/my-mod...」、「Dry run: would install github.com/steve-example/my-mod 0.1.0 (3 files)」和「Dry run: nothing was changed.」。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "Dry run: would install github.com/steve-example/my-mod 0.1.0 (3 files)"
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "Dry run: would install github.com/steve-example/my-mod 0.1.0 (3 files)",
+    "label": {
+     "en": "lip finds your release: version 0.1.0.",
+     "zh-Hans": "lip 找到了你发布的版本：0.1.0。",
+     "zh-Hant": "lip 找到了你發布的版本：0.1.0。"
+    }
+   }
+  ]
+ },
+ {
+  "name": "publish-a-package-04-list",
+  "out": "../../../pages/develop/images",
+  "look": "windows",
+  "cols": 90,
+  "cwd": "D:\\servers\\survival",
+  "command": "lip list",
+  "endPrompt": true,
+  "transcript": "transcripts/publish-a-package-04-list.txt",
+  "source": "constructed from: lip src/Lip.Cli/Commands/ListCommand.cs (the two trees), the example of lip/pages/guides/managing_packages.md, and the packages and versions of the recorded dry run make-a-modpack-01-dry-run (a server set up with LeviLamina 26.60.13)",
+  "title": {
+   "en": "Windows Terminal with Windows PowerShell in D:\\servers\\survival after \"lip list\": \"User-Requested\" lists github.com/LiteLDev/bds@1.26.60, github.com/LiteLDev/LeviLamina@26.60.13, and github.com/steve-example/my-mod@0.1.0; \"Dependencies\" lists bedrock-runtime-data, CrashLogger, levilamina-loc, PeEditor, and PreLoader.",
+   "zh-Hans": "D:\\servers\\survival 中的 Windows Terminal（Windows PowerShell）运行“lip list”后的输出：“User-Requested”下列出 github.com/LiteLDev/bds@1.26.60、github.com/LiteLDev/LeviLamina@26.60.13 和 github.com/steve-example/my-mod@0.1.0；“Dependencies”下列出 bedrock-runtime-data、CrashLogger、levilamina-loc、PeEditor 和 PreLoader。",
+   "zh-Hant": "D:\\servers\\survival 中的 Windows Terminal（Windows PowerShell）執行「lip list」後的輸出：「User-Requested」下列出 github.com/LiteLDev/bds@1.26.60、github.com/LiteLDev/LeviLamina@26.60.13 和 github.com/steve-example/my-mod@0.1.0；「Dependencies」下列出 bedrock-runtime-data、CrashLogger、levilamina-loc、PeEditor 和 PreLoader。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "github.com/steve-example/my-mod@0.1.0"
+   },
+   {
+    "kind": "arrow",
+    "side": "right",
+    "match": "github.com/steve-example/my-mod@0.1.0",
+    "label": {
+     "en": "Your mod, installed by lip",
+     "zh-Hans": "你的模组，由 lip 安装",
+     "zh-Hant": "你的模組，由 lip 安裝"
+    }
+   }
+  ]
+ },
+ {
+  "name": "export-modpack-04-zip",
+  "out": "../../../pages/develop/images",
+  "look": "windows",
+  "cols": 90,
+  "cwd": "C:\\Users\\you\\Downloads",
+  "command": "tar -tf Survival.zip",
+  "endPrompt": true,
+  "transcript": "transcripts/export-modpack-04-zip.txt",
+  "source": "recorded: tar -tf (bsdtar, the tar of Windows too) on macOS, of a ZIP written by LeviLauncher's own export code (internal/modpack, e83f8c4) for the instance of the pictures of step 2: scripts/shots/editor/sources/levilauncher-export_test.go",
+  "title": {
+   "en": "Windows Terminal running Windows PowerShell in C:\\Users\\you\\Downloads: \"tar -tf Survival.zip\" lists lip.toml, files/mods/LeviOptimize/config/config.json, content/worlds/Survival World.mcworld, and content/worlds/Skyblock.mcworld.",
+   "zh-Hans": "位于 C:\\Users\\you\\Downloads、运行 Windows PowerShell 的 Windows Terminal：“tar -tf Survival.zip”列出了 lip.toml、files/mods/LeviOptimize/config/config.json、content/worlds/Survival World.mcworld 和 content/worlds/Skyblock.mcworld。",
+   "zh-Hant": "位於 C:\\Users\\you\\Downloads、執行 Windows PowerShell 的 Windows Terminal：「tar -tf Survival.zip」列出了 lip.toml、files/mods/LeviOptimize/config/config.json、content/worlds/Survival World.mcworld 與 content/worlds/Skyblock.mcworld。"
+  },
+  "notes": [
+   {
+    "kind": "box",
+    "match": "lip.toml",
+    "nth": 1
+   },
+   {
+    "kind": "arrow",
+    "side": "right",
+    "match": "lip.toml",
+    "nth": 1,
+    "label": {
+     "en": "At the root of the archive",
+     "zh-Hans": "位于压缩包根目录",
+     "zh-Hant": "位於壓縮檔根目錄"
+    }
+   },
+   {
+    "kind": "box",
+    "match": "files/mods/LeviOptimize/config/config.json",
+    "to": "content/worlds/Skyblock.mcworld",
+    "line": true
+   },
+   {
+    "kind": "callout",
+    "n": 1,
+    "side": "right",
+    "match": "content/worlds/Survival World.mcworld",
+    "label": {
+     "en": "Mod configuration under files/, worlds under content/worlds/.",
+     "zh-Hans": "模组配置在 files/ 下，世界在 content/worlds/ 下。",
+     "zh-Hant": "模組設定在 files/ 下，世界在 content/worlds/ 下。"
+    }
+   }
+  ]
+ }
+]
