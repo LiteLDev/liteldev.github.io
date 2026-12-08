@@ -116,7 +116,7 @@ export interface PageMeta {
   canonical?: string;
   /** The page in each language (absolute URLs; absent on the 404 page and on an old name's page). */
   alternates?: Record<Locale, string>;
-  /** The page's JSON (under `/api/v4/mods/`); absent on the 404 page. */
+  /** The page's JSON (under `/api/v5/mods/`); absent on the 404 page. */
   json?: string;
 }
 

@@ -19,7 +19,7 @@ stack — [Vite](https://vite.dev), React 19, [React Router](https://reactrouter
 v4 — and the shared LeviMC design system, the kit, beside it in `src/kit/` (see [Design system](#design-system)).
 It is one part of levimc.org's one package and one build (the [root README](../../README.md)), built with Vite
 `base: '/mods/'`: every page and file is under `/mods/`, except the pages in the other languages
-(`/<lang>/mods/`) and the JSON (`/api/v4/mods/`).
+(`/<lang>/mods/`) and the JSON (`/api/v5/mods/`, and the frozen `/api/v4/mods/`).
 
 - **The listing** (`/mods/`) has the whole catalogue baked in: search as you type,
   filters, sort (relevance — when nothing is searched, the default order below — popularity,
@@ -53,7 +53,7 @@ It is one part of levimc.org's one package and one build (the [root README](../.
   case, the version has no `v`, and the default variant is left out. A page cannot tell whether the app is
   installed, so a followed link shows only a hint in the Install menu: "Nothing happened?" with a link to get
   LeviLauncher or install lip.
-- **JSON**: every page has its data under `/api/v4/mods/` (linked from the page as `rel="alternate"`), see
+- **JSON**: every page has its data under `/api/v5/mods/` (linked from the page as `rel="alternate"`), see
   [JSON](#json).
 - Pages hydrate into a single-page app: following a link fetches the target's
   prerendered HTML and reads its embedded data, so a page looks the same
@@ -92,12 +92,20 @@ reference LeviLauncher follows (it forces `side=client` and its own platform).
 
 ## JSON
 
-Every page has its data under `/api/v4/mods/` (version 4: lip v0.40's keys). Both are written by
+Every page has its data under `/api/v5/mods/` (version 5: lip v0.40's keys). Both are written by
 `src/mods/server/api.ts`; the shapes are `CatalogJson` and `ModJson` in `src/mods/types.ts`. GitHub Pages also serves a
-folder's `index.json`, so `/api/v4/mods/` is the listing too (and `/api/v4/mods` redirects there). Keys whose value is unknown are left out (marked `?`). Ids are
+folder's `index.json`, so `/api/v5/mods/` is the listing too (and `/api/v5/mods` redirects there). Keys whose value is unknown are left out (marked `?`). Ids are
 `github.com/<owner>/<repo>`; a variant's name is `""` for the default one.
 
-[`/api/v4/mods/index.json`](https://levimc.org/api/v4/mods/index.json) is the listing as `/mods/` shows it, unfiltered and in the
+Version 5 shows a `tooth.json` version's variants as the page does: its legacy client variants are folded
+(`src/mods/lib/legacy-variants.ts`). `client` (or `client_<y>`) with a client entry is part of `""` (or `<y>`): its
+client entries take the place of the base's on their platforms, its server entries are left out. A launcher installing
+such a version on a client asks for the legacy variant itself (`<id>#client`, `<id>#client_<y>`), which is where the
+`tooth.json` keeps that build. A `lip.toml` version (`format: 4`) has no legacy client variants and is as published.
+Version 4 (`/api/v4/mods/`) is frozen: the same files with every variant as published, for launchers released
+before version 5; it goes away once they are no longer used.
+
+[`/api/v5/mods/index.json`](https://levimc.org/api/v5/mods/index.json) is the listing as `/mods/` shows it, unfiltered and in the
 default order (a query string does not reach the host, so filtering is left to the reader, by the rules of
 [Filters](#filters)):
 
@@ -123,7 +131,7 @@ default order (a query string does not reach the host, so filtering is left to t
 - `created`: the first GitHub release's date (drafts never count), else the repository's creation: what "Newest"
   sorts by, and the mod page's "Published".
 
-`/api/v4/mods/<id>/index.json` is the mod page, every version included:
+`/api/v5/mods/<id>/index.json` is the mod page, every version included:
 
 ```
 { url, id, canonical?, name, description, owner, logo, repository, issues?, releases, stars, downloads?, updated,
@@ -139,12 +147,14 @@ default order (a query string does not reach the host, so filtering is left to t
 - `canonical`: the page of the repository's current id, when this is an old one.
 - `latest`: what the page shows by default: the default variant (see [Data](#data)), its latest version, the `lip install` command for it
   and its `deeplinks` (`lip://install/…` and `levilauncher://install/…`, see Deep links above). Each version's
-  `deeplinks` has the two for each of its `variants`, under the same names.
+  `deeplinks` has the two for each of its `variants`, under the same names. For a folded variant the
+  `levilauncher://` link (and the page's) names the legacy client variant (`variant=client`, `variant=client_<y>`):
+  a LeviLauncher that reads version 4 installs a variant as it is named.
 - `versions`: newest first. `prerelease`: the version has a `-` (a semver pre-release; GitHub's pre-release flag is
   not asked). `manifestUrl` is the version's `lip.toml`, or its `tooth.json` when it has none;
   `format` is `4` when it is a `lip.toml` (lip v0.40's format 4), left out otherwise (the same as `manifestUrl`
   ending in `/lip.toml`, which launchers read); a variant's entries are lip v0.40's: one per side and platform it installs on, with the entry's `deps`
-  (`<id>[#variant]` → range), as published: a modpack's keep `"@modpack": "*"` first.
+  (`<id>[#variant]` → range), as published (a `#client_<y>` dependency too): a modpack's keep `"@modpack": "*"` first.
 - `dependencies` names the ids the versions' `deps` use (virtual dependencies left out); `requiredBy` lists the listed mods whose latest version
   depends on this one.
 

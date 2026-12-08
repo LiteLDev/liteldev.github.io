@@ -1,5 +1,5 @@
 // Prerenders every page after `vite build` and the SSR build: `/mods/` and one page per mod, in every language
-// (`/zh-Hans/mods/…`), and 404.html; then the JSON under /api/v4/mods/ and sitemap.xml. See README.md.
+// (`/zh-Hans/mods/…`), and 404.html; then the JSON under /api/v5/mods/ and /api/v4/mods/ and sitemap.xml. See README.md.
 // dist/ is the site's /mods/ folder, dist-locales/<lang>/ its /<lang>/mods/ folder (the pages in that language; the
 // files they load stay under /mods/) and dist-api/ its /api/ folder: the levimc.org build copies them there.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -56,7 +56,7 @@ for (const [path, body] of ssr.iconFiles()) {
   writeFileSync(`dist/${path}`, body);
 }
 
-// The JSON: /api/v4/mods/index.json and /api/v4/mods/<id>/index.json (see src/mods/server/api.ts).
+// The JSON: /api/v5/mods/index.json and /api/v5/mods/<id>/index.json, and the same under /api/v4/mods/ (frozen; see src/mods/server/api.ts).
 const json = await ssr.jsonFiles();
 rmSync("dist-api", { recursive: true, force: true });
 for (const [sitePath, body] of json) {

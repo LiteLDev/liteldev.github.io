@@ -1,14 +1,21 @@
-// The site's JSON, version 4 (lip v0.40's keys): `/api/v4/mods/index.json`
+// The site's JSON, version 5 (lip v0.40's keys): `/api/v5/mods/index.json`
 // (the listing as `/mods/` shows it, unfiltered and in the default order) and
-// `/api/v4/mods/<id>/index.json` (the mod page, every version included — the
+// `/api/v5/mods/<id>/index.json` (the mod page, every version included — the
 // page loads another version's manifest from it). Launchers read both.
+// Version 5 folds a `tooth.json` version's legacy client variants as the page
+// does (`client` into `""`, `client_<y>` into `<y>`, see
+// `lib/legacy-variants.ts`). Version 4 (`/api/v4/mods/`) is frozen: the same
+// files with every variant as published, for launchers released before
+// version 5, which install a legacy client variant by its name.
 // Only the server bundle imports this.
 import { BASE } from "../base-path";
 import { DEFAULT_STATE, runQuery } from "../lib/catalog-query";
 import { compareVersions } from "../lib/game-versions";
+import { foldEntries, foldSelection, launcherVariantOf, legacyVariantFold } from "../lib/legacy-variants";
 import { versionFormat } from "../lib/manifest";
 import {
-  CATALOG_JSON,
+  API_BASE,
+  API_V4_BASE,
   deepLinks,
   getAllVersions,
   getManifestUrl,
@@ -37,7 +44,12 @@ const ref = ({ id, name, owner, listed }: RelatedMod): ModRefJson => ({ id, name
 const logoUrl = (e: CatalogEntry) =>
   e.logo ?? (e.logoGenerated && e.logoId ? url(iconPath(e.logoId, ICON_WIDTHS.at(-1)!)) : ownerAvatar(e.owner));
 
-const entryJson = (e: CatalogEntry): CatalogEntryJson => ({
+/** A version of the JSON: 5 (legacy client variants folded) or 4 (frozen, as published). */
+export type ApiVersion = 4 | 5;
+
+const API_BASES: Record<ApiVersion, string> = { 4: API_V4_BASE, 5: API_BASE };
+
+const entryJson = (e: CatalogEntry, api: ApiVersion): CatalogEntryJson => ({
   id: e.id,
   name: e.name,
   description: e.description,
@@ -55,23 +67,23 @@ const entryJson = (e: CatalogEntry): CatalogEntryJson => ({
   updated: e.updated,
   ...(e.created ? { created: e.created } : {}),
   url: url(modPath(e.id)),
-  json: url(modJsonPath(e.id)),
+  json: url(modJsonPath(e.id, API_BASES[api])),
   requiredBy: e.requiredBy ?? 0,
 });
 
-export async function catalogJson(): Promise<CatalogJson> {
+export async function catalogJson(api: ApiVersion = 5): Promise<CatalogJson> {
   const { catalog } = await loadBuildData();
   const { matched } = runQuery(catalog.entries, DEFAULT_STATE, null);
   return {
     url: url(BASE),
     stats: catalog.stats,
     sort: DEFAULT_STATE.sort as "relevance",
-    mods: matched.map(entryJson),
+    mods: matched.map((e) => entryJson(e, api)),
   };
 }
 
 /** A mod page's JSON; `null` when `id` has no page. */
-export async function modJson(id: string): Promise<ModJson | null> {
+export async function modJson(id: string, api: ApiVersion = 5): Promise<ModJson | null> {
   const page = await loadPageData(modPath(id));
   if (page.kind !== "mod") return null;
   const data = await loadBuildData();
@@ -79,6 +91,9 @@ export async function modJson(id: string): Promise<ModJson | null> {
   const info = prerendered.info ?? mod.info;
   const docs = data.docs.get(id);
   const origins = data.origins.get(id);
+  // version 4 names every variant as published
+  const fold = api === 5 ? legacyVariantFold(page.lipToml, page.targets) : (name: string) => name;
+  const launcherVariant = api === 5 ? launcherVariantOf(mod, fold) : (variant: string) => variant;
   const versions: VersionJson[] = getAllVersions(mod)
     .sort((a, b) => compareVersions(b, a))
     .flatMap((version) => {
@@ -86,7 +101,7 @@ export async function modJson(id: string): Promise<ModJson | null> {
       if (!doc) return [];
       const release = releases[version];
       const file = origins?.get(version)?.file;
-      const variants = variantsJson(doc);
+      const variants = foldEntries(variantsJson(doc), version, fold);
       return [
         {
           version,
@@ -98,10 +113,11 @@ export async function modJson(id: string): Promise<ModJson | null> {
           ...versionFormat(file),
           info: doc.info,
           variants,
-          deeplinks: Object.fromEntries(Object.keys(variants).map((variant) => [variant, deepLinks(id, variant, version)])),
+          deeplinks: Object.fromEntries(Object.keys(variants).map((variant) => [variant, deepLinks(id, variant, version, launcherVariant(variant, version))])),
         },
       ];
     });
+  const latest = foldSelection(prerendered, fold);
   const published = Object.values(releases).reduce<string | undefined>((min, r) => (!min || r.date < min ? r.date : min), undefined);
   return {
     url: url(modPath(id)),
@@ -125,10 +141,10 @@ export async function modJson(id: string): Promise<ModJson | null> {
     gameVersions: entry.gameVersions,
     tags: mod.info.tags ?? [],
     latest: {
-      variant: prerendered.variant,
-      version: prerendered.version,
-      install: installCommand(id, prerendered.variant, prerendered.version),
-      deeplinks: deepLinks(id, prerendered.variant, prerendered.version),
+      variant: latest.variant,
+      version: latest.version,
+      install: installCommand(id, latest.variant, latest.version),
+      deeplinks: deepLinks(id, latest.variant, latest.version, launcherVariant(latest.variant, latest.version)),
     },
     readmes: prerendered.readmes,
     gallery: page.showcase,
@@ -138,17 +154,20 @@ export async function modJson(id: string): Promise<ModJson | null> {
   };
 }
 
-/** Every JSON file, by its path on the site without the leading `/` (`api/v4/mods/…`). */
+/** Every JSON file of both versions, by its path on the site without the leading `/` (`api/v5/mods/…`, `api/v4/mods/…`). */
 export async function jsonFiles(): Promise<Map<string, string>> {
-  const files = new Map<string, string>([
-    [CATALOG_JSON.slice(1), JSON.stringify(await catalogJson())],
-  ]);
-  for (const route of await listPageRoutes()) {
-    if (route === BASE) continue;
-    const id = route.slice(BASE.length, -1);
-    const json = await modJson(id);
-    if (!json) continue;
-    files.set(modJsonPath(id).slice(1), JSON.stringify(json));
+  const files = new Map<string, string>();
+  const routes = await listPageRoutes();
+  for (const api of [5, 4] as const) {
+    const base = API_BASES[api];
+    files.set(`${base}index.json`.slice(1), JSON.stringify(await catalogJson(api)));
+    for (const route of routes) {
+      if (route === BASE) continue;
+      const id = route.slice(BASE.length, -1);
+      const json = await modJson(id, api);
+      if (!json) continue;
+      files.set(modJsonPath(id, base).slice(1), JSON.stringify(json));
+    }
   }
   return files;
 }

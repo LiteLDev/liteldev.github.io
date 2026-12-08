@@ -147,7 +147,7 @@ function devServerRender(): Plugin {
         }
       };
       // The JSON is written by prerender.mjs; built on request here, under
-      // /api/v4/mods/ (outside the base, so before Vite's own handling).
+      // /api/v5/mods/ and /api/v4/mods/ (outside the base, so before Vite's own handling).
       server.middlewares.use(async (req, res, next) => {
         const url = req.originalUrl ?? "/";
         // the pages in the other languages (/zh-Hans/mods/…) are outside the base too
@@ -156,11 +156,12 @@ function devServerRender(): Plugin {
           await renderHtml(url, req, res, next);
           return;
         }
-        const json = /^\/api\/v4\/mods\/(?:(.+)\/)?index\.json$/.exec(url.split("?")[0] ?? "");
+        const json = /^\/api\/v([45])\/mods\/(?:(.+)\/)?index\.json$/.exec(url.split("?")[0] ?? "");
         if (json) {
           const entry = await server.ssrLoadModule("/entry-server.tsx");
-          const id = json[1] ? decodeURIComponent(json[1]) : undefined;
-          const body = id ? await entry.modJson(id) : await entry.catalogJson();
+          const api = Number(json[1]);
+          const id = json[2] ? decodeURIComponent(json[2]) : undefined;
+          const body = id ? await entry.modJson(id, api) : await entry.catalogJson(api);
           if (!body) {
             next();
             return;

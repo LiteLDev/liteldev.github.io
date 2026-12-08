@@ -34,6 +34,8 @@ interface InstallActionsProps {
   modId: string;
   repository: string;
   selection: ModSelection;
+  /** The variant LeviLauncher is asked for: a `tooth.json` version's legacy client variant, else the selection's. */
+  launcherVariant: string;
   /** The sides the selected version runs on (`undefined`: unknown, both apps are offered). */
   side: readonly string[] | undefined;
 }
@@ -51,7 +53,7 @@ const APP_SIDE = { levilauncher: "client", lip: "server" } as const;
  * hydrates; the menu stays open after a link was followed, to show
  * {@link DeepLinkHint}.
  */
-export function InstallActions({ modId, repository, selection, side }: InstallActionsProps) {
+export function InstallActions({ modId, repository, selection, launcherVariant, side }: InstallActionsProps) {
   const { t, locale } = useI18n();
   const ref = useRef<HTMLDetailsElement>(null);
   useDismissableDetails(ref);
@@ -79,7 +81,7 @@ export function InstallActions({ modId, repository, selection, side }: InstallAc
               const target = SIDE_BY_ID.get(APP_SIDE[app])!;
               return (
                 <li key={app}>
-                  <a className="mods-install-app" href={deepLink(app, modId, selection.variant, selection.version)} data-app={app} onClick={() => setFollowed(app)}>
+                  <a className="mods-install-app" href={deepLink(app, modId, app === "levilauncher" ? launcherVariant : selection.variant, selection.version)} data-app={app} onClick={() => setFollowed(app)}>
                     <span className="mods-install-app-icon">
                       <Sprite name={target.icon} />
                     </span>

@@ -8,6 +8,7 @@ import {
   foldSelection,
   foldTargets,
   legacyClientBase,
+  launcherVariantOf,
   legacyVariantFold,
 } from "./legacy-variants.ts";
 
@@ -122,4 +123,18 @@ test("foldRequestedVariant and foldSelection: old links land on the folded varia
   assert.equal(foldRequestedVariant("lua", null, folded, fold), "lua");
   assert.equal(foldRequestedVariant(null, "1.0.0", folded, fold), null);
   assert.deepEqual(foldSelection({ variant: "client", version: "1.1.0" }, fold), { variant: "", version: "1.1.0" });
+});
+
+test("launcherVariantOf: a folded variant asks LeviLauncher for the legacy client variant it came from", () => {
+  const launcher = launcherVariantOf(mod, fold);
+  assert.equal(launcher("", "1.0.0"), "client");
+  assert.equal(launcher("lua", "1.1.0"), "client_lua");
+  // a lip.toml version has no legacy client variants
+  assert.equal(launcher("", "2.0.0"), "");
+  assert.equal(launcher("lua", "2.0.0"), "lua");
+  // nothing was folded into it
+  assert.equal(launcher("other", "1.1.0"), "other");
+  // a client variant without a client build is not folded, so it is not asked for in its base's place
+  const serverOnly = legacyVariantFold([], { "": { "1.0.0": target(["server"]) }, client: { "1.0.0": target(["server"]) } });
+  assert.equal(launcherVariantOf({ ...mod, variants: { "": { versions: ["1.0.0"] }, client: { versions: ["1.0.0"] } } }, serverOnly)("", "1.0.0"), "");
 });

@@ -71,17 +71,24 @@ export function toothFromPath(pathname: string): string | null {
 }
 
 /**
- * Where the site's JSON is (see `server/api.ts`): version 4, with lip v0.40's
- * keys. The pages stay under {@link BASE}.
+ * Where the site's JSON is (see `server/api.ts`): version 5, with lip v0.40's
+ * keys and a `tooth.json` version's legacy client variants folded (see
+ * `lib/legacy-variants.ts`). The pages stay under {@link BASE}.
  */
-export const API_BASE = "/api/v4/mods/";
+export const API_BASE = "/api/v5/mods/";
 
-/** The listing's data: `/api/v4/mods/index.json`. */
+/**
+ * Version 4, frozen: every version's variants as published, legacy client
+ * variants included, for launchers released before version 5.
+ */
+export const API_V4_BASE = "/api/v4/mods/";
+
+/** The listing's data: `/api/v5/mods/index.json`. */
 export const CATALOG_JSON = `${API_BASE}index.json`;
 
-/** A mod's data, every version's included: `/api/v4/mods/github.com/LiteLDev/LeviLamina/index.json`. */
-export function modJsonPath(id: string): string {
-  return `${API_BASE}${id}/index.json`;
+/** A mod's data, every version's included: `/api/v5/mods/github.com/LiteLDev/LeviLamina/index.json`. */
+export function modJsonPath(id: string, base: string = API_BASE): string {
+  return `${base}${id}/index.json`;
 }
 
 export interface RepoBaseUrls {
@@ -347,9 +354,15 @@ export function deepLink(app: InstallApp, tooth: string, variant: string, versio
   return `${app}://install/${path}${qs ? `?${qs}` : ""}`;
 }
 
-/** Both deep links of a selection (the JSON's `deeplinks`). */
-export function deepLinks(tooth: string, variant: string, version: string): Record<InstallApp, string> {
-  return { lip: deepLink("lip", tooth, variant, version), levilauncher: deepLink("levilauncher", tooth, variant, version) };
+/**
+ * Both deep links of a selection (the JSON's `deeplinks`). `launcherVariant`
+ * is the variant LeviLauncher is asked for, when it is not `variant`: a
+ * `tooth.json` version's `<y>` keeps its client build in `client_<y>`, and a
+ * LeviLauncher that reads version 4 of the JSON installs a label as it is named
+ * (see `lib/legacy-variants.ts`).
+ */
+export function deepLinks(tooth: string, variant: string, version: string, launcherVariant: string = variant): Record<InstallApp, string> {
+  return { lip: deepLink("lip", tooth, variant, version), levilauncher: deepLink("levilauncher", tooth, launcherVariant, version) };
 }
 
 /**
