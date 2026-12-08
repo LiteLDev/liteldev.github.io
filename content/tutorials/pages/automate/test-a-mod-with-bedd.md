@@ -1,4 +1,4 @@
-# Test your mod automatically
+# Test a mod with Be.D.D.
 
 By the end of this tutorial, you will have a single PowerShell script that clones a Be.D.D. instance, installs your LeviLamina client mod, restores a singleplayer test world, launches Minecraft Bedrock in the background, drives the game with a bedboo script to verify behavior, stops the game, and exits with `0` on pass or a non-zero code on failure. You never touch the game window, and you can keep using your PC while the test runs.
 

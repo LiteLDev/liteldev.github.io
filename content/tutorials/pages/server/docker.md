@@ -1,4 +1,4 @@
-# A server in Docker
+# Run in a Docker container
 
 By the end of this tutorial, you will have a Bedrock Dedicated Server with LeviLamina running in a Docker container, with its world stored in a Docker volume, and you will know how to reach its console, add mods, and stop it cleanly. The container installs everything itself on its first start: you need neither `lip` nor Wine on the host.
 

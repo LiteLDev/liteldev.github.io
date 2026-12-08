@@ -1,4 +1,4 @@
-# Your first mod
+# Build a C++ mod
 
 By the end of this tutorial, you will have your own C++ mod for Minecraft Bedrock: created from an official template, built on your PC, and running in the game. On Windows, you will build a LeviLamina server mod that prints a line to the server console on startup and adds a `/hello` command that greets whoever runs it. On Android, you will build a native mod packaged as a `.levipack`, import it into LeviLauncher for Android, write a line to the Android log when the game starts, and expose a setting you can change from LeviLauncher.
 

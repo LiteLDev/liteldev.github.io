@@ -1,4 +1,4 @@
-# 用 lip 发布你的模组
+# 用 lip 发布模组
 
 完成本教程后，你的模组将在 GitHub 上拥有第一个发布版本，任何人只需运行一条命令 `lip install github.com/<you>/my-mod` 就能把它安装到自己的服务器上。你将在 `lip.toml` 中填写模组信息，通过 GitHub Actions 构建发布版本，确认 `lip` 能够读取该版本，在自己的服务器上安装测试，并让模组上架[资源市场](https://levimc.org/zh-Hans/mods/)。
 

@@ -1,4 +1,4 @@
-# 从 LeviLauncher 导出整合包
+# 导出 LeviLauncher 整合包
 
 完成本教程后，你将把 LeviLauncher 中配置好的 Minecraft 基岩版实例导出为一个可分享的整合包 `.zip` 文件，检查其中包含的内容、进行测试，并了解如何将其发布到 LeviMC 资源市场。
 

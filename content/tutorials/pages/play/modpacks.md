@@ -1,4 +1,4 @@
-# Play a modpack
+# Install a modpack
 
 By the end of this tutorial, you will have installed a modpack—either from the Marketplace or from a `.zip` file someone shared with you—into a ready-to-play LeviLauncher instance with the right Minecraft version, LeviLamina, mods, packs, and worlds.
 

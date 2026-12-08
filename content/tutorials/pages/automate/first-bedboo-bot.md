@@ -1,4 +1,4 @@
-# Your first bedboo bot
+# Write a bedboo bot
 
 By the end of this tutorial, you will have a JavaScript bot that joins your Bedrock server, says hello in chat, replies to players, and walks to you when you type `come`. It is built with bedboo, a Bedrock bot library that uses the [mineflayer](https://github.com/PrismarineJS/mineflayer) API: if you have written a mineflayer bot before, the bot code is the same.
 

@@ -1,4 +1,4 @@
-# Install mods on your server
+# Install and manage mods
 
 By the end of this tutorial, your server will run two mods: LeviOptimize, which makes the server faster, and LegacyScriptEngine, which runs script plugins. You will find mods on the Marketplace on levimc.org, install them with `lip` (either in its interface or from the command line), verify that LeviLamina loads them, and learn how to update and remove them.
 

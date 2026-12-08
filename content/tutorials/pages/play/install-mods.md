@@ -1,4 +1,4 @@
-# Play with mods
+# Install mods in LeviLauncher
 
 By the end of this tutorial, you will be playing Minecraft Bedrock Edition with a mod launched from LeviLauncher—using LeviLamina and LeviOptimize on Windows and macOS, or AppleSkin on Android. LeviLauncher manages your game instances and installs mods for you; you do not need `lip` or anything else.
 

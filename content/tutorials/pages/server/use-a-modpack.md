@@ -1,4 +1,4 @@
-# Run a server from a modpack
+# Run from a modpack
 
 By the end of this tutorial, you will have a Minecraft Bedrock Dedicated Server set up from a modpack in an empty folder, with `lip` installing the game, LeviLamina, and every mod, pack, world, and configuration file the modpack brings. You will also learn how to start, stop, and update the server, and how to export an existing server as a modpack ZIP to copy or move it to another machine.
 

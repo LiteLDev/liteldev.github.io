@@ -1,4 +1,4 @@
-# Play a map
+# Import a custom map
 
 By the end of this tutorial, you will have added a custom map (world) to a LeviLauncher instance, opened it in Minecraft Bedrock Edition, and backed it up as an export so you can restore or share it later.
 

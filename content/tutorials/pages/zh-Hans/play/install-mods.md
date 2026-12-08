@@ -1,4 +1,4 @@
-# 玩模组
+# 安装并游玩模组
 
 学完这篇教程，你就能通过 LeviLauncher 启动装有模组的 Minecraft 基岩版——在 Windows 和 macOS 上使用 LeviLamina 和 LeviOptimize，或在 Android 上使用 AppleSkin。LeviLauncher 会帮你管理游戏实例并安装模组，不需要 `lip` 或其他任何工具。
 

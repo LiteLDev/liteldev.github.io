@@ -1,4 +1,4 @@
-# 你的第一个 bedboo 机器人
+# 编写 bedboo 机器人
 
 完成本教程后，你将用 JavaScript 编写一个机器人：它会加入你的基岩版服务器，在聊天栏打招呼，回应玩家发言，并在你输入 `come` 时走到你身边。该机器人基于 bedboo 构建——这是一个兼容 [mineflayer](https://github.com/PrismarineJS/mineflayer) API 的基岩版机器人库。如果你写过 mineflayer 机器人，两者的代码完全相同。
 

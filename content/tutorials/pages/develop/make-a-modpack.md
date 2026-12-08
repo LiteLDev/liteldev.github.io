@@ -1,4 +1,4 @@
-# Make a modpack
+# Make a modpack with lip
 
 By the end of this tutorial, you will write a modpack's `lip.toml` by hand, optionally bundle Bedrock packs, worlds, or mod configs into it, test it locally in an empty server folder with `lip`, and have it ready to publish on GitHub and the [Marketplace](https://levimc.org/mods/).
 

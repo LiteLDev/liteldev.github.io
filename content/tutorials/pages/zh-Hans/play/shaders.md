@@ -1,4 +1,4 @@
-# 玩光影
+# 安装并开启光影
 
 学完这篇教程，你会在 Windows 上用 LeviLauncher 和 Arke 玩到 Minecraft 基岩版，并加载从 CurseForge 安装的 Java 版光影包。Arke（`github.com/LiteLDev/Arke`）是一个 LeviLamina 客户端模组，可以在基岩版的 Direct3D 12 渲染器上运行为 Iris 和 OptiFine 编写的 Java 版光影包。
 

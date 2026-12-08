@@ -1,4 +1,4 @@
-# Publish your mod with lip
+# Publish a mod with lip
 
 By the end of this tutorial, your mod will have its first release on GitHub, and anyone will be able to install it on their server with a single command: `lip install github.com/<you>/my-mod`. You will describe the mod in `lip.toml`, let GitHub Actions build the release, verify that `lip` sees it, install it on your own server, and get it listed on the [Marketplace](https://levimc.org/mods/).
 

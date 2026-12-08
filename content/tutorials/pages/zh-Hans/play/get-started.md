@@ -1,4 +1,4 @@
-# 用 LeviLauncher 玩 Minecraft 基岩版
+# 用 LeviLauncher 开始游玩
 
 学完这篇教程，你会在 Windows、macOS（测试版）或 Android 上用 LeviLauncher 玩到 Minecraft 基岩版（不带模组）。LeviLauncher 会将你的游戏版本作为独立的实例来管理，也为你日后添加模组、世界、光影或各类包做好了准备。
 

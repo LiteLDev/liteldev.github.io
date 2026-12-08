@@ -1,4 +1,4 @@
-# Play with shaders
+# Install shader packs
 
 By the end of this tutorial, you will be playing Minecraft Bedrock Edition on Windows with a Java Edition shader pack installed from CurseForge through LeviLauncher and Arke. Arke (`github.com/LiteLDev/Arke`) is a LeviLamina client mod that runs Java Edition shader packs written for Iris and OptiFine on Bedrock's Direct3D 12 renderer.
 

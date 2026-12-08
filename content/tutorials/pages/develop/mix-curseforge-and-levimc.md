@@ -1,4 +1,4 @@
-# A modpack with CurseForge and LeviMC content
+# Create a CurseForge and LeviMC modpack
 
 By the end of this tutorial, you will have a single modpack that combines LeviLamina mods from the LeviMC Marketplace with Bedrock add-ons, resource packs, behavior packs, or worlds from CurseForge, so one `lip install` command or LeviLauncher import installs everything together.
 

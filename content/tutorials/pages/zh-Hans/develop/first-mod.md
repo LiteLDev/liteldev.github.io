@@ -1,4 +1,4 @@
-# 你的第一个模组
+# 编写并构建 C++ 模组
 
 完成本教程后，你将拥有一个自己编写的 Minecraft 基岩版 C++ 模组：从官方模板创建仓库，在电脑上编译构建，并在游戏中运行。在 Windows 上，你将构建一个 LeviLamina 服务端模组，启动时会在服务器控制台输出一行日志，并添加一个 `/hello` 命令向执行者问好。在 Android 上，你将构建一个打包为 `.levipack` 的原生模组，将其导入 Android 版 LeviLauncher，在游戏启动时向 Android 日志写入一行内容，并提供一个可在 LeviLauncher 中修改的设置项。
 

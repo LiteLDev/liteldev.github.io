@@ -1,4 +1,4 @@
-# 结合 CurseForge 与 LeviMC 内容的整合包
+# 结合 CurseForge 与 LeviMC 制作整合包
 
 完成本教程后，你将拥有一个将 LeviMC 资源市场的 LeviLamina 模组与 CurseForge 上的基岩版附加包、资源包、行为包或世界结合在一起的整合包，只需运行一条 `lip install` 命令或在 LeviLauncher 中导入一次，即可将全部内容一并安装。
 

@@ -1,4 +1,4 @@
-# Add behavior packs and resource packs
+# Add behavior and resource packs
 
 By the end of this tutorial, you will have added a behavior pack or resource pack to a LeviLauncher instance and turned it on in a Minecraft Bedrock world. Behavior packs and resource packs (often bundled together as add-ons) are built into Minecraft Bedrock Edition, so you do not need LeviLamina or native mods to use them.
 

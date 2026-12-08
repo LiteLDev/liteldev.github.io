@@ -1,4 +1,4 @@
-# A server from the command line
+# Run from the command line
 
 By the end of this tutorial, you will have a Minecraft Bedrock Dedicated Server with LeviLamina, set up, started, and stopped with three `lip` commands: `lip setup`, `lip run`, and `Ctrl+C`. You will also learn how to keep it running after you close the terminal. This is the best approach for scripts, remote machines over SSH, and anyone who prefers the command line to the graphical interface in [Your first server](first-server.md).
 

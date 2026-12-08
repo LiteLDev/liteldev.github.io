@@ -1,4 +1,4 @@
-# Play Minecraft Bedrock with LeviLauncher
+# Start playing with LeviLauncher
 
 By the end of this tutorial, you will be playing Minecraft Bedrock Edition with LeviLauncher—without mods—on Windows, macOS (beta), or Android. LeviLauncher manages your game versions as separate instances and gives you a ready setup for adding mods, worlds, shaders, or packs later.
 
