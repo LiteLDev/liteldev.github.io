@@ -53,7 +53,7 @@ pnpm install
 
    `bedboo` 直接取自工作区。`mineflayer-pathfinder` 是 mineflayer 常用的寻路插件，bedboo 工作区会为它打上补丁以适配基岩版，代码写法则与 Java 版完全相同。
 
-3. 回到仓库根目录，再次运行 `pnpm install`。你会看到 `mineflayer-pathfinder` 已被添加。
+3. 回到仓库根目录，再次运行 `pnpm install`。你会看到 `Already up to date` 且没有报错。工作区里已经安装了 `mineflayer-pathfinder`，这一步会把它链接到新包中。
 
 ## 3. 准备服务器
 

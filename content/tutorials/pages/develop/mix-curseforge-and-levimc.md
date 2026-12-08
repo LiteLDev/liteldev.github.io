@@ -8,8 +8,8 @@ By the end of this tutorial, you will have a single modpack that combines LeviLa
 - A clean folder to test installing your modpack (for example, `my-test-server`).
 - Optional, if you prefer to assemble and export the modpack without editing `lip.toml` by hand: LeviLauncher on Windows.
 
-::: warning lip 0.47.0 or later needed
-CurseForge dependencies (`curseforge.com/<project id>`) require lip 0.47.0 or later. Check your version with `lip -v`, and install a newer release from [lip releases](https://github.com/LiteLDev/lip/releases/latest) if needed. To play the modpack in a game client, you need LeviLauncher 1.2.0 or later on Windows, or LeviLauncher for Android 1.8.0 or later.
+::: warning lip 0.46.0 or later needed
+CurseForge dependencies (`curseforge.com/<project id>`) require lip 0.45.0 or later, and the `"@modpack"` virtual dependency used here requires lip 0.46.0 or later. Check your version with `lip -v`, and install a newer release from [lip releases](https://github.com/LiteLDev/lip/releases/latest) if needed. To play the modpack in a game client, you need LeviLauncher 1.2.0 or later on Windows, or LeviLauncher for Android 1.8.0 or later.
 :::
 
 ## 1. Collect your LeviMC and CurseForge package IDs

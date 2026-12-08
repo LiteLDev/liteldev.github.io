@@ -53,7 +53,7 @@ Create a workspace package for your bot so that it can manage its own dependenci
 
    `bedboo` comes from the workspace. `mineflayer-pathfinder` is the standard mineflayer plugin for navigation; a patch in the bedboo workspace makes it work on Bedrock, so you can use it just as you would on Java Edition.
 
-3. In the root of the repository, run `pnpm install` again. You should see it add `mineflayer-pathfinder`.
+3. In the root of the repository, run `pnpm install` again. You should see `Already up to date` and no errors. The workspace already has `mineflayer-pathfinder` installed, so this links it into your new package.
 
 ## 3. Prepare the server
 

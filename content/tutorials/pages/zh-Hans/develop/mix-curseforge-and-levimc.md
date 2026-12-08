@@ -8,8 +8,8 @@
 - 一个空白文件夹，用于测试安装你的整合包（例如 `my-test-server`）。
 - 可选（如果你希望无需手动编辑 `lip.toml` 就能组装并导出整合包）：Windows 版 LeviLauncher。
 
-::: warning 需要 lip 0.47.0 或更高版本
-CurseForge 依赖（`curseforge.com/<project id>`）需要 lip 0.47.0 或更高版本。请用 `lip -v` 检查版本，如有需要，请从 [lip 的最新发行版](https://github.com/LiteLDev/lip/releases/latest)安装新版本。如果要在游戏客户端中游玩该整合包，需要 Windows 版 LeviLauncher 1.2.0 或更高版本，或 Android 版 LeviLauncher 1.8.0 或更高版本。
+::: warning 需要 lip 0.46.0 或更高版本
+CurseForge 依赖（`curseforge.com/<project id>`）需要 lip 0.45.0 或更高版本，而本页使用的 `"@modpack"` 虚拟依赖需要 lip 0.46.0 或更高版本。请用 `lip -v` 检查版本，如有需要，请从 [lip 的最新发行版](https://github.com/LiteLDev/lip/releases/latest)安装新版本。如果要在游戏客户端中游玩该整合包，需要 Windows 版 LeviLauncher 1.2.0 或更高版本，或 Android 版 LeviLauncher 1.8.0 或更高版本。
 :::
 
 ## 1. 收集 LeviMC 和 CurseForge 的包 ID
