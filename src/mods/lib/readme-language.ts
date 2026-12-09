@@ -1,15 +1,12 @@
 // A mod's README in the site's languages: `README.md` (usually English) plus
 // `README.zh-Hans.md` and `README.zh-Hant.md` next to it, and `README.zh.md`
-// (what LeviLamina and many mods have) when neither Chinese one says more, and
-// the READMEs in English or Chinese that these link to, whatever their names
-// (`README_EN.md`, `README.zh-CN.md`, `docs/README_zh.md`): all read at the
-// version's tag. `README.md` and `README.zh.md` say less than their names, so
-// their text decides (Chinese or not, Simplified or Traditional). The page
-// shows the one in the visitor's language, and a README's link to itself in
-// another language ("English | 简体中文") leads to the page in that language.
+// (what LeviLamina and many mods have) when neither Chinese one says more. Only
+// these names are read, at the version's tag. `README.md` and `README.zh.md` say
+// less than their names, so their text decides (Chinese or not, Simplified or
+// Traditional). The page shows the one in the visitor's language, and a README's
+// link to one of these in another language ("English | 简体中文") leads to the
+// page in that language.
 import type { Locale } from "../locales";
-import { repositoryFileOf, resolveMarkdownUrl } from "./markdown.ts";
-import type { RepoBaseUrls } from "./mods";
 
 /** A README file of a version. `lang`: `en`, `zh-Hans`, `zh-Hant`, another BCP-47 tag, or `null` (unknown). */
 export interface Readme {
@@ -33,7 +30,7 @@ const HANT = /^zh-(hant|tw|hk|mo)\b/;
  * `zh` (Chinese, script unknown) or `null` (no suffix).
  */
 export function languageOfFileName(file: string): string | null {
-  const suffix = README_FILE.exec(file.slice(file.lastIndexOf("/") + 1))?.[1];
+  const suffix = README_FILE.exec(file)?.[1];
   if (!suffix) return null;
   const tag = suffix.toLowerCase().replace(/_/g, "-");
   if (SUFFIX_ALIASES[tag]) return SUFFIX_ALIASES[tag];
@@ -126,41 +123,16 @@ export function localeOfLanguage(lang: string | null): Locale | null {
   return null;
 }
 
-/** The targets of a Markdown text's links: `[a](url)`, `[a]: url` and `href="url"`. */
-function linkTargets(markdown: string): string[] {
-  const targets: string[] = [];
-  for (const m of markdown.matchAll(/\]\(\s*<?([^)\s>]+)/g)) targets.push(m[1]!);
-  for (const m of markdown.matchAll(/^ {0,3}\[[^\]]+\]:\s*<?([^\s>]+)/gm)) targets.push(m[1]!);
-  for (const m of markdown.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)) targets.push(m[1]!);
-  return targets;
-}
-
-/**
- * The READMEs in English or Chinese, by their names, that the README `file` links to: files of the same
- * repository (`README_EN.md`, `../README.zh-CN.md`, `https://github.com/o/r/blob/main/README_zh.md`), as paths
- * from its root.
- */
-export function linkedReadmes(markdown: string, file: string, bases: RepoBaseUrls): string[] {
-  const dir = file.slice(0, file.lastIndexOf("/") + 1);
-  const out = new Set<string>();
-  for (const target of linkTargets(markdown)) {
-    const path = repositoryFileOf(resolveMarkdownUrl(target, "link", { ...bases, dir }), bases);
-    const lang = path && languageOfFileName(path);
-    if (path && path !== file && (lang === "en" || lang?.startsWith("zh"))) out.add(path);
-  }
-  return [...out];
-}
-
 /**
  * The site language of the README that a link leads to (`README.zh.md` → `zh-CN`), or null when it leads to
- * no README, or to one in a language the site has no pages in. A file read is in its language; another (one
- * that the README in its language left out) in its name's, Chinese of either script in the visitor's own when
- * that is Chinese.
+ * a file that is not one of `README_FILES`, or to one in a language the site has no pages in. A file read is
+ * in its language; one left out for another in its language, in its name's (`README.zh.md`: Chinese, in the
+ * visitor's script when that is Chinese).
  */
 export function localeOfReadmeLink(file: string, readmes: readonly Readme[], current: Locale): Locale | null {
   const read = readmes.find((r) => r.file === file);
   if (read) return localeOfLanguage(read.lang);
-  if (!README_FILE.test(file.slice(file.lastIndexOf("/") + 1))) return null;
+  if (!README_FILES.includes(file)) return null;
   const lang = languageOfFileName(file);
   if (lang === "zh") return current === "en" ? "zh-CN" : current;
   return localeOfLanguage(lang);

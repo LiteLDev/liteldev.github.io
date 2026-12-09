@@ -232,7 +232,6 @@ export function ModDetail({ data, selection, tab: requestedTab, info: manifestIn
                     rawBase={repoUrls.raw}
                     blobBase={repoUrls.blob}
                     renames={renames}
-                    dir={readme.file.slice(0, readme.file.lastIndexOf("/") + 1)}
                     readmes={readmes}
                   >
                     {readme.text}

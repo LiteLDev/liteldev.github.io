@@ -34,8 +34,6 @@ export interface MarkdownProps {
   blobBase: string;
   /** Repositories that moved, so links to their old addresses can be updated. */
   renames: RepositoryRenames;
-  /** The README's folder in the repository (`docs/`), which its relative paths start from; the root when absent. */
-  dir?: string;
   /** The READMEs of the version in each language: a link to one leads to this page in its language. */
   readmes?: readonly Readme[];
 }
@@ -163,12 +161,11 @@ export const Markdown = memo(function Markdown({
   rawBase,
   blobBase,
   renames,
-  dir = "",
   readmes = NO_READMES,
 }: MarkdownProps) {
   const context = useMemo(
-    () => ({ bases: { raw: rawBase, blob: blobBase, dir }, renames, readmes }),
-    [rawBase, blobBase, dir, renames, readmes],
+    () => ({ bases: { raw: rawBase, blob: blobBase }, renames, readmes }),
+    [rawBase, blobBase, renames, readmes],
   );
   return (
     <ReadmeContext value={context}>
