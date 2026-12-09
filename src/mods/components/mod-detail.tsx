@@ -1,5 +1,5 @@
 import { BASE } from "../base-path";
-import { useCallback, useState, type MouseEvent } from "react";
+import { useCallback, type MouseEvent } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { PixelIcon } from "../kit-ui";
 import { featuredTagsOf } from "../data/featured-tags";
@@ -17,14 +17,13 @@ import {
   type ModSelection,
   type ModTab,
 } from "../lib/mods";
-import { pickReadme, readmeLabel, type Readme } from "../lib/readme-language";
+import { pickReadme, type Readme } from "../lib/readme-language";
 import { readStorage, STORAGE_KEYS } from "../lib/storage";
 import type { PageData } from "../page-data";
 import { useHydrated } from "../page-store";
 import { useRenames } from "../repository-renames";
 import type { EntryJson, LipInfo } from "../types";
 import { DependenciesList } from "./dependencies-list";
-import { HotbarRadio } from "./hotbar-radio";
 import { InstallActions } from "./install-actions";
 import { LazyMarkdown } from "./lazy-markdown";
 import { LocalDate } from "./local-date";
@@ -80,9 +79,8 @@ interface ModDetailProps {
 export function ModDetail({ data, selection, tab: requestedTab, info: manifestInfo, variants, readmes, launcherVariant }: ModDetailProps) {
   const { t, locale, href } = useI18n();
   const navigate = useNavigate();
-  // the README in the interface language, unless the visitor picked another (kept across versions that have it)
-  const [readmeFile, setReadmeFile] = useState<string>();
-  const readme = readmes && (readmes.find((r) => r.file === readmeFile) ?? pickReadme(readmes, locale));
+  // the README in the site's language: a README in another language is that language's page of the site
+  const readme = readmes && pickReadme(readmes, locale);
   const { id: modId, mod, entry, repository, releases } = data;
   const renames = useRenames();
   const info = manifestInfo || mod.info;
@@ -220,15 +218,6 @@ export function ModDetail({ data, selection, tab: requestedTab, info: manifestIn
                   {t.readme}
                   <span className="mods-readme-version">{selection.version}</span>
                 </h2>
-                {readme && readmes.length > 1 ? (
-                  <HotbarRadio
-                    label={t.readmeLanguage}
-                    className="mods-readme-langs"
-                    options={readmes.map((r) => ({ value: r.file, label: readmeLabel(r) }))}
-                    value={readme.file}
-                    onChange={setReadmeFile}
-                  />
-                ) : null}
               </div>
               {readmes === undefined ? (
                 <div className="mods-skeleton" aria-busy="true">
@@ -239,7 +228,13 @@ export function ModDetail({ data, selection, tab: requestedTab, info: manifestIn
                 </div>
               ) : readme ? (
                 <div className="kit-prose mods-readme-body" data-doc-content="" lang={readme.lang ?? undefined}>
-                  <LazyMarkdown rawBase={repoUrls.raw} blobBase={repoUrls.blob} renames={renames}>
+                  <LazyMarkdown
+                    rawBase={repoUrls.raw}
+                    blobBase={repoUrls.blob}
+                    renames={renames}
+                    dir={readme.file.slice(0, readme.file.lastIndexOf("/") + 1)}
+                    readmes={readmes}
+                  >
                     {readme.text}
                   </LazyMarkdown>
                 </div>

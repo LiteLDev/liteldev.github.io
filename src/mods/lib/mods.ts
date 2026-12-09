@@ -1,7 +1,7 @@
 import { BASE } from "../base-path.ts";
 import { stripLocale } from "../locales.ts";
 import type { EntryJson, ModJson, RawModEntry, VersionJson } from "../types";
-import { labelReadmes, README_FILES, type Readme } from "./readme-language.ts";
+import { labelReadmes, linkedReadmes, README_FILES, type Readme } from "./readme-language.ts";
 import { isVirtualDependency } from "./virtual-deps.ts";
 
 // ---------------------------------------------------------------------------
@@ -96,6 +96,8 @@ export interface RepoBaseUrls {
   raw: string;
   /** Browsable files, e.g. `https://github.com/o/r/blob/v1.0.0/`. */
   blob: string;
+  /** The folder that relative paths start from (`docs/`), the root (`""`) when absent. */
+  dir?: string;
 }
 
 /**
@@ -125,7 +127,7 @@ export function getRepoBaseUrls(repository: string, version: string): RepoBaseUr
 }
 
 export function getReadmeUrl(repository: string, version: string, file = "README.md"): string {
-  return `${getRepoBaseUrls(repository, version).raw}${file}`;
+  return `${getRepoBaseUrls(repository, version).raw}${file.split("/").map(encodeURIComponent).join("/")}`;
 }
 
 /** A version's package file (`lip.toml`, or `tooth.json`), as its repository has it. */
@@ -196,11 +198,28 @@ async function fetchReadme(repository: string, version: string, file: string): P
   }
 }
 
-/** A version's README in each of its languages (the `README_FILES` its tag has); empty when it has none. */
+/**
+ * A version's README in each of its languages: the `README_FILES` its tag has, and the READMEs in English or
+ * Chinese that those link to (`README_EN.md`, `docs/README.zh-CN.md`; see `linkedReadmes`), and that those
+ * link to in turn; empty when it has none.
+ */
 export async function fetchReadmes(repository: string, version: string): Promise<Readme[]> {
-  const texts = await Promise.all(README_FILES.map((file) => fetchReadme(repository, version, file)));
-  return labelReadmes(README_FILES.flatMap((file, i) => (texts[i] === null ? [] : [{ file, text: texts[i]! }])));
+  const found: { file: string; text: string }[] = [];
+  const tried = new Set<string>();
+  let next = README_FILES;
+  for (let round = 0; round < 2 && next.length; round++) {
+    for (const file of next) tried.add(file);
+    const texts = await Promise.all(next.map((file) => fetchReadme(repository, version, file)));
+    const added = next.flatMap((file, i) => (texts[i] === null ? [] : [{ file, text: texts[i]! }]));
+    found.push(...added);
+    const linked = new Set(added.flatMap((r) => linkedReadmes(r.text, r.file, getRepoBaseUrls(repository, version))));
+    next = [...linked].filter((file) => !tried.has(file)).slice(0, MAX_LINKED_READMES);
+  }
+  return labelReadmes(found);
 }
+
+/** At most this many linked READMEs are read in a round, so a README linking to many can't slow the build. */
+const MAX_LINKED_READMES = 6;
 
 /** Variants in display order, the default (`""`) variant first. */
 export function getSortedVariants(mod: RawModEntry): string[] {

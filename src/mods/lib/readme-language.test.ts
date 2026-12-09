@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chineseScript, isChinese, labelReadmes, languageOfFileName, pickReadme, readmeLabel } from "./readme-language.ts";
+import {
+  chineseScript,
+  isChinese,
+  labelReadmes,
+  languageOfFileName,
+  linkedReadmes,
+  localeOfReadmeLink,
+  pickReadme,
+} from "./readme-language.ts";
 
 const EN = "# Land\n\nA land plugin for LeviLamina servers. Claim an area, share it with friends, protect it from griefers.";
 const HANS = "# 领地\n\n这是一个适用于 LeviLamina 服务器的领地插件。圈出一块区域，与朋友共享，防止它被破坏。";
@@ -87,8 +95,40 @@ test("the README in the interface language", () => {
   assert.equal(pickReadme([], "en"), undefined);
 });
 
-test("a README's language in its own words", () => {
-  assert.equal(readmeLabel({ file: "README.md", lang: "zh-Hant", text: "" }), "繁體中文");
-  assert.equal(readmeLabel({ file: "README.ja.md", lang: "ja", text: "" }), "日本語");
-  assert.equal(readmeLabel({ file: "README.md", lang: null, text: "" }), "README.md");
+const BASES = { raw: "https://raw.githubusercontent.com/o/r/v1.0.0/", blob: "https://github.com/o/r/blob/v1.0.0/" };
+
+test("the READMEs in English or Chinese that a README links to, whatever their names", () => {
+  const readme = [
+    "[English](README.md) | [简体中文](README_zh.md) | [繁體中文](./README.zh-TW.md) | [日本語](README.ja.md)",
+    '<a href="docs/README_EN.md">English</a>',
+    "[![中文](https://img.shields.io/badge/中文-blue)](https://github.com/O/R/blob/main/README.zh_hans.md)",
+    "[other](https://github.com/x/y/blob/main/README.zh.md) [guide](docs/guide.md) [android](android/README.md)",
+    "[cn]: README.zh-CN.md",
+  ].join("\n");
+  assert.deepEqual(linkedReadmes(readme, "README.md", BASES), [
+    "README_zh.md",
+    "README.zh-TW.md",
+    "README.zh_hans.md",
+    "README.zh-CN.md",
+    "docs/README_EN.md",
+  ]);
+  // relative to the README's own folder
+  assert.deepEqual(linkedReadmes("[中文](../README.zh.md)", "docs/README_EN.md", BASES), ["README.zh.md"]);
 });
+
+test("a link to a README leads to the page in its language", () => {
+  const readmes = labelReadmes([
+    { file: "README.md", text: EN },
+    { file: "README_zh.md", text: HANS },
+  ]);
+  assert.equal(localeOfReadmeLink("README.md", readmes, "zh-CN"), "en");
+  assert.equal(localeOfReadmeLink("README_zh.md", readmes, "en"), "zh-CN");
+  // a file left out for another in its language, by its name
+  assert.equal(localeOfReadmeLink("README.zh-TW.md", readmes, "en"), "zh-Hant");
+  assert.equal(localeOfReadmeLink("README.zh.md", readmes, "zh-Hant"), "zh-Hant");
+  assert.equal(localeOfReadmeLink("README.zh.md", readmes, "en"), "zh-CN");
+  // no page in Japanese, and not a README
+  assert.equal(localeOfReadmeLink("README.ja.md", readmes, "en"), null);
+  assert.equal(localeOfReadmeLink("docs/guide.md", readmes, "en"), null);
+});
+

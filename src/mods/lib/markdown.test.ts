@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resolveAvatarUrl, resolveMarkdownUrl, resolveSrcSet, themedMedia, updateUrl } from "./markdown.ts";
+import { repositoryFileOf, resolveAvatarUrl, resolveMarkdownUrl, resolveSrcSet, themedMedia, updateUrl } from "./markdown.ts";
 
 const BASES = {
   raw: "https://raw.githubusercontent.com/o/r/v1.0.0/",
@@ -232,3 +232,20 @@ test("light/dark <picture> sources follow the picked theme", () => {
   assert.equal(themedMedia("(min-width: 600px)", "dark"), "(min-width: 600px)");
   assert.equal(themedMedia(undefined, "dark"), undefined);
 });
+
+test("a README in a folder links relative to it", () => {
+  const bases = { raw: "https://raw.githubusercontent.com/o/r/v1/", blob: "https://github.com/o/r/blob/v1/", dir: "docs/" };
+  assert.equal(resolveMarkdownUrl("img/a.png", "image", bases), "https://raw.githubusercontent.com/o/r/v1/docs/img/a.png");
+  assert.equal(resolveMarkdownUrl("../README.md", "link", bases), "https://github.com/o/r/blob/v1/README.md");
+  assert.equal(resolveMarkdownUrl("/LICENSE", "link", bases), "https://github.com/o/r/blob/v1/LICENSE");
+});
+
+test("the file of the repository a link leads to", () => {
+  const bases = { raw: "https://raw.githubusercontent.com/o/r/v1/", blob: "https://github.com/o/r/blob/v1/" };
+  assert.equal(repositoryFileOf("https://github.com/o/r/blob/v1/README.zh.md#usage", bases), "README.zh.md");
+  assert.equal(repositoryFileOf("https://github.com/O/R/blob/main/docs/README%20EN.md", bases), "docs/README EN.md");
+  assert.equal(repositoryFileOf("https://github.com/x/y/blob/main/README.zh.md", bases), null);
+  assert.equal(repositoryFileOf("#usage", bases), null);
+  assert.equal(repositoryFileOf(undefined, bases), null);
+});
+
