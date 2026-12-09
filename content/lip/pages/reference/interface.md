@@ -37,12 +37,12 @@ Keys work the same way on every page. The bottom line of the screen lists the ke
 
 | Page | Description | Commands |
 | --- | --- | --- |
-| [Workspace](../interface/workspace.md) | Lists the workspaces; adds a folder, switches to a workspace, and removes one from the list; shows what each workspace holds and whether its server runs. | |
+| [Workspace](../interface/workspace.md) | Lists the workspaces; adds a folder, sets up a new workspace from a modpack, switches to a workspace, and removes one from the list; shows what each workspace holds and whether its server runs. | [`lip install`](commands/install.md) of a modpack file |
 | [Server](../interface/server.md) | [Sets up the server](../interface/server.md#set-up-the-server) and [changes its game or loader version](../interface/server.md#change-the-game-or-the-loader-version); starts and stops the server, shows its output, and sends it what you type. | [`lip setup`](commands/setup.md), [`lip run --managed --detach`](commands/run.md), [`lip config set restart … --workspace`](commands/config.md) |
 | [Mods](../interface/mods.md) | Lists installed mods and their dependencies (excluding the game and loader); installs, updates, and uninstalls them. | [`lip list`](commands/list.md), [`lip install`](commands/install.md), [`lip update`](commands/update.md), [`lip uninstall`](commands/uninstall.md) |
 | [Resources](../interface/get_mods.md) | Lists the mods of one source at a time, chosen under **Source** in its filters: **LeviMC**, Resources on levimc.org (the default), or **CurseForge**, the projects of CurseForge that a server can use (add-ons, maps, worlds, texture packs and scripts with a `.mcaddon`, `.mcpack` or `.mcworld` file). Searches them and installs a specific version; a project of CurseForge is installed as `curseforge.com/<project ID>`. | [`lip install`](commands/install.md) |
 | [Config](../interface/config.md) | Edits `server.properties`, `allowlist.json`, and `permissions.json`, and the configuration files of installed mods. | None |
-| [Develop Tools](../interface/tools.md) | Creates and edits a `lip.toml` in a form that validates it; migrates a `tooth.json`. | [`lip pkg migrate`](commands/pkg_migrate.md); the form does what [`lip pkg init`](commands/pkg_init.md) does, and more |
+| [Develop Tools](../interface/tools.md) | Creates and edits a `lip.toml` in a form that validates it; migrates a `tooth.json`; exports the workspace as a modpack. | [`lip pkg migrate`](commands/pkg_migrate.md), [`lip pkg export`](commands/pkg_export.md); the form does what [`lip pkg init`](commands/pkg_init.md) does, and more |
 | [Settings](../interface/settings.md) | Language, GitHub proxy, auto restart, cache, lip updates, the daemon, and the version. | [`lip config`](commands/config.md), [`lip cache clean`](commands/cache_clean.md), [`lip self-update`](commands/self_update.md), [`lip daemon status`](commands/daemon.md), `lip --version` |
 
 Commands run by the interface behave as defined on their respective pages, using the selected workspace as the working directory, with these differences:
@@ -94,14 +94,14 @@ Quitting the interface does not stop a server run by the daemon. If lip runs the
 | `server.properties` | When the game part of the Config page opens. | On **Save**: only the values of changed properties, and no other characters. Not created if it does not exist. |
 | `allowlist.json`, `permissions.json` | The same. A missing file is read as an empty list. | On **Save**: the whole file, without comments. Created if it does not exist. |
 | A mod's `.json` file | When the file is selected on the Config page. | On **Save**: the whole file, without comments, keeping each key in its original position. Not created if it no longer exists. |
-| Any other mod file | The same. | Never. |
+| A mod's `.toml` file | The same. | On **Save**: only the changed values, keeping comments and every other character. If that is not possible, the whole file, without comments. Not created if it no longer exists. |
 
 - A file that lip cannot read is still shown, and is never written.
 - A file modified on disk since lip read it is overwritten only if you confirm.
 - Leaving a page with unsaved changes prompts you to save them.
 - Saved changes take effect the next time the server starts.
 
-A mod's configuration files are those in `mods/<mod>/config/`; if there are none, they are the `.json`, `.ini`, `.toml`, `.yml`, and `.yaml` files directly in `mods/<mod>/` (except `manifest.json`), along with `mods/<mod>/data/config.json`.
+A file whose schema is given or found is validated against it; see [Schemas](../interface/config.md#schemas). A mod's configuration files are the `.json` and `.toml` files in `mods/<mod>/config/` and its subfolders, and `mods/<mod>/config.json` and `mods/<mod>/config.toml`.
 
 ## Languages
 
@@ -138,10 +138,12 @@ See [Settings](../interface/settings.md#github-proxy).
 | `config.toml` in the config directory | Reads `language` and `github_proxy`; writes them from the Settings page and from the GitHub check. |
 | `.lip/config.toml` in a workspace | Reads and writes `restart` (Auto restart). |
 | `server.properties`, `allowlist.json`, `permissions.json` in a workspace | Reads them; writes them on **Save**. |
-| Mod configuration files under `mods/` | Reads them; writes the `.json` files on **Save**. |
+| Mod configuration files under `mods/` | Reads them; writes them on **Save**. |
 | `lip.toml` in a workspace | Reads it on the Develop Tools page; writes it when you save the form and confirm. |
 | `.lip/logs/` in a workspace | Writes a failure report when a command fails. |
-| `https://levimc.org/api/v4/mods/` | Reads the catalogue of Resources for the Resources page and for the dependencies in the `lip.toml` form. None of it is written to disk, and `github_proxy` is not used for it. |
+| `http-<hash>` in the cache directory | Keeps the schemas of mod configuration files that are `https://` addresses ([Schemas](../interface/config.md#schemas)). |
+| `https://` schemas of mod configuration files | Downloaded each time the file is opened; `github_proxy` is not used for them. |
+| `https://levimc.org/api/v5/mods/` | Reads the catalogue of Resources for the Resources page and for the dependencies in the `lip.toml` form. None of it is written to disk, and `github_proxy` is not used for it. |
 | `https://api.curseforge.com/v1/` | Reads the categories, the search results and the descriptions of the projects of CurseForge, and the files of a project, for the CurseForge source of the Resources page and for the CurseForge dependencies in the `lip.toml` form, with an `x-api-key` header, only while the interface runs. None of it is written to disk. A build of lip without an API key sends none of these requests. |
 
 The commands that the interface runs read and write the files described on their respective pages. [Files](files.md) lists all files and directories used by lip.

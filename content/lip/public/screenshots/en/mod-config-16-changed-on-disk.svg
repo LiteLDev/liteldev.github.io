@@ -18,7 +18,7 @@
 <path stroke="#56c8d8" d="M250.88 238H265M490 238H684.13M250.88 338H684.13M251.5 237.38V338.63M683.5 237.38V338.63"/>
 </g>
 <g fill="#d8dee9">
-<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.46.0</text>
+<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.48.0</text>
 <text x="134.5" y="62.5" text-anchor="middle" fill="#8b95a7">·</text>
 <text x="148" y="62.5" textLength="171" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">D:\servers\survival</text>
 <text x="229" y="82.5" textLength="54" lengthAdjust="spacingAndGlyphs" font-weight="700">Config</text>
@@ -59,10 +59,9 @@
 <text x="274" y="242.5" textLength="207" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">Save config/config.json</text>
 <text x="238" y="262.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#ffffff">L</text>
 <text x="265" y="262.5" textLength="405" lengthAdjust="spacingAndGlyphs">Changed on disk since it was read. Overwrite?</text>
-<text x="238" y="282.5" textLength="9" lengthAdjust="spacingAndGlyphs">L</text>
+<text x="238" y="282.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">L</text>
 <text x="265" y="282.5" textLength="234" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Reload drops your changes.</text>
-<text x="238" y="302.5" textLength="9" lengthAdjust="spacingAndGlyphs">L</text>
-<text x="238" y="322.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">i</text>
+<text x="238" y="302.5" textLength="9" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">i</text>
 <text x="265" y="322.5" textLength="216" lengthAdjust="spacingAndGlyphs">[ Overwrite ] [ Reload ]</text>
 <text x="490" y="322.5" textLength="90" lengthAdjust="spacingAndGlyphs" fill="#ffffff">[ Cancel ]</text>
 <text x="517" y="462.5" textLength="117" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">True or false</text>
@@ -70,7 +69,7 @@
 <text x="598" y="482.5" textLength="99" lengthAdjust="spacingAndGlyphs">[ Discard ]</text>
 <text x="35.5" y="522.5" text-anchor="middle" font-weight="700">←</text>
 <text x="44.5" y="522.5" text-anchor="middle" font-weight="700">→</text>
-<text x="49" y="522.5" textLength="36" lengthAdjust="spacingAndGlyphs" font-weight="700">/Tab</text>
+<text x="49" y="522.5" textLength="36" lengthAdjust="spacingAndGlyphs" font-weight="700">T:ab</text>
 <text x="94" y="522.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Switch</text>
 <text x="166" y="522.5" textLength="45" lengthAdjust="spacingAndGlyphs" font-weight="700">Enter</text>
 <text x="220" y="522.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Select</text>

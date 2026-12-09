@@ -156,13 +156,15 @@ Version ranges follow the syntax and semantics of `SemVersionRange.Parse` from [
 A key that starts with `@` is a **virtual dependency**: it names no package and installs nothing. The only one is `@modpack`, whose value must be `"*"`; it makes the package a **modpack**:
 
 ```toml
-[variants."".deps]
-"@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.21.*"
-"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+[[variants.""]]
+side = "server"
+platform = "win-x64"
+deps = { "@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*", "github.com/LiteLDev/LeviLamina" = "^1.0.0" }
 ```
 
 Installing a modpack with [`lip install`](../reference/commands/install.md#packs) sets up the game it depends on, and the LeviLamina it depends on, if any. A modpack must depend on `github.com/LiteLDev/bds`. Any other key that starts with `@`, or `@modpack` with a value other than `"*"`, makes `lip.toml` invalid.
+
+[`lip pkg export`](../reference/commands/pkg_export.md) writes a workspace as a modpack.
 
 #### Packages of CurseForge
 
@@ -181,14 +183,24 @@ A dependency can also name a Bedrock add-on, pack or world of [CurseForge](https
 
 | Type | Fields | Description |
 | --- | --- | --- |
-| `self` | `place` (optional) | The archive containing the `lip.toml` itself, e.g. the repository at the tag. Any `urls` field is ignored. A package installed from a `.toml` file alone has no such archive, so installing it fails. |
+| `self` | `place` (optional) | The archive containing the `lip.toml` itself, e.g. the repository at the tag. Any `urls` or `src` field is ignored. A package installed from a `.toml` file alone has no such archive, so installing it fails. |
 | `zip` | `urls`, `place` (optional) | A ZIP archive downloaded over HTTPS. |
-| `mcmod` | `urls` | A ZIP archive downloaded over HTTPS that contains a LeviLamina mod; it takes no `place` field. See [Mods](#mods). |
-| `mcpack` | `urls` | A ZIP archive (a `.mcpack` file) downloaded over HTTPS that holds one Bedrock pack; it takes no `place` field. See [Bedrock content](#bedrock-content). |
-| `mcaddon` | `urls` | A ZIP archive (a `.mcaddon` file) downloaded over HTTPS that holds Bedrock packs, as `.mcpack` files or as directories; it takes no `place` field. |
-| `mcworld` | `urls` | A ZIP archive (a `.mcworld` file) downloaded over HTTPS that holds a Bedrock world; it takes no `place` field. |
+| `mcmod` | `urls` or `src` | A ZIP archive that contains a LeviLamina mod. See [Mods](#mods). |
+| `mcpack` | `urls` or `src` | A ZIP archive holding one Bedrock pack, written into the pack directories its modules name: `behavior_packs/<pack id>/` for `data`, `script` and `javascript` modules, `resource_packs/<pack id>/` for `resources` modules. |
+| `mcaddon` | `urls` or `src` | A ZIP archive holding Bedrock packs, as `.mcpack` files or as directories, each written as an `mcpack` asset is. |
+| `mcworld` | `urls` or `src` | A ZIP archive holding a Bedrock world, written into `worlds/` unless a world of its name is there. |
 
 `urls` is a non-empty array of HTTPS URLs pointing to the same file, tried in order. An entry may have at most one `mcmod` asset, and any number of `mcpack`, `mcaddon` and `mcworld` assets. Assets are extracted in order; if two assets or placements write to the same path, the later one overwrites the earlier one.
+
+An `mcmod`, `mcpack`, `mcaddon` or `mcworld` asset takes no `place`, and exactly one of `urls` and `src`. With `urls`, its ZIP archive is downloaded; with `src`, it is an **embedded asset**: its ZIP archive is the file `src` in the archive of the package itself, so a package can carry its packs and worlds without hosting them elsewhere:
+
+```toml
+[[variants."".assets]]
+type = "mcpack"
+src = "packs/MyPack.mcpack"
+```
+
+`src` is the path of a file in the archive, as in the [file form](#placements) of a placement: it is not `""`, does not end with `/`, and contains none of `*`, `?` and `[`. Installing fails when the archive has no such file or the file is not a ZIP archive; like a `self` asset, an embedded asset cannot be installed from a `.toml` file alone.
 
 ### Placements
 
@@ -330,7 +342,8 @@ Formats 1 and 2 are first read as format 3, just as in lip v0.37.0. A format 3 `
 
 - `tooth` becomes `id`. `version` becomes the package version: at a version tag, this is the tag version regardless of what the `version` in `tooth.json` says, and that `version` otherwise.
 - `info` is kept, except that `avatar_url` becomes `logo` if it starts with `https://` and is dropped otherwise.
-- For each label, variants with that label whose `platform` is empty or matches the environment's platform (in `tooth.json`, `platform` is a RID pattern such as `win-*`) are merged, just as lip v0.37.0 merged them, into one entry for the environment's side and platform. A label with no matching variants produces no variant.
+- For a server, the labels `client` and `client_<y>` produce no variant: in a `tooth.json`, such a label holds the build for the game client, and `""` (or `<y>`) the build for the server, which lip installs instead.
+- For each other label, variants with that label whose `platform` is empty or matches the environment's platform (in `tooth.json`, `platform` is a RID pattern such as `win-*`) are merged, just as lip v0.37.0 merged them, into one entry for the environment's side and platform. A label with no matching variants produces no variant.
 - `dependencies` becomes `deps` unchanged.
 - Each asset keeps its `type` and `urls`, and its `placements` become `place` (see below). An asset of type `tar`, `tgz`, or `uncompressed`, which `lip.toml` does not support, leaves the label without a variant for the environment.
 - `preserve_files` becomes `preserve`: `\` is replaced with `/`, and any pattern without `/` is prefixed with `**/`, so `config.json` becomes `**/config.json`.

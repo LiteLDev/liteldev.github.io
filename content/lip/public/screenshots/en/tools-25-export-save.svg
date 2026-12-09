@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="728" viewBox="0 0 944 728" role="img" font-family="ui-monospace,'Cascadia Mono','Cascadia Code',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono','Liberation Mono','Noto Sans Mono CJK SC','Sarasa Mono SC','Microsoft YaHei UI','PingFang SC','Noto Sans CJK SC',monospace" font-size="15">
+<title>lip</title>
+<rect x="10" y="10" width="924" height="650" rx="10" fill="#1a1d24"/>
+<path d="M10 40V20a10 10 0 0 1 10 -10H924a10 10 0 0 1 10 10V40z" fill="#272b35"/>
+<circle cx="28" cy="25" r="5.5" fill="#ff5f57"/>
+<circle cx="46" cy="25" r="5.5" fill="#febc2e"/>
+<circle cx="64" cy="25" r="5.5" fill="#28c840"/>
+<text x="472" y="29.5" text-anchor="middle" font-size="13" fill="#9aa3b5">lip</text>
+<rect x="10.5" y="10.5" width="923" height="649" rx="9.5" fill="none" stroke="#3d4454"/>
+<g shape-rendering="crispEdges">
+<rect x="58" y="148" width="828" height="20" fill="#2563c9"/>
+<rect x="31" y="188" width="9" height="20" fill="#4a5364"/>
+</g>
+<g fill="none" stroke-width="1.25" shape-rendering="crispEdges">
+<path stroke="#8b95a7" d="M25.88 78H198.13M205.88 78H220M355 78H918.13M58 138H886M25.88 618H198.13M205.88 618H918.13M26.5 77.38V618.63M197.5 77.38V88M197.5 608V618.63M206.5 77.38V88M206.5 608V618.63M917.5 77.38V618.63"/>
+<path stroke="#56c8d8" d="M43.88 98H58M184 98H900.13M43.88 598H900.13M44.5 97.38V598.63M899.5 97.38V598.63"/>
+</g>
+<g fill="#d8dee9">
+<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.48.0</text>
+<text x="134.5" y="62.5" text-anchor="middle" fill="#8b95a7">·</text>
+<text x="148" y="62.5" textLength="171" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">D:\servers\survival</text>
+<text x="229" y="82.5" textLength="117" lengthAdjust="spacingAndGlyphs" font-weight="700">Develop Tools</text>
+<text x="67" y="102.5" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">Save modpack</text>
+<text x="58" y="122.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Folder</text>
+<text x="130" y="122.5" textLength="171" lengthAdjust="spacingAndGlyphs" font-weight="700">D:\servers\survival</text>
+<text x="58" y="162.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#ffffff">..</text>
+<text x="58" y="182.5" textLength="45" lengthAdjust="spacingAndGlyphs">mods/</text>
+<text x="58" y="542.5" textLength="81" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">File name</text>
+<text x="157" y="542.5" textLength="162" lengthAdjust="spacingAndGlyphs">survival-1.0.0.zip</text>
+<text x="58" y="562.5" textLength="99" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Files: .zip</text>
+<text x="58" y="582.5" textLength="72" lengthAdjust="spacingAndGlyphs" font-weight="700">[ Save ]</text>
+<text x="139" y="582.5" textLength="108" lengthAdjust="spacingAndGlyphs">[ New folder</text>
+<text x="251.5" y="582.5" text-anchor="middle">…</text>
+<text x="265" y="582.5" textLength="108" lengthAdjust="spacingAndGlyphs">] [ Cancel ]</text>
+<text x="35.5" y="642.5" text-anchor="middle" font-weight="700">↑</text>
+<text x="44.5" y="642.5" text-anchor="middle" font-weight="700">↓</text>
+<text x="58" y="642.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Move</text>
+<text x="112" y="642.5" textLength="54" lengthAdjust="spacingAndGlyphs" font-weight="700">Enter/</text>
+<text x="170.5" y="642.5" text-anchor="middle" font-weight="700">←</text>
+<text x="184" y="642.5" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Up</text>
+<text x="220" y="642.5" textLength="27" lengthAdjust="spacingAndGlyphs" font-weight="700">Tab</text>
+<text x="256" y="642.5" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Next</text>
+<text x="310" y="642.5" textLength="27" lengthAdjust="spacingAndGlyphs" font-weight="700">Esc</text>
+<text x="346" y="642.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Cancel</text>
+</g>
+<rect x="54" y="526" width="107" height="24" rx="6" fill="#ffa94d" fill-opacity="0.1" stroke="#ffa94d" stroke-width="2"/>
+<rect x="10.5" y="670.5" width="923" height="47" rx="9.5" fill="#272b35" stroke="#3d4454"/>
+<rect x="24.5" y="682.5" width="38.4" height="23" rx="5" fill="#1a1d24" stroke="#ffa94d"/>
+<text x="32" y="698.5" textLength="23.4" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="700" fill="#d8dee9">Tab</text>
+<rect x="71.9" y="682.5" width="54" height="23" rx="5" fill="#1a1d24" stroke="#ffa94d"/>
+<text x="79.4" y="698.5" textLength="39" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="700" fill="#d8dee9">Enter</text>
+</svg>

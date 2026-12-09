@@ -181,7 +181,7 @@ The README opens in a full-screen window. Scroll with the arrow keys, `PgUp`, an
 
 ![The README of a mod in a window that fills the screen.](/screenshots/en/get-mods-17-readme.svg)
 
-The README appears as plain text, just as the author wrote it. A resource without one says "No README."
+The README appears as plain text, just as the author wrote it. When the author wrote it in several languages, it is the one in the language of the interface, as Resources on levimc.org picks it: in Chinese, the other script when there is none in yours, then any other Chinese one; otherwise the first. A resource without one says "No README."
 
 ### Open in browser
 
@@ -232,6 +232,8 @@ Some mods come in several variants—separate builds of the same mod for differe
 
 Check the mod's README to see which variant you need. A mod with only one variant has no tabs.
 
+A version of a mod that still has a `tooth.json` (a package of lip v0.x) may keep the build for the game client in a variant `client` or `client_…`. lip never offers it: lip installs server builds, and the server build of such a version is the variant `""` (or the one after `client_`).
+
 If a mod has too many variants to fit in one row, the row scrolls horizontally as you move through them. `‹` and `›` at either end show that more variants lie in that direction.
 
 ![A mod with ten variants. The row of tabs shows some of them, with "‹" at its left end and "›" at its right end.](/screenshots/en/get-mods-23-variants-overflow.svg)
@@ -270,6 +272,8 @@ You can browse mods from any folder, but installing one requires a server so tha
 ![A dialog says "This folder has no server yet. Set one up first.", with the buttons Set up server… and Cancel.](/screenshots/en/get-mods-20-no-server.svg)
 
 **Set up server…** opens the [Server](./server.md) page and starts the server setup there.
+
+A modpack is the exception: it names its game and loader, and installing it [sets up the server](../reference/commands/install.md#packs). In a folder without a server, **Install…** on a modpack lists every version of the variant that can set up a server, whatever its game, and the plan sets up the server and installs the modpack; lip asks you to accept the license of the game first, as for any [setup](./tour.md#_2-the-license-of-the-game). To set up a new workspace from a modpack file on your disk, use **Import modpack…** on the [Workspace](./workspace.md#import-a-modpack) page.
 
 ## While the server runs
 

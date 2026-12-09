@@ -1,6 +1,6 @@
 # Develop Tools
 
-This page covers the interface's two tools for package authors: creating and editing a `lip.toml` in a form that validates your input as you type, and migrating an old `tooth.json`.
+This page covers the interface's tools for package authors: creating and editing a `lip.toml` in a form that validates your input as you type, migrating an old `tooth.json`, and exporting a server as a modpack.
 
 If you only run a server, you can skip this page. To learn what a package is and how to publish one, read [Publish your mod with lip](https://levimc.org/tutorials/develop/publish-a-package/).
 
@@ -10,7 +10,7 @@ The tools operate on the selected workspace. To work on one of your mods, start 
 
 To open the page, select **Develop Tools** in the sidebar and press `Enter`.
 
-![The Develop Tools page in the folder D:\projects\WelcomeMod: two actions, of which "Migrate tooth.json" is dimmed, one sentence about the selected one, and below it the workspace and whether it has a lip.toml and a tooth.json, both "None".](/screenshots/en/tools-05-status.svg)
+![The Develop Tools page in the folder D:\projects\WelcomeMod: three actions, of which "Migrate tooth.json" and "Export modpack…" are dimmed, one sentence about the selected one, and below it the workspace and whether it has a lip.toml and a tooth.json, both "None".](/screenshots/en/tools-05-status.svg)
 
 1. A description of the selected action. Use `↑` and `↓` to move, and press `Enter` to run the action.
 2. The selected workspace—the folder where the actions run.
@@ -21,10 +21,11 @@ To open the page, select **Develop Tools** in the sidebar and press `Enter`.
 | --- | --- | --- |
 | **Create lip.toml** | Opens a form that writes the package file for a new package. When the folder already has a `lip.toml`, the action becomes **Edit lip.toml**, and the form edits that file. | [`lip pkg init`](../reference/commands/pkg_init.md) creates one without the form |
 | **Migrate tooth.json** | Converts a lip 0.x package file to a `lip.toml`. | [`lip pkg migrate`](../reference/commands/pkg_migrate.md) |
+| **Export modpack…** | Saves the server, its mods and worlds as a modpack `.zip` that lip installs. | [`lip pkg export`](../reference/commands/pkg_export.md) |
 
 ## Dimmed actions
 
-The two files shown in the status lines determine whether **Migrate tooth.json** is available. When they rule it out, the action is dimmed. Selecting it shows the reason below its description, and the bottom line of the screen no longer offers `Enter`.
+The two files shown in the status lines determine whether **Migrate tooth.json** is available, and **Export modpack…** needs a server that lip set up. When they rule an action out, it is dimmed. Selecting it shows the reason below its description, and the bottom line of the screen no longer offers `Enter`.
 
 ![The action "Migrate tooth.json" is selected and dimmed. Below its sentence the page says "There is no tooth.json here."](/screenshots/en/tools-06-migrate-disabled.svg)
 
@@ -34,8 +35,9 @@ The two files shown in the status lines determine whether **Migrate tooth.json**
 | --- | --- |
 | The folder has a `lip.toml`. lip does not overwrite an existing file. | **lip.toml already exists here.** |
 | The folder has no `tooth.json`. | **There is no tooth.json here.** |
+| **Export modpack…**: the workspace has no server that lip set up. | **This workspace has no server yet.** |
 
-The first action is never dimmed: it either creates a `lip.toml` or edits the existing one. Whether a server is running makes no difference on this page, because neither action modifies a server.
+The first action is never dimmed: it either creates a `lip.toml` or edits the existing one. Whether a server is running makes no difference on this page, because no action modifies a server.
 
 The action becomes available again as soon as the files allow it—within two seconds of any change you make outside lip.
 
@@ -143,6 +145,27 @@ lip 0.x packages are described in a `tooth.json` file. This action writes an equ
    ![The first action reads "Edit lip.toml". "Migrate tooth.json" is selected, and the page says "lip.toml already exists here." The status lines read lip.toml Found and tooth.json None.](/screenshots/en/tools-13-migrated.svg)
 
 [Migrating packages](../authors/migrating_packages.md) explains the differences between the two formats.
+
+## Export modpack
+
+**Export modpack…** saves the selected workspace as a modpack: a `.zip` that installs the same game, loader and mods, with the worlds, packs and configuration files, in another workspace. It is [`lip pkg export`](../reference/commands/pkg_export.md), which says exactly what the archive holds. The server can keep running while you export.
+
+1. Select **Export modpack…** and press `Enter`. lip works out what the modpack would share, then shows it in the dialog **Export modpack**.
+
+   ![The dialog "Export modpack" of the workspace survival: Name "survival", Version "1.0.0", Leave out worlds off; under "Shared", six packages by version, from github.com/LiteLDev/bds 1.26.60 to LegacyMoney, and two configuration files; the buttons Save as… and Cancel.](/screenshots/en/tools-24-export.svg)
+
+   1. **Name** is the name of the modpack, the folder's name at first; **Version** is `1.0.0` at first. Turn on **Leave out worlds** to share no world.
+   2. **Shared** lists what the modpack holds: **Packages by version**, the mods and the server that it installs by their exact versions; **Packs**; **Worlds**; **Mod folders** and **Other files** that no package of a remote repository installed; and **Configuration files** of the mods.
+
+2. Choose **Save as…** (or press `Enter` in the fields). If the version is not written as `1.0.0` is, the dialog says **Write the version as 1.0.0 is written.** and stays open.
+3. The file browser **Save modpack** opens in the workspace, with a file name such as `survival-1.0.0.zip` below the list. Go to the folder, change the name if you like, and choose **Save**.
+
+   ![The browser "Save modpack" shows D:\servers\survival. Below the list, "File name" holds survival-1.0.0.zip, and the buttons are Save, New folder… and Cancel.](/screenshots/en/tools-25-export-save.svg)
+
+   If the file exists, lip asks whether to overwrite it; the old file is replaced only once the new one is whole.
+4. lip writes the modpack and says **Exported the modpack to** followed by its path.
+
+Install it in another workspace with **Import modpack…** on the [Workspace](workspace.md#import-a-modpack) page, or with `lip install` and the path of the file.
 
 ## When an action fails
 

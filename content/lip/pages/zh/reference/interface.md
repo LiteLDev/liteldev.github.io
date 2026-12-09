@@ -37,12 +37,12 @@ lip
 
 | 页面 | 作用 | 命令 |
 | --- | --- | --- |
-| [工作区](../interface/workspace.md) | 列出各个工作区；添加文件夹、切换工作区、把工作区从列表移除；显示每个工作区里有什么、服务器是否在运行。 | |
+| [工作区](../interface/workspace.md) | 列出各个工作区；添加文件夹、用整合包建立新工作区、切换工作区、把工作区从列表移除；显示每个工作区里有什么、服务器是否在运行。 | 对整合包文件执行 [`lip install`](commands/install.md) |
 | [服务器](../interface/server.md) | [安装服务器](../interface/server.md#安装服务器)，[更改游戏或加载器的版本](../interface/server.md#更改游戏或加载器的版本)；启动和停止服务器，显示服务器输出，并向其发送你输入的内容。 | [`lip setup`](commands/setup.md)、[`lip run --managed --detach`](commands/run.md)、[`lip config set restart … --workspace`](commands/config.md) |
 | [模组](../interface/mods.md) | 列出已安装的模组及其依赖包（不含游戏和加载器）；安装、更新和卸载它们。 | [`lip list`](commands/list.md)、[`lip install`](commands/install.md)、[`lip update`](commands/update.md)、[`lip uninstall`](commands/uninstall.md) |
 | [资源](../interface/get_mods.md) | 每次列出一个来源的模组，来源在筛选的**来源**中选择：**LeviMC**，即 levimc.org 上的资源（默认），或 **CurseForge**，即 CurseForge 上服务器可用的项目（带有 `.mcaddon`、`.mcpack` 或 `.mcworld` 文件的附加包、地图、世界、材质包和脚本）。可以搜索它们并安装指定版本；CurseForge 的项目以 `curseforge.com/<项目 ID>` 安装。 | [`lip install`](commands/install.md) |
 | [配置](../interface/config.md) | 编辑 `server.properties`、`allowlist.json` 和 `permissions.json`，以及已安装模组的配置文件。 | 无 |
-| [开发工具](../interface/tools.md) | 在带内容校验的表单中创建和编辑 `lip.toml`；迁移 `tooth.json`。 | [`lip pkg migrate`](commands/pkg_migrate.md)；表单除涵盖 [`lip pkg init`](commands/pkg_init.md) 的功能外，还支持更多操作 |
+| [开发工具](../interface/tools.md) | 在带内容校验的表单中创建和编辑 `lip.toml`；迁移 `tooth.json`；把工作区导出为整合包。 | [`lip pkg migrate`](commands/pkg_migrate.md)、[`lip pkg export`](commands/pkg_export.md)；表单除涵盖 [`lip pkg init`](commands/pkg_init.md) 的功能外，还支持更多操作 |
 | [设置](../interface/settings.md) | 语言、GitHub 代理、自动重启、缓存、lip 更新、守护进程、版本。 | [`lip config`](commands/config.md)、[`lip cache clean`](commands/cache_clean.md)、[`lip self-update`](commands/self_update.md)、[`lip daemon status`](commands/daemon.md)、`lip --version` |
 
 界面执行的命令以当前工作区为工作目录，其行为遵循对应命令文档的定义，但有以下不同：
@@ -94,14 +94,14 @@ lip
 | `server.properties` | 打开“配置”页的游戏部分时。 | **保存**时：只写入修改过的属性值，不改动其他任何字符。文件不存在时不会创建。 |
 | `allowlist.json`、`permissions.json` | 同上。不存在的文件视为空列表。 | **保存**时：写入整个文件，不含注释。文件不存在时会创建。 |
 | 模组的 `.json` 文件 | 在“配置”页选中该文件时。 | **保存**时：写入整个文件，不含注释，各个键名保持原位。文件已不存在时不会创建。 |
-| 模组的其他文件 | 同上。 | 从不写入。 |
+| 模组的 `.toml` 文件 | 同上。 | **保存**时：只改写修改过的值，保留注释和其他所有字符；做不到时写入整个文件，不含注释。文件已不存在时不会创建。 |
 
 - lip 无法解析的文件仅作显示，从不写入。
 - 如果文件在 lip 读取后又在磁盘上被改动过，则只有经你确认后才会覆盖。
 - 带着未保存的更改离开页面时，会询问是否保存。
 - 保存的更改在服务器下次启动时生效。
 
-模组的文件是指 `mods/<mod>/config/` 中的文件；如果该目录下没有任何文件，则指直接放在 `mods/<mod>/` 下的 `.json`、`.ini`、`.toml`、`.yml`、`.yaml` 文件（`manifest.json` 除外），以及 `mods/<mod>/data/config.json`。
+给出或找到 schema 的文件会按它校验，见 [Schema](../interface/config.md#schema)。模组的配置文件是指 `mods/<mod>/config/` 及其子文件夹里的 `.json` 和 `.toml` 文件，以及 `mods/<mod>/config.json` 和 `mods/<mod>/config.toml`。
 
 ## 语言
 
@@ -138,10 +138,12 @@ lip
 | 配置目录里的 `config.toml` | 读取 `language` 和 `github_proxy`；在“设置”页和 GitHub 检查时写入。 |
 | 工作区里的 `.lip/config.toml` | 读写 `restart`（自动重启）。 |
 | 工作区里的 `server.properties`、`allowlist.json`、`permissions.json` | 读取；**保存**时写入。 |
-| `mods/` 下模组的配置文件 | 读取；**保存**时写入其中的 `.json` 文件。 |
+| `mods/` 下模组的配置文件 | 读取；**保存**时写入。 |
 | 工作区里的 `lip.toml` | 在“开发工具”页读取；保存表单并确认后写入。 |
 | 工作区里的 `.lip/logs/` | 命令失败时写入失败报告。 |
-| `https://levimc.org/api/v4/mods/` | 读取资源的目录，供“资源”页和 `lip.toml` 表单中的依赖项使用。内容不写入磁盘，也不经过 `github_proxy`。 |
+| 缓存目录里的 `http-<hash>` | 保存模组配置文件中以 `https://` 网址给出的 schema（[Schema](../interface/config.md#schema)）。 |
+| 模组配置文件的 `https://` schema | 每次打开文件时下载，不经过 `github_proxy`。 |
+| `https://levimc.org/api/v5/mods/` | 读取资源的目录，供“资源”页和 `lip.toml` 表单中的依赖项使用。内容不写入磁盘，也不经过 `github_proxy`。 |
 | `https://api.curseforge.com/v1/` | 读取 CurseForge 项目的类别、搜索结果和描述，以及项目的文件，供“资源”页的 CurseForge 来源和 `lip.toml` 表单中的 CurseForge 依赖项使用；请求带 `x-api-key` 请求头，只在界面运行期间发送。内容不写入磁盘。没有 API 密钥的 lip 构建不会发送这些请求。 |
 
 界面执行的命令会读写各自页面所说明的文件。lip 的所有文件和目录见[文件](files.md)。
