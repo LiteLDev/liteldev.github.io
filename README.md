@@ -59,8 +59,8 @@ the site's build — from three sources: `public/donors.csv` (still served at `/
 OpenCollective (`OPENCOLLECTIVE_SLUG`, default `levimc`; `OPENCOLLECTIVE_TOKEN` optionally raises its rate
 limit) and Afdian (`AFDIAN_USER_ID`, default the public id behind `afdian.com/a/liteldev`; it and
 `AFDIAN_TOKEN` come from `afdian.com/dashboard/dev`). With `AFDIAN_TOKEN` set, Afdian's creator API is asked,
-which adds amounts and first payment dates; without it, the public sponsor list Afdian's page shows is used
-(names and links only). The sources are merged — a supporter who is in the CSV and on a platform is listed as
+which adds amounts, first payment dates and the messages donors left with their orders; without it, the
+public sponsor list Afdian's page shows is used (names and links only). The sources are merged — a supporter who is in the CSV and on a platform is listed as
 the CSV spells them — into `.cache/donors/supporters.json`. `deploy.yml` passes `AFDIAN_USER_ID`,
 `AFDIAN_TOKEN` and `OPENCOLLECTIVE_TOKEN` from the repository's secrets. `node scripts/donors.mjs --offline`
 merges the last fetched copies instead of asking the platforms, and `npm run dev` shows the CSV (or the last

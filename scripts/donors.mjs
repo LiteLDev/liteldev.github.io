@@ -7,8 +7,9 @@
 // - OpenCollective's GraphQL API: the BACKERs of OPENCOLLECTIVE_SLUG (default levimc), with what
 //   each gave and the message they left in public.
 // - Afdian's API: the sponsors of AFDIAN_USER_ID (default liteldev's). With AFDIAN_TOKEN set, the
-//   creator's open API is asked, which adds amounts and first payment dates; without it, the
-//   public sponsor list the Afdian page itself shows (names and links).
+//   creator's open API is asked, which adds amounts, first payment dates and the messages the
+//   donors left with their orders (query-sponsor has no message field: the orders' remarks do);
+//   without it, the public sponsor list the Afdian page itself shows (names and links).
 //
 // The sources are merged (mergeDonors, src/main/data/donors.ts: a supporter in the CSV and on a
 // platform is listed as the CSV spells them) and written to .cache/donors/supporters.json, which
@@ -48,6 +49,7 @@ const OPENCOLLECTIVE_QUERY = `query Supporters($slug: String!, $limit: Int!, $of
 }`;
 
 const AFDIAN_OPEN_API = 'https://afdian.com/api/open/query-sponsor';
+const AFDIAN_ORDERS_API = 'https://afdian.com/api/open/query-order';
 const AFDIAN_SPONSORS_API = 'https://afdian.com/api/creator/get-sponsors';
 // https://afdian.com/a/liteldev's public user id (AFDIAN_USER_ID overrides it)
 const AFDIAN_USER_ID = process.env.AFDIAN_USER_ID || 'fc048cc0ca6511e9b80452540025c377';
@@ -123,31 +125,67 @@ async function fetchOpenCollective() {
   return donors.sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** One page of the creator's open API: the signed request every endpoint takes. */
+async function afdianOpen(token, url, params) {
+  const paramsText = JSON.stringify(params);
+  const ts = Math.floor(Date.now() / 1000);
+  const sign = createHash('md5').update(`${token}params${paramsText}ts${ts}user_id${AFDIAN_USER_ID}`).digest('hex');
+  const answer = await fetchJson(
+    url,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: AFDIAN_USER_ID, params: paramsText, ts, sign }),
+    },
+    'Afdian',
+  );
+  if (answer.ec !== 200) throw new Error(`Afdian: ${answer.em || `ec ${answer.ec}`}`);
+  return answer.data ?? {};
+}
+
+/**
+ * Each sponsor's latest message. query-sponsor has none; every paid order carries the remark its
+ * donor left, so the newest non-empty one is the message to show beside their name.
+ */
+async function fetchAfdianMessages(token) {
+  const messages = new Map();
+
+  for (let page = 1; page <= 50; page += 1) {
+    const data = await afdianOpen(token, AFDIAN_ORDERS_API, { page });
+    const list = data.list ?? [];
+    for (const order of list) {
+      const message = order.remark?.trim();
+      // only paid orders (status 2) left a message; an unpaid or refunded one is not shown
+      if (!order.user_id || !message || Number(order.status) !== 2) continue;
+      const time = Number(order.create_time) || 0;
+      const previous = messages.get(order.user_id);
+      if (!previous || time >= previous.time) messages.set(order.user_id, { time, message });
+    }
+    if (!list.length || page >= (Number(data.total_page) || page)) break;
+  }
+
+  return new Map([...messages].map(([userId, { message }]) => [userId, message]));
+}
+
 async function fetchAfdianOpen(token) {
+  // a failed order read keeps the sponsors and their amounts; only the messages are missing
+  let messages = new Map();
+  try {
+    messages = await fetchAfdianMessages(token);
+  } catch (error) {
+    console.warn(`[donors] afdian: could not read the messages (${String(error).split('\n')[0]}); listing the sponsors without them`);
+  }
+
   const donors = [];
 
   for (let page = 1; page <= 50; page += 1) {
-    const params = JSON.stringify({ page });
-    const ts = Math.floor(Date.now() / 1000);
-    const sign = createHash('md5').update(`${token}params${params}ts${ts}user_id${AFDIAN_USER_ID}`).digest('hex');
-    const answer = await fetchJson(
-      AFDIAN_OPEN_API,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user_id: AFDIAN_USER_ID, params, ts, sign }),
-      },
-      'Afdian',
-    );
-    if (answer.ec !== 200) throw new Error(`Afdian: ${answer.em || `ec ${answer.ec}`}`);
-
-    const data = answer.data ?? {};
+    const data = await afdianOpen(token, AFDIAN_OPEN_API, { page });
     for (const sponsor of data.list ?? []) {
       const user = sponsor.user ?? {};
       donors.push({
         name: user.name?.trim() || 'Anonymous',
         amount: formatAmount(sponsor.all_sum_amount, 'RMB'),
-        message: '',
+        message: messages.get(user.user_id) ?? '',
         date: formatDate(sponsor.first_pay_time),
         link: user.user_id ? `https://afdian.com/u/${user.user_id}` : '',
       });
