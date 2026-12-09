@@ -39,7 +39,7 @@
 
 **从 CurseForge 安装：**
 
-1. 在**启动**页面上，点击**资源市场**卡片上的 **CurseForge**（早期 1.2.0 测试版的英文界面曾称其为 **Resource Market**）。
+1. 在**启动**页面上，点击**资源**卡片上的 **CurseForge**（早期 1.2.0 测试版的英文界面曾称其为 **Resource Market**）。
 2. 找到你想要的附加包、行为包或资源包，在它的 CurseForge 页面中安装适用于当前游戏版本的文件。
 
    ![LeviLauncher 的“CurseForge”页面，“类型”设为“Addons”：列表中是 Minecraft 基岩版项目，第一项为 xxpoggyislitxx 的“Better on Bedrock v1.2.1”。](../../play/images/zh-Hans/add-ons-02-curseforge.svg)

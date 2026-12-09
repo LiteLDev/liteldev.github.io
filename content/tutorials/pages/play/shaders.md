@@ -20,7 +20,7 @@ Arke is built for Windows (x64, Direct3D 12), so this tutorial is for Windows an
 ## 1. Open CurseForge and pick a shader pack
 
 1. Start LeviLauncher. On the **Launch** page, check that **Current Instance** shows your isolated GDK instance. If it does not, select it in the instance picker.
-2. Click **CurseForge** on the **Marketplace** card (named **Resource Market** in earlier versions).
+2. Click **CurseForge** on the **Resources** card (named **Resource Market** in earlier versions).
 3. Select the **Shaders (Arke)** class.
 4. Pick a Java Edition shader pack written for Iris or OptiFine and open its page.
 
@@ -37,7 +37,7 @@ You should see a list of shader packs, with each row showing downloads, heat, an
 
 If your instance does not have Arke yet, LeviLauncher installs Arke (`github.com/LiteLDev/Arke`) first—along with LeviLamina for the instance's game version if the instance has none. The shader pack installs as the package `curseforge.com/<project id>`, depending on Arke, with its files extracted into `mods/arke/shaderpacks/<file name>/`. When installation finishes, Arke appears on the **Mods** card on the **Launch** page, and both Arke and the shader pack appear under **Resource Management** → **All Packages**.
 
-If LeviLauncher asks you to install Arke from its page first, Arke cannot use the LeviLamina version installed in your instance. Open **LeviMC** on the **Marketplace** card to check Arke's page for supported versions, or change LeviLamina in **Instance Settings** → **Loader** (click the gear button next to the instance picker on the **Launch** page). If you are using a UWP instance or an instance without **Instance isolation**, create an isolated GDK instance instead so the package manager can track the shader pack (see [Play with mods](./install-mods.md)).
+If LeviLauncher asks you to install Arke from its page first, Arke cannot use the LeviLamina version installed in your instance. Open **LeviMC** on the **Resources** card to check Arke's page for supported versions, or change LeviLamina in **Instance Settings** → **Loader** (click the gear button next to the instance picker on the **Launch** page). If you are using a UWP instance or an instance without **Instance isolation**, create an isolated GDK instance instead so the package manager can track the shader pack (see [Play with mods](./install-mods.md)).
 
 ## 3. Launch Minecraft and play
 

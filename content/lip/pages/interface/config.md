@@ -19,7 +19,7 @@ The server reads the game files when it starts. Any change you save to them take
 
 To open the page, move to **Config** in the sidebar with `↓` and press `Enter`.
 
-![The Config page: at the left, the Game group with Properties, Allowlist and Permissions, and the Mods group with only the row Marketplace…; at the right, the properties of the server, the description of the selected property below them, and the Save and Discard buttons at the bottom.](/screenshots/en/game-config-01-properties.svg)
+![The Config page: at the left, the Game group with Properties, Allowlist and Permissions, and the Mods group with only the row Resources…; at the right, the properties of the server, the description of the selected property below them, and the Save and Discard buttons at the bottom.](/screenshots/en/game-config-01-properties.svg)
 
 1. The sections of the game, one for each of its files.
 2. A property and its value. Press `Enter` to change it.
@@ -30,9 +30,9 @@ The list at the left has two groups. **Game** holds the three sections of the se
 
 Use `↑` and `↓` to select a section; the right side shows it at once. Press `Enter` or `→` to move into its rows.
 
-If no installed mod has its own folder, or no mods are installed at all, the **Mods** group has a single row, **Marketplace…**, and the right side says **No configurable mods.** Press `Enter` on that row to open the [Marketplace](get_mods.md) page.
+If no installed mod has its own folder, or no mods are installed at all, the **Mods** group has a single row, **Resources…**, and the right side says **No configurable mods.** Press `Enter` on that row to open the [Resources](get_mods.md) page.
 
-![The Config page of a server without mods: the row Marketplace… is selected below the Mods heading, and the right side says "No configurable mods."](/screenshots/en/mod-config-02-empty.svg)
+![The Config page of a server without mods: the row Resources… is selected below the Mods heading, and the right side says "No configurable mods."](/screenshots/en/mod-config-02-empty.svg)
 
 ## Keys and focus
 

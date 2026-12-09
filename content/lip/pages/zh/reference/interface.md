@@ -40,7 +40,7 @@ lip
 | [工作区](../interface/workspace.md) | 列出各个工作区；添加文件夹、切换工作区、把工作区从列表移除；显示每个工作区里有什么、服务器是否在运行。 | |
 | [服务器](../interface/server.md) | [安装服务器](../interface/server.md#安装服务器)，[更改游戏或加载器的版本](../interface/server.md#更改游戏或加载器的版本)；启动和停止服务器，显示服务器输出，并向其发送你输入的内容。 | [`lip setup`](commands/setup.md)、[`lip run --managed --detach`](commands/run.md)、[`lip config set restart … --workspace`](commands/config.md) |
 | [模组](../interface/mods.md) | 列出已安装的模组及其依赖包（不含游戏和加载器）；安装、更新和卸载它们。 | [`lip list`](commands/list.md)、[`lip install`](commands/install.md)、[`lip update`](commands/update.md)、[`lip uninstall`](commands/uninstall.md) |
-| [资源市场](../interface/get_mods.md) | 每次列出一个来源的模组，来源在筛选的**来源**中选择：**LeviMC**，即 levimc.org 上的资源市场（默认），或 **CurseForge**，即 CurseForge 上服务器可用的项目（带有 `.mcaddon`、`.mcpack` 或 `.mcworld` 文件的附加包、地图、世界、材质包和脚本）。可以搜索它们并安装指定版本；CurseForge 的项目以 `curseforge.com/<项目 ID>` 安装。 | [`lip install`](commands/install.md) |
+| [资源](../interface/get_mods.md) | 每次列出一个来源的模组，来源在筛选的**来源**中选择：**LeviMC**，即 levimc.org 上的资源（默认），或 **CurseForge**，即 CurseForge 上服务器可用的项目（带有 `.mcaddon`、`.mcpack` 或 `.mcworld` 文件的附加包、地图、世界、材质包和脚本）。可以搜索它们并安装指定版本；CurseForge 的项目以 `curseforge.com/<项目 ID>` 安装。 | [`lip install`](commands/install.md) |
 | [配置](../interface/config.md) | 编辑 `server.properties`、`allowlist.json` 和 `permissions.json`，以及已安装模组的配置文件。 | 无 |
 | [开发工具](../interface/tools.md) | 在带内容校验的表单中创建和编辑 `lip.toml`；迁移 `tooth.json`。 | [`lip pkg migrate`](commands/pkg_migrate.md)；表单除涵盖 [`lip pkg init`](commands/pkg_init.md) 的功能外，还支持更多操作 |
 | [设置](../interface/settings.md) | 语言、GitHub 代理、自动重启、缓存、lip 更新、守护进程、版本。 | [`lip config`](commands/config.md)、[`lip cache clean`](commands/cache_clean.md)、[`lip self-update`](commands/self_update.md)、[`lip daemon status`](commands/daemon.md)、`lip --version` |
@@ -73,7 +73,7 @@ lip
 
 | 内容 | 服务器运行期间 |
 | --- | --- |
-| 安装、更新和卸载包（[模组](../interface/mods.md)、[资源市场](../interface/get_mods.md)） | 不可用。 |
+| 安装、更新和卸载包（[模组](../interface/mods.md)、[资源](../interface/get_mods.md)） | 不可用。 |
 | 安装服务器（[服务器](../interface/server.md#安装服务器)）、更改其游戏或加载器（[服务器](../interface/server.md#更改游戏或加载器的版本)） | 不可用。 |
 | `server.properties`、`allowlist.json`、`permissions.json`（[配置](../interface/config.md)） | 仅可查看，不能修改或保存。未保存的更改会保留到服务器停止。 |
 | 模组的配置文件（[配置](../interface/config.md)） | 照常修改和保存。页面会提示更改可能需要重启才能生效。 |
@@ -141,8 +141,8 @@ lip
 | `mods/` 下模组的配置文件 | 读取；**保存**时写入其中的 `.json` 文件。 |
 | 工作区里的 `lip.toml` | 在“开发工具”页读取；保存表单并确认后写入。 |
 | 工作区里的 `.lip/logs/` | 命令失败时写入失败报告。 |
-| `https://levimc.org/api/v4/mods/` | 读取资源市场的资源，供“资源市场”页和 `lip.toml` 表单中的依赖项使用。内容不写入磁盘，也不经过 `github_proxy`。 |
-| `https://api.curseforge.com/v1/` | 读取 CurseForge 项目的类别、搜索结果和描述，以及项目的文件，供“资源市场”页的 CurseForge 来源和 `lip.toml` 表单中的 CurseForge 依赖项使用；请求带 `x-api-key` 请求头，只在界面运行期间发送。内容不写入磁盘。没有 API 密钥的 lip 构建不会发送这些请求。 |
+| `https://levimc.org/api/v4/mods/` | 读取资源的目录，供“资源”页和 `lip.toml` 表单中的依赖项使用。内容不写入磁盘，也不经过 `github_proxy`。 |
+| `https://api.curseforge.com/v1/` | 读取 CurseForge 项目的类别、搜索结果和描述，以及项目的文件，供“资源”页的 CurseForge 来源和 `lip.toml` 表单中的 CurseForge 依赖项使用；请求带 `x-api-key` 请求头，只在界面运行期间发送。内容不写入磁盘。没有 API 密钥的 lip 构建不会发送这些请求。 |
 
 界面执行的命令会读写各自页面所说明的文件。lip 的所有文件和目录见[文件](files.md)。
 

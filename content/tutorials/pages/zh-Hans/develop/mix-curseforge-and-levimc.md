@@ -1,6 +1,6 @@
 # 结合 CurseForge 与 LeviMC 制作整合包
 
-完成本教程后，你将拥有一个将 LeviMC 资源市场的 LeviLamina 模组与 CurseForge 上的基岩版附加包、资源包、行为包或世界结合在一起的整合包，只需运行一条 `lip install` 命令或在 LeviLauncher 中导入一次，即可将全部内容一并安装。
+完成本教程后，你将拥有一个将 LeviMC 资源的 LeviLamina 模组与 CurseForge 上的基岩版附加包、资源包、行为包或世界结合在一起的整合包，只需运行一条 `lip install` 命令或在 LeviLauncher 中导入一次，即可将全部内容一并安装。
 
 ## 你需要准备
 
@@ -18,11 +18,11 @@ CurseForge 依赖（`curseforge.com/<project id>`）需要 lip 0.45.0 或更高�
 
 ### LeviMC 包
 
-1. 打开[资源市场](https://levimc.org/zh-Hans/mods/)，找到你要包含的各个模组。
+1. 打开[资源](https://levimc.org/zh-Hans/mods/)，找到你要包含的各个模组。
 2. 在模组页面上查看**运行端**（服务端、客户端或双端）以及支持的游戏版本，确保整合包里的所有包都兼容同一个游戏版本。
 3. 记下每个包的 Go 模块风格 ID（即去掉 `https://` 后的仓库地址），例如 `github.com/LiteLDev/LeviOptimize`。如果包有多个变体，请在末尾加上 `#<variant>`，例如 `github.com/LiteLDev/LegacyScriptEngine#lua`。
 
-   ![levimc.org 上 LeviOptimize 的 Marketplace 页面：左侧是 README，右侧的“详情”面板显示“资源 ID”为 github.com/LiteLDev/LeviOptimize。](../../develop/images/zh-Hans/mix-curseforge-00-marketplace.svg)
+   ![levimc.org 上 LeviOptimize 的资源页面：左侧是 README，右侧的“详情”面板显示“资源 ID”为 github.com/LiteLDev/LeviOptimize。](../../develop/images/zh-Hans/mix-curseforge-00-marketplace.svg)
 
 ### CurseForge 项目
 
@@ -79,7 +79,7 @@ platform = "win-x64"
 - `"@modpack" = "*"` 用于将该包标记为整合包。它的值必须为 `"*"`，且 `deps` 中必须包含 `github.com/LiteLDev/bds`（如果是 Linux 服务端构建，则为 `github.com/LiteLDev/bds#linux`）。
 - `"github.com/LiteLDev/bds"` 和 `"github.com/LiteLDev/LeviLamina"` 用于指定游戏版本和加载器版本。`lip` 会将每个 CurseForge 文件列出的游戏版本及其热修复版本一并匹配——例如，`26.60` 和 `26.62` 都会匹配 `1.26.60` 到 `1.26.69`，而 `1.21.130` 会匹配 `1.21.130` 到 `1.21.139`。
 - 将 `github.com/LiteLDev/LeviOptimize`、`curseforge.com/1564118` 和 `curseforge.com/<another project id>` 替换为你选好的包。例如，要固定安装 `curseforge.com/1564118` 中文件 ID 为 `9757437` 的文件，请写作 `"curseforge.com/1564118" = "=9757437.0.0"`。
-- 如果还想支持 Windows 版 LeviLauncher，请再添加一个 `side = "client"`、`platform = "win-x64"` 的 `[[variants.""]]` 条目，在其中只列出资源市场页面支持客户端的模组，以及你的 `curseforge.com/<project id>` 包（或**光影（Arke）**光影包）。
+- 如果还想支持 Windows 版 LeviLauncher，请再添加一个 `side = "client"`、`platform = "win-x64"` 的 `[[variants.""]]` 条目，在其中只列出资源页面支持客户端的模组，以及你的 `curseforge.com/<project id>` 包（或**光影（Arke）**光影包）。
 
 确认 `lip` 能够读取你的文件：
 
@@ -148,7 +148,7 @@ lip install ../my-modpack/lip.toml
 
 除了手动编写 `lip.toml`，你也可以直接在 LeviLauncher 1.2.0 或更高版本中组装客户端混合整合包并导出：
 
-1. 在一个启用了实例隔离的 GDK 实例中，从**资源市场**安装 LeviMC 模组，并从 **CurseForge**（或使用 `curseforge install`）安装附加包、资源/行为包、世界或**光影（Arke）**。LeviLauncher 会将这两类内容都作为包进行管理——你可以在**资源管理** → **包**中查看它们。
+1. 在一个启用了实例隔离的 GDK 实例中，从**资源**安装 LeviMC 模组，并从 **CurseForge**（或使用 `curseforge install`）安装附加包、资源/行为包、世界或**光影（Arke）**。LeviLauncher 会将这两类内容都作为包进行管理——你可以在**资源管理** → **包**中查看它们。
 
    ![LeviLauncher 中实例“Survival”的“全部包”页面：“Complementary Shaders - Reimagined”和“Faithful 32x: Bedrock”带有“CurseForge”标签，“LeviOptimize”（0.18.0）带有“LeviMC”标签，每项都有“卸载包”。](../../develop/images/zh-Hans/mix-curseforge-01-packages.svg)
 
@@ -158,7 +158,7 @@ lip install ../my-modpack/lip.toml
 LeviLauncher 会自动生成一个根目录包含 `lip.toml` 的整合包 `.zip`：
 
 - 绝不会包含游戏本体文件。
-- 从外部安装的包——LeviLamina、资源市场模组和 CurseForge 包——会以固定版本依赖的形式写入 `lip.toml`。
+- 从外部安装的包——LeviLamina、资源模组和 CurseForge 包——会以固定版本依赖的形式写入 `lip.toml`。
 - 模组配置文件（`config/` 下的 `.json` 和 `.toml` 文件，以及 `config.json` 和 `config.toml`）会被打包进去，并在安装时覆盖模组自带的文件。
 - 手动添加的世界、资源/行为包和模组，以及本地包中的文件，都会一并打包进 `.zip`。
 - 包含 LeviLamina 的导出包会被标记为整合包（`@modpack`）；不包含 LeviLamina 的包则可用于其内容支持的任意游戏版本。
@@ -167,7 +167,7 @@ LeviLauncher 会自动生成一个根目录包含 `lip.toml` 的整合包 `.zip`
 
 ## 你现在有了什么
 
-- 一个可用的 `lip.toml` 整合包（或从 LeviLauncher 导出的整合包 `.zip`），同时包含 LeviMC 资源市场模组以及 CurseForge 附加包、资源/行为包、世界或光影包。
+- 一个可用的 `lip.toml` 整合包（或从 LeviLauncher 导出的整合包 `.zip`），同时包含 LeviMC 资源模组以及 CurseForge 附加包、资源/行为包、世界或光影包。
 - 一次经过验证的服务器安装：`lip` 会将模组安装到 `mods/`，将行为包和资源包解压到 `behavior_packs/` 和 `resource_packs/`，在世界的 JSON 文件中自动启用它们，并将 `.mcworld` 解压到 `worlds/`。
 - 一种可复现的方法，既可以固定确切的 CurseForge 文件版本，也可以自动跟踪最新的兼容发布版。
 

@@ -28,16 +28,16 @@ Mod は 1 つのインスタンスに属します。[隔離](./isolation)はゲ�
 
 ### LeviLamina
 
-[LeviLamina](https://levimc.org/LeviLamina/) は LeviMC の Mod ローダーです。[マーケット](https://levimc.org/mods/) で公開されている Mod の多くは LeviLamina 用であり、インスタンスのゲームバージョンに対応したバージョンの LeviLamina が必要です。LeviLauncher は、対応バージョンの GDK インスタンスに対し、内蔵パッケージマネージャーを使って LeviLamina をパッケージとしてインストールします（バージョンのインストール時の **LeviLamina をインストール** スイッチ、または **インスタンス設定** の **ローダー** タブ）。
+[LeviLamina](https://levimc.org/LeviLamina/) は LeviMC の Mod ローダーです。[リソース](https://levimc.org/mods/) で公開されている Mod の多くは LeviLamina 用であり、インスタンスのゲームバージョンに対応したバージョンの LeviLamina が必要です。LeviLauncher は、対応バージョンの GDK インスタンスに対し、内蔵パッケージマネージャーを使って LeviLamina をパッケージとしてインストールします（バージョンのインストール時の **LeviLamina をインストール** スイッチ、または **インスタンス設定** の **ローダー** タブ）。
 
 ## Mod を追加する 4 つの方法 <Badge platform="windows" />
 
 | 追加するもの | LeviLauncher の動作 |
 | --- | --- |
-| **リソースマーケット** の Mod（または `mod install owner/repo`） | [lip](https://github.com/LiteLDev/lip) 互換の内蔵パッケージマネージャーを使い、パッケージとしてインストールします。対象プラットフォーム向けのリリースをダウンロードして依存パッケージをインストールし、インスタンスの `.lip\state.json` に記録します。Mod が LeviLamina を必要としており、未インストールまたはインストール済みのものが合わない場合は、互換性のある LeviLamina を先にインストールします。この方法で追加した Mod は、パッケージとして更新・削除できます。 |
+| **リソース** の Mod（または `mod install owner/repo`） | [lip](https://github.com/LiteLDev/lip) 互換の内蔵パッケージマネージャーを使い、パッケージとしてインストールします。対象プラットフォーム向けのリリースをダウンロードして依存パッケージをインストールし、インスタンスの `.lip\state.json` に記録します。Mod が LeviLamina を必要としており、未インストールまたはインストール済みのものが合わない場合は、互換性のある LeviLamina を先にインストールします。この方法で追加した Mod は、パッケージとして更新・削除できます。 |
 | `.mcmod` パッケージ、または Mod の `manifest.json` を含む `.zip` かフォルダー | `mods\` 内の新しいフォルダーに展開します（フォルダーの場合はコピーします）。 |
 | 単体の `.dll` | フォームでマニフェスト（**名前**、**バージョン**、**種類**、任意で **作者**）を尋ね、その `manifest.json` と一緒に `.dll` を `mods\` 内の新しいフォルダーに配置します。コマンドライン（`import` または `mod import`）では、既定で名前にファイル名、種類に `preload-native`、バージョンに `0.0.0` が使われます。 |
-| LeviMC パッケージ：ルートに `lip.toml` がある `.zip` かフォルダー、または `.toml` パッケージファイル | **リソースマーケット** の Mod と同じく、必要なパッケージと一緒にパッケージとしてインストールします。`.toml` ファイル単体では、すべてのファイルをダウンロードするパッケージがインストールされます。 |
+| LeviMC パッケージ：ルートに `lip.toml` がある `.zip` かフォルダー、または `.toml` パッケージファイル | **リソース** の Mod と同じく、必要なパッケージと一緒にパッケージとしてインストールします。`.toml` ファイル単体では、すべてのファイルをダウンロードするパッケージがインストールされます。 |
 
 パッケージは、`lip.toml` と `.lip\state.json` 内の `side`（`client` または `server`）および `platform`（`win-x64` など）で動作環境を指定します。クライアントには、LeviLauncher は Mod に `client` バリアントがあればそれをインストールし、なければ既定のバリアントをインストールします。古いパッケージの移行など、詳細は[Mod と統合](../guide/mods-integrations)を参照してください。
 

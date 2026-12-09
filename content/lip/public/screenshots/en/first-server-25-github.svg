@@ -31,7 +31,7 @@
 <text x="634" y="122.5" textLength="90" lengthAdjust="spacingAndGlyphs">D:\servers</text>
 <text x="40" y="142.5" textLength="36" lengthAdjust="spacingAndGlyphs">Mods</text>
 <text x="211" y="142.5" textLength="162" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">GitHub unreachable</text>
-<text x="40" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Marketplace</text>
+<text x="40" y="162.5" textLength="81" lengthAdjust="spacingAndGlyphs">Resources</text>
 <text x="202" y="162.5" textLength="441" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">Could not connect to GitHub: Connection timed out</text>
 <text x="40" y="182.5" textLength="54" lengthAdjust="spacingAndGlyphs">Config</text>
 <text x="202" y="182.5" textLength="144" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">(github.com:443)</text>

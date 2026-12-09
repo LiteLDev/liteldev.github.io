@@ -1,4 +1,4 @@
-// The interface strings of the Marketplace in its three languages, in the
+// The interface strings of Resources in its three languages, in the
 // words lip and LeviLauncher use too (LeviLauncher-Android v1.7.2 still has
 // its older "LeviMC Mods" words; lip v0.46.0 names the license families its
 // own way, see data/licenses.ts): a "resource" (资源 / 資源) is what it lists,
@@ -10,7 +10,7 @@ import type { Locale } from "./locales";
 export type { Locale } from "./locales";
 
 const en = {
-  siteName: "Marketplace",
+  siteName: "Resources",
   tagline: "Resources for Minecraft Bedrock",
   /** The listing's meta description, with the live count. */
   siteDescription: (n: number) =>
@@ -75,7 +75,7 @@ const en = {
   pagination: "Pagination",
   previousPage: "Previous page",
   nextPage: "Next page",
-  homeLink: "Marketplace home",
+  homeLink: "Resources home",
   backToSearch: "Back to search",
   install: "Install",
   installing: "Installing",
@@ -166,7 +166,7 @@ const en = {
 export type Strings = typeof en;
 
 const zhCN: Strings = {
-  siteName: "资源市场",
+  siteName: "资源",
   tagline: "Minecraft 基岩版的资源",
   siteDescription: (n) => `浏览 ${n} 个 Minecraft 基岩版资源。服务端用 lip 安装，客户端用 LeviLauncher 安装。`,
   skipToContent: "跳到正文",
@@ -227,7 +227,7 @@ const zhCN: Strings = {
   pagination: "分页",
   previousPage: "上一页",
   nextPage: "下一页",
-  homeLink: "资源市场首页",
+  homeLink: "资源首页",
   backToSearch: "返回搜索",
   install: "安装",
   installing: "将安装",
@@ -314,7 +314,7 @@ const zhCN: Strings = {
 
 const zhHant: Strings = {
   ...zhCN,
-  siteName: "資源市場",
+  siteName: "資源",
   tagline: "Minecraft 基岩版的資源",
   siteDescription: (n) => `瀏覽 ${n} 個 Minecraft 基岩版資源。伺服器用 lip 安裝，使用者端用 LeviLauncher 安裝。`,
   statProjects: (n) => `${n} 個資源`,
@@ -370,7 +370,7 @@ const zhHant: Strings = {
   pagination: "分頁",
   previousPage: "上一頁",
   nextPage: "下一頁",
-  homeLink: "資源市場首頁",
+  homeLink: "資源首頁",
   backToSearch: "返回搜尋",
   install: "安裝",
   installing: "將安裝",

@@ -10,7 +10,7 @@ Modpacks that carry their own worlds, packs, and configuration files require `li
 
 - `lip` 0.47.0 or later installed: see [Install lip](https://levimc.org/lip/install.html). `lip -v` must print a version.
 - Windows 10, Windows 11, or Windows Server 2019 or later; or Linux on x64 or macOS, where `lip` runs the Windows server through its own copy of Wine.
-- A server modpack: a package ID from the [Marketplace](https://levimc.org/mods/), an `https://` URL to a modpack ZIP archive, or a local modpack ZIP file or directory (for example, one made with `lip pkg export` or written by hand; see [Make a modpack](../develop/make-a-modpack.md)).
+- A server modpack: a package ID from [Resources](https://levimc.org/mods/), an `https://` URL to a modpack ZIP archive, or a local modpack ZIP file or directory (for example, one made with `lip pkg export` or written by hand; see [Make a modpack](../develop/make-a-modpack.md)).
 - An internet connection.
 
 ## 1. Make an empty folder for the server
@@ -54,7 +54,7 @@ Start in an empty folder so nothing conflicts with the game version, loader, mod
 
 A server modpack is a `lip` package whose `deps` include `"@modpack" = "*"` and `github.com/LiteLDev/bds`, and optionally `github.com/LiteLDev/LeviLamina`. You can get one from:
 
-- The [Marketplace](https://levimc.org/mods/): filter by **Category** → **Modpacks**, open a server modpack's page, and copy its package ID (such as `github.com/user/repo` or `github.com/user/repo@1.0.0`).
+- [Resources](https://levimc.org/mods/): filter by **Category** → **Modpacks**, open a server modpack's page, and copy its package ID (such as `github.com/user/repo` or `github.com/user/repo@1.0.0`).
 - A local modpack ZIP file (or directory) on your machine, such as one made with `lip pkg export` or written by hand (see [Make a modpack](../develop/make-a-modpack.md)).
 - An `https://` URL pointing to a modpack ZIP archive.
 
@@ -65,7 +65,7 @@ Before making any changes, run a dry run with `--dry-run` (or `-n`) to see what 
 == Windows
 
 ```powershell
-# From the Marketplace or a Git repository
+# From Resources or a Git repository
 lip install github.com/user/modpack --dry-run
 
 # Or from a local modpack ZIP file
@@ -77,7 +77,7 @@ lip install C:\Downloads\my-server-1.0.0.zip --dry-run
 == macOS
 
 ```bash
-# From the Marketplace or a Git repository
+# From Resources or a Git repository
 lip install github.com/user/modpack --dry-run
 
 # Or from a local modpack ZIP file
@@ -89,7 +89,7 @@ lip install ./my-server-1.0.0.zip --dry-run
 == Linux
 
 ```bash
-# From the Marketplace or a Git repository
+# From Resources or a Git repository
 lip install github.com/user/modpack --dry-run
 
 # Or from a local modpack ZIP file

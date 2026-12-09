@@ -24,7 +24,7 @@ Neu bei LeviLauncher? Das Tutorial [Play with mods](https://levimc.org/tutorials
 
 ## Ein kurzes Beispiel
 
-Unter Windows lässt sich alles, was das Launcher-Fenster kann, auch im Terminal erledigen. Diese drei Befehle installieren den neuesten Minecraft-Release-Build als neue Instanz mit LeviLamina, legen sie als Standardinstanz fest, fügen ihr einen Mod vom [Marktplatz](https://levimc.org/mods/) hinzu und starten das Spiel:
+Unter Windows lässt sich alles, was das Launcher-Fenster kann, auch im Terminal erledigen. Diese drei Befehle installieren den neuesten Minecraft-Release-Build als neue Instanz mit LeviLamina, legen sie als Standardinstanz fest, fügen ihr einen Mod aus den [Ressourcen](https://levimc.org/mods/) hinzu und starten das Spiel:
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-Um einen GDK-Build zu installieren, musst du mit einem Microsoft-Konto angemeldet sein, das Minecraft besitzt (`LeviLauncher.exe account login`). Im Fenster entsprechen dieselben Schritte der Seite **Herunterladen**, der Seite **Ressourcenmarkt** und der Schaltfläche **Starten**. Die Referenz [Befehlszeile](./reference/command-line) führt alle Befehle auf.
+Um einen GDK-Build zu installieren, musst du mit einem Microsoft-Konto angemeldet sein, das Minecraft besitzt (`LeviLauncher.exe account login`). Im Fenster entsprechen dieselben Schritte der Seite **Herunterladen**, der Seite **Ressourcen** und der Schaltfläche **Starten**. Die Referenz [Befehlszeile](./reference/command-line) führt alle Befehle auf.
 
 ## Was enthält diese Website?
 

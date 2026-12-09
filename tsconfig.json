@@ -1,4 +1,4 @@
-// One program for the whole site: the kit (design system and docs engine), levimc.org itself, the Marketplace, the docs
+// One program for the whole site: the kit (design system and docs engine), levimc.org itself, Resources, the docs
 // sites' configs and the build scripts' TypeScript.
 {
   "compilerOptions": {

@@ -2,7 +2,7 @@
 // Project logos for the Projects menu and levimc.org's project cards → public/logos/.
 //
 // A project that has its own logo keeps it (read from its docs in this repository, or fetched from its repository:
-// see UPSTREAM). The others get one in the kit's "Impression, Craft" style — the same recipe as the Marketplace
+// see UPSTREAM). The others get one in the kit's "Impression, Craft" style — the same recipe as Resources
 // logos (BarelyEnoughItems, Bedstones, …): a Monet scene from the kit's painter behind (src/kit/components/paint.ts), a crisp 32×32 pixel object in front,
 // with its shadow, its reflection in the water and a few floating pixels. Every logo is seeded: re-running the
 // script gives the same pixels.

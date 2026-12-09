@@ -57,7 +57,7 @@ LL_REGISTER_MOD(MyMod, MyMod::getInstance());
 
 LeviLamina 是 LeviMC 各项目的核心：
 
-- [lip](https://levimc.org/zh-Hans/lip/) 用于运行 LeviLamina 服务器并管理软件包：它可以搭建服务器、安装 LeviLamina、从[资源市场](https://levimc.org/zh-Hans/mods/)安装模组，以及启动服务器。
+- [lip](https://levimc.org/zh-Hans/lip/) 用于运行 LeviLamina 服务器并管理软件包：它可以搭建服务器、安装 LeviLamina、从[资源](https://levimc.org/zh-Hans/mods/)安装模组，以及启动服务器。
 - [LegacyScriptEngine](https://levimc.org/zh-Hans/LegacyScriptEngine/) 是一个 LeviLamina 模组，用于运行 JavaScript、Lua 或 Python 编写的插件，适合无需使用 C++ 的场景。
 - [LeviLauncher](https://levimc.org/zh-Hans/LeviLauncher/) 是 Minecraft 客户端启动器，可为你安装游戏版本、LeviLamina 和客户端模组。
 

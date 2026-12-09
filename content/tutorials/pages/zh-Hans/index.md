@@ -9,14 +9,14 @@
 - [安装并开启光影](play/shaders.md)——在 Windows 上使用 LeviLauncher 和 Arke 从 CurseForge 安装 Java 版光影包。
 - [添加行为包和资源包](play/add-ons.md)——向 LeviLauncher 实例添加行为包或资源包，并在世界中启用。
 - [导入自定义地图](play/worlds.md)——将自定义地图导入 LeviLauncher，在游戏中打开，并导出备份。
-- [安装并游玩整合包](play/modpacks.md)——从资源市场或 .zip 文件将整合包安装为可直接游玩的 LeviLauncher 实例。
+- [安装并游玩整合包](play/modpacks.md)——从资源或 .zip 文件将整合包安装为可直接游玩的 LeviLauncher 实例。
 
 ## 开服
 
 - [用 lip 搭建服务器](server/first-server.md)——安装 lip，用 lip 的图形界面装好带 LeviLamina 的 Bedrock Dedicated Server 并启动。
 - [用命令行开服](server/command-line.md)——用 lip 命令完成同样的操作，适合编写脚本和在远程机器上使用。
 - [用 Docker 运行服务器](server/docker.md)——在容器中运行 LeviLamina，将世界保存在数据卷里；宿主机无需安装 lip 和 Wine。
-- [安装并管理模组](server/install-mods.md)——在资源市场中查找模组，并用 lip 安装、更新和移除。
+- [安装并管理模组](server/install-mods.md)——在资源中查找模组，并用 lip 安装、更新和移除。
 - [让朋友连上服务器](server/let-friends-join.md)——先在家里的网络中连接，再通过互联网连接，有无公网 IP 均可。
 - [用整合包开服](server/use-a-modpack.md)——使用 lip 从整合包搭建、运行和更新 Bedrock Dedicated Server。
 
@@ -25,8 +25,8 @@
 - [编写并构建 C++ 模组](develop/first-mod.md)——用官方模板创建 C++ 模组，在电脑上构建，并在游戏中运行。
 - [用 lip 发布模组](develop/publish-a-package.md)——将模组做成 lip 包，让任何人只需一条命令就能安装。
 - [用 lip 制作整合包](develop/make-a-modpack.md)——编写整合包的 lip.toml，打包行为包、资源包、地图或配置文件，用 lip 在本地测试并准备发布。
-- [导出 LeviLauncher 整合包](develop/export-modpack-from-levilauncher.md)——将配置好的 LeviLauncher 实例导出为可分享的整合包 .zip，进行测试并发布到资源市场。
-- [结合 CurseForge 与 LeviMC 制作整合包](develop/mix-curseforge-and-levimc.md)——在一个整合包中结合资源市场的 LeviLamina 模组与 CurseForge 的附加包、资源与行为包或地图。
+- [导出 LeviLauncher 整合包](develop/export-modpack-from-levilauncher.md)——将配置好的 LeviLauncher 实例导出为可分享的整合包 .zip，进行测试并发布到资源。
+- [结合 CurseForge 与 LeviMC 制作整合包](develop/mix-curseforge-and-levimc.md)——在一个整合包中结合资源的 LeviLamina 模组与 CurseForge 的附加包、资源与行为包或地图。
 
 ## 自动化
 

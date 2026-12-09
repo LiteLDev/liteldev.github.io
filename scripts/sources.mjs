@@ -7,7 +7,7 @@
 //   cannot be listed and GitHub's API answers 404 for it. A renamed or transferred repository is still served (GitHub
 //   redirects it) and stays. The build skips such a line anyway (src/mods/server/registry.ts); this keeps the list
 //   true. --dry-run only logs them.
-// - Prints a fingerprint of the rest: every version tag of every repository in repos.txt (the Marketplace), and the
+// - Prints a fingerprint of the rest: every version tag of every repository in repos.txt (Resources), and the
 //   commits LiteLDev/LeviLamina (the API reference, doxygen/build.sh) and LiteLDev/BeDD (its AsyncAPI document,
 //   content/BeDD/scripts/fetch-spec.mjs) are at. A new fingerprint means a deploy would publish something new. It is
 //   empty when a repository could not be asked: the next run tries again.

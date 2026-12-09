@@ -134,7 +134,7 @@ The column next to the version indicates whether it supports mods:
 Mods do not run on the game itself. They need **LeviLamina**, the loader, and each LeviLamina release is built for one specific game version. The newest game version is not always supported yet.
 :::
 
-lip gets this column from the Marketplace on levimc.org. If the Marketplace does not respond within a few seconds, the list appears without this column; the loader step will still tell you what is compatible.
+lip gets this column from Resources on levimc.org. If Resources does not respond within a few seconds, the list appears without this column; the loader step will still tell you what is compatible.
 
 Select a version with `↑` and `↓`, then press `Enter`.
 
@@ -215,7 +215,7 @@ The page now shows the server, stopped and ready to start.
 
 1. **Change versions…** sets up the server again with different versions.
 
-Press `Enter` on **Start** to start the server, or go to the [Marketplace](get_mods.md) first.
+Press `Enter` on **Start** to start the server, or go to [Resources](get_mods.md) first.
 
 ::: details The same with a command
 This setup runs [`lip setup`](../reference/commands/setup.md) in the selected workspace with your choices, in this form:

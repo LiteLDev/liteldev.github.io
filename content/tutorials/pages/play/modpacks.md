@@ -1,6 +1,6 @@
 # Install a modpack
 
-By the end of this tutorial, you will have installed a modpack—either from the Marketplace or from a `.zip` file someone shared with you—into a ready-to-play LeviLauncher instance with the right Minecraft version, LeviLamina, mods, packs, and worlds.
+By the end of this tutorial, you will have installed a modpack—either from Resources or from a `.zip` file someone shared with you—into a ready-to-play LeviLauncher instance with the right Minecraft version, LeviLamina, mods, packs, and worlds.
 
 ::: warning LeviLauncher 1.2.0 (Windows, macOS) or 1.8.0 (Android) or later needed
 Installing modpacks requires LeviLauncher 1.2.0 or later on Windows or macOS, or LeviLauncher for Android 1.8.0 or later.
@@ -61,11 +61,11 @@ When it works, your Google Play account is signed in on the **Download** page. I
 
 :::
 
-## 2. Install a modpack from the Marketplace
+## 2. Install a modpack from Resources
 
 If you already have a modpack `.zip` file from someone, skip to step 3.
 
-1. Open the **Marketplace** from the **Launch** page (you can also browse modpacks on [levimc.org/mods](https://levimc.org/mods/)).
+1. Open **Resources** from the **Launch** page (you can also browse modpacks on [levimc.org/mods](https://levimc.org/mods/)).
 2. Open the filters. Under **Category**, select **Modpacks** (instead of **Mods**). Every modpack is marked **Modpack** in the list.
 3. Use the search box (**Search resources…** on Windows and macOS) or browse the list, then open the modpack you want.
 4. Open its versions and pick the version you want to install.
@@ -74,11 +74,11 @@ If you already have a modpack `.zip` file from someone, skip to step 3.
 
 == Windows
 
-![The "Marketplace" page of LeviLauncher with "Filters" open and "Modpacks" selected under "Category": "Skyblock Starter" by Steve, marked "Modpack".](./images/en/modpacks-01-category.svg)
+![The "Resources" page of LeviLauncher with "Filters" open and "Modpacks" selected under "Category": "Skyblock Starter" by Steve, marked "Modpack".](./images/en/modpacks-01-category.svg)
 
 == Android
 
-![The "Filters" sheet over the "Marketplace" in LeviLauncher for Android: under "Category", "Modpacks (3)" is selected, with "Show 3 results" at the bottom.](./images/en/modpacks-android-01-category.svg)
+![The "Filters" sheet over "Resources" in LeviLauncher for Android: under "Category", "Modpacks (3)" is selected, with "Show 3 results" at the bottom.](./images/en/modpacks-android-01-category.svg)
 
 :::
 
@@ -91,7 +91,7 @@ If you already have a modpack `.zip` file from someone, skip to step 3.
 
    ![The dialog "Select Target Instance" for "Survival Plus" 1.1.0: "Survival" (1.26.60.05) is not compatible with Minecraft 1.26.51.01 and LeviLamina 26.51.9, with the button "New instance for Minecraft 1.26.51.01" below.](./images/en/modpacks-02-new-instance.svg)
 
-When it works, you see "Installation completed successfully", and the modpack's mods appear on the **Launch** page's **Mods** card. If no results appear in the **Marketplace**, clear any filters besides **Category** → **Modpacks**. If the game download fails, confirm that you are signed in with Microsoft on the **Download** page.
+When it works, you see "Installation completed successfully", and the modpack's mods appear on the **Launch** page's **Mods** card. If no results appear in **Resources**, clear any filters besides **Category** → **Modpacks**. If the game download fails, confirm that you are signed in with Microsoft on the **Download** page.
 
 == macOS
 Same as on Windows, except:
@@ -100,7 +100,7 @@ Same as on Windows, except:
 - If Wine is not ready yet, the **Install Instance** page shows a **Set up Wine** card with **Open Wine settings**, and **Install** stays disabled until Wine is ready. Click **Open Wine settings**, then click **Install MetalSharp Wine** (on a Mac without Rosetta 2, this opens an **Install Rosetta** dialog—click **Agree and install**).
 - Package install scripts and mods run through Wine.
 
-  ![The "Marketplace" page of LeviLauncher for macOS, with "Filters" open and "Modpacks" selected under "Category": Skyblock Starter by Steve, marked "Modpack".](./images/en/modpacks-macos-01-category.svg)
+  ![The "Resources" page of LeviLauncher for macOS, with "Filters" open and "Modpacks" selected under "Category": Skyblock Starter by Steve, marked "Modpack".](./images/en/modpacks-macos-01-category.svg)
 
   ![The dialog "Select Target Instance" in LeviLauncher for macOS for the modpack Survival Plus 1.1.0: Survival (1.26.60.05) is not compatible with Minecraft 1.26.51.01 and LeviLamina 26.51.9, with the button "New instance for Minecraft 1.26.51.01" below.](./images/en/modpacks-macos-02-new-instance.svg)
 

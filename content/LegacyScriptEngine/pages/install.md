@@ -32,7 +32,7 @@ Stop the server if it is running. In the server folder, install the variant you 
 lip install LegacyScriptEngine#quickjs
 ```
 
-Without a variant, `lip install LegacyScriptEngine` installs both the QuickJS and Lua engines. lip selects the newest LSE version compatible with the server's LeviLamina and installs its dependencies. You can also install it from the **Marketplace** page in the lip interface by searching for LegacyScriptEngine.
+Without a variant, `lip install LegacyScriptEngine` installs both the QuickJS and Lua engines. lip selects the newest LSE version compatible with the server's LeviLamina and installs its dependencies. You can also install it from the **Resources** page in the lip interface by searching for LegacyScriptEngine.
 
 ### In the game on Windows
 

@@ -27,13 +27,13 @@
 <text x="238" y="122.5" textLength="90" lengthAdjust="spacingAndGlyphs">Properties</text>
 <text x="40" y="142.5" textLength="36" lengthAdjust="spacingAndGlyphs">Mods</text>
 <text x="238" y="142.5" textLength="81" lengthAdjust="spacingAndGlyphs">Allowlist</text>
-<text x="40" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Marketplace</text>
+<text x="40" y="162.5" textLength="81" lengthAdjust="spacingAndGlyphs">Resources</text>
 <text x="238" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Permissions</text>
 <text x="40" y="182.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Config</text>
 <text x="220" y="182.5" textLength="36" lengthAdjust="spacingAndGlyphs" font-weight="700">Mods</text>
 <text x="40" y="202.5" textLength="117" lengthAdjust="spacingAndGlyphs">Develop Tools</text>
-<text x="238" y="202.5" textLength="99" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Marketplace</text>
-<text x="341.5" y="202.5" text-anchor="middle" fill="#ffffff">…</text>
+<text x="238" y="202.5" textLength="81" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Resources</text>
+<text x="323.5" y="202.5" text-anchor="middle" fill="#ffffff">…</text>
 <text x="40" y="222.5" textLength="72" lengthAdjust="spacingAndGlyphs">Settings</text>
 <text x="35.5" y="402.5" text-anchor="middle" font-weight="700">↑</text>
 <text x="44.5" y="402.5" text-anchor="middle" font-weight="700">↓</text>

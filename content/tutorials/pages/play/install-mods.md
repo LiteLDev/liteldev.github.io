@@ -147,10 +147,10 @@ If LeviLauncher shows **Play Store Version Required**, the copy of Minecraft on 
 ::: tabs
 
 == Windows
-1. On the **Launch** page, open **Marketplace** (before LeviLauncher 1.2.0, click **LeviMC** on the **Resource Market** card, which opens **LeviMC Mods**). It lists the resources on [levimc.org](https://levimc.org/mods/) that have a Windows client build for your instance's LeviLamina version.
+1. On the **Launch** page, open **Resources** (before LeviLauncher 1.2.0, click **LeviMC** on the **Resource Market** card, which opens **LeviMC Mods**). It lists the resources on [levimc.org](https://levimc.org/mods/) that have a Windows client build for your instance's LeviLamina version.
 2. Type `LeviOptimize` in **Search resources…** (or **Search mods…** in earlier releases) and open LeviOptimize.
 
-   ![The Marketplace page of LeviLauncher (titled "LeviMC Mods" in the version drawn here), searched for LeviOptimize: one result, by LiteLDev.](./images/en/play-with-mods-08-levimc-mods.svg)
+   ![The Resources page of LeviLauncher (titled "LeviMC Mods" in the version drawn here), searched for LeviOptimize: one result, by LiteLDev.](./images/en/play-with-mods-08-levimc-mods.svg)
 
 3. Click **Install**. LeviLauncher shows the mod's **Versions** with the `client` variant (the build for the game). Click **Install** on the newest version for your game version.
 
@@ -167,9 +167,9 @@ If LeviLauncher shows **Play Store Version Required**, the copy of Minecraft on 
 ![The "Mods" page of the instance "Survival": LeviOptimize is installed and on; "Import" adds a mod from a file.](./images/en/play-with-mods-11-manage-mods.svg)
 
 == macOS
-Same as on Windows. **Marketplace**, the built-in package manager, and **Import** work the same way and install Windows client builds (`client` variant), which LeviLamina loads from the instance's `mods\` folder inside Wine. By default, LeviLauncher stores its data under `~/Library/Application Support/LeviLauncher/`.
+Same as on Windows. **Resources**, the built-in package manager, and **Import** work the same way and install Windows client builds (`client` variant), which LeviLamina loads from the instance's `mods\` folder inside Wine. By default, LeviLauncher stores its data under `~/Library/Application Support/LeviLauncher/`.
 
-![The "Marketplace" page of LeviLauncher for macOS, searched for LeviOptimize in "Search resources…": LeviOptimize by LiteLDev appears above the modpack Skyblock Starter.](./images/en/play-with-mods-macos-08-marketplace.svg)
+![The "Resources" page of LeviLauncher for macOS, searched for LeviOptimize in "Search resources…": LeviOptimize by LiteLDev appears above the modpack Skyblock Starter.](./images/en/play-with-mods-macos-08-marketplace.svg)
 
 == Android
 1. On **Launch**, in the **Content download** card, tap **External Mods**. This page lists community-made Android mods for your current instance's version.
@@ -190,7 +190,7 @@ If AppleSkin is not in the list, there is no build for your game version. Pick a
 
 ![Instance Settings, the "Loader" tab: "LeviLamina has no Android build yet".](./images/en/play-with-mods-android-10-loader.svg)
 
-**Marketplace** in the **Content download** card lists the resources of [levimc.org](https://levimc.org/mods/) that have an Android build (`android-arm64`). There are none yet, so this list is currently empty.
+**Resources** in the **Content download** card lists the resources of [levimc.org](https://levimc.org/mods/) that have an Android build (`android-arm64`). There are none yet, so this list is currently empty.
 
 :::
 

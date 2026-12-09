@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1300" height="788" viewBox="0 0 1300 788" role="img" font-family="system-ui,'Segoe UI','Microsoft JhengHei UI','PingFang TC','Noto Sans CJK TC','Microsoft YaHei UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="13">
-<title>資源市場上 LeviOptimize 的頁面，已開啟 0.18.0 版本的「安裝」選單：提供用戶端和伺服器端選項，並在「或在伺服器目錄中執行：」下方列出指令「lip install github.com/LiteLDev/LeviOptimize@0.18.0」。</title>
+<title>資源中 LeviOptimize 的頁面，已開啟 0.18.0 版本的「安裝」選單：提供用戶端和伺服器端選項，並在「或在伺服器目錄中執行：」下方列出指令「lip install github.com/LiteLDev/LeviOptimize@0.18.0」。</title>
 <defs>
 <clipPath id="install-mods-02-install-screen"><rect x="10" y="10" width="1280" height="720" rx="8"/></clipPath>
 <filter id="install-mods-02-install-shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.28"/></filter>

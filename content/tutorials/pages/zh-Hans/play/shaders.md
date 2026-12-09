@@ -20,7 +20,7 @@ Arke 是为 Windows（x64、Direct3D 12）构建的，因此本教程仅适用�
 ## 1. 打开 CurseForge 并挑选光影包
 
 1. 启动 LeviLauncher。在**启动**页面上，确认**当前实例**显示的是你开启了实例隔离的 GDK 实例。如果不是，请在实例选择器里选中它。
-2. 点击**资源市场**卡片上的 **CurseForge**（旧版本英文界面中称为 **Resource Market**）。
+2. 点击**资源**卡片上的 **CurseForge**（旧版本英文界面中称为 **Resource Market**）。
 3. 选择**光影（Arke）**分类。
 4. 挑选一个为 Iris 或 OptiFine 编写的 Java 版光影包，打开它的详情页。
 
@@ -37,7 +37,7 @@ Arke 是为 Windows（x64、Direct3D 12）构建的，因此本教程仅适用�
 
 如果实例里还没有 Arke，LeviLauncher 会先安装 Arke（`github.com/LiteLDev/Arke`）——如果实例还没有 LeviLamina，也会一并安装适配该游戏版本的 LeviLamina。光影包会作为依赖 Arke 的 `curseforge.com/<project id>` 包安装，文件解压到 `mods/arke/shaderpacks/<file name>/`。安装完成后，**启动**页面的**模组**卡片里会出现 Arke，**资源管理** → **所有包**里则会同时列出 Arke 和这个光影包。
 
-如果 LeviLauncher 提示你先从 Arke 的页面安装 Arke，说明 Arke 无法使用实例里当前安装的 LeviLamina 版本。你可以点击**资源市场**卡片上的 **LeviMC**，在 Arke 的页面查看支持的版本，或者在**实例设置** → **加载器**里更改 LeviLamina 版本（点击**启动**页面实例选择器旁边的齿轮按钮即可进入）。如果你正在使用 UWP 实例或未开启**实例隔离**的实例，请改用一个开启了实例隔离的 GDK 实例，这样包管理器才能追踪这个光影包（见[玩模组](./install-mods.md)）。
+如果 LeviLauncher 提示你先从 Arke 的页面安装 Arke，说明 Arke 无法使用实例里当前安装的 LeviLamina 版本。你可以点击**资源**卡片上的 **LeviMC**，在 Arke 的页面查看支持的版本，或者在**实例设置** → **加载器**里更改 LeviLamina 版本（点击**启动**页面实例选择器旁边的齿轮按钮即可进入）。如果你正在使用 UWP 实例或未开启**实例隔离**的实例，请改用一个开启了实例隔离的 GDK 实例，这样包管理器才能追踪这个光影包（见[玩模组](./install-mods.md)）。
 
 ## 3. 启动 Minecraft 并游玩
 

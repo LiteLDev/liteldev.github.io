@@ -12,7 +12,7 @@ import { localizeNetworkUrl } from '../kit/components/projects.ts';
 
 export const SITE_ORIGIN = 'https://levimc.org';
 
-/** The Marketplace: its own app in mods/, built separately and deployed into dist/mods/ (see .github/workflows/deploy.yml). */
+/** Resources: its own app in mods/, built separately and deployed into dist/mods/ (see .github/workflows/deploy.yml). */
 export { FAQ_PATH, MODS_PATH, TUTORIALS_PATH } from './other-sites.ts';
 
 export type RouteId = 'home' | 'community' | 'about' | 'support' | 'blog';
@@ -109,14 +109,14 @@ export function localizePath(path: string, locale: Locale): string {
   return withLocale(path, locale);
 }
 
-/** The builds with the same locales as this site (zh-Hans, zh-Hant): the Marketplace, the tutorials and the FAQ. */
+/** The builds with the same locales as this site (zh-Hans, zh-Hant): Resources, the tutorials and the FAQ. */
 const LOCALIZED_SITES = [MODS_PATH, TUTORIALS_PATH, FAQ_PATH];
 const PROJECT_PATHS = OTHER_SITES.filter((p) => !LOCALIZED_SITES.includes(p));
 const LOCALE_SEGMENT = new RegExp(`^(?:${LOCALES.filter((l) => l.prefix).map((l) => l.prefix.slice(0, -1)).join('|')})(?:/|$)`);
 
 /**
  * A link on levimc.org in `locale`. The language is the first segment of every levimc.org URL (2026-11-16): the
- * site's own pages, the Marketplace and the tutorials get the locale prefix (/about/ → /zh-Hans/about/, /mods/ →
+ * site's own pages, Resources and the tutorials get the locale prefix (/about/ → /zh-Hans/about/, /mods/ →
  * /zh-Hans/mods/); a link that names a locale already (first, or after the base as the URLs did before) stays; the
  * projects' docs (always absolute) get theirs from the kit (localizeNetworkUrl); other origins stay as they are.
  * Other levimc.org URLs come back root-relative.
@@ -148,7 +148,7 @@ export function localeAlternates(pathname: string): Record<Locale, string | null
 /**
  * The site's name in every <title>. Titles follow one convention across the LeviMC sites (kit 2.19, D7):
  * "<Page> - LeviMC" for the site's pages (the home keeps `meta.homeTitle`), "<Page> - <Section> - LeviMC" inside the
- * blog (and the Marketplace: "<mod> - Marketplace - LeviMC"), "Page not found - LeviMC" for the 404; the docs use
+ * blog (and Resources: "<mod> - Resources - LeviMC"), "Page not found - LeviMC" for the 404; the docs use
  * "<Page> - <Project> Docs".
  */
 export const SITE_NAME = 'LeviMC';

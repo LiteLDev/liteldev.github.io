@@ -28,16 +28,16 @@ LeviLauncher는 인스턴스를 설치하거나 준비할 때 자체 로더인 `
 
 ### LeviLamina
 
-[LeviLamina](https://levimc.org/LeviLamina/)는 LeviMC의 모드 로더입니다. [마켓](https://levimc.org/mods/)에 있는 모드 대부분은 LeviLamina 모드로, 인스턴스의 게임 버전을 지원하는 LeviLamina 버전이 필요합니다. LeviLauncher는 지원되는 버전의 GDK 인스턴스에 내장 패키지 관리자를 통해 LeviLamina를 패키지로 설치합니다(버전 설치 시 **LeviLamina 설치** 스위치 또는 **인스턴스 설정**의 **로더** 탭에서 설정).
+[LeviLamina](https://levimc.org/LeviLamina/)는 LeviMC의 모드 로더입니다. [리소스](https://levimc.org/mods/)에 있는 모드 대부분은 LeviLamina 모드로, 인스턴스의 게임 버전을 지원하는 LeviLamina 버전이 필요합니다. LeviLauncher는 지원되는 버전의 GDK 인스턴스에 내장 패키지 관리자를 통해 LeviLamina를 패키지로 설치합니다(버전 설치 시 **LeviLamina 설치** 스위치 또는 **인스턴스 설정**의 **로더** 탭에서 설정).
 
 ## 모드를 추가하는 네 가지 방법 <Badge platform="windows" />
 
 | 추가하는 항목 | LeviLauncher의 동작 |
 | --- | --- |
-| **리소스 마켓**의 모드(또는 `mod install owner/repo`) | [lip](https://github.com/LiteLDev/lip) 호환 내장 패키지 관리자를 통해 패키지로 설치합니다. 현재 플랫폼용 릴리스를 다운로드하고, 의존성 패키지를 설치한 뒤, 인스턴스의 `.lip\state.json`에 기록합니다. 모드에 LeviLamina가 필요한데 설치되어 있지 않거나 버전이 맞지 않으면, 호환되는 LeviLamina를 먼저 설치합니다. 이렇게 설치한 모드는 패키지 단위로 업데이트하고 제거할 수 있습니다. |
+| **리소스**의 모드(또는 `mod install owner/repo`) | [lip](https://github.com/LiteLDev/lip) 호환 내장 패키지 관리자를 통해 패키지로 설치합니다. 현재 플랫폼용 릴리스를 다운로드하고, 의존성 패키지를 설치한 뒤, 인스턴스의 `.lip\state.json`에 기록합니다. 모드에 LeviLamina가 필요한데 설치되어 있지 않거나 버전이 맞지 않으면, 호환되는 LeviLamina를 먼저 설치합니다. 이렇게 설치한 모드는 패키지 단위로 업데이트하고 제거할 수 있습니다. |
 | `.mcmod` 패키지, 또는 모드 `manifest.json`이 있는 `.zip`이나 폴더 | `mods\` 안의 새 폴더에 압축을 풉니다(폴더는 복사합니다). |
 | 단일 `.dll` | 양식에서 매니페스트(**이름**, **버전**, **유형**, 선택 사항인 **작성자**)를 입력받은 뒤, 그 `manifest.json`과 함께 `.dll`을 `mods\` 안의 새 폴더에 넣습니다. 명령줄(`import` 또는 `mod import`)에서는 기본값으로 이름은 파일 이름, 유형은 `preload-native`, 버전은 `0.0.0`이 쓰입니다. |
-| LeviMC 패키지: 루트에 `lip.toml`이 있는 `.zip`이나 폴더, 또는 `.toml` 패키지 파일 | **리소스 마켓**의 모드와 마찬가지로 필요한 패키지와 함께 패키지로 설치합니다. `.toml` 파일만 있으면 모든 파일을 다운로드하는 패키지가 설치됩니다. |
+| LeviMC 패키지: 루트에 `lip.toml`이 있는 `.zip`이나 폴더, 또는 `.toml` 패키지 파일 | **리소스**의 모드와 마찬가지로 필요한 패키지와 함께 패키지로 설치합니다. `.toml` 파일만 있으면 모든 파일을 다운로드하는 패키지가 설치됩니다. |
 
 패키지는 `lip.toml`과 `.lip\state.json`에서 `side`(`client` 또는 `server`)와 `platform`(예: `win-x64`)으로 실행 환경을 나타냅니다. 클라이언트에 설치할 때 모드의 `client` 변형이 있으면 그것을 설치하고, 없으면 기본 변형을 설치합니다. 이전 패키지의 마이그레이션을 비롯한 자세한 내용은 [모드 및 통합](../guide/mods-integrations)을 참조하세요.
 

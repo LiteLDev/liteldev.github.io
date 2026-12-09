@@ -1,6 +1,6 @@
 # Export a modpack from LeviLauncher
 
-By the end of this tutorial, you will take a configured Minecraft Bedrock instance in LeviLauncher, export it as a shareable modpack `.zip`, verify what is inside, test it, and know how to publish it on the LeviMC Marketplace.
+By the end of this tutorial, you will take a configured Minecraft Bedrock instance in LeviLauncher, export it as a shareable modpack `.zip`, verify what is inside, test it, and know how to publish it on LeviMC Resources.
 
 ::: warning LeviLauncher 1.2.0 or later needed
 Exporting an instance as a modpack requires LeviLauncher 1.2.0 or later on Windows or macOS (beta), or LeviLauncher for Android 1.8.0 or later.
@@ -134,7 +134,7 @@ Open the exported `.zip` file (or review the `--dry-run` output on Windows or ma
 
 You should see `lip.toml` at the root of the archive, with your instance's content organized as follows:
 
-- **Dependencies (not bundled):** LeviLamina, Marketplace packages, and CurseForge packages become exact-version dependencies in `lip.toml` instead of being copied into the `.zip`.
+- **Dependencies (not bundled):** LeviLamina, packages from Resources, and CurseForge packages become exact-version dependencies in `lip.toml` instead of being copied into the `.zip`.
 - **Modpack or content pack:** If the instance has LeviLamina installed, `lip.toml` includes `"@modpack" = "*"`, making it a modpack. Without LeviLamina, it is a content pack that works on any game version its content supports.
 - **Mod configurations:** `.json` and `.toml` files under each mod's `config/` folder, plus `config.json` and `config.toml`, are bundled in the archive (under `files/` on Windows and macOS, or `config/mods/` on Android) and listed in `preserve`. When installed, they override the dependency mod's default config files.
 - **Worlds:** Exported worlds are placed under `content/worlds/*.mcworld`.
@@ -168,7 +168,7 @@ You should see:
 If importing fails:
 
 - On Android, if you see a message telling you to turn on version isolation, enable version isolation on the target instance—Bedrock content cannot be installed into an instance that shares its data with other instances.
-- If a dependency fails to download, check your internet connection and verify that the package is still available on the Marketplace or CurseForge.
+- If a dependency fails to download, check your internet connection and verify that the package is still available on Resources or CurseForge.
 
 Once the test instance starts and loads your mods, configurations, packs, and worlds, send the `.zip` file to friends (on Android, you can also send it directly from the share sheet right after exporting).
 
@@ -178,26 +178,26 @@ Once the test instance starts and loads your mods, configurations, packs, and wo
 
 ## 5. Publish your modpack (optional)
 
-The default package ID (`modpack.local/<slug>`) works for sharing a `.zip` file directly, but publishing to the [LeviMC Marketplace](https://levimc.org/mods/) requires a real package ID and a GitHub release.
+The default package ID (`modpack.local/<slug>`) works for sharing a `.zip` file directly, but publishing to [LeviMC Resources](https://levimc.org/mods/) requires a real package ID and a GitHub release.
 
 1. Set a real package ID (such as `github.com/owner/repo`) in the export dialog before exporting, or edit `lip.toml` inside the archive.
 2. Review and refine your `lip.toml` metadata following [Make a modpack](./make-a-modpack.md).
 3. Publish the package through a GitHub release following [Publish your mod with lip](./publish-a-package.md).
 
-Once published, players can find and install your modpack directly from the **Marketplace** in LeviLauncher. If it includes `"@modpack" = "*"` in its dependencies, it appears under the **Modpacks** category and is marked **Modpack** in the list. If it does not appear under **Modpacks**, verify that LeviLamina was included when you exported and that `"@modpack" = "*"` is present in `lip.toml`.
+Once published, players can find and install your modpack directly from **Resources** in LeviLauncher. If it includes `"@modpack" = "*"` in its dependencies, it appears under the **Modpacks** category and is marked **Modpack** in the list. If it does not appear under **Modpacks**, verify that LeviLamina was included when you exported and that `"@modpack" = "*"` is present in `lip.toml`.
 
-![The Marketplace on levimc.org: the "Category" filter with "Mods" (170) and "Modpacks" (0), next to the search box and the list of resources.](./images/en/export-modpack-06-marketplace.svg)
+![Resources on levimc.org: the "Category" filter with "Mods" (170) and "Modpacks" (0), next to the search box and the list of resources.](./images/en/export-modpack-06-marketplace.svg)
 
 ## What you have now
 
-- A modpack (or content pack) `.zip` with `lip.toml` at its root and exact-version dependencies for LeviLamina, Marketplace, and CurseForge packages.
+- A modpack (or content pack) `.zip` with `lip.toml` at its root and exact-version dependencies for LeviLamina, Resources, and CurseForge packages.
 - Your mod configuration overrides, worlds, hand-added packs, and local mods bundled without game files, accounts, or options.
-- A tested archive ready to share directly or publish on the Marketplace.
+- A tested archive ready to share directly or publish on Resources.
 
 ## Next steps
 
 - Send friends instructions for importing your file: [Play a modpack](../play/modpacks.md).
 - Edit and maintain a modpack's `lip.toml` by hand: [Make a modpack](./make-a-modpack.md).
-- Publish your modpack on the Marketplace: [Publish your mod with lip](./publish-a-package.md).
+- Publish your modpack on Resources: [Publish your mod with lip](./publish-a-package.md).
 - Combine CurseForge and LeviMC content in one modpack: [A modpack with CurseForge and LeviMC content](./mix-curseforge-and-levimc.md).
 - Run a dedicated server from a modpack: [Run a server from a modpack](../server/use-a-modpack.md).

@@ -12,9 +12,9 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, headingLevel = 3 }: ProjectCardProps) {
   const Name = headingLevel === 2 ? 'h2' : 'h3';
   const kind = project.tags[0];
-  // Marketplace pages stay in this tab; docs and repositories open beside it, as before
+  // Resources pages stay in this tab; docs and repositories open beside it, as before
   const external = !project.link.startsWith(LINKS.home);
-  // a Marketplace page in the page's language (/zh-Hans/mods/…)
+  // a Resources page in the page's language (/zh-Hans/mods/…)
   const { href } = useI18n();
 
   return (

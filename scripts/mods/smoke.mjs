@@ -24,8 +24,8 @@ const root = (opt("--url", "http://127.0.0.1:4173/") ?? "").replace(/\/?$/, "/")
 const require = createRequire(process.env.LEVIMC_PW_DIR ? `${process.env.LEVIMC_PW_DIR}/` : import.meta.url);
 const { chromium } = require("playwright");
 
-// tab titles: "<Page> - LeviMC", inside the Marketplace "<mod> - Marketplace - LeviMC" (see src/mods/page-data.ts)
-const HOME_TITLE = "Marketplace - LeviMC";
+// tab titles: "<Page> - LeviMC", inside Resources "<mod> - Resources - LeviMC" (see src/mods/page-data.ts)
+const HOME_TITLE = "Resources - LeviMC";
 // the site's path (/mods/ on levimc.org)
 const base = new URL(root).pathname;
 // the site in another language: the language comes first (/zh-Hans/mods/ on levimc.org)
@@ -473,7 +473,7 @@ await check("a row opens its mod without a page load; Back to search returns to 
   await home.waitForURL((u) => u.pathname === `${base}${id}/`);
   await home.waitForSelector("[data-mods-detail] [data-doc-content], [data-mods-detail] .mods-readme-empty");
   assert(await sameDocument(home), "page reloaded");
-  assert((await home.title()) === `${name} - Marketplace - LeviMC`, `title ${await home.title()}`);
+  assert((await home.title()) === `${name} - Resources - LeviMC`, `title ${await home.title()}`);
   assert((await home.evaluate(() => window.scrollY)) === 0, "not scrolled to the top");
   await home.locator(".mods-back").click();
   await home.waitForURL((u) => u.pathname === base && u.search === listing);
@@ -774,11 +774,11 @@ await check("language: 简体中文 links to /zh-Hans/mods/ (same page and query
   await page.click("[data-kit-locale-switcher]");
   await page.click('.kit-gbar [data-kit-lang-value="zh-Hans"]');
   await page.waitForURL((u) => u.href === `${localeRoot("zh-Hans")}?q=land`);
-  await page.waitForFunction(() => document.querySelector(".kit-hero-name")?.textContent === "资源市场");
+  await page.waitForFunction(() => document.querySelector(".kit-hero-name")?.textContent === "资源");
   const cookie = (await ctx.cookies(root)).find((c) => c.name === "levimc_lang")?.value;
   assert(cookie === "zh-Hans", `cookie ${cookie}`);
   const ui = await page.evaluate(() => ({ hero: document.querySelector(".kit-hero-name")?.textContent, placeholder: /** @type {HTMLInputElement | null} */ (document.querySelector(".mods-search-listing input"))?.placeholder, tab: document.querySelector('.kit-gbar-nav [aria-current="page"]')?.textContent, lang: document.documentElement.lang }));
-  assert(ui.hero === "资源市场" && /搜索/.test(/** @type {string} */ (ui.placeholder)) && /资源市场/.test(/** @type {string} */ (ui.tab)) && ui.lang === "zh-Hans", JSON.stringify(ui));
+  assert(ui.hero === "资源" && /搜索/.test(/** @type {string} */ (ui.placeholder)) && /资源/.test(/** @type {string} */ (ui.tab)) && ui.lang === "zh-Hans", JSON.stringify(ui));
   // a row leads to the mod page in the same language
   await page.click("a.mods-card-link");
   await page.waitForURL((u) => u.href.startsWith(`${localeRoot("zh-Hans")}github.com/`));

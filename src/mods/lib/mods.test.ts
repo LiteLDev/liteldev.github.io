@@ -139,7 +139,7 @@ test("install commands and pre-releases", () => {
   assert.ok(isPrerelease("1.0.0-rc.1"));
   assert.ok(isPrerelease("0.3.0-mc26.51"));
   assert.ok(!isPrerelease("26.51.7"));
-  // any "-", as every Marketplace client reads it
+  // any "-", as every Resources client reads it
   assert.ok(isPrerelease("2.0-beta"));
 });
 

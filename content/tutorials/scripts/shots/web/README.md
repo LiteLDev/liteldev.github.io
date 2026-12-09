@@ -1,6 +1,6 @@
 # The pictures of web pages
 
-Some steps of the tutorials happen on a web page: the Marketplace on levimc.org, a release page on GitHub. Their
+Some steps of the tutorials happen on a web page: Resources on levimc.org, a release page on GitHub. Their
 pictures are made here: the live page, signed out, drawn as a vector SVG with [`../dom-to-svg.mjs`](../dom-to-svg.mjs)
 and annotated with [`../annotate.mjs`](../annotate.mjs). Read [SHOTS.md](../SHOTS.md) first.
 

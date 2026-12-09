@@ -58,7 +58,7 @@ LL_REGISTER_MOD(MyMod, MyMod::getInstance());
 
 LeviLamina is the core of the LeviMC projects:
 
-- [lip](https://levimc.org/lip/) runs a LeviLamina server and manages its packages: it sets up a server, installs LeviLamina into it, installs mods from the [Marketplace](https://levimc.org/mods/), and starts the server.
+- [lip](https://levimc.org/lip/) runs a LeviLamina server and manages its packages: it sets up a server, installs LeviLamina into it, installs mods from [Resources](https://levimc.org/mods/), and starts the server.
 - [LegacyScriptEngine](https://levimc.org/LegacyScriptEngine/) is a LeviLamina mod that runs plugins written in JavaScript, Lua, or Python, for when C++ is more than you need.
 - [LeviLauncher](https://levimc.org/LeviLauncher/) is the launcher for the Minecraft client: it installs game versions, LeviLamina, and client mods for you.
 

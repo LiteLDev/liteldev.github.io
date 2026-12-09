@@ -19,7 +19,7 @@ LeviLauncher unterstützt Mod-Arbeitsabläufe, die über einen „Basis-Launcher
 
 === "Android"
 
-    - Die Seiten **Marketplace** und **External Mods** sowie CurseForge-Inhalte durchsuchen
+    - Die Seiten **Resources** und **External Mods** sowie CurseForge-Inhalte durchsuchen
     - Mods als `.so`-Dateien, `.zip`-Mod-Pakete oder `.levipack`- / `.mcmod`-Pakete importieren
     - LeviMC-Pakete mit dem integrierten, lip-kompatiblen Paketmanager installieren (**Package Management** in den Einstellungen)
     - Integrierte Module wie FPS Unlocker, FPS Display, CPS Display, Zoom und Auto Sprint hinzufügen
@@ -46,7 +46,7 @@ Beim Import einer `.dll` öffnet sich **DLL-Mod-Manifest ausfüllen**: Gib **Nam
 
 ## CurseForge <Badge platform="windows" />
 
-**CurseForge** auf der Karte **Ressourcenmarkt** listet die Minecraft-Bedrock-Welten, Add-ons, Pakete und Skins von CurseForge auf, sodass du Inhalte findest, ohne den Launcher zu verlassen.
+**CurseForge** auf der Karte **Ressourcen** listet die Minecraft-Bedrock-Welten, Add-ons, Pakete und Skins von CurseForge auf, sodass du Inhalte findest, ohne den Launcher zu verlassen.
 
 Auf einer isolierten GDK-Instanz wird eine Datei (von ihrer CurseForge-Seite oder mit `curseforge install`) als Paket `curseforge.com/<Projekt-ID>` installiert, zusammen mit den Dateien, die sie benötigt. Der Paketmanager verfolgt es, sodass es aktualisiert und deinstalliert werden kann (siehe **Alle Pakete** unter [Inhaltsverwaltung](./content-management)); eine andere Datei desselben Projekts zu installieren, ersetzt es. Ein Verhaltenspaket und ein Ressourcenpaket, die ein Projekt zusammen als zwei Dateien veröffentlicht, werden zusammen als ein Paket installiert. Auf UWP-Instanzen und Instanzen ohne Isolierung sowie für Skin-Pakete für Spiele bis 1.26.0 und Welten für ein Spielerprofil, das nicht automatisch gewählt wird, wird die Datei weiterhin heruntergeladen und ohne Nachverfolgung importiert.
 
@@ -68,9 +68,9 @@ Empfehlungen:
 
 Wie du LeviLamina zu einer Client-Version hinzufügst, zeigt das Tutorial [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) (auf Englisch).
 
-### Seite „Ressourcenmarkt“
+### Seite „Ressourcen“
 
-Die Seite **Ressourcenmarkt**, die **LeviMC** auf der Karte **Ressourcenmarkt** öffnet, listet die Mods von [levimc.org](https://levimc.org/mods/), die einen Client-Build für Windows x64 haben (einen Eintrag mit `side = "client"` und `platform = "win-x64"`). Du kannst die Liste nach Name, ID, Autor, Tag oder Beschreibung durchsuchen und nach Relevanz, Beliebtheit, letzter Aktualisierung oder Neuheit (erste Veröffentlichung) sortieren. Außerdem lässt sie sich nach Spielversion, LeviLamina-Version, Tags (die empfohlenen Tags, die Mod-Kategorien von Modrinth wie Bibliothek oder Wirtschaft, stehen vorne; ein Tag lässt sich auch ausschließen), Lizenz (eine Familie wie Freizügig oder eine SPDX-ID), Abhängigkeiten und Autor (**Mehr von …** auf der Seite einer Mod) filtern. Beim Installieren wird die Variante `client` gewählt, andernfalls die Standardvariante und sonst die erste andere Variante mit einem Client-Build; auf der Seite einer Mod kannst du eine andere dieser Varianten auswählen. Die Schaltfläche **Install with LeviLauncher** auf der Seite einer Mod auf levimc.org ist ein `levilauncher://install/<mod id>[?version=<version>][&variant=<variant>]`-Link: Er öffnet die Mod im laufenden (oder einem neuen) Launcher, mit dieser Version und Variante zur Installation bereit. Installiert wird erst, wenn du eine Instanz auswählst und bestätigst; aufgeführt werden nur Instanzen, deren Spielversion die Mod unterstützt (alle, wenn keine passt). Braucht die Version eine andere Spielversion, bietet der Launcher an, dafür eine neue Instanz anzulegen. Links zu Mods, die nicht im Katalog sind, zu Versionen, die keine SemVer-Versionen sind, oder für andere Aktionen werden abgelehnt.
+Die Seite **Ressourcen**, die **LeviMC** auf der Karte **Ressourcen** öffnet, listet die Mods von [levimc.org](https://levimc.org/mods/), die einen Client-Build für Windows x64 haben (einen Eintrag mit `side = "client"` und `platform = "win-x64"`). Du kannst die Liste nach Name, ID, Autor, Tag oder Beschreibung durchsuchen und nach Relevanz, Beliebtheit, letzter Aktualisierung oder Neuheit (erste Veröffentlichung) sortieren. Außerdem lässt sie sich nach Spielversion, LeviLamina-Version, Tags (die empfohlenen Tags, die Mod-Kategorien von Modrinth wie Bibliothek oder Wirtschaft, stehen vorne; ein Tag lässt sich auch ausschließen), Lizenz (eine Familie wie Freizügig oder eine SPDX-ID), Abhängigkeiten und Autor (**Mehr von …** auf der Seite einer Mod) filtern. Beim Installieren wird die Variante `client` gewählt, andernfalls die Standardvariante und sonst die erste andere Variante mit einem Client-Build; auf der Seite einer Mod kannst du eine andere dieser Varianten auswählen. Die Schaltfläche **Install with LeviLauncher** auf der Seite einer Mod auf levimc.org ist ein `levilauncher://install/<mod id>[?version=<version>][&variant=<variant>]`-Link: Er öffnet die Mod im laufenden (oder einem neuen) Launcher, mit dieser Version und Variante zur Installation bereit. Installiert wird erst, wenn du eine Instanz auswählst und bestätigst; aufgeführt werden nur Instanzen, deren Spielversion die Mod unterstützt (alle, wenn keine passt). Braucht die Version eine andere Spielversion, bietet der Launcher an, dafür eine neue Instanz anzulegen. Links zu Mods, die nicht im Katalog sind, zu Versionen, die keine SemVer-Versionen sind, oder für andere Aktionen werden abgelehnt.
 
 Jede Mod zeigt ihre Downloads, ihre Beliebtheit als Zahl (aus Sternen und Downloads berechnet, wie auf levimc.org) und wie lange ihre letzte Aktualisierung her ist. Mods von CurseForge stehen auf einer eigenen Seite, **CurseForge** auf derselben Karte, und werden nie mit diesen gemischt.
 

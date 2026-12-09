@@ -227,7 +227,7 @@ export function getAllVersions(mod: RawModEntry): string[] {
 
 /**
  * A pre-release (`1.0.0-rc.1`, `0.3.0-mc26.51`): the version has a `-`, as
- * semver writes one. Every Marketplace client uses this rule (GitHub's
+ * semver writes one. Every Resources client uses this rule (GitHub's
  * pre-release flag is not asked).
  */
 export function isPrerelease(version: string): boolean {
@@ -236,7 +236,7 @@ export function isPrerelease(version: string): boolean {
 
 /**
  * The latest of versions listed oldest first: the newest release, else (only
- * pre-releases) the newest version. What every Marketplace client installs by
+ * pre-releases) the newest version. What every Resources client installs by
  * default and marks "Latest", and what the listing describes.
  */
 export function latestOf<T>(oldestFirst: readonly T[], versionOf: (item: T) => string): T | undefined {

@@ -28,7 +28,7 @@ Running `lip` followed by a word, such as `lip install`, runs a single command a
 
 1. **The top line** shows the lip version and the current workspace. To choose another workspace, go to the [Workspace](./workspace.md) page.
 2. The right end of the top line shows whether the workspace's server is running. When the server is stopped, nothing appears here.
-3. **The sidebar** lists the seven pages: [Workspace](./workspace.md), [Server](./server.md), [Mods](./mods.md), [Marketplace](./get_mods.md), [Config](./config.md), [Develop Tools](./tools.md), and [Settings](./settings.md). A green `●` next to Server means the server is running.
+3. **The sidebar** lists the seven pages: [Workspace](./workspace.md), [Server](./server.md), [Mods](./mods.md), [Resources](./get_mods.md), [Config](./config.md), [Develop Tools](./tools.md), and [Settings](./settings.md). A green `●` next to Server means the server is running.
 4. **The page** is the large main box, with its name shown in the frame.
 5. **The bottom line** lists the keys that work right now and what each one does. It updates whenever you move around the interface. When in doubt, check this line.
 
@@ -86,7 +86,7 @@ There are no letter shortcuts. You only type letters when a text field, such as 
 
 When a list or text is longer than its box, `▲` and `▼` appear along its right edge, and the bottom line shows the keys that scroll it:
 
-![The details of a mod on the Marketplace page have the focus. Marks at the right edge show that there is more above and below, and the bottom line lists the keys that scroll.](/screenshots/en/get-mods-07-details-scroll.svg)
+![The details of a mod on the Resources page have the focus. Marks at the right edge show that there is more above and below, and the bottom line lists the keys that scroll.](/screenshots/en/get-mods-07-details-scroll.svg)
 
 1. The focused part has a bright title.
 2. `▲` and `▼` show that there are more lines above and below.
@@ -254,7 +254,7 @@ While the workspace's server is running, lip does not change its mods or game fi
 | Setting up the server, changing the game or the loader | Off. |
 | `server.properties`, `allowlist.json`, `permissions.json` on the [Config](./config.md) page | Can be read, not saved. |
 | Mod configuration files on the [Config](./config.md) page | Can be changed and saved. |
-| Everything else: the Workspace page, the Marketplace, Develop Tools, Settings | Works as usual. |
+| Everything else: the Workspace page, Resources, Develop Tools, Settings | Works as usual. |
 
 Disabled actions stay on screen in gray, with the message "Stop the server first.":
 
@@ -317,5 +317,5 @@ The interface is available in English, Simplified Chinese, or Traditional Chines
 ## Where to go next
 
 - [Your first server](https://levimc.org/tutorials/server/first-server/) walks you step by step from an empty folder to a running server with mods.
-- [Workspace](./workspace.md), [Server](./server.md), [Mods](./mods.md), and [Marketplace](./get_mods.md) cover the pages you use most, and [Config](./config.md) the files of the game and the mods.
+- [Workspace](./workspace.md), [Server](./server.md), [Mods](./mods.md), and [Resources](./get_mods.md) cover the pages you use most, and [Config](./config.md) the files of the game and the mods.
 - [The interface in brief](../reference/interface.md) is a quick reference for every page and key.

@@ -1,5 +1,5 @@
 // levimc-kit — the site-wide search (kit 2.27). levimc.org's deploy indexes every LeviMC site it publishes — levimc.org,
-// the blog, the Marketplace, the tutorials, the FAQ and every project's docs — into one MiniSearch index per language
+// the blog, Resources, the tutorials, the FAQ and every project's docs — into one MiniSearch index per language
 // (scripts/search-index.mjs), listed by /_search/manifest.json. Each site's search loads the index of the page's
 // language from there; a docs site falls back to its own index when there is none (its dev server, a build without
 // the deploy's step).

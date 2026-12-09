@@ -24,7 +24,7 @@ LeviLauncher가 처음이라면 [Play with mods](https://levimc.org/tutorials/pl
 
 ## 간단한 예
 
-Windows에서는 런처 창에서 하는 모든 작업을 터미널에서도 수행할 수 있습니다. 다음 세 명령은 최신 Minecraft 정식판 빌드를 LeviLamina와 함께 새 인스턴스로 설치하고 기본 인스턴스로 지정한 다음, [마켓](https://levimc.org/mods/)의 모드 하나를 추가하고 게임을 실행합니다.
+Windows에서는 런처 창에서 하는 모든 작업을 터미널에서도 수행할 수 있습니다. 다음 세 명령은 최신 Minecraft 정식판 빌드를 LeviLamina와 함께 새 인스턴스로 설치하고 기본 인스턴스로 지정한 다음, [리소스](https://levimc.org/mods/)의 모드 하나를 추가하고 게임을 실행합니다.
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-GDK 빌드를 설치하려면 Minecraft를 소유한 Microsoft 계정으로 로그인해야 합니다(`LeviLauncher.exe account login`). 런처 창에서는 **다운로드** 페이지, **리소스 마켓** 페이지, **실행** 버튼이 동일한 단계에 해당합니다. 모든 명령은 [명령줄](./reference/command-line) 참조에서 확인할 수 있습니다.
+GDK 빌드를 설치하려면 Minecraft를 소유한 Microsoft 계정으로 로그인해야 합니다(`LeviLauncher.exe account login`). 런처 창에서는 **다운로드** 페이지, **리소스** 페이지, **실행** 버튼이 동일한 단계에 해당합니다. 모든 명령은 [명령줄](./reference/command-line) 참조에서 확인할 수 있습니다.
 
 ## 이 사이트는 무엇을 포함하나요?
 

@@ -1,6 +1,6 @@
 # Make a modpack with lip
 
-By the end of this tutorial, you will write a modpack's `lip.toml` by hand, optionally bundle Bedrock packs, worlds, or mod configs into it, test it locally in an empty server folder with `lip`, and have it ready to publish on GitHub and the [Marketplace](https://levimc.org/mods/).
+By the end of this tutorial, you will write a modpack's `lip.toml` by hand, optionally bundle Bedrock packs, worlds, or mod configs into it, test it locally in an empty server folder with `lip`, and have it ready to publish on GitHub and [Resources](https://levimc.org/mods/).
 
 ## What you need
 
@@ -19,7 +19,7 @@ A **modpack** in `lip` is a normal package whose dependencies include `"@modpack
 
 Before writing `lip.toml`, choose the mods you want to include and check that they support the same game and LeviLamina versions.
 
-1. Open the [Marketplace](https://levimc.org/mods/) and find each mod you want to include, such as `LeviOptimize` and `LegacyScriptEngine`.
+1. Open [Resources](https://levimc.org/mods/) and find each mod you want to include, such as `LeviOptimize` and `LegacyScriptEngine`.
 2. On each mod's page, check **Side** to confirm it supports the server, and check the game versions it lists.
 3. Click **Install** (or inspect the **Versions** tab) to note the mod's package ID and version numbers:
    - `github.com/LiteLDev/LeviOptimize`
@@ -35,7 +35,7 @@ Write down a game version range, a LeviLamina version range, and a version range
 
 You should now have a list of package IDs and overlapping version ranges. If a mod does not list a game version shared by your other mods, drop it or pick a different game version before continuing.
 
-![The Marketplace page of LeviOptimize on levimc.org: "Install" at the top right, the "Versions (39)" tab, and the "Compatibility" panel with "Side" Server and Client and "LeviLamina" 26.60.*.](./images/en/make-a-modpack-02-marketplace.svg)
+![The Resources page of LeviOptimize on levimc.org: "Install" at the top right, the "Versions (39)" tab, and the "Compatibility" panel with "Side" Server and Client and "LeviLamina" 26.60.*.](./images/en/make-a-modpack-02-marketplace.svg)
 
 ## 2. Write lip.toml
 
@@ -69,7 +69,7 @@ Here is what each part does:
 - `format` must be `4`.
 - `id` is the package ID, a valid [Go module path](https://go.dev/ref/mod#module-path). If you plan to publish on GitHub, it must match your repository path (`github.com/<you>/<repo>`).
 - `version` is a [SemVer 2.0.0](https://semver.org/) version without a leading `v`.
-- `[info]` sets the display `name`, `description`, `tags`, and optional `logo` (an `https://` URL to an image) shown on the Marketplace and in LeviLauncher. `lip` itself ignores `[info]`.
+- `[info]` sets the display `name`, `description`, `tags`, and optional `logo` (an `https://` URL to an image) shown on Resources and in LeviLauncher. `lip` itself ignores `[info]`.
 - `[[variants.""]]` defines an entry in the default variant (`""`). Server modpacks use `side = "server"` and `platform = "win-x64"`. `lip` uses `win-x64` even on Linux and macOS; to target the Linux server instead of the Windows server, replace `"github.com/LiteLDev/bds"` with `"github.com/LiteLDev/bds#linux"` while keeping `platform = "win-x64"`.
 - `[variants."".deps]` lists the dependencies. Quote any key that contains `/`, `.`, `#`, or `@`:
   - `"@modpack" = "*"` marks the package as a modpack. Any value other than `"*"` makes `lip.toml` invalid.
@@ -87,7 +87,7 @@ If you already configured a server with `lip`, you can run `lip pkg export` insi
 
 ## 3. Embed packs, worlds, or mod configs (optional)
 
-If your modpack needs only mods from the Marketplace, skip to step 4.
+If your modpack needs only mods from Resources, skip to step 4.
 
 To bundle `.mcpack` packs, `.mcaddon` add-ons, `.mcworld` worlds, or custom mod configuration files inside the modpack folder itself, place them in subfolders of `my-modpack`—for example:
 
@@ -208,7 +208,7 @@ A modpack is published the same way as any other `lip` package—except it needs
    ![A terminal in ~/modpacks/my-modpack: "git tag v0.1.0" prints nothing, and "git push origin v0.1.0" prints "To https://github.com/steve-example/my-modpack.git" and " * [new tag]         v0.1.0 -> v0.1.0".](./images/en/make-a-modpack-05-tag.svg)
 
 ::: warning The tag must match `version`
-At the tag `v0.1.0`, `lip.toml` must contain `version = "0.1.0"`. If they do not match, `lip`, the Marketplace, and LeviLauncher will skip the tag.
+At the tag `v0.1.0`, `lip.toml` must contain `version = "0.1.0"`. If they do not match, `lip`, Resources, and LeviLauncher will skip the tag.
 :::
 
 Once the tag is published, test installing it from GitHub in another empty folder:
@@ -218,7 +218,7 @@ lip install github.com/<you>/my-modpack --dry-run
 lip install github.com/<you>/my-modpack
 ```
 
-For the full GitHub release walk-through and instructions on getting your package listed on the [Marketplace](https://levimc.org/mods/), follow [Publish your mod with lip](./publish-a-package.md).
+For the full GitHub release walk-through and instructions on getting your package listed on [Resources](https://levimc.org/mods/), follow [Publish your mod with lip](./publish-a-package.md).
 
 ## What you have now
 
@@ -228,7 +228,7 @@ For the full GitHub release walk-through and instructions on getting your packag
 
 ## Next steps
 
-- Create the GitHub release and list your modpack on the Marketplace: [Publish your mod with lip](./publish-a-package.md).
+- Create the GitHub release and list your modpack on Resources: [Publish your mod with lip](./publish-a-package.md).
 - Add CurseForge add-ons, packs, and worlds alongside LeviMC mods: [A modpack with CurseForge and LeviMC content](./mix-curseforge-and-levimc.md).
 - Generate a client modpack directly from LeviLauncher: [Export a modpack from LeviLauncher](./export-modpack-from-levilauncher.md).
 - See how server owners install and update modpacks: [Run a server from a modpack](../server/use-a-modpack.md).

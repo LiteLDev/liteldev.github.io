@@ -9,7 +9,7 @@ Set up a Minecraft Bedrock server, add mods, and run it from one screen in your 
 With `lip` you can:
 
 - **Set up a server.** `lip` downloads compatible versions of the game and LeviLamina and puts them in a folder.
-- **Add and remove mods.** `lip` installs a mod along with all its dependencies, updates it, and removes it. Mods on the [Marketplace on levimc.org](https://levimc.org/mods/) also appear on lip's own Marketplace page, and each mod's page on levimc.org gives its `lip install` command. Unlisted mods install the same way from a Git repository, a URL, or a file. Add-ons, packs and worlds of [CurseForge](https://www.curseforge.com/minecraft-bedrock) install by their project ID, and the Marketplace page can list them as a second source.
+- **Add and remove mods.** `lip` installs a mod along with all its dependencies, updates it, and removes it. Mods on [Resources on levimc.org](https://levimc.org/mods/) also appear on lip's own Resources page, and each mod's page on levimc.org gives its `lip install` command. Unlisted mods install the same way from a Git repository, a URL, or a file. Add-ons, packs and worlds of [CurseForge](https://www.curseforge.com/minecraft-bedrock) install by their project ID, and the Resources page can list them as a second source.
 - **Run the server.** `lip` starts the server, shows its output, forwards the commands you type, and can restart it after a crash.
 - **Edit the configuration.** `lip` displays and lets you edit `server.properties`, the allowlist, permissions, and mod configuration files.
 
@@ -36,7 +36,7 @@ LeviMC's step-by-step tutorials take you from scratch to a finished task:
 
 - [Your first server](https://levimc.org/tutorials/server/first-server/): install `lip` and go from an empty folder to a running server with one mod using the interface.
 - [A server from the command line](https://levimc.org/tutorials/server/command-line/): do the same with `lip setup`, `lip install`, and `lip run`.
-- [Publish your mod with lip](https://levimc.org/tutorials/develop/publish-a-package/): package your mod, publish it, and list it on the Marketplace on levimc.org.
+- [Publish your mod with lip](https://levimc.org/tutorials/develop/publish-a-package/): package your mod, publish it, and list it on Resources on levimc.org.
 
 ## Five words to know
 

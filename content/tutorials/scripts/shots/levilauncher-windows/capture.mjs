@@ -3,7 +3,7 @@
 //
 //   v1.2.0-beta.5   play-with-mods-* (pages/play/install-mods.md), the newest release
 //   main            add-ons-*, worlds-*, shaders-*, modpacks-* (pages/play/) and export-modpack-*, mix-curseforge-*
-//                   (pages/develop/): LeviLauncher's main branch at MAIN_COMMIT, ahead of 1.2.0 (the Marketplace's
+//                   (pages/develop/): LeviLauncher's main branch at MAIN_COMMIT, ahead of 1.2.0 (Resources'
 //                   Category filter, the class "Shaders (Arke)", one Import button, the Packages page, modpacks)
 //
 // It checks out LeviLauncher at the revision of the pictures asked for, starts its own UI preview (the React interface
@@ -306,7 +306,7 @@ function curseForgeData() {
 
 /**
  * The instance "Survival" in the scene "content" (fixture.js): LeviLamina, LeviOptimize and, with the shader pack, Arke
- * from the Marketplace; a resource pack, an add-on and a shader pack from CurseForge; two worlds of the player
+ * from Resources; a resource pack, an add-on and a shader pack from CurseForge; two worlds of the player
  * "Steve"; what "Export modpack" would put into a modpack of it; and the modpack ZIP that "Import" picks.
  */
 function contentData(catalogues, platform) {
@@ -561,7 +561,7 @@ async function pickCurseForgeClass(page, t, option) {
   await page.waitForFunction((o) => document.querySelector('[data-testid="catalog-toolbar"]')?.textContent?.includes(o), option);
 }
 
-/** "Modpacks" under "Category" in the filters of the Marketplace. */
+/** "Modpacks" under "Category" in the filters of Resources. */
 const modpacksFilter = (page, t) =>
   page.locator('li > button[aria-pressed]', { hasText: t('catalog.category.modpack') }).first();
 
@@ -1213,9 +1213,9 @@ const SHOTS = [
     name: 'modpacks-01-category',
     revision: 'main',
     title: L(
-      'The "Marketplace" page of LeviLauncher with "Filters" open and "Modpacks" selected under "Category": "Skyblock Starter" by Steve, marked "Modpack".',
-      'LeviLauncher 的“资源市场”页面，“筛选”已展开并在“类别”下选了“整合包”：列表中是 Steve 的“Skyblock Starter”，带有“整合包”标签。',
-      'LeviLauncher 的「資源市場」頁面，「篩選」已展開並在「類別」下選了「整合包」：清單中是 Steve 的「Skyblock Starter」，帶有「整合包」標籤。',
+      'The "Resources" page of LeviLauncher with "Filters" open and "Modpacks" selected under "Category": "Skyblock Starter" by Steve, marked "Modpack".',
+      'LeviLauncher 的“资源”页面，“筛选”已展开并在“类别”下选了“整合包”：列表中是 Steve 的“Skyblock Starter”，带有“整合包”标签。',
+      'LeviLauncher 的「資源」頁面，「篩選」已展開並在「類別」下選了「整合包」：清單中是 Steve 的「Skyblock Starter」，帶有「整合包」標籤。',
     ),
     scene: 'content',
     hash: '/mods-catalog',
@@ -1387,7 +1387,7 @@ const SHOTS = [
     ),
     scene: 'content',
     hash: '/content/packages',
-    height: () => 840, // the packages from CurseForge, then LeviOptimize from the Marketplace
+    height: () => 840, // the packages from CurseForge, then LeviOptimize from Resources
     steps: async (page) => page.getByText('LeviOptimize', { exact: true }).waitFor(),
     targets: async (page, t) => {
       const card = (name) => page.getByTestId('package-card').filter({ hasText: name });
@@ -1400,7 +1400,7 @@ const SHOTS = [
       { kind: 'ellipse', target: r('curseforge') },
       { kind: 'callout', n: 1, side: 'right', target: r('curseforge'), label: L('A package from CurseForge (curseforge.com/<project id>).', '来自 CurseForge 的包（curseforge.com/<项目 ID>）。', '來自 CurseForge 的套件（curseforge.com/<專案 ID>）。') },
       { kind: 'ellipse', target: r('levimc') },
-      { kind: 'callout', n: 2, side: 'right', target: r('levimc'), label: L('A mod from the LeviMC Marketplace; an exported modpack lists both kinds as dependencies at their exact versions instead of copying them into the .zip.', '来自 LeviMC 资源市场的模组；导出的整合包会按确切版本将这两类列为依赖，而不是复制到 .zip 中。', '來自 LeviMC 資源市場的模組；匯出的整合包會依確切版本將這兩類列為依賴，而不是複製到 .zip 中。') },
+      { kind: 'callout', n: 2, side: 'right', target: r('levimc'), label: L('A mod from LeviMC Resources; an exported modpack lists both kinds as dependencies at their exact versions instead of copying them into the .zip.', '来自 LeviMC 资源的模组；导出的整合包会按确切版本将这两类列为依赖，而不是复制到 .zip 中。', '來自 LeviMC 資源的模組；匯出的整合包會依確切版本將這兩類列為依賴，而不是複製到 .zip 中。') },
     ],
   },
   // The pictures of the macOS tabs (platform: 'macos'), and the pictures of the Windows tabs that came with them: of
@@ -1626,7 +1626,7 @@ const SHOTS = [
   {
     name: 'add-ons-00-current-instance',
     revision: 'main',
-    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    catalogue: 'marketplace', // Resources of main: Arke and LeviOptimize, with their logos
     scene: 'content',
     hash: '/',
     steps: async (page, t) => {
@@ -1648,7 +1648,7 @@ const SHOTS = [
   {
     name: 'add-ons-04-launch',
     revision: 'main',
-    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    catalogue: 'marketplace', // Resources of main: Arke and LeviOptimize, with their logos
     scene: 'content',
     hash: '/',
     steps: async (page) => page.getByTestId('primary-launch-button').waitFor(),
@@ -1672,7 +1672,7 @@ const SHOTS = [
   {
     name: 'worlds-play-01-launch',
     revision: 'main',
-    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    catalogue: 'marketplace', // Resources of main: Arke and LeviOptimize, with their logos
     scene: 'content',
     hash: '/',
     steps: async (page) => page.getByTestId('primary-launch-button').waitFor(),
@@ -1697,7 +1697,7 @@ const SHOTS = [
   {
     name: 'modpacks-00-sign-in',
     revision: 'main',
-    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    catalogue: 'marketplace', // Resources of main: Arke and LeviOptimize, with their logos
     scene: 'content',
     hash: '/download',
     steps: async (page) => page.locator('tr', { hasText: INSTANCE.gameVersion }).waitFor(),
@@ -1716,7 +1716,7 @@ const SHOTS = [
   {
     name: 'modpacks-04-launch',
     revision: 'main',
-    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    catalogue: 'marketplace', // Resources of main: Arke and LeviOptimize, with their logos
     scene: 'content',
     hash: '/',
     steps: async (page) => page.getByTestId('primary-launch-button').waitFor(),
@@ -1732,7 +1732,7 @@ const SHOTS = [
   {
     name: 'shaders-play-01-launch',
     revision: 'main',
-    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    catalogue: 'marketplace', // Resources of main: Arke and LeviOptimize, with their logos
     scene: 'shaders',
     hash: '/',
     steps: async (page) => page.getByTestId('primary-launch-button').waitFor(),
@@ -1747,7 +1747,7 @@ const SHOTS = [
   {
     name: 'export-modpack-00-isolation',
     revision: 'main',
-    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    catalogue: 'marketplace', // Resources of main: Arke and LeviOptimize, with their logos
     section: 'develop',
     scene: 'content',
     hash: '/',
@@ -1774,7 +1774,7 @@ const SHOTS = [
   {
     name: 'export-modpack-04-test',
     revision: 'main',
-    catalogue: 'marketplace', // the Marketplace of main: Arke and LeviOptimize, with their logos
+    catalogue: 'marketplace', // Resources of main: Arke and LeviOptimize, with their logos
     section: 'develop',
     scene: 'content',
     hash: '/content',
@@ -1870,7 +1870,7 @@ async function openShot(browser, shot, lang, t, data, scale) {
   await context.addInitScript((d) => {
     /** @type {Window & { __levimcShotsData?: unknown }} */ (window).__levimcShotsData = d;
   }, data);
-  // The pictures of macOS read LeviWineBridge from the Marketplace of main (data/marketplace).
+  // The pictures of macOS read LeviWineBridge from Resources of main (data/marketplace).
   await routeNetwork(context, shot.catalogue || (shot.platform === 'macos' ? 'marketplace' : undefined));
   if ((shot.platform || 'windows') === 'windows') await useWindowsMono(context);
   else await useMacMono(context);

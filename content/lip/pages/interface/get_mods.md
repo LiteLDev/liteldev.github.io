@@ -1,12 +1,12 @@
-# Marketplace
+# Resources
 
-The Marketplace page shows the resources of the [Marketplace on levimc.org](https://levimc.org/mods/) inside lip: mods, and the other packages that it lists. It can show add-ons, worlds and packs from [CurseForge](https://www.curseforge.com/minecraft-bedrock) instead. After reading this page, you will know how to find a resource by searching, sorting, and filtering, read about it, and install the version that fits your server.
+The Resources page shows the resources of [Resources on levimc.org](https://levimc.org/mods/) inside lip: mods, and the other packages that it lists. It can show add-ons, worlds and packs from [CurseForge](https://www.curseforge.com/minecraft-bedrock) instead. After reading this page, you will know how to find a resource by searching, sorting, and filtering, read about it, and install the version that fits your server.
 
 If the keys or the parts of the screen are new to you, read [A tour of the interface](./tour.md) first.
 
 ## The page
 
-![The Marketplace page. Numbers mark the search, sort and filter rows, the list of resources, and the details of the highlighted resource.](/screenshots/en/get-mods-01-list.svg)
+![The Resources page. Numbers mark the search, sort and filter rows, the list of resources, and the details of the highlighted resource.](/screenshots/en/get-mods-01-list.svg)
 
 1. **Search**, **Sort**, and **Filters** control which resources are listed and in what order.
 2. **The list** of resources. The page opens with the focus here.
@@ -24,7 +24,7 @@ With CurseForge chosen, the list holds the projects from CurseForge that a serve
 
 The projects come in CurseForge's own order: CurseForge searches them and sorts them, by popularity for **Relevance** and **Popularity**, by the date of the last update for **Updated**, and by the release date for **Newest**. CurseForge has many thousands of projects, so lip reads them 50 at a time, as you scroll toward the end of the list. While it reads, the line above the list says "Reading CurseForge…", and the list grows as you scroll.
 
-A project from CurseForge has no popularity on levimc.org and no license that lip knows of, and the Marketplace does not list its dependencies: with CurseForge chosen, the list has no `♨` column, and the filters have no License or Depends on section.
+A project from CurseForge has no popularity on levimc.org and no license that lip knows of, and Resources does not list its dependencies: with CurseForge chosen, the list has no `♨` column, and the filters have no License or Depends on section.
 
 The releases of lip can read CurseForge. A build of lip without a CurseForge key lists only the resources of levimc.org, and its filters have no Source section.
 
@@ -73,7 +73,7 @@ Press `Esc` to return to the list.
 
 In a terminal of about 106 columns or wider, the details appear to the right of the list and show more rows at once:
 
-![The Marketplace page in a wide terminal. The details are at the right of the list.](/screenshots/en/get-mods-08-wide.svg)
+![The Resources page in a wide terminal. The details are at the right of the list.](/screenshots/en/get-mods-08-wide.svg)
 
 ## Searching
 
@@ -81,7 +81,7 @@ Press `↑` until **Search** is highlighted, then type. The list updates as you 
 
 ![The word "legacy" is typed into the search. The list holds the three resources that match.](/screenshots/en/get-mods-02-search.svg)
 
-The search checks each resource's name, its ID and author, its tags, and its description, as the Marketplace on levimc.org does. If you type several words, separated by spaces or commas, a resource must match all of them. Under the **Relevance** order, the best match comes first: a word in the name counts the most and a word in the description the least, and a whole word counts more than part of one. A resource whose name is exactly what you typed comes first of all.
+The search checks each resource's name, its ID and author, its tags, and its description, as Resources on levimc.org does. If you type several words, separated by spaces or commas, a resource must match all of them. Under the **Relevance** order, the best match comes first: a word in the name counts the most and a word in the description the least, and a whole word counts more than part of one. A resource whose name is exactly what you typed comes first of all.
 
 Common tags can be searched in every language of lip, whatever the language of the interface: `经济` finds resources with the Economy tag, just as `economy` does.
 
@@ -103,12 +103,12 @@ Press `↑` until **Sort** is highlighted. Use `←` and `→` to change the sor
 
 | Order | The resources come |
 | --- | --- |
-| Relevance | Without a search, in the order of the Marketplace on levimc.org. When you search, the best match first, then in that order. |
+| Relevance | Without a search, in the order of Resources on levimc.org. When you search, the best match first, then in that order. |
 | Popularity | Most popular first; among equally popular ones, the most recently updated first. |
 | Updated | Most recently updated first; then the most popular first. |
 | Newest | Most recently first released first; then the most popular first. |
 
-These are the orders of the Marketplace on levimc.org, and popularity is counted as it counts it, among every resource that it lists. lip ranks the resources by stars on GitHub and by downloads, and each resource takes the lower of its two ranks: a resource is only as popular as its weaker count. The popularity after `♨` is a number that follows this rank, drawn from the stars and the downloads at that place among all resources: the higher it is, the more popular the resource. In the screenshot, a mod with 171,200 downloads but 61 stars is last, below mods with far fewer downloads but more stars.
+These are the orders of Resources on levimc.org, and popularity is counted as it counts it, among every resource that it lists. lip ranks the resources by stars on GitHub and by downloads, and each resource takes the lower of its two ranks: a resource is only as popular as its weaker count. The popularity after `♨` is a number that follows this rank, drawn from the stars and the downloads at that place among all resources: the higher it is, the more popular the resource. In the screenshot, a mod with 171,200 downloads but 61 stars is last, below mods with far fewer downloads but more stars.
 
 With CurseForge chosen as the source, the projects come in CurseForge's own order (see [CurseForge](#curseforge)).
 
@@ -283,7 +283,7 @@ Stop the server on the [Server](./server.md) page first.
 
 If lip cannot read the list from levimc.org, the page shows an error instead of the list.
 
-![The Marketplace page says "Cannot read the Marketplace.", then why, and has a Retry button.](/screenshots/en/get-mods-24-unreachable.svg)
+![The Resources page says "Cannot read Resources.", then why, and has a Retry button.](/screenshots/en/get-mods-24-unreachable.svg)
 
 1. The list could not be read.
 2. The reason reported by lip.

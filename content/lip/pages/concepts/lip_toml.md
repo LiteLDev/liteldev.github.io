@@ -88,7 +88,7 @@ lip does not use `info`.
 
 #### Recommended tags
 
-`info.tags` helps people find your package in mod listings such as the Marketplace page of the interface and the [Marketplace on levimc.org](https://levimc.org/mods/); lip itself ignores tags. These listings display the tags below first, with translated names, and let users filter by them. Write the IDs in lowercase as shown here, and add any other tags you like:
+`info.tags` helps people find your package in mod listings such as the Resources page of the interface and [Resources on levimc.org](https://levimc.org/mods/); lip itself ignores tags. These listings display the tags below first, with translated names, and let users filter by them. Write the IDs in lowercase as shown here, and add any other tags you like:
 
 ```toml
 [info]

@@ -24,7 +24,7 @@ LeviLauncher ofrece una **versión para Windows** para Minecraft Bedrock Edition
 
 ## Un ejemplo breve
 
-En Windows, todo lo que ofrece la interfaz gráfica también se puede hacer desde la terminal. Estos tres comandos instalan la versión oficial más reciente de Minecraft como una nueva instancia con LeviLamina y la definen como predeterminada, le añaden un mod del [Mercado](https://levimc.org/mods/) e inician el juego:
+En Windows, todo lo que ofrece la interfaz gráfica también se puede hacer desde la terminal. Estos tres comandos instalan la versión oficial más reciente de Minecraft como una nueva instancia con LeviLamina y la definen como predeterminada, le añaden un mod de [Recursos](https://levimc.org/mods/) e inician el juego:
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-Para instalar una versión GDK necesitas iniciar sesión con una cuenta de Microsoft que posea Minecraft (`LeviLauncher.exe account login`). En la ventana del lanzador, estos mismos pasos corresponden a la página **Descargar**, la página **Mercado de recursos** y el botón **Iniciar**. La referencia de la [Línea de comandos](./reference/command-line) enumera todos los comandos disponibles.
+Para instalar una versión GDK necesitas iniciar sesión con una cuenta de Microsoft que posea Minecraft (`LeviLauncher.exe account login`). En la ventana del lanzador, estos mismos pasos corresponden a la página **Descargar**, la página **Recursos** y el botón **Iniciar**. La referencia de la [Línea de comandos](./reference/command-line) enumera todos los comandos disponibles.
 
 ## Qué cubre este sitio
 

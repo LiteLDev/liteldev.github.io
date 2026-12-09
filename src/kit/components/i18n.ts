@@ -14,7 +14,7 @@ export interface UiStrings {
   tutorials: string;
   /** The bar tab of levimc.org/faq/ (kit 2.25): questions and answers for every project. */
   faq: string;
-  /** Top-bar / footer label of the Marketplace, levimc.org/mods/ ("Marketplace"). */
+  /** Top-bar / footer label of Resources, levimc.org/mods/ ("Resources"). */
   mods: string;
   community: string;
   blog: string;
@@ -63,7 +63,7 @@ export interface UiStrings {
   copyCode: string;
   copied: string;
   external: string;
-  /** Display name of levimc.org/mods/ ("Marketplace"). */
+  /** Display name of levimc.org/mods/ ("Resources"). */
   modsName: string;
   /** One-line description of levimc.org/mods/. */
   modsBlurb: string;
@@ -82,7 +82,7 @@ const en: UiStrings = {
   docs: 'Docs',
   tutorials: 'Tutorials',
   faq: 'FAQ',
-  mods: 'Marketplace',
+  mods: 'Resources',
   community: 'Community',
   blog: 'Blog',
   about: 'About',
@@ -124,7 +124,7 @@ const en: UiStrings = {
   copyCode: 'Copy code',
   copied: 'Copied!',
   external: 'opens in a new tab',
-  modsName: 'Marketplace',
+  modsName: 'Resources',
   modsBlurb: 'Resources for Minecraft Bedrock, ready to install with lip',
   projectBlurbs: {
     LeviLamina: 'Mod loader for Minecraft Bedrock Edition',
@@ -149,7 +149,7 @@ const zhCN: UiStrings = {
   docs: '文档',
   tutorials: '教程',
   faq: '问答',
-  mods: '资源市场',
+  mods: '资源',
   community: '社区',
   blog: '博客',
   about: '关于',
@@ -191,7 +191,7 @@ const zhCN: UiStrings = {
   copyCode: '复制代码',
   copied: '已复制！',
   external: '在新标签页中打开',
-  modsName: '资源市场',
+  modsName: '资源',
   modsBlurb: 'Minecraft 基岩版的资源，可用 lip 一键安装',
   projectBlurbs: {
     LeviLamina: 'Minecraft 基岩版模组加载器',
@@ -217,7 +217,7 @@ const zhHK: UiStrings = {
   docs: '文檔',
   tutorials: '教學',
   faq: '問答',
-  mods: '資源市場',
+  mods: '資源',
   community: '社群',
   blog: '網誌',
   about: '關於',
@@ -257,7 +257,7 @@ const zhHK: UiStrings = {
   copyCode: '複製程式碼',
   copied: '已複製！',
   external: '在新分頁中開啟',
-  modsName: '資源市場',
+  modsName: '資源',
   modsBlurb: 'Minecraft 基岩版的資源，可用 lip 一鍵安裝',
   projectBlurbs: {
     LeviLamina: 'Minecraft 基岩版模組載入器',
@@ -282,7 +282,7 @@ const es: UiStrings = {
   docs: 'Documentación',
   tutorials: 'Tutoriales',
   faq: 'FAQ',
-  mods: 'Mercado',
+  mods: 'Recursos',
   community: 'Comunidad',
   blog: 'Blog',
   about: 'Acerca de',
@@ -324,7 +324,7 @@ const es: UiStrings = {
   copyCode: 'Copiar código',
   copied: '¡Copiado!',
   external: 'se abre en una pestaña nueva',
-  modsName: 'Mercado',
+  modsName: 'Recursos',
   modsBlurb: 'Recursos para Minecraft Bedrock, listos para instalar con lip',
   projectBlurbs: {
     LeviLamina: 'Cargador de mods para Minecraft Bedrock Edition',
@@ -349,7 +349,7 @@ const ru: UiStrings = {
   docs: 'Документация',
   tutorials: 'Руководства',
   faq: 'ЧаВо',
-  mods: 'Маркет',
+  mods: 'Ресурсы',
   community: 'Сообщество',
   blog: 'Блог',
   about: 'О нас',
@@ -391,7 +391,7 @@ const ru: UiStrings = {
   copyCode: 'Копировать код',
   copied: 'Скопировано!',
   external: 'откроется в новой вкладке',
-  modsName: 'Маркет',
+  modsName: 'Ресурсы',
   modsBlurb: 'Ресурсы для Minecraft Bedrock, устанавливаются через lip',
   projectBlurbs: {
     LeviLamina: 'Загрузчик модов для Minecraft Bedrock Edition',
@@ -416,7 +416,7 @@ const de: UiStrings = {
   docs: 'Dokumentation',
   tutorials: 'Tutorials',
   faq: 'FAQ',
-  mods: 'Marktplatz',
+  mods: 'Ressourcen',
   community: 'Community',
   blog: 'Blog',
   about: 'Über uns',
@@ -458,7 +458,7 @@ const de: UiStrings = {
   copyCode: 'Code kopieren',
   copied: 'Kopiert!',
   external: 'öffnet in einem neuen Tab',
-  modsName: 'Marktplatz',
+  modsName: 'Ressourcen',
   modsBlurb: 'Ressourcen für Minecraft Bedrock, installierbar mit lip',
   projectBlurbs: {
     LeviLamina: 'Mod-Loader für Minecraft Bedrock Edition',
@@ -483,7 +483,7 @@ const ja: UiStrings = {
   docs: 'ドキュメント',
   tutorials: 'チュートリアル',
   faq: 'FAQ',
-  mods: 'マーケット',
+  mods: 'リソース',
   community: 'コミュニティ',
   blog: 'ブログ',
   about: '概要',
@@ -525,7 +525,7 @@ const ja: UiStrings = {
   copyCode: 'コードをコピー',
   copied: 'コピーしました！',
   external: '新しいタブで開きます',
-  modsName: 'マーケット',
+  modsName: 'リソース',
   modsBlurb: 'Minecraft 統合版用のリソース（lip でインストール）',
   projectBlurbs: {
     LeviLamina: 'Minecraft 統合版用 MOD ローダー',
@@ -550,7 +550,7 @@ const ko: UiStrings = {
   docs: '문서',
   tutorials: '튜토리얼',
   faq: 'FAQ',
-  mods: '마켓',
+  mods: '리소스',
   community: '커뮤니티',
   blog: '블로그',
   about: '소개',
@@ -592,7 +592,7 @@ const ko: UiStrings = {
   copyCode: '코드 복사',
   copied: '복사됨!',
   external: '새 탭에서 열림',
-  modsName: '마켓',
+  modsName: '리소스',
   modsBlurb: 'lip으로 설치하는 Minecraft 베드락용 리소스',
   projectBlurbs: {
     LeviLamina: 'Minecraft 베드락 에디션용 모드 로더',
@@ -617,7 +617,7 @@ const fr: UiStrings = {
   docs: 'Documentation',
   tutorials: 'Tutoriels',
   faq: 'FAQ',
-  mods: 'Marché',
+  mods: 'Ressources',
   community: 'Communauté',
   blog: 'Blog',
   about: 'À propos',
@@ -659,7 +659,7 @@ const fr: UiStrings = {
   copyCode: 'Copier le code',
   copied: 'Copié !',
   external: 's’ouvre dans un nouvel onglet',
-  modsName: 'Marché',
+  modsName: 'Ressources',
   modsBlurb: 'Ressources pour Minecraft Bedrock, à installer avec lip',
   projectBlurbs: {
     LeviLamina: 'Chargeur de mods pour Minecraft Bedrock Edition',
