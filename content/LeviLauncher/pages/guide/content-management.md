@@ -45,7 +45,7 @@ Use the **Import** button (**Choose files…** or **Choose folders…**), drop f
 
 ### Installed packages
 
-**All Packages**, an entry of **Resource Management**, lists the packages installed in the instance (packages from Resources, and CurseForge add-ons, packs, and worlds) with the mods, packs, and worlds each one installed. **Uninstall package** removes a package together with the mods and packs it installed; the worlds it installed are kept, and you can delete them from the world list.
+**All Packages**, an entry of **Resource Management**, lists the packages installed in the instance (packages from LeviMC, and CurseForge add-ons, packs, and worlds) with the mods, packs, and worlds each one installed. **Uninstall package** removes a package together with the mods and packs it installed; the worlds it installed are kept, and you can delete them from the world list.
 
 ### Open the underlying folder
 

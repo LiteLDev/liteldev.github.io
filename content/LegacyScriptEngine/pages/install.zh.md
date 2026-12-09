@@ -36,7 +36,7 @@ lip install LegacyScriptEngine#quickjs
 
 ### 在 Windows 的游戏里
 
-在 LeviLauncher 中打开实例的 **LeviMC Mods** 页面，找到 LegacyScriptEngine 并安装。LeviLauncher 会自动选择适配当前客户端及实例中 LeviLamina 的构建版本。
+在 LeviLauncher 中打开 **资源中心** 卡片上的 **LeviMC**，找到 LegacyScriptEngine 并安装。LeviLauncher 会自动选择适配当前客户端及实例中 LeviLamina 的构建版本。
 
 ## 确认装好了
 

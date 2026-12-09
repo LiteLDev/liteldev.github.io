@@ -34,16 +34,16 @@ Al iniciarse el juego, el cargador nativo recorre las carpetas de `mods\` por or
 
 | Si añades | Qué hace LeviLauncher |
 | --- | --- |
-| Un mod de **Recursos** (o `mod install owner/repo`) | Lo instala como paquete con el gestor integrado, compatible con [lip](https://github.com/LiteLDev/lip): descarga la versión publicada para tu plataforma, instala sus dependencias y lo registra en el archivo `.lip\state.json` de la instancia. Si el mod requiere LeviLamina y no está instalado (o la versión instalada no es compatible), instala primero un LeviLamina compatible. Estos mods se pueden actualizar y desinstalar como paquetes. |
+| Un mod de **LeviMC** (o `mod install owner/repo`) | Lo instala como paquete con el gestor integrado, compatible con [lip](https://github.com/LiteLDev/lip): descarga la versión publicada para tu plataforma, instala sus dependencias y lo registra en el archivo `.lip\state.json` de la instancia. Si el mod requiere LeviLamina y no está instalado (o la versión instalada no es compatible), instala primero un LeviLamina compatible. Estos mods se pueden actualizar y desinstalar como paquetes. |
 | Un paquete `.mcmod`, o un `.zip` o una carpeta con un `manifest.json` de mod | Lo extrae (o, si es una carpeta, lo copia) en una carpeta nueva dentro de `mods\`. |
 | Un único `.dll` | Pide su manifiesto en un formulario (**Nombre**, **Versión**, **Tipo** y, opcionalmente, **Autor**) y coloca el `.dll` en una carpeta nueva dentro de `mods\` con ese `manifest.json`. Desde la línea de comandos (`import` o `mod import`), el nombre es por defecto el del archivo, el tipo `preload-native` y la versión `0.0.0`. |
-| Un paquete LeviMC: un `.zip` o una carpeta con `lip.toml` en su raíz, o un archivo de paquete `.toml` | Lo instala como paquete, con los paquetes que necesita, igual que un mod de **Recursos**. Un archivo `.toml` por sí solo instala un paquete cuyos archivos se descargan todos. |
+| Un paquete LeviMC: un `.zip` o una carpeta con `lip.toml` en su raíz, o un archivo de paquete `.toml` | Lo instala como paquete, con los paquetes que necesita, igual que un mod de **LeviMC**. Un archivo `.toml` por sí solo instala un paquete cuyos archivos se descargan todos. |
 
 Un paquete indica su entorno de ejecución mediante los campos `side` (`client` o `server`) y `platform` (por ejemplo, `win-x64`), tanto en su `lip.toml` como en `.lip\state.json`. Para el cliente, LeviLauncher instala la variante `client` del mod si existe y, de lo contrario, la variante predeterminada. Consulta [Mods e integraciones](../guide/mods-integrations) para más detalles, incluida la migración de paquetes antiguos.
 
 ## Android <Badge platform="android" />
 
-La versión para Android carga mods nativos: bibliotecas `.so` que se ejecutan en el proceso del juego. Puedes importarlos como archivos `.so`, paquetes de mods `.zip` o paquetes `.levipack` / `.mcmod`, o instalarlos desde las páginas **Mods de LeviMC** y **Mods externos**; los paquetes LeviMC los instala el gestor de paquetes integrado, compatible con lip. Usa versiones aisladas para las configuraciones con mods e instala únicamente mods de fuentes de confianza. Para crear uno, sigue el tutorial [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (en inglés).
+La versión para Android carga mods nativos: bibliotecas `.so` que se ejecutan en el proceso del juego. Puedes importarlos como archivos `.so`, paquetes de mods `.zip` o paquetes `.levipack` / `.mcmod`, o instalarlos desde las páginas **LeviMC** y **Mods externos**; los paquetes LeviMC los instala el gestor de paquetes integrado, compatible con lip. Usa versiones aisladas para las configuraciones con mods e instala únicamente mods de fuentes de confianza. Para crear uno, sigue el tutorial [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android) (en inglés).
 
 ## macOS <Badge platform="macos" />
 

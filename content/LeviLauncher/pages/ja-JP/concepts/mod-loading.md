@@ -34,16 +34,16 @@ Mod は 1 つのインスタンスに属します。[隔離](./isolation)はゲ�
 
 | 追加するもの | LeviLauncher の動作 |
 | --- | --- |
-| **リソース** の Mod（または `mod install owner/repo`） | [lip](https://github.com/LiteLDev/lip) 互換の内蔵パッケージマネージャーを使い、パッケージとしてインストールします。対象プラットフォーム向けのリリースをダウンロードして依存パッケージをインストールし、インスタンスの `.lip\state.json` に記録します。Mod が LeviLamina を必要としており、未インストールまたはインストール済みのものが合わない場合は、互換性のある LeviLamina を先にインストールします。この方法で追加した Mod は、パッケージとして更新・削除できます。 |
+| **LeviMC** の Mod（または `mod install owner/repo`） | [lip](https://github.com/LiteLDev/lip) 互換の内蔵パッケージマネージャーを使い、パッケージとしてインストールします。対象プラットフォーム向けのリリースをダウンロードして依存パッケージをインストールし、インスタンスの `.lip\state.json` に記録します。Mod が LeviLamina を必要としており、未インストールまたはインストール済みのものが合わない場合は、互換性のある LeviLamina を先にインストールします。この方法で追加した Mod は、パッケージとして更新・削除できます。 |
 | `.mcmod` パッケージ、または Mod の `manifest.json` を含む `.zip` かフォルダー | `mods\` 内の新しいフォルダーに展開します（フォルダーの場合はコピーします）。 |
 | 単体の `.dll` | フォームでマニフェスト（**名前**、**バージョン**、**種類**、任意で **作者**）を尋ね、その `manifest.json` と一緒に `.dll` を `mods\` 内の新しいフォルダーに配置します。コマンドライン（`import` または `mod import`）では、既定で名前にファイル名、種類に `preload-native`、バージョンに `0.0.0` が使われます。 |
-| LeviMC パッケージ：ルートに `lip.toml` がある `.zip` かフォルダー、または `.toml` パッケージファイル | **リソース** の Mod と同じく、必要なパッケージと一緒にパッケージとしてインストールします。`.toml` ファイル単体では、すべてのファイルをダウンロードするパッケージがインストールされます。 |
+| LeviMC パッケージ：ルートに `lip.toml` がある `.zip` かフォルダー、または `.toml` パッケージファイル | **LeviMC** の Mod と同じく、必要なパッケージと一緒にパッケージとしてインストールします。`.toml` ファイル単体では、すべてのファイルをダウンロードするパッケージがインストールされます。 |
 
 パッケージは、`lip.toml` と `.lip\state.json` 内の `side`（`client` または `server`）および `platform`（`win-x64` など）で動作環境を指定します。クライアントには、LeviLauncher は Mod に `client` バリアントがあればそれをインストールし、なければ既定のバリアントをインストールします。古いパッケージの移行など、詳細は[Mod と統合](../guide/mods-integrations)を参照してください。
 
 ## Android <Badge platform="android" />
 
-Android 版はネイティブ Mod、つまりゲームのプロセス内で動作する `.so` ライブラリを読み込みます。`.so` ファイル、`.zip` の Mod パッケージ、`.levipack` / `.mcmod` パッケージとしてインポートするか、**LeviMC モッド** と **外部 Mod** のページからインストールできます。LeviMC パッケージは lip 互換の内蔵パッケージマネージャーがインストールします。Mod を導入した環境は隔離したバージョンにまとめ、信頼できる入手元の Mod のみをインストールしてください。自作する場合は、チュートリアル [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android)（英語）に沿って進めてください。
+Android 版はネイティブ Mod、つまりゲームのプロセス内で動作する `.so` ライブラリを読み込みます。`.so` ファイル、`.zip` の Mod パッケージ、`.levipack` / `.mcmod` パッケージとしてインポートするか、**LeviMC** と **外部 Mod** のページからインストールできます。LeviMC パッケージは lip 互換の内蔵パッケージマネージャーがインストールします。Mod を導入した環境は隔離したバージョンにまとめ、信頼できる入手元の Mod のみをインストールしてください。自作する場合は、チュートリアル [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=android)（英語）に沿って進めてください。
 
 ## macOS <Badge platform="macos" />
 

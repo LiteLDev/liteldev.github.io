@@ -17,7 +17,7 @@
 //   downloaded     the newest version with LeviLamina is downloaded, not installed
 //   installed      the instance "Survival" is installed with LeviLamina
 //   mod            ... and LeviOptimize is installed in it
-//   content        ... with LeviOptimize, packs and worlds, and packages from Resources and CurseForge
+//   content        ... with LeviOptimize, packs and worlds, and packages from LeviMC and CurseForge
 //                  (data.content: the pictures of add-ons, worlds, shaders, modpacks; LeviLauncher's main branch)
 //   shaders        ... the same, with only the packages of a shader pack: the shader pack and Arke
 //

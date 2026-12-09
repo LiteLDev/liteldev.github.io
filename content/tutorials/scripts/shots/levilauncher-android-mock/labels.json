@@ -62,9 +62,9 @@
  {
   "name": "modpacks-android-01-category",
   "title": {
-   "en": "The \"Filters\" sheet over \"Resources\" in LeviLauncher for Android: under \"Category\", \"Modpacks (3)\" is selected, with \"Show 3 results\" at the bottom.",
-   "zh-Hans": "Android 版 LeviLauncher“资源”上的“筛选”面板：“类别”下选中了“整合包（3）”，底部是“显示 3 个结果”按钮。",
-   "zh-Hant": "Android 版 LeviLauncher「資源」上的「篩選」面板：「類別」下選取了「整合包（3）」，底部是「顯示 3 個結果」按鈕。"
+   "en": "The \"Filters\" sheet over \"LeviMC\" in LeviLauncher for Android: under \"Category\", \"Modpacks (3)\" is selected, with \"Show 3 results\" at the bottom.",
+   "zh-Hans": "Android 版 LeviLauncher“LeviMC”上的“筛选”面板：“类别”下选中了“整合包（3）”，底部是“显示 3 个结果”按钮。",
+   "zh-Hant": "Android 版 LeviLauncher「LeviMC」上的「篩選」面板：「類別」下選取了「整合包（3）」，底部是「顯示 3 個結果」按鈕。"
   },
   "labels": {
    "modpacks": {

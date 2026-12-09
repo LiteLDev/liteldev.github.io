@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-安装 GDK 版本前，需要先登录拥有 Minecraft 的微软账号（`LeviLauncher.exe account login`）。在窗口中，同样的步骤对应 **下载** 页面、**资源** 页面和 **启动** 按钮。全部命令请参见[命令行](./reference/command-line)参考。
+安装 GDK 版本前，需要先登录拥有 Minecraft 的微软账号（`LeviLauncher.exe account login`）。在窗口中，同样的步骤对应 **下载** 页面、**LeviMC** 页面和 **启动** 按钮。全部命令请参见[命令行](./reference/command-line)参考。
 
 ## 这个站点包含什么
 

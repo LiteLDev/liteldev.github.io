@@ -9,7 +9,7 @@
 - [安装并开启光影](play/shaders.md)——在 Windows 上使用 LeviLauncher 和 Arke 从 CurseForge 安装 Java 版光影包。
 - [添加行为包和资源包](play/add-ons.md)——向 LeviLauncher 实例添加行为包或资源包，并在世界中启用。
 - [导入自定义地图](play/worlds.md)——将自定义地图导入 LeviLauncher，在游戏中打开，并导出备份。
-- [安装并游玩整合包](play/modpacks.md)——从资源或 .zip 文件将整合包安装为可直接游玩的 LeviLauncher 实例。
+- [安装并游玩整合包](play/modpacks.md)——从 LeviMC 或 .zip 文件将整合包安装为可直接游玩的 LeviLauncher 实例。
 
 ## 开服
 

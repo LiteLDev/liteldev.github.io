@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-GDK 빌드를 설치하려면 Minecraft를 소유한 Microsoft 계정으로 로그인해야 합니다(`LeviLauncher.exe account login`). 런처 창에서는 **다운로드** 페이지, **리소스** 페이지, **실행** 버튼이 동일한 단계에 해당합니다. 모든 명령은 [명령줄](./reference/command-line) 참조에서 확인할 수 있습니다.
+GDK 빌드를 설치하려면 Minecraft를 소유한 Microsoft 계정으로 로그인해야 합니다(`LeviLauncher.exe account login`). 런처 창에서는 **다운로드** 페이지, **LeviMC** 페이지, **실행** 버튼이 동일한 단계에 해당합니다. 모든 명령은 [명령줄](./reference/command-line) 참조에서 확인할 수 있습니다.
 
 ## 이 사이트는 무엇을 포함하나요?
 

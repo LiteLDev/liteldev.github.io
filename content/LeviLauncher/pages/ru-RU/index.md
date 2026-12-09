@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-Чтобы установить версию GDK, нужно войти в аккаунт Microsoft, на который куплен Minecraft (`LeviLauncher.exe account login`). В окне лаунчера те же действия выполняются на страницах **Скачать** и **Ресурсы** и кнопкой **Запуск**. Полный список команд приведён в справочнике [Командная строка](./reference/command-line).
+Чтобы установить версию GDK, нужно войти в аккаунт Microsoft, на который куплен Minecraft (`LeviLauncher.exe account login`). В окне лаунчера те же действия выполняются на страницах **Скачать** и **LeviMC** и кнопкой **Запуск**. Полный список команд приведён в справочнике [Командная строка](./reference/command-line).
 
 ## Что охватывает этот сайт
 

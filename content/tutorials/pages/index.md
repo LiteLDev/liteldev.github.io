@@ -9,7 +9,7 @@ Each tutorial starts from a clean PC and ends with something that works — a mo
 - [Install shader packs](play/shaders.md) — install a Java Edition shader pack from CurseForge on Windows using LeviLauncher and Arke.
 - [Add behavior and resource packs](play/add-ons.md) — add behavior packs or resource packs to a LeviLauncher instance and enable them in a world.
 - [Import a custom map](play/worlds.md) — import a custom world into LeviLauncher, open it in-game, and export a backup.
-- [Install a modpack](play/modpacks.md) — install a modpack from Resources or a .zip file into a ready-to-play LeviLauncher instance.
+- [Install a modpack](play/modpacks.md) — install a modpack from LeviMC or a .zip file into a ready-to-play LeviLauncher instance.
 
 ## Run a server
 

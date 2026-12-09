@@ -229,9 +229,9 @@
         "match": "Dry run: would install LeviOptimize",
         "whole": true,
         "label": {
-          "en": "A mod from LeviMC Resources",
-          "zh-Hans": "来自 LeviMC 资源的模组",
-          "zh-Hant": "來自 LeviMC 資源的模組"
+          "en": "A mod from LeviMC",
+          "zh-Hans": "来自 LeviMC 的模组",
+          "zh-Hant": "來自 LeviMC 的模組"
         }
       }
     ]

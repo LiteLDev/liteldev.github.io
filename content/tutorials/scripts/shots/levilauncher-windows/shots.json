@@ -2058,9 +2058,9 @@
   {
     "name": "modpacks-01-category",
     "title": {
-      "en": "The \"Resources\" page of LeviLauncher with \"Filters\" open and \"Modpacks\" selected under \"Category\": \"Skyblock Starter\" by Steve, marked \"Modpack\".",
-      "zh-Hans": "LeviLauncher 的“资源”页面，“筛选”已展开并在“类别”下选了“整合包”：列表中是 Steve 的“Skyblock Starter”，带有“整合包”标签。",
-      "zh-Hant": "LeviLauncher 的「資源」頁面，「篩選」已展開並在「類別」下選了「整合包」：清單中是 Steve 的「Skyblock Starter」，帶有「整合包」標籤。"
+      "en": "The \"LeviMC\" page of LeviLauncher with \"Filters\" open and \"Modpacks\" selected under \"Category\": \"Skyblock Starter\" by Steve, marked \"Modpack\".",
+      "zh-Hans": "LeviLauncher 的“LeviMC”页面，“筛选”已展开并在“类别”下选了“整合包”：列表中是 Steve 的“Skyblock Starter”，带有“整合包”标签。",
+      "zh-Hant": "LeviLauncher 的「LeviMC」頁面，「篩選」已展開並在「類別」下選了「整合包」：清單中是 Steve 的「Skyblock Starter」，帶有「整合包」標籤。"
     },
     "vector": {
       "en": "screens/en/modpacks-01-category.svg",
@@ -2737,9 +2737,9 @@
           }
         },
         "label": {
-          "en": "A mod from LeviMC Resources; an exported modpack lists both kinds as dependencies at their exact versions instead of copying them into the .zip.",
-          "zh-Hans": "来自 LeviMC 资源的模组；导出的整合包会按确切版本将这两类列为依赖，而不是复制到 .zip 中。",
-          "zh-Hant": "來自 LeviMC 資源的模組；匯出的整合包會依確切版本將這兩類列為依賴，而不是複製到 .zip 中。"
+          "en": "A mod from LeviMC; an exported modpack lists both kinds as dependencies at their exact versions instead of copying them into the .zip.",
+          "zh-Hans": "来自 LeviMC 的模组；导出的整合包会按确切版本将这两类列为依赖，而不是复制到 .zip 中。",
+          "zh-Hant": "來自 LeviMC 的模組；匯出的整合包會依確切版本將這兩類列為依賴，而不是複製到 .zip 中。"
         }
       }
     ]
@@ -3698,9 +3698,9 @@
   {
     "name": "play-with-mods-macos-08-marketplace",
     "title": {
-      "en": "The \"Resources\" page of LeviLauncher for macOS, searched for LeviOptimize in \"Search resources…\": LeviOptimize by LiteLDev appears above the modpack Skyblock Starter.",
-      "zh-Hans": "macOS 版 LeviLauncher 的“资源”页面，在“搜索资源…”中搜索了 LeviOptimize：作者为 LiteLDev 的 LeviOptimize 显示在整合包 Skyblock Starter 上方。",
-      "zh-Hant": "macOS 版 LeviLauncher 的「資源」頁面，在「搜尋資源…」中搜尋了 LeviOptimize：作者為 LiteLDev 的 LeviOptimize 顯示在模組包 Skyblock Starter 上方。"
+      "en": "The \"LeviMC\" page of LeviLauncher for macOS, searched for LeviOptimize in \"Search resources…\": LeviOptimize by LiteLDev appears above the modpack Skyblock Starter.",
+      "zh-Hans": "macOS 版 LeviLauncher 的“LeviMC”页面，在“搜索资源…”中搜索了 LeviOptimize：作者为 LiteLDev 的 LeviOptimize 显示在整合包 Skyblock Starter 上方。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「LeviMC」頁面，在「搜尋資源…」中搜尋了 LeviOptimize：作者為 LiteLDev 的 LeviOptimize 顯示在模組包 Skyblock Starter 上方。"
     },
     "vector": {
       "en": "screens/en/play-with-mods-macos-08-marketplace.svg",
@@ -4893,9 +4893,9 @@
   {
     "name": "modpacks-macos-01-category",
     "title": {
-      "en": "The \"Resources\" page of LeviLauncher for macOS, with \"Filters\" open and \"Modpacks\" selected under \"Category\": Skyblock Starter by Steve, marked \"Modpack\".",
-      "zh-Hans": "macOS 版 LeviLauncher 的“资源”页面，打开了“筛选”并选中“整合包”：Skyblock Starter，作者是 Steve，标有“整合包”。",
-      "zh-Hant": "macOS 版 LeviLauncher 的「資源」頁面，開啟了「篩選」並選取「整合包」：Skyblock Starter，作者是 Steve，標有「整合包」。"
+      "en": "The \"LeviMC\" page of LeviLauncher for macOS, with \"Filters\" open and \"Modpacks\" selected under \"Category\": Skyblock Starter by Steve, marked \"Modpack\".",
+      "zh-Hans": "macOS 版 LeviLauncher 的“LeviMC”页面，打开了“筛选”并选中“整合包”：Skyblock Starter，作者是 Steve，标有“整合包”。",
+      "zh-Hant": "macOS 版 LeviLauncher 的「LeviMC」頁面，開啟了「篩選」並選取「整合包」：Skyblock Starter，作者是 Steve，標有「整合包」。"
     },
     "vector": {
       "en": "screens/en/modpacks-macos-01-category.svg",

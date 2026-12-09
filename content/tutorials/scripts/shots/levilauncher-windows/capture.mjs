@@ -3,7 +3,7 @@
 //
 //   v1.2.0-beta.5   play-with-mods-* (pages/play/install-mods.md), the newest release
 //   main            add-ons-*, worlds-*, shaders-*, modpacks-* (pages/play/) and export-modpack-*, mix-curseforge-*
-//                   (pages/develop/): LeviLauncher's main branch at MAIN_COMMIT, ahead of 1.2.0 (Resources'
+//                   (pages/develop/): LeviLauncher's main branch at MAIN_COMMIT, ahead of 1.2.0 (LeviMC's
 //                   Category filter, the class "Shaders (Arke)", one Import button, the Packages page, modpacks)
 //
 // It checks out LeviLauncher at the revision of the pictures asked for, starts its own UI preview (the React interface
@@ -306,7 +306,7 @@ function curseForgeData() {
 
 /**
  * The instance "Survival" in the scene "content" (fixture.js): LeviLamina, LeviOptimize and, with the shader pack, Arke
- * from Resources; a resource pack, an add-on and a shader pack from CurseForge; two worlds of the player
+ * from LeviMC; a resource pack, an add-on and a shader pack from CurseForge; two worlds of the player
  * "Steve"; what "Export modpack" would put into a modpack of it; and the modpack ZIP that "Import" picks.
  */
 function contentData(catalogues, platform) {
@@ -561,7 +561,7 @@ async function pickCurseForgeClass(page, t, option) {
   await page.waitForFunction((o) => document.querySelector('[data-testid="catalog-toolbar"]')?.textContent?.includes(o), option);
 }
 
-/** "Modpacks" under "Category" in the filters of Resources. */
+/** "Modpacks" under "Category" in the filters of the LeviMC page. */
 const modpacksFilter = (page, t) =>
   page.locator('li > button[aria-pressed]', { hasText: t('catalog.category.modpack') }).first();
 
@@ -1213,9 +1213,9 @@ const SHOTS = [
     name: 'modpacks-01-category',
     revision: 'main',
     title: L(
-      'The "Resources" page of LeviLauncher with "Filters" open and "Modpacks" selected under "Category": "Skyblock Starter" by Steve, marked "Modpack".',
-      'LeviLauncher 的“资源”页面，“筛选”已展开并在“类别”下选了“整合包”：列表中是 Steve 的“Skyblock Starter”，带有“整合包”标签。',
-      'LeviLauncher 的「資源」頁面，「篩選」已展開並在「類別」下選了「整合包」：清單中是 Steve 的「Skyblock Starter」，帶有「整合包」標籤。',
+      'The "LeviMC" page of LeviLauncher with "Filters" open and "Modpacks" selected under "Category": "Skyblock Starter" by Steve, marked "Modpack".',
+      'LeviLauncher 的“LeviMC”页面，“筛选”已展开并在“类别”下选了“整合包”：列表中是 Steve 的“Skyblock Starter”，带有“整合包”标签。',
+      'LeviLauncher 的「LeviMC」頁面，「篩選」已展開並在「類別」下選了「整合包」：清單中是 Steve 的「Skyblock Starter」，帶有「整合包」標籤。',
     ),
     scene: 'content',
     hash: '/mods-catalog',
@@ -1387,7 +1387,7 @@ const SHOTS = [
     ),
     scene: 'content',
     hash: '/content/packages',
-    height: () => 840, // the packages from CurseForge, then LeviOptimize from Resources
+    height: () => 840, // the packages from CurseForge, then LeviOptimize from LeviMC
     steps: async (page) => page.getByText('LeviOptimize', { exact: true }).waitFor(),
     targets: async (page, t) => {
       const card = (name) => page.getByTestId('package-card').filter({ hasText: name });
@@ -1400,7 +1400,7 @@ const SHOTS = [
       { kind: 'ellipse', target: r('curseforge') },
       { kind: 'callout', n: 1, side: 'right', target: r('curseforge'), label: L('A package from CurseForge (curseforge.com/<project id>).', '来自 CurseForge 的包（curseforge.com/<项目 ID>）。', '來自 CurseForge 的套件（curseforge.com/<專案 ID>）。') },
       { kind: 'ellipse', target: r('levimc') },
-      { kind: 'callout', n: 2, side: 'right', target: r('levimc'), label: L('A mod from LeviMC Resources; an exported modpack lists both kinds as dependencies at their exact versions instead of copying them into the .zip.', '来自 LeviMC 资源的模组；导出的整合包会按确切版本将这两类列为依赖，而不是复制到 .zip 中。', '來自 LeviMC 資源的模組；匯出的整合包會依確切版本將這兩類列為依賴，而不是複製到 .zip 中。') },
+      { kind: 'callout', n: 2, side: 'right', target: r('levimc'), label: L('A mod from LeviMC; an exported modpack lists both kinds as dependencies at their exact versions instead of copying them into the .zip.', '来自 LeviMC 的模组；导出的整合包会按确切版本将这两类列为依赖，而不是复制到 .zip 中。', '來自 LeviMC 的模組；匯出的整合包會依確切版本將這兩類列為依賴，而不是複製到 .zip 中。') },
     ],
   },
   // The pictures of the macOS tabs (platform: 'macos'), and the pictures of the Windows tabs that came with them: of
