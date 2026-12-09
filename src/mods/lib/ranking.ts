@@ -21,6 +21,13 @@
 //   S + D. The score uses the posterior E[ln θ] = ψ(r + S + D) − ln(r + μ_S + μ_D):
 //   observed against expected, shrunk towards 1 when there is little to go on
 //   (Poisson–Gamma empirical Bayes: Clayton & Kaldor 1987).
+// - One draw a day: the build does not use that mean but ln θ for one θ drawn
+//   from the posterior Gamma(r + S + D, r + μ_S + μ_D), seeded by the day and
+//   the repository (Thompson sampling: Thompson 1933; Chapelle & Li 2011). A
+//   mod known from hundreds of stars has a narrow posterior and keeps its
+//   place; a young or little-known one has a wide one and comes up some days,
+//   so the listing does not only ever show what is already shown most. The
+//   same day gives the same order, at every build and in the browser.
 // - Usability: support for the next game version is lost at a constant rate,
 //   so a mod b versions behind the newest runs on it with probability q^b; q
 //   is the share of mods supporting a version that also support the next one.
@@ -258,6 +265,34 @@ export function versionsBehind(gameVersions: readonly string[], versions: readon
 }
 
 // ---------------------------------------------------------------------------
+// Posterior draws
+// ---------------------------------------------------------------------------
+
+/** A uniform generator on (0, 1) seeded by a string (FNV-1a, then mulberry32): the same string, the same draws. */
+export function random(seed: string): () => number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 0x01000193);
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296;
+  };
+}
+
+/** One draw of Gamma(shape, 1), shape > 0 (Marsaglia & Tsang 2000; below 1 through Gamma(shape + 1)·U^(1/shape)). */
+export function sampleGamma(shape: number, u: () => number): number {
+  if (shape < 1) return sampleGamma(shape + 1, u) * Math.pow(u(), 1 / shape);
+  const d = shape - 1 / 3;
+  const c = 1 / Math.sqrt(9 * d);
+  for (;;) {
+    const x = Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u());
+    const v = (1 + c * x) ** 3;
+    if (v > 0 && Math.log(u()) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v;
+  }
+}
+
+// ---------------------------------------------------------------------------
 // The score
 // ---------------------------------------------------------------------------
 
@@ -268,8 +303,13 @@ function informative(cols: Record<string, number[]>): Record<string, number[]> {
   return out;
 }
 
-/** The default-order score of every row (higher first), rounded to keep the embedded catalogue small, and the model. */
-export function rankScores(rows: readonly RankRow[]): { scores: number[]; model: RankModel } {
+/**
+ * The default-order score of every row (higher first), rounded to keep the
+ * embedded catalogue small, and the model. With a `seed` (the build's day),
+ * the quality is one draw from its posterior instead of its mean (see the
+ * header); one repository listed under several tooths gets the same draw.
+ */
+export function rankScores(rows: readonly RankRow[], seed?: string): { scores: number[]; model: RankModel } {
   const lnAge = (row: RankRow) => Math.log1p(Math.max(0, row.ageDays));
   const covariatesOf = (row: RankRow): Record<string, number> => ({ ln_age: lnAge(row), ...row.covariates });
 
@@ -310,7 +350,10 @@ export function rankScores(rows: readonly RankRow[]): { scores: number[]; model:
   const scores = rows.map((row, i) => {
     const behind = versionsBehind(row.gameVersions, versions);
     const usable = behind === null ? unknownLnP : behind * lnQ;
-    const quality = digamma(r + row.stars + row.dependents) - Math.log(r + meanS[i]! + meanD[i]!);
+    // θ | S, D ~ Gamma(r + S + D, r + μ_S + μ_D)
+    const shape = r + row.stars + row.dependents;
+    const rate = r + meanS[i]! + meanD[i]!;
+    const quality = (seed === undefined ? digamma(shape) : Math.log(sampleGamma(shape, random(`${seed}\n${row.key}`)))) - Math.log(rate);
     return Math.round((quality + usable) * 1000) / 1000;
   });
   return { scores, model: { starsCovariates, stars: starsFit, dependents: dependentsFit, r, q, rows: fitRows.length } };

@@ -106,8 +106,8 @@ Version 4 (`/api/v4/mods/`) is frozen: the same files with every variant as publ
 before version 5; it goes away once they are no longer used.
 
 [`/api/v5/mods/index.json`](https://levimc.org/api/v5/mods/index.json) is the listing as `/mods/` shows it, unfiltered and in the
-default order (a query string does not reach the host, so filtering is left to the reader, by the rules of
-[Filters](#filters)):
+default order, which is drawn anew each day and is the same as the page's that day (see **Default order** below; a
+query string does not reach the host, so filtering is left to the reader, by the rules of [Filters](#filters)):
 
 ```
 { url, stats: { projects, authors, versions }, sort: "relevance",
@@ -274,7 +274,11 @@ owner, logo, license, a featured tag, sides; dependents: age
 only); a Poisson–Gamma model gives the posterior E[ln θ] of its quality from
 its actual stars and dependents against those; and each game version it is
 behind the newest costs ln q, q being how often the catalogue's mods keep
-supporting the next version. The build log prints the fitted model.
+supporting the next version. The order does not use that posterior's mean but one
+draw from it, seeded by the build's day (UTC) and the repository (Thompson sampling): a mod
+known from many stars keeps its place, a young or little-known one comes up some days, and the
+order changes every day (Discover starts a deploy on the first run of each day). The build log
+prints the fitted model and the day.
 
 ### Popularity, and what rows show
 

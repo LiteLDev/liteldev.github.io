@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { digamma, fitNegBin, lnGamma, rankScores, spreadAuthors, versionsBehind, type RankRow } from "./ranking.ts";
+import { digamma, fitNegBin, lnGamma, random, rankScores, sampleGamma, spreadAuthors, versionsBehind, type RankRow } from "./ranking.ts";
 
 /** A seeded uniform generator (mulberry32), so the synthetic data is the same on every run. */
 function rng(seed: number) {
@@ -126,6 +126,42 @@ test("a repository listed under several tooths counts once in the fit", () => {
   assert.equal(twice.model.r, once.model.r);
   assert.deepEqual(twice.scores.slice(0, rows.length), once.scores);
   assert.equal(twice.scores.at(-2), once.scores[0]);
+});
+
+test("sampleGamma draws with the right mean and variance, small shapes too", () => {
+  for (const shape of [0.4, 3, 150]) {
+    const u = random(`gamma ${shape}`);
+    const draws = Array.from({ length: 20000 }, () => sampleGamma(shape, u));
+    const mean = draws.reduce((s, x) => s + x, 0) / draws.length;
+    const variance = draws.reduce((s, x) => s + (x - mean) ** 2, 0) / draws.length;
+    assert.ok(Math.abs(mean / shape - 1) < 0.05, `shape ${shape}: mean ${mean}`);
+    assert.ok(Math.abs(variance / shape - 1) < 0.1, `shape ${shape}: variance ${variance}`);
+  }
+});
+
+test("a seed draws the same scores every time, another seed others", () => {
+  const rows = catalogue();
+  const a = rankScores(rows, "2026-12-09").scores;
+  assert.deepEqual(rankScores(rows, "2026-12-09").scores, a);
+  assert.notDeepEqual(rankScores(rows, "2026-12-10").scores, a);
+  const twice = rankScores([...rows, { ...rows[0]! }], "2026-12-09").scores;
+  assert.equal(twice.at(-1), a[0]);
+});
+
+test("the draws average to the posterior mean, and a well-known mod moves less than an unknown one", () => {
+  const rows = [...catalogue(), mod("known", 600, 900), mod("unknown", 1, 900)];
+  const mean = rankScores(rows).scores;
+  const days = Array.from({ length: 120 }, (_, d) => rankScores(rows, `day ${d}`).scores);
+  const spread = (i: number) => {
+    const xs = days.map((s) => s[i]!);
+    const m = xs.reduce((s, x) => s + x, 0) / xs.length;
+    return { m, sd: Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / xs.length) };
+  };
+  const known = spread(rows.length - 2);
+  const unknown = spread(rows.length - 1);
+  assert.ok(Math.abs(known.m - mean[rows.length - 2]!) < 0.02, `known ${known.m} vs ${mean[rows.length - 2]}`);
+  assert.ok(Math.abs(unknown.m - mean[rows.length - 1]!) < 0.25, `unknown ${unknown.m} vs ${mean[rows.length - 1]}`);
+  assert.ok(known.sd < 0.1 && unknown.sd > 4 * known.sd, `sd known ${known.sd}, unknown ${unknown.sd}`);
 });
 
 test("spreadAuthors keeps the order and moves an author's fourth mod to the next block", () => {

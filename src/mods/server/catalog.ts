@@ -220,14 +220,19 @@ async function build(): Promise<BuildData> {
 
   // The default order and popularity are worked out over the listed mods (index.json); the unlisted ones are never sorted.
   const ranked = unranked.filter((e) => status(e.id) === "listed");
-  const { scores, model } = rankScores(ranked.map((e) => rankRow(e, meta.get(e.id), metaComplete)));
+  // the build's day (UTC) seeds the draws from each mod's posterior: the order changes from one day to the next
+  const day = new Date().toISOString().slice(0, 10);
+  const { scores, model } = rankScores(
+    ranked.map((e) => rankRow(e, meta.get(e.id), metaComplete)),
+    day,
+  );
   const popular = popularity(ranked);
   const entries: CatalogEntry[] = ranked.map((e, i) => ({ ...e, popularityRank: popular[i]!.k, heat: popular[i]!.heat, rank: scores[i]! }));
   const unlisted: CatalogEntry[] = unranked.filter((e) => status(e.id) !== "listed").map((e) => ({ ...e, popularityRank: 0, heat: 0, rank: 0 }));
   const coef = (names: string[], beta: number[]) => ["const", ...names].map((k, j) => `${k} ${beta[j]!.toFixed(2)}`).join(", ");
   console.log(
     `rank: ${model.rows} repositories; stars ~ ${coef(model.starsCovariates, model.stars.beta)} (r ${model.stars.r.toFixed(2)}); ` +
-      `dependents ~ ${coef(["ln_age"], model.dependents.beta)}; shared r ${model.r.toFixed(2)}; q ${model.q.toFixed(3)}`,
+      `dependents ~ ${coef(["ln_age"], model.dependents.beta)}; shared r ${model.r.toFixed(2)}; q ${model.q.toFixed(3)}; drawn for ${day}`,
   );
 
   const versionCount = listed.reduce((n, t) => n + getAllVersions(index.packages[t]!).length, 0);
