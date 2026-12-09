@@ -309,8 +309,9 @@ The sorts (no ascending toggle; the last tie-break is the lower-case id):
 | Updated | the latest update, then `p` |
 | Newest | `created` (the first release, else the repository's creation), then `p` |
 
-A row's stats, as on the mod page's header: downloads · heat (a torch) · updated, a zero or unknown count left out;
-stars and "Required by" are not shown (the dependents are in the Dependencies tab). Rows give numbers in the
+A row's stats, as on the mod page's header: heat (Minecraft's fire) · updated, a zero heat left out; downloads,
+stars and "Required by" are not shown (downloads and stars make the heat; the dependents are in the Dependencies
+tab). Rows give numbers in the
 language's compact form (`Intl.NumberFormat` `notation: "compact"`, one decimal at most: 1.7K, 1.7万, 1.7萬) and
 the update relative ("3 days ago"), the tooltip both exactly; the mod page gives full numbers and dates
 ("Mar 5, 2026", "2026年3月5日").

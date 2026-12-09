@@ -12,6 +12,7 @@ export type SpriteName =
   | "bookQuill"
   | "hash"
   | "torch"
+  | "fire"
   | "quote"
   | "bug"
   | "potion"

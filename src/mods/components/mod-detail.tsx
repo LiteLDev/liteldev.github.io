@@ -146,15 +146,9 @@ export function ModDetail({ data, selection, tab: requestedTab, info: manifestIn
               <span className="mods-project-version">{selection.version}</span>
               {isLatest ? <span className="kit-badge kit-badge-grass mods-project-latest">{t.latest}</span> : null}
             </li>
-            {(entry.downloads ?? 0) > 0 ? (
-              <li>
-                <Sprite name="chest" />
-                {t.downloadsCount(formatNumber(entry.downloads!, locale))}
-              </li>
-            ) : null}
             {entry.heat > 0 ? (
               <li>
-                <Sprite name="torch" />
+                <Sprite name="fire" />
                 {t.heatValue(formatNumber(entry.heat, locale))}
               </li>
             ) : null}

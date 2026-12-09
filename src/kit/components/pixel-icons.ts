@@ -336,6 +336,31 @@ export const PIXEL_ICONS = {
       ]
     ]
   },
+  "fire": {
+    "title": "Fire",
+    "layers": [
+      [
+        "#3a1004",
+        "M7 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM9 3h2v1h-2zM1 4h1v1h-1zM5 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM12 6h2v1h-2zM15 6h1v1h-1zM0 7h1v1h-1zM4 7h2v1h-2zM13 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM14 13h1v1h-1zM2 14h2v1h-2zM13 14h2v1h-2zM4 15h9v1h-9z"
+      ],
+      [
+        "#ee6a1e",
+        "M7 2h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM1 6h1v1h-1zM6 6h1v1h-1zM8 6h3v1h-3zM14 6h1v1h-1zM1 7h1v1h-1zM7 7h2v1h-2zM10 7h2v1h-2zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM11 8h2v1h-2zM2 9h2v1h-2zM5 9h1v1h-1zM12 9h2v1h-2zM2 10h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM5 14h7v1h-7z"
+      ],
+      [
+        "#c4301a",
+        "M8 3h1v1h-1zM7 4h3v1h-3zM7 5h2v1h-2zM11 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM2 7h2v1h-2zM6 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM2 8h2v1h-2zM5 8h2v1h-2zM13 8h2v1h-2zM1 9h1v1h-1zM4 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM4 14h1v1h-1zM12 14h1v1h-1z"
+      ],
+      [
+        "#ffb028",
+        "M9 7h1v1h-1zM8 8h3v1h-3zM6 9h3v1h-3zM10 9h2v1h-2zM3 10h1v1h-1zM5 10h2v1h-2zM10 10h3v1h-3zM3 11h3v1h-3zM11 11h2v1h-2zM3 12h2v1h-2zM12 12h1v1h-1zM4 13h2v1h-2zM11 13h2v1h-2z"
+      ],
+      [
+        "#fff1a0",
+        "M9 9h1v1h-1zM7 10h3v1h-3zM6 11h5v1h-5zM5 12h7v1h-7zM6 13h5v1h-5z"
+      ]
+    ]
+  },
   "tnt": {
     "title": "TNT",
     "layers": [

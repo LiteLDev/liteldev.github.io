@@ -49,6 +49,7 @@
   .mods-sprite-map { background-image: var(--kit-icon-map); }
   .mods-sprite-bookQuill { background-image: var(--kit-icon-book-quill); }
   .mods-sprite-torch { background-image: var(--kit-icon-torch); }
+  .mods-sprite-fire { background-image: var(--kit-icon-fire); }
   .mods-sprite-bug { background-image: var(--kit-icon-bug); }
   .mods-sprite-potion { background-image: var(--kit-icon-potion); }
   .mods-sprite-tnt { background-image: var(--kit-icon-tnt); }
@@ -763,7 +764,6 @@
     align-items: center;
     gap: 0.375rem;
   }
-  .mods-stat-downloads,
   .mods-stat-heat {
     font-weight: 650;
     color: var(--color-ink);

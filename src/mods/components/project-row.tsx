@@ -173,16 +173,9 @@ export function ProjectRow({ entry, eager }: ProjectRowProps) {
         data-placement="top"
         onClick={(e) => e.currentTarget.closest(".mods-row")?.querySelector<HTMLAnchorElement>(".mods-card-link")?.click()}
       >
-        {(entry.downloads ?? 0) > 0 ? (
-          <span className="mods-stat mods-stat-downloads">
-            <Sprite name="chest" />
-            <span aria-hidden="true">{formatCompact(entry.downloads!, locale)}</span>
-            <span className="kit-sr-only">{t.downloadsExact(formatNumber(entry.downloads!, locale))}</span>
-          </span>
-        ) : null}
         {entry.heat > 0 ? (
           <span className="mods-stat mods-stat-heat">
-            <Sprite name="torch" />
+            <Sprite name="fire" />
             <span aria-hidden="true">{formatCompact(entry.heat, locale)}</span>
             <span className="kit-sr-only">{t.heatValue(formatNumber(entry.heat, locale))}</span>
           </span>
@@ -193,7 +186,6 @@ export function ProjectRow({ entry, eager }: ProjectRowProps) {
         </span>
         <span className="mc-tooltip kit-tooltip mods-row-stats-tip" aria-hidden="true">
           <span className="mc-tooltip-title">{entry.name}</span>
-          {(entry.downloads ?? 0) > 0 ? <span className="mc-tooltip-lore">{t.downloadsExact(formatNumber(entry.downloads!, locale))}</span> : null}
           {entry.heat > 0 ? <span className="mc-tooltip-lore">{t.heatValue(formatNumber(entry.heat, locale))}</span> : null}
           <span className="mc-tooltip-lore">{t.updatedExact(formatUtcDate(entry.updated, locale))}</span>
         </span>
