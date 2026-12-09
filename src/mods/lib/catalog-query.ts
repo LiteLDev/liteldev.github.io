@@ -280,8 +280,8 @@ const time = (iso: string | undefined) => {
  * the lower-case id):
  *
  * - relevance: the search score or, without a search, the default-order score
- *   (`entry.rank`: stars and dependents against what a mod like it would get,
- *   and how likely it runs on the newest game version; see `lib/ranking.ts`),
+ *   (`entry.rank`: quality and the trend taking turns, drawn anew each day;
+ *   see `lib/ranking.ts`),
  *   which also breaks search ties; then as popularity;
  * - popularity: the popularity rank (`lib/popularity.ts` k, lower first; the percentile k / N orders alike), then the latest update;
  * - updated: the latest update, then the popularity rank;

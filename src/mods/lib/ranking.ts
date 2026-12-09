@@ -1,10 +1,14 @@
-// The default order of the listing (Relevance without a search): how far each
-// mod's stars and dependents are above what a mod like it would get, and how
-// likely it runs on the newest game version. Fitted at build time over the
-// whole catalogue (`rankScores`), so the prerendered page and the browser
-// agree; nothing here is hand-tuned. The listing then spreads authors out
-// (see `spreadAuthors`).
+// The default order of the listing (Relevance without a search), and of the
+// site's JSON. Two orders take turns (`interleave`), quality first: places 1,
+// 3, 5 … go to quality, places 2, 4, 6 … to the trend, so the first page always
+// shows what is being installed right now — mostly new mods — next to the
+// catalogue's best. Fitted at build time over the whole catalogue, so the
+// prerendered page, the JSON and the browser agree; nothing here is
+// hand-tuned but the turns. The listing then spreads authors out (see
+// `spreadAuthors`).
 //
+// Quality (`rankScores`): how far a mod's stars and dependents are above what a
+// mod like it would get, and how likely it runs on the newest game version.
 // - Expected stars μ_S and dependents μ_D: negative-binomial (NB2) GLMs with a
 //   log link, fitted by IRLS with the dispersion profiled by maximum likelihood
 //   — the standard model for over-dispersed counts (Cameron & Trivedi,
@@ -18,20 +22,26 @@
 //   events per covariate: Peduzzi et al. 1996).
 // - Quality θ, shared by both counts: S ~ Poisson(μ_S·θ), D ~ Poisson(μ_D·θ),
 //   θ ~ Gamma(r, r), with r from the negative-binomial marginal likelihood of
-//   S + D. The score uses the posterior E[ln θ] = ψ(r + S + D) − ln(r + μ_S + μ_D):
-//   observed against expected, shrunk towards 1 when there is little to go on
-//   (Poisson–Gamma empirical Bayes: Clayton & Kaldor 1987).
-// - One draw a day: the build does not use that mean but ln θ for one θ drawn
-//   from the posterior Gamma(r + S + D, r + μ_S + μ_D), seeded by the day and
-//   the repository (Thompson sampling: Thompson 1933; Chapelle & Li 2011). A
-//   mod known from hundreds of stars has a narrow posterior and keeps its
-//   place; a young or little-known one has a wide one and comes up some days,
-//   so the listing does not only ever show what is already shown most. The
-//   same day gives the same order, at every build and in the browser.
+//   S + D; its posterior is Gamma(r + S + D, r + μ_S + μ_D): observed against
+//   expected, shrunk towards 1 when there is little to go on (Poisson–Gamma
+//   empirical Bayes: Clayton & Kaldor 1987).
 // - Usability: support for the next game version is lost at a constant rate,
 //   so a mod b versions behind the newest runs on it with probability q^b; q
 //   is the share of mods supporting a version that also support the next one.
 //   The score adds b·ln q (the catalogue's mean when the versions are unknown).
+//
+// Trend (`trendScores`): how many times a day a mod is installed now — the
+// downloads of its releases from the last 30 days (lip and the launchers
+// install from them), Poisson–Gamma again. GitHub does not say who starred
+// most repositories when, so stars cannot make a trend; downloads can, and a
+// new mod's are all recent. A mod without a release in that time has no trend.
+//
+// One draw a day: neither order uses its posterior's mean but one draw from it
+// (ln θ, ln λ), seeded by the day and the repository (Thompson sampling:
+// Thompson 1933; Chapelle & Li 2011). A mod known from hundreds of stars or
+// installs has a narrow posterior and keeps its place; a young or little-known
+// one has a wide one and comes up some days. The same day gives the same
+// order, at every build.
 
 /** One mod as the model sees it. */
 export interface RankRow {
@@ -45,6 +55,8 @@ export interface RankRow {
   covariates: Record<string, number>;
   /** Game versions it runs on; empty when unknown. */
   gameVersions: readonly string[];
+  /** Releases with files: how many days ago each was published and how many times its files were downloaded (the trend). */
+  releases?: readonly { ageDays: number; downloads: number }[];
 }
 
 export interface NbFit {
@@ -357,6 +369,95 @@ export function rankScores(rows: readonly RankRow[], seed?: string): { scores: n
     return Math.round((quality + usable) * 1000) / 1000;
   });
   return { scores, model: { starsCovariates, stars: starsFit, dependents: dependentsFit, r, q, rows: fitRows.length } };
+}
+
+// ---------------------------------------------------------------------------
+// The trend
+// ---------------------------------------------------------------------------
+
+/** Releases published in the last this many days make a mod's trend. */
+export const TREND_DAYS = 30;
+
+/**
+ * A mod's recent installs: the downloads of its releases published in the
+ * last `TREND_DAYS` days, over the days since the oldest of them (at least
+ * one: a release's first hours are its busiest); null without such a release.
+ */
+export function recentDownloads(releases: RankRow["releases"]): { downloads: number; days: number } | null {
+  const recent = (releases ?? []).filter((r) => r.ageDays <= TREND_DAYS);
+  if (!recent.length) return null;
+  return { downloads: recent.reduce((n, r) => n + r.downloads, 0), days: Math.max(1, ...recent.map((r) => r.ageDays)) };
+}
+
+export interface TrendModel {
+  /** The catalogue's mean installs a day, over the mods with a recent release. */
+  m: number;
+  /** Shape of the Gamma prior of a mod's installs a day. */
+  a: number;
+  /** Mods with a recent release. */
+  rows: number;
+}
+
+/**
+ * The trend of every row (higher first; null without a recent release) and
+ * its model. A mod's installs a day λ: R ~ Poisson(λ·t) over t days,
+ * λ ~ Gamma(a, a/m), m and a by the negative-binomial marginal likelihood of
+ * the catalogue's R; the score is ln λ from the posterior Gamma(a + R, a/m + t),
+ * its mean without a `seed` and one draw with one (as `rankScores`).
+ */
+export function trendScores(rows: readonly RankRow[], seed?: string): { trend: (number | null)[]; model: TrendModel } {
+  const recent = rows.map((row) => recentDownloads(row.releases));
+  const seen = new Set<string>();
+  const fit = rows.flatMap((row, i) => (recent[i] && !seen.has(row.key) && seen.add(row.key) ? [recent[i]] : []));
+  let model: TrendModel = { m: 1, a: 1, rows: fit.length };
+  if (fit.length) {
+    const y = fit.map((x) => x.downloads);
+    const mean = y.reduce((n, v) => n + v, 0) / fit.reduce((n, x) => n + x.days, 0);
+    let best = -Infinity;
+    for (let k = 0; k < 201; k++) {
+      // the rate's estimate is within a factor of e^4 of the pooled mean
+      const m = mean * Math.exp(-4 + (8 * k) / 200);
+      const mu = fit.map((x) => m * x.days);
+      for (const a of shapes(60)) {
+        const ll = nbLogLik(y, mu, a);
+        if (ll > best) [best, model] = [ll, { m, a, rows: fit.length }];
+      }
+    }
+  }
+  const trend = rows.map((row, i) => {
+    const x = recent[i];
+    if (!x) return null;
+    const shape = model.a + x.downloads;
+    const rate = model.a / model.m + x.days;
+    const draw = seed === undefined ? digamma(shape) : Math.log(sampleGamma(shape, random(`${seed}\ntrend\n${row.key}`)));
+    return Math.round((draw - Math.log(rate)) * 1000) / 1000;
+  });
+  return { trend, model };
+}
+
+/**
+ * The default order, as a rank per row (higher first): the quality order
+ * (`rankScores`) and the trend order (`trendScores`) take turns, quality first
+ * — places 1, 3, 5 … are the best quality not shown yet, places 2, 4, 6 … the
+ * best trend not shown yet (team-draft interleaving: Radlinski, Kurup &
+ * Joachims 2008), until no mod with a trend is left, then quality alone.
+ */
+export function interleave(quality: readonly number[], trend: readonly (number | null)[]): number[] {
+  const n = quality.length;
+  const byQuality = [...quality.keys()].sort((a, b) => quality[b]! - quality[a]! || a - b);
+  const byTrend = [...trend.keys()].filter((i) => trend[i] !== null).sort((a, b) => trend[b]! - trend[a]! || a - b);
+  const placed = new Set<number>();
+  const rank = new Array<number>(n).fill(0);
+  let q = 0;
+  let t = 0;
+  for (let place = 0; place < n; place++) {
+    while (t < byTrend.length && placed.has(byTrend[t]!)) t++;
+    while (placed.has(byQuality[q]!)) q++;
+    const i = place % 2 === 1 && t < byTrend.length ? byTrend[t]! : byQuality[q]!;
+    placed.add(i);
+    rank[i] = n - place;
+  }
+  return rank;
 }
 
 /**

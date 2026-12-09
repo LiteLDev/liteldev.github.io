@@ -8,7 +8,7 @@ import { resolveGameVersions, type LauncherIndex } from "../lib/game-versions";
 import { classifyListings, type Listing } from "../lib/listing";
 import { LEVILAMINA_PATH, sidesIn, splitDependency, targetOf } from "../lib/manifest";
 import { popularity } from "../lib/popularity";
-import { rankScores, type RankRow } from "../lib/ranking";
+import { interleave, rankScores, trendScores, type RankRow } from "../lib/ranking";
 import { updateUrl, type RepositoryRenames } from "../lib/markdown";
 import { getAllVersions, getDefaultSelection, ownerOf } from "../lib/mods";
 import type { Catalog, CatalogEntry, LipDoc, LipEntry, ModIndex, RelatedMod, VersionTarget } from "../types";
@@ -81,6 +81,7 @@ function rankRow(e: UnrankedEntry, repo: RepoMeta | undefined, withOwner: boolea
     ageDays: Number.isNaN(since) ? 0 : Math.max(0, (Date.now() - since) / DAY),
     covariates,
     gameVersions: e.gameVersions,
+    releases: (repo?.releaseDownloads ?? []).map((r) => ({ ageDays: Math.max(0, (Date.now() - Date.parse(r.date)) / DAY), downloads: r.downloads })),
   };
 }
 
@@ -222,17 +223,18 @@ async function build(): Promise<BuildData> {
   const ranked = unranked.filter((e) => status(e.id) === "listed");
   // the build's day (UTC) seeds the draws from each mod's posterior: the order changes from one day to the next
   const day = new Date().toISOString().slice(0, 10);
-  const { scores, model } = rankScores(
-    ranked.map((e) => rankRow(e, meta.get(e.id), metaComplete)),
-    day,
-  );
+  const rows = ranked.map((e) => rankRow(e, meta.get(e.id), metaComplete));
+  const { scores, model } = rankScores(rows, day);
+  const { trend, model: trendModel } = trendScores(rows, day);
+  const order = interleave(scores, trend);
   const popular = popularity(ranked);
-  const entries: CatalogEntry[] = ranked.map((e, i) => ({ ...e, popularityRank: popular[i]!.k, heat: popular[i]!.heat, rank: scores[i]! }));
+  const entries: CatalogEntry[] = ranked.map((e, i) => ({ ...e, popularityRank: popular[i]!.k, heat: popular[i]!.heat, rank: order[i]! }));
   const unlisted: CatalogEntry[] = unranked.filter((e) => status(e.id) !== "listed").map((e) => ({ ...e, popularityRank: 0, heat: 0, rank: 0 }));
   const coef = (names: string[], beta: number[]) => ["const", ...names].map((k, j) => `${k} ${beta[j]!.toFixed(2)}`).join(", ");
   console.log(
     `rank: ${model.rows} repositories; stars ~ ${coef(model.starsCovariates, model.stars.beta)} (r ${model.stars.r.toFixed(2)}); ` +
-      `dependents ~ ${coef(["ln_age"], model.dependents.beta)}; shared r ${model.r.toFixed(2)}; q ${model.q.toFixed(3)}; drawn for ${day}`,
+      `dependents ~ ${coef(["ln_age"], model.dependents.beta)}; shared r ${model.r.toFixed(2)}; q ${model.q.toFixed(3)}; ` +
+      `trend: ${trendModel.rows} with a recent release, ${trendModel.m.toFixed(1)} installs a day (a ${trendModel.a.toFixed(2)}); drawn for ${day}`,
   );
 
   const versionCount = listed.reduce((n, t) => n + getAllVersions(index.packages[t]!).length, 0);

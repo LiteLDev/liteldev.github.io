@@ -28,6 +28,8 @@ export interface RepoMeta {
    * file (the mod is installed some other way) or GitHub did not say.
    */
   downloads?: number;
+  /** Each release with files: when it was published and how many times its files were downloaded (the default order's trend). */
+  releaseDownloads?: { date: string; downloads: number }[];
   /** When anything about the repository last changed (lipr's `updated_at`). */
   updatedAt: string;
   createdAt?: string;
@@ -154,17 +156,20 @@ async function queryBatch(token: string, tooths: string[]): Promise<Map<string, 
 
 const DOWNLOAD_REQUESTS = 8;
 
-/** Downloads of a repository's release files, summed over every release; undefined when none has a file. */
-async function releaseDownloads(token: string, repoUrl: string): Promise<number | undefined> {
-  let total: number | undefined;
+/** Downloads of a repository's release files, each release with files on its own; empty when none has a file. */
+async function releaseDownloads(token: string, repoUrl: string): Promise<{ date: string; downloads: number }[]> {
+  const out: { date: string; downloads: number }[] = [];
   for (let page = 1; ; page++) {
     const res = await fetch(`https://api.github.com/repos/${repoUrl.slice(GITHUB_URL.length)}/releases?per_page=100&page=${page}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "levimc.org-mods-build" },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const releases = (await res.json()) as { draft: boolean; assets: { download_count: number }[] }[];
-    for (const r of releases) if (!r.draft && r.assets.length) total = (total ?? 0) + r.assets.reduce((n, a) => n + a.download_count, 0);
-    if (releases.length < 100) return total;
+    const releases = (await res.json()) as { draft: boolean; published_at: string | null; assets: { download_count: number }[] }[];
+    for (const r of releases) {
+      if (r.draft || !r.assets.length || !r.published_at) continue;
+      out.push({ date: r.published_at, downloads: r.assets.reduce((n, a) => n + a.download_count, 0) });
+    }
+    if (releases.length < 100) return out;
   }
 }
 
@@ -179,8 +184,11 @@ async function addDownloads(token: string, meta: Map<string, RepoMeta>): Promise
     Array.from({ length: DOWNLOAD_REQUESTS }, async () => {
       for (let repoUrl = queue.shift(); repoUrl; repoUrl = queue.shift()) {
         try {
-          const downloads = await releaseDownloads(token, repoUrl);
-          if (downloads !== undefined) for (const m of byUrl.get(repoUrl)!) m.downloads = downloads;
+          const releases = await releaseDownloads(token, repoUrl);
+          if (releases.length) {
+            const downloads = releases.reduce((n, r) => n + r.downloads, 0);
+            for (const m of byUrl.get(repoUrl)!) Object.assign(m, { downloads, releaseDownloads: releases });
+          }
         } catch (error) {
           failed++;
           console.warn(`::warning::Could not read the release downloads of ${repoUrl}: ${String(error)}`);
