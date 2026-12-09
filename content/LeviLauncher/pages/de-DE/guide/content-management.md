@@ -45,7 +45,7 @@ Nutze die Schaltfläche **Ressourcen importieren** (**Dateien auswählen…** od
 
 ### Installierte Pakete
 
-**Alle Pakete**, ein Eintrag unter **Ressourcenverwaltung**, listet die in der Instanz installierten Pakete (Pakete aus den Ressourcen sowie CurseForge-Add-ons, -Pakete und -Welten) mit den Mods, Paketen und Welten, die jedes installiert hat. **Paket deinstallieren** entfernt ein Paket zusammen mit den Mods und Paketen, die es installiert hat; die Welten, die es installiert hat, bleiben erhalten und lassen sich in der Weltenliste löschen.
+**Alle Pakete**, ein Eintrag unter **Ressourcenverwaltung**, listet die in der Instanz installierten Pakete (Pakete aus LeviMC sowie CurseForge-Add-ons, -Pakete und -Welten) mit den Mods, Paketen und Welten, die jedes installiert hat. **Paket deinstallieren** entfernt ein Paket zusammen mit den Mods und Paketen, die es installiert hat; die Welten, die es installiert hat, bleiben erhalten und lassen sich in der Weltenliste löschen.
 
 ### Tatsächliche Ordner öffnen
 

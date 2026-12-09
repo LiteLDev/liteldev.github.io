@@ -134,7 +134,7 @@ Open the exported `.zip` file (or review the `--dry-run` output on Windows or ma
 
 You should see `lip.toml` at the root of the archive, with your instance's content organized as follows:
 
-- **Dependencies (not bundled):** LeviLamina, packages from Resources, and CurseForge packages become exact-version dependencies in `lip.toml` instead of being copied into the `.zip`.
+- **Dependencies (not bundled):** LeviLamina, packages from LeviMC, and CurseForge packages become exact-version dependencies in `lip.toml` instead of being copied into the `.zip`.
 - **Modpack or content pack:** If the instance has LeviLamina installed, `lip.toml` includes `"@modpack" = "*"`, making it a modpack. Without LeviLamina, it is a content pack that works on any game version its content supports.
 - **Mod configurations:** `.json` and `.toml` files under each mod's `config/` folder, plus `config.json` and `config.toml`, are bundled in the archive (under `files/` on Windows and macOS, or `config/mods/` on Android) and listed in `preserve`. When installed, they override the dependency mod's default config files.
 - **Worlds:** Exported worlds are placed under `content/worlds/*.mcworld`.
@@ -184,13 +184,13 @@ The default package ID (`modpack.local/<slug>`) works for sharing a `.zip` file 
 2. Review and refine your `lip.toml` metadata following [Make a modpack](./make-a-modpack.md).
 3. Publish the package through a GitHub release following [Publish your mod with lip](./publish-a-package.md).
 
-Once published, players can find and install your modpack directly from **Resources** in LeviLauncher. If it includes `"@modpack" = "*"` in its dependencies, it appears under the **Modpacks** category and is marked **Modpack** in the list. If it does not appear under **Modpacks**, verify that LeviLamina was included when you exported and that `"@modpack" = "*"` is present in `lip.toml`.
+Once published, players can find and install your modpack directly from **LeviMC** in LeviLauncher. If it includes `"@modpack" = "*"` in its dependencies, it appears under the **Modpacks** category and is marked **Modpack** in the list. If it does not appear under **Modpacks**, verify that LeviLamina was included when you exported and that `"@modpack" = "*"` is present in `lip.toml`.
 
 ![Resources on levimc.org: the "Category" filter with "Mods" (170) and "Modpacks" (0), next to the search box and the list of resources.](./images/en/export-modpack-06-marketplace.svg)
 
 ## What you have now
 
-- A modpack (or content pack) `.zip` with `lip.toml` at its root and exact-version dependencies for LeviLamina, Resources, and CurseForge packages.
+- A modpack (or content pack) `.zip` with `lip.toml` at its root and exact-version dependencies for LeviLamina, LeviMC, and CurseForge packages.
 - Your mod configuration overrides, worlds, hand-added packs, and local mods bundled without game files, accounts, or options.
 - A tested archive ready to share directly or publish on Resources.
 

@@ -148,7 +148,7 @@ lip install ../my-modpack/lip.toml
 
 除了手动编写 `lip.toml`，你也可以直接在 LeviLauncher 1.2.0 或更高版本中组装客户端混合整合包并导出：
 
-1. 在一个启用了实例隔离的 GDK 实例中，从**资源**安装 LeviMC 模组，并从 **CurseForge**（或使用 `curseforge install`）安装附加包、资源/行为包、世界或**光影（Arke）**。LeviLauncher 会将这两类内容都作为包进行管理——你可以在**资源管理** → **包**中查看它们。
+1. 在一个启用了实例隔离的 GDK 实例中，从 **LeviMC** 安装模组，并从 **CurseForge**（或使用 `curseforge install`）安装附加包、资源/行为包、世界或**光影（Arke）**。LeviLauncher 会将这两类内容都作为包进行管理——你可以在**资源管理** → **包**中查看它们。
 
    ![LeviLauncher 中实例“Survival”的“全部包”页面：“Complementary Shaders - Reimagined”和“Faithful 32x: Bedrock”带有“CurseForge”标签，“LeviOptimize”（0.18.0）带有“LeviMC”标签，每项都有“卸载包”。](../../develop/images/zh-Hans/mix-curseforge-01-packages.svg)
 
@@ -158,7 +158,7 @@ lip install ../my-modpack/lip.toml
 LeviLauncher 会自动生成一个根目录包含 `lip.toml` 的整合包 `.zip`：
 
 - 绝不会包含游戏本体文件。
-- 从外部安装的包——LeviLamina、资源模组和 CurseForge 包——会以固定版本依赖的形式写入 `lip.toml`。
+- 从外部安装的包——LeviLamina、LeviMC 模组和 CurseForge 包——会以固定版本依赖的形式写入 `lip.toml`。
 - 模组配置文件（`config/` 下的 `.json` 和 `.toml` 文件，以及 `config.json` 和 `config.toml`）会被打包进去，并在安装时覆盖模组自带的文件。
 - 手动添加的世界、资源/行为包和模组，以及本地包中的文件，都会一并打包进 `.zip`。
 - 包含 LeviLamina 的导出包会被标记为整合包（`@modpack`）；不包含 LeviLamina 的包则可用于其内容支持的任意游戏版本。

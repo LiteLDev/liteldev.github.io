@@ -36,7 +36,7 @@ Without a variant, `lip install LegacyScriptEngine` installs both the QuickJS an
 
 ### In the game on Windows
 
-In LeviLauncher, open the instance's **LeviMC Mods** page, find LegacyScriptEngine, and install it. LeviLauncher selects the build for the client and the instance's LeviLamina.
+In LeviLauncher, open **LeviMC** on the **Resource Hub** card, find LegacyScriptEngine, and install it. LeviLauncher selects the build for the client and the instance's LeviLamina.
 
 ## Check that it works
 

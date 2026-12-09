@@ -12,7 +12,7 @@ of LeviLauncher (`REVISIONS` in `capture.mjs`):
 | `export-modpack-*`, `mix-curseforge-*` | [Export a modpack](../../../pages/develop/export-modpack-from-levilauncher.md), [CurseForge and LeviMC](../../../pages/develop/mix-curseforge-and-levimc.md) | the same |
 
 The pictures of main show what 1.2.0 adds after v1.2.0-beta.5: the one "Import" button with its menu, the "All
-Packages" page, the CurseForge class "Shaders (Arke)", the "Category" filter of Resources with "Modpacks", installing a
+Packages" page, the CurseForge class "Shaders (Arke)", the "Category" filter of the LeviMC page with "Modpacks", installing a
 modpack into a new instance, importing a modpack's ZIP, and "Share as modpack" in the "Instance Settings". When 1.2.0
 is released, capture them from its tag instead (below). They are written to `pages/play/images/<lang>/` and, for the
 develop pages, `pages/develop/images/<lang>/` (`section` of a shot).

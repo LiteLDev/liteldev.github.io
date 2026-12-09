@@ -148,7 +148,7 @@ If installation fails partway through, `lip` undoes all file changes automatical
 
 Instead of writing `lip.toml` by hand, you can assemble a mixed client modpack directly in LeviLauncher 1.2.0 or later and export it:
 
-1. In an isolated GDK instance, install LeviMC mods from **Resources** and add-ons, packs, worlds, or **Shaders (Arke)** from **CurseForge** (or with `curseforge install`). LeviLauncher tracks both kinds as packages—you can inspect them under **Resource Management** → **Packages**.
+1. In an isolated GDK instance, install mods from **LeviMC** and add-ons, packs, worlds, or **Shaders (Arke)** from **CurseForge** (or with `curseforge install`). LeviLauncher tracks both kinds as packages—you can inspect them under **Resource Management** → **Packages**.
 
    ![The "All Packages" page of the instance "Survival" in LeviLauncher: "Complementary Shaders - Reimagined" and "Faithful 32x: Bedrock" with the "CurseForge" chip, and "LeviOptimize" 0.18.0 with the "LeviMC" chip, each with "Uninstall package".](./images/en/mix-curseforge-01-packages.svg)
 
@@ -158,7 +158,7 @@ Instead of writing `lip.toml` by hand, you can assemble a mixed client modpack d
 LeviLauncher writes a modpack `.zip` with `lip.toml` at its root automatically:
 
 - Game files are never included.
-- Packages installed from outside—LeviLamina, mods from Resources, and CurseForge packages—become exact-version dependencies in `lip.toml`.
+- Packages installed from outside—LeviLamina, mods from LeviMC, and CurseForge packages—become exact-version dependencies in `lip.toml`.
 - Mod configuration files (`.json` and `.toml` files under `config/`, plus `config.json` and `config.toml`) are included and applied over the mods' own files.
 - Worlds, packs, and mods added by hand, along with files from local packages, are bundled into the `.zip`.
 - An exported pack that includes LeviLamina is marked as a modpack (`@modpack`); one without LeviLamina works on any game version its content supports.

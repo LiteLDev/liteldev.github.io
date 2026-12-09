@@ -1,5 +1,5 @@
 // Pictures of LeviLauncher for Android that are reconstructions, not captures: the screens of the content page, the
-// Resources filters, the modpack install dialog and the modpack export, for play/add-ons, play/worlds, play/modpacks
+// LeviMC filters, the modpack install dialog and the modpack export, for play/add-ons, play/worlds, play/modpacks
 // and develop/export-modpack-from-levilauncher. See README.md in this folder.
 //
 // Each screen is built as HTML from the app's own layouts (res/layout), styles, colours, strings (res/values,
@@ -56,7 +56,7 @@ const DATA = {
   modpackVersion: '1.2.0',
   modpackGame: '1.26.50.2',
   modpackLoader: '26.50.4',
-  /** The modpack of the Resources pictures, and the instance ModpackSetup.dirName makes for it. */
+  /** The modpack of the LeviMC pictures, and the instance ModpackSetup.dirName makes for it. */
   modpack: 'Skyblock Pack',
   modpackInstance: 'Skyblock_Pack_1.26.50.2',
   /** A package without "@modpack" (content only), for the dialog that asks for an instance. */
@@ -374,7 +374,7 @@ function contentScreen(lang, { counts, popup }) {
   };
 }
 
-/** The header of Resources' Browse tab (view_pkg_catalog_header.xml): what shows above the Filters sheet. */
+/** The header of LeviMC's Browse tab (view_pkg_catalog_header.xml): what shows above the Filters sheet. */
 function marketplaceHeader(lang) {
   return `<div class="page" style="padding:6dp 16dp 0">
   <div style="display:flex;align-items:center;gap:8dp">

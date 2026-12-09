@@ -1,6 +1,6 @@
 # Pictures of LeviLauncher for Android, reconstructed
 
-`capture.mjs` makes the Android pictures of the content page, the Resources filters, the modpack install dialog, the
+`capture.mjs` makes the Android pictures of the content page, the LeviMC filters, the modpack install dialog, the
 modpack export, the start screen, the Launch and Download pages, the package import dialogs, the worlds list and its
 actions, the Launch Options of an instance and the storage of the content page; `release-page.mjs` makes the picture of
 the release on GitHub:
@@ -17,7 +17,7 @@ the release on GitHub:
 
 **The screens of `capture.mjs` are reconstructions, not captures.** They show features that came after the release that
 `../levilauncher-android` captures from an emulator (the modpack features of LiteLDev/LeviLauncher-Android#497 and
-#499, and Resources of #495), and they were made on a machine without the Android SDK. Each screen is built as
+#499, and the LeviMC page of #495), and they were made on a machine without the Android SDK. Each screen is built as
 HTML from the app's own sources, then drawn as vectors like every other picture (see [SHOTS.md](../SHOTS.md)):
 
 - the structure of each screen and dialog from its layout (`res/layout/*.xml`) and the Java code that fills it

@@ -147,10 +147,10 @@
 ::: tabs
 
 == Windows
-1. 在**启动**页面上，打开**资源**（在 LeviLauncher 1.2.0 之前的版本中，点击**资源**卡片上的 **LeviMC**，打开 **LeviMC 模组**页面）。这里列出了 [levimc.org](https://levimc.org/zh-Hans/mods/) 上提供 Windows 客户端构建、且适用于当前实例中 LeviLamina 版本的资源。
+1. 在**启动**页面上，点击**资源中心**卡片（早期版本中称为**资源市场**）上的 **LeviMC**。打开的 **LeviMC** 页面（早期版本中标题为**资源市场**，LeviLauncher 1.2.0 之前为 **LeviMC 模组**）列出了 [levimc.org](https://levimc.org/zh-Hans/mods/) 上提供 Windows 客户端构建、且适用于当前实例中 LeviLamina 版本的资源。
 2. 在**搜索资源…**（更早的版本中为**搜索模组…**）中输入 `LeviOptimize`，然后打开 LeviOptimize。
 
-   ![LeviLauncher 的资源页面（图中版本的标题为“LeviMC 模组”），搜索了 LeviOptimize：一个结果，作者是 LiteLDev。](../../play/images/zh-Hans/play-with-mods-08-levimc-mods.svg)
+   ![LeviLauncher 的 LeviMC 页面（图中版本的标题为“LeviMC 模组”），搜索了 LeviOptimize：一个结果，作者是 LiteLDev。](../../play/images/zh-Hans/play-with-mods-08-levimc-mods.svg)
 
 3. 点击**安装**。LeviLauncher 会列出模组的**版本**，变体为 `client`（即游戏客户端所用的构建）。找到适用于你游戏版本的最新版本，点击**安装**。
 
@@ -167,12 +167,12 @@
 ![实例“Survival”的“模组”页面：LeviOptimize 已安装并启用；“导入资源”从文件添加模组。](../../play/images/zh-Hans/play-with-mods-11-manage-mods.svg)
 
 == macOS
-与 Windows 上的步骤相同。**资源**、内置包管理器和**导入资源**的使用方式完全一致，安装的同样是 Windows 客户端构建（`client` 变体），由 LeviLamina 在 Wine 内从实例的 `mods\` 文件夹加载。默认情况下，LeviLauncher 会将数据存放在 `~/Library/Application Support/LeviLauncher/`。
+与 Windows 上的步骤相同。**LeviMC**、内置包管理器和**导入资源**的使用方式完全一致，安装的同样是 Windows 客户端构建（`client` 变体），由 LeviLamina 在 Wine 内从实例的 `mods\` 文件夹加载。默认情况下，LeviLauncher 会将数据存放在 `~/Library/Application Support/LeviLauncher/`。
 
-![macOS 版 LeviLauncher 的“资源”页面，在“搜索资源…”中搜索了 LeviOptimize：作者为 LiteLDev 的 LeviOptimize 显示在整合包 Skyblock Starter 上方。](../../play/images/zh-Hans/play-with-mods-macos-08-marketplace.svg)
+![macOS 版 LeviLauncher 的“LeviMC”页面，在“搜索资源…”中搜索了 LeviOptimize：作者为 LiteLDev 的 LeviOptimize 显示在整合包 Skyblock Starter 上方。](../../play/images/zh-Hans/play-with-mods-macos-08-marketplace.svg)
 
 == Android
-1. 在**启动**页面的**内容下载**卡片中，点击**外部模组**。这里列出了社区为 Android 制作、且适用于当前实例版本的模组。
+1. 在**启动**页面的**资源中心**卡片（早期版本中称为**内容下载**）中，点击**外部模组**。这里列出了社区为 Android 制作、且适用于当前实例版本的模组。
 2. 保持勾选**仅显示兼容**，这样只会显示适用于当前游戏版本的模组。点击搜索框，输入 `AppleSkin`。
 3. 在 AppleSkin 卡片上点击**安装**。屏幕上会提示“已安装 AppleSkin”，按钮变成**已安装**。
 
@@ -190,7 +190,7 @@
 
 ![实例设置的“加载器”标签页：“LeviLamina 暂无 Android 版本”。](../../play/images/zh-Hans/play-with-mods-android-10-loader.svg)
 
-**内容下载**卡片中的**资源**会列出 [levimc.org](https://levimc.org/zh-Hans/mods/) 上带有 Android 构建（`android-arm64`）的资源。目前还没有这类资源，所以列表暂时为空。
+**资源中心**卡片中的 **LeviMC** 会列出 [levimc.org](https://levimc.org/zh-Hans/mods/) 上带有 Android 构建（`android-arm64`）的资源。目前还没有这类资源，所以列表暂时为空。
 
 :::
 

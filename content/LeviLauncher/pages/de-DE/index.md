@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-Um einen GDK-Build zu installieren, musst du mit einem Microsoft-Konto angemeldet sein, das Minecraft besitzt (`LeviLauncher.exe account login`). Im Fenster entsprechen dieselben Schritte der Seite **Herunterladen**, der Seite **Ressourcen** und der Schaltfläche **Starten**. Die Referenz [Befehlszeile](./reference/command-line) führt alle Befehle auf.
+Um einen GDK-Build zu installieren, musst du mit einem Microsoft-Konto angemeldet sein, das Minecraft besitzt (`LeviLauncher.exe account login`). Im Fenster entsprechen dieselben Schritte der Seite **Herunterladen**, der Seite **LeviMC** und der Schaltfläche **Starten**. Die Referenz [Befehlszeile](./reference/command-line) führt alle Befehle auf.
 
 ## Was enthält diese Website?
 
