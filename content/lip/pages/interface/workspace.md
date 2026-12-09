@@ -1,6 +1,6 @@
 # Workspace
 
-lip starts on the Workspace page, the first page of the sidebar. After reading this page, you will be able to see what each of your server folders holds, switch between them, add a folder or create a new one, remove a folder from the list, and answer the question that lip asks when it cannot reach GitHub.
+lip starts on the Workspace page, the first page of the sidebar. After reading this page, you will be able to see what each of your server folders holds, switch between them, add a folder or create a new one, set up a new workspace from a modpack, remove a folder from the list, and answer the question that lip asks when it cannot reach GitHub.
 
 If the keys or the parts of the screen are new to you, read [A tour of the interface](./tour.md) first.
 
@@ -10,21 +10,21 @@ A **workspace** is a folder that holds one server: the game, LeviLamina, the mod
 
 lip keeps a list of the workspaces you have used, and preserves it between runs. When you start `lip`, it adds the current folder to the end of the list (if it is not already there) and selects it. Opening an [install link](../reference/links.md) works differently: it adds no folder and selects the last workspace on the list.
 
-Selecting a workspace does not install anything in it. Use the [Server](server.md) page to set up the server in the selected workspace, or to change its game or loader version later.
+Selecting a workspace does not install anything in it; only [importing a modpack](#import-a-modpack) does. Use the [Server](server.md) page to set up the server in the selected workspace, or to change its game or loader version later.
 
 ## The parts of the page
 
 ![The Workspace page of a server that runs. Numbers mark the row "Add folder…" at the top of the workspace list, and the details of the workspace with the focus.](/screenshots/en/workspace-02-survival.svg)
 
-1. **Add folder…** adds an existing folder to the list, or creates and adds a new one.
+1. **Add folder…** adds an existing folder to the list, or creates and adds a new one. Below it, **Import modpack…** sets up a new workspace from a modpack.
 2. **Details** shows what the workspace with the focus holds.
 
-The left pane, **Workspace list**, has the row **Add folder…** and below it every workspace on the list. The right pane, **Details**, describes the row that has the focus. When lip starts, the focus is in the list, on the selected workspace.
+The left pane, **Workspace list**, has the rows **Add folder…** and **Import modpack…**, and below them every workspace on the list. The right pane, **Details**, describes the row that has the focus. When lip starts, the focus is in the list, on the selected workspace.
 
 | Key | Does |
 | --- | --- |
-| `↑` `↓` | Move through the list. `↑` on the first workspace moves to **Add folder…**. |
-| `Enter` | On **Add folder…**, [adds a folder](#add-a-folder). On another workspace, opens its actions. On the selected workspace, does nothing. |
+| `↑` `↓` | Move through the list. `↑` on the first workspace moves to **Import modpack…**, and then to **Add folder…**. |
+| `Enter` | On **Add folder…**, [adds a folder](#add-a-folder). On **Import modpack…**, [imports a modpack](#import-a-modpack). On another workspace, opens its actions. On the selected workspace, does nothing. |
 | `Tab` | Moves from the list to the details, and from the details to the sidebar. `Shift+Tab` goes back. |
 | `→` `←` | `→` moves from the list to the details, and `←` moves back. `←` in the list goes to the sidebar. |
 | `Esc` | Returns to the sidebar. |
@@ -144,6 +144,23 @@ lip does not inspect the folder's contents; you can add any existing folder. If 
 
 If the folder has no server yet, it is now the selected workspace. To install a server in it, go to the [Server](server.md#set-up-the-server) page and choose **Set up server…**.
 
+## Import a modpack
+
+A modpack is a `.zip` that names a game, a loader and mods, and may hold worlds, packs and configuration files: one made by [Export modpack…](tools.md#export-modpack) or [`lip pkg export`](../reference/commands/pkg_export.md), for example. **Import modpack…** sets up a new workspace from one.
+
+1. Move to **Import modpack…** and press `Enter`.
+
+   ![The row "Import modpack…", below "Add folder…", is highlighted. The details say "Sets up a new workspace in an empty folder from a modpack file."](/screenshots/en/workspaces-19-import-row.svg)
+
+2. The file browser **Import modpack** lists the folders and the `.zip` files. Choose the modpack and press `Enter`.
+3. The folder browser **Workspace folder** asks where to put the workspace: a folder that is empty, or a new one. **New folder…** names a folder that lip creates once you choose it, and **Select this folder** chooses the folder shown. A folder that is not empty is refused with **The folder is not empty**, and the browser opens again; `Esc` goes back to the choice of the modpack.
+
+   ![The browser "Workspace folder" shows D:\servers with the folders creative, skyblock and survival. The button "New folder…" is marked.](/screenshots/en/workspaces-20-import-folder.svg)
+
+4. lip adds the folder to the end of the list and selects it, then runs `lip install` of the modpack in it, in an operation named **Import** and the file name. Review the plan, which sets up the server and installs the mods, choose **Apply**, and accept the license of the game ([Preview, then Apply](tour.md#preview-then-apply)).
+
+The folder stays on the list whether or not you apply the plan, and whether or not the install succeeds; if you cancel, the bottom line says **The folder stays in the workspace list.** To install the modpack in it later, run `lip install` with the path of the file in that folder.
+
 ## Remove a workspace from the list
 
 Removing a workspace only takes it off the list. **No file is deleted**: the server stays on your disk, and you can add its folder again later.
@@ -199,7 +216,7 @@ If lip cannot read the list, the bottom line says **Cannot read the workspace li
 
 Some steps need a workspace before they can go on. When you open an [install link](../reference/links.md) and no workspace is selected, **Choose folder…** opens the **workspace picker**: the same list, with **Add folder…**, in a dialog.
 
-It works like the list of this page, with these differences: `Tab` moves between **Add folder…** and the list, `Enter` on the selected workspace or `Esc` closes the picker, and switching to or adding a workspace closes it too. The picker shows no details; below the list are the path of the row with the focus and one sentence about it.
+It works like the list of this page, with these differences: it has no **Import modpack…**, `Tab` moves between **Add folder…** and the list, `Enter` on the selected workspace or `Esc` closes the picker, and switching to or adding a workspace closes it too. The picker shows no details; below the list are the path of the row with the focus and one sentence about it.
 
 ## When GitHub cannot be reached
 

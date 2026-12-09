@@ -156,13 +156,15 @@ tags = ["management", "economy"]
 以 `@` 开头的键是**虚拟依赖**：它不指向任何包，也不会安装任何东西。目前唯一的虚拟依赖是 `@modpack`，其值必须为 `"*"`；它让这个包成为**整合包**：
 
 ```toml
-[variants."".deps]
-"@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.21.*"
-"github.com/LiteLDev/LeviLamina" = "^1.0.0"
+[[variants.""]]
+side = "server"
+platform = "win-x64"
+deps = { "@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*", "github.com/LiteLDev/LeviLamina" = "^1.0.0" }
 ```
 
 用 [`lip install`](../reference/commands/install.md#整合包) 安装整合包时，会设置它所依赖的游戏，以及它所依赖的 LeviLamina（如果有）。整合包必须依赖 `github.com/LiteLDev/bds`。其他以 `@` 开头的键，或值不为 `"*"` 的 `@modpack`，都会使 `lip.toml` 无效。
+
+[`lip pkg export`](../reference/commands/pkg_export.md) 可将工作区导出为整合包。
 
 #### CurseForge 的包
 
@@ -181,14 +183,24 @@ tags = ["management", "economy"]
 
 | 类型 | 字段 | 说明 |
 | --- | --- | --- |
-| `self` | `place`（可选） | `lip.toml` 自身所在的归档，例如标签处的仓库。写了 `urls` 也会被忽略。只从一个 `.toml` 文件安装的包没有这样的归档，安装会失败。 |
+| `self` | `place`（可选） | `lip.toml` 自身所在的归档，例如标签处的仓库。写了 `urls` 或 `src` 也会被忽略。只从一个 `.toml` 文件安装的包没有这样的归档，安装会失败。 |
 | `zip` | `urls`、`place`（可选） | 通过 HTTPS 下载的 ZIP 归档。 |
-| `mcmod` | `urls` | 通过 HTTPS 下载、包含一个 LeviLamina 模组的 ZIP 归档；它没有 `place`。参见 [模组](#模组)。 |
-| `mcpack` | `urls` | 通过 HTTPS 下载、包含一个基岩版包的 ZIP 归档（`.mcpack` 文件）；它没有 `place`。参见[基岩版内容](#基岩版内容)。 |
-| `mcaddon` | `urls` | 通过 HTTPS 下载、包含若干基岩版包（`.mcpack` 文件或目录）的 ZIP 归档（`.mcaddon` 文件）；它没有 `place`。 |
-| `mcworld` | `urls` | 通过 HTTPS 下载、包含一个基岩版世界的 ZIP 归档（`.mcworld` 文件）；它没有 `place`。 |
+| `mcmod` | `urls` 或 `src` | 包含一个 LeviLamina 模组的 ZIP 归档。参见 [模组](#模组)。 |
+| `mcpack` | `urls` 或 `src` | 包含一个 Bedrock 资源包或行为包的 ZIP 归档，写入其模块所指的目录：`data`、`script` 和 `javascript` 模块对应 `behavior_packs/<pack id>/`，`resources` 模块对应 `resource_packs/<pack id>/`。 |
+| `mcaddon` | `urls` 或 `src` | 包含若干 Bedrock 资源包或行为包（以 `.mcpack` 文件或目录的形式）的 ZIP 归档，每个都按 `mcpack` 资源的方式写入。 |
+| `mcworld` | `urls` 或 `src` | 包含一个 Bedrock 世界的 ZIP 归档，写入 `worlds/`，除非那里已有同名的世界。 |
 
 `urls` 是由指向同一文件的 HTTPS URL 组成的非空数组，lip 会按顺序尝试下载。一个条目最多只能包含一个 `mcmod` 资源，`mcpack`、`mcaddon` 和 `mcworld` 资源则不限数量。资源按顺序写入；当两个资源或放置规则写入同一路径时，以后者为准。
+
+`mcmod`、`mcpack`、`mcaddon` 和 `mcworld` 资源没有 `place`，并且 `urls` 和 `src` 二者必须恰有其一。有 `urls` 时，其 ZIP 归档从网上下载；有 `src` 时，它是**内嵌资源**：其 ZIP 归档就是包自身归档中的文件 `src`，这样包无需另行托管就能带上自己的资源包和世界：
+
+```toml
+[[variants."".assets]]
+type = "mcpack"
+src = "packs/MyPack.mcpack"
+```
+
+`src` 是归档中一个文件的路径，与放置规则的[文件形式](#放置规则)相同：不为 `""`，不以 `/` 结尾，也不含 `*`、`?` 和 `[`。若归档中没有该文件，或该文件不是 ZIP 归档，安装会失败；与 `self` 资源一样，只从一个 `.toml` 文件安装时无法安装内嵌资源。
 
 ### 放置规则
 
@@ -296,7 +308,8 @@ lip v0.37.0 及更早版本的包没有 `lip.toml`，而是包含格式版本为
 
 - `tooth` 变为 `id`。`version` 为包的版本：在版本标签处取标签版本（无论 `tooth.json` 中的 `version` 写的是什么），否则取该 `version`。
 - 保留 `info`，其中的 `avatar_url` 若以 `https://` 开头则变为 `logo`，否则直接丢弃。
-- 对每个标签，筛选出其下 `platform` 为空或与环境平台匹配（`tooth.json` 的 `platform` 是 RID 模式，例如 `win-*`）的变体，按 lip v0.37.0 的方式合并为一个对应当前环境运行端和平台的条目。没有这类变体的标签不构成变体。
+- 对服务端，标签 `client` 和 `client_<y>` 不构成变体：在 `tooth.json` 里，这样的标签存放的是游戏客户端的构建，服务端的构建在 `""`（或 `<y>`）里，lip 安装的是后者。
+- 对其余每个标签，筛选出其下 `platform` 为空或与环境平台匹配（`tooth.json` 的 `platform` 是 RID 模式，例如 `win-*`）的变体，按 lip v0.37.0 的方式合并为一个对应当前环境运行端和平台的条目。没有这类变体的标签不构成变体。
 - `dependencies` 原样变为 `deps`。
 - 每个资源保留其 `type` 和 `urls`，其 `placements` 变为 `place`（见下文）。`lip.toml` 中不存在类型为 `tar`、`tgz` 或 `uncompressed` 的资源，这类资源会使该标签在当前环境下没有变体。
 - `preserve_files` 变为 `preserve`：`\` 替换为 `/`，不含 `/` 的模式加上前缀 `**/`，因此 `config.json`

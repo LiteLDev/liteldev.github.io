@@ -10,14 +10,14 @@
 <g shape-rendering="crispEdges">
 <rect x="31" y="88" width="117" height="20" fill="#4a5364"/>
 <rect x="193" y="108" width="234" height="20" fill="#4a5364"/>
-<rect x="193" y="168" width="234" height="20" fill="#2563c9"/>
+<rect x="193" y="188" width="234" height="20" fill="#2563c9"/>
 </g>
 <g fill="none" stroke-width="1.25" shape-rendering="crispEdges">
-<path stroke="#8b95a7" d="M25.88 78H153.13M448.88 98H463M517 98H900.13M193 138H427M448.88 398H900.13M25.88 418H153.13M26.5 77.38V418.63M152.5 77.38V418.63M449.5 97.38V398.63M899.5 97.38V398.63"/>
+<path stroke="#8b95a7" d="M25.88 78H153.13M448.88 98H463M517 98H900.13M193 158H427M448.88 398H900.13M25.88 418H153.13M26.5 77.38V418.63M152.5 77.38V418.63M449.5 97.38V398.63M899.5 97.38V398.63"/>
 <path stroke="#56c8d8" d="M160.88 78H175M247 78H918.13M178.88 98H193M301 98H441.13M178.88 398H441.13M160.88 418H918.13M161.5 77.38V418.63M179.5 97.38V398.63M440.5 97.38V398.63M917.5 77.38V418.63"/>
 </g>
 <g fill="#d8dee9">
-<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.46.0</text>
+<text x="31" y="62.5" textLength="90" lengthAdjust="spacingAndGlyphs" font-weight="700">lip 0.48.0</text>
 <text x="134.5" y="62.5" text-anchor="middle" fill="#8b95a7">·</text>
 <text x="148" y="62.5" textLength="171" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">D:\servers\survival</text>
 <text x="193 211 229" y="82.5" text-anchor="middle" fill="#56c8d8" font-weight="700">工作区</text>
@@ -30,24 +30,26 @@
 <text x="472 490" y="122.5" text-anchor="middle" fill="#8b95a7">路径</text>
 <text x="553" y="122.5" textLength="171" lengthAdjust="spacingAndGlyphs">D:\servers\creative</text>
 <text x="49 67" y="142.5" text-anchor="middle">模组</text>
+<text x="202 220 238 256 274" y="142.5" text-anchor="middle" fill="#56c8d8" font-weight="700">导入整合包</text>
+<text x="287.5" y="142.5" text-anchor="middle" fill="#56c8d8" font-weight="700">…</text>
 <text x="472 490" y="142.5" text-anchor="middle" fill="#8b95a7">游戏</text>
 <text x="553" y="142.5" textLength="63" lengthAdjust="spacingAndGlyphs">1.26.51</text>
 <text x="629.5" y="142.5" text-anchor="middle">·</text>
 <text x="643" y="142.5" textLength="63" lengthAdjust="spacingAndGlyphs">Windows</text>
 <text x="49 67" y="162.5" text-anchor="middle">资源</text>
-<text x="197.5" y="162.5" text-anchor="middle" fill="#9ad17b">●</text>
-<text x="211" y="162.5" textLength="171" lengthAdjust="spacingAndGlyphs" font-weight="700">D:\servers\survival</text>
 <text x="472 490 508" y="162.5" text-anchor="middle" fill="#8b95a7">加载器</text>
 <text x="553" y="162.5" textLength="162" lengthAdjust="spacingAndGlyphs">LeviLamina 26.51.9</text>
 <text x="49 67" y="182.5" text-anchor="middle">配置</text>
-<text x="211" y="182.5" textLength="171" lengthAdjust="spacingAndGlyphs" fill="#ffffff">D:\servers\creative</text>
+<text x="197.5" y="182.5" text-anchor="middle" fill="#9ad17b">●</text>
+<text x="211" y="182.5" textLength="171" lengthAdjust="spacingAndGlyphs" font-weight="700">D:\servers\survival</text>
 <text x="472 490" y="182.5" text-anchor="middle" fill="#8b95a7">模组</text>
 <text x="553" y="182.5" textLength="9" lengthAdjust="spacingAndGlyphs">0</text>
 <text x="49 67 85 103" y="202.5" text-anchor="middle">开发工具</text>
-<text x="211" y="202.5" textLength="171" lengthAdjust="spacingAndGlyphs">D:\servers\skyblock</text>
+<text x="211" y="202.5" textLength="171" lengthAdjust="spacingAndGlyphs" fill="#ffffff">D:\servers\creative</text>
 <text x="472 490" y="202.5" text-anchor="middle" fill="#8b95a7">依赖</text>
 <text x="553" y="202.5" textLength="9" lengthAdjust="spacingAndGlyphs">0</text>
 <text x="49 67" y="222.5" text-anchor="middle">设置</text>
+<text x="211" y="222.5" textLength="171" lengthAdjust="spacingAndGlyphs">D:\servers\skyblock</text>
 <text x="472 490 508" y="222.5" text-anchor="middle" fill="#8b95a7">服务器</text>
 <text x="557.5" y="222.5" text-anchor="middle" fill="#8b95a7">○</text>
 <text x="580 598 616" y="222.5" text-anchor="middle" fill="#8b95a7">未运行</text>
