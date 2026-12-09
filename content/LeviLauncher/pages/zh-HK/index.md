@@ -24,7 +24,7 @@ LeviLauncher 提供支援 Minecraft Bedrock Edition (GDK / UWP) 的 **Windows �
 
 ## 一個簡短的例子
 
-在 Windows 上，所有能在啟動器視窗執行的操作，都可以在終端機中完成。以下三條指令會將最新的 Minecraft 正式版連同 LeviLamina 安裝為新實例並設為預設，接著從[資源市場](https://levimc.org/zh-Hant/mods/)為該實例安裝一個模組，最後啟動遊戲：
+在 Windows 上，所有能在啟動器視窗執行的操作，都可以在終端機中完成。以下三條指令會將最新的 Minecraft 正式版連同 LeviLamina 安裝為新實例並設為預設，接著從[資源](https://levimc.org/zh-Hant/mods/)為該實例安裝一個模組，最後啟動遊戲：
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-安裝 GDK 版本前，必須先登入擁有 Minecraft 的 Microsoft 帳號（`LeviLauncher.exe account login`）。若使用圖形介面，上述步驟分別對應 **下載** 頁面、**資源市場** 頁面與 **啟動** 按鈕。完整指令列表請參閱[命令列](./reference/command-line)參考。
+安裝 GDK 版本前，必須先登入擁有 Minecraft 的 Microsoft 帳號（`LeviLauncher.exe account login`）。若使用圖形介面，上述步驟分別對應 **下載** 頁面、**資源** 頁面與 **啟動** 按鈕。完整指令列表請參閱[命令列](./reference/command-line)參考。
 
 ## 這個網站包含什麼
 

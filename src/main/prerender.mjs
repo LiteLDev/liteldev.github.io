@@ -85,7 +85,7 @@ writeFileSync(
   'dist/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
 );
-// The Marketplace writes its own sitemap (every mod page); its listing's query URLs (/mods/?cat=…) are all one page. Each
+// Resources writes its own sitemap (every mod page); its listing's query URLs (/mods/?cat=…) are all one page. Each
 // project's docs (levimc.org/<Project>/, published by its repository) write theirs too: robots.txt exists only here.
 const sitemaps = [`${SITE_ORIGIN}/sitemap.xml`, `${SITE_ORIGIN}${MODS_PATH}sitemap.xml`, ...DOCS_PROJECTS.map((p) => `${p.url}sitemap.xml`)];
 // the tutorials (content/tutorials/) and every docs build of this repository keep their sitemap under their base (it lists

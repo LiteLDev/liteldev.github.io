@@ -1310,7 +1310,7 @@
     margin: 1.75rem 0 0;
   }
   /* ================================================================== 404 (one look on every site) */
-  /* React docs (layouts/NotFound), levimc.org, the Marketplace and the static pages share these classes: the compass in
+  /* React docs (layouts/NotFound), levimc.org, Resources and the static pages share these classes: the compass in
      a slot, the red "Error 404" label, the display title, one line of text, then the actions. */
   .kit-notfound {
     flex: 1;

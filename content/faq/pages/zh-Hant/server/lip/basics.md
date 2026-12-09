@@ -115,7 +115,7 @@ Windows、x64 的 Linux，以及 macOS。在 Linux 和 macOS 上，lip 會自行
 
 ### 套件從哪裡來？
 
-來自公開的 git 儲存庫，大多數託管在 GitHub 上。lip 沒有中央儲存庫，套件是透過儲存庫位址來指定，例如 `github.com/LiteLDev/LegacyScriptEngine`。自 lip 0.45 起，`curseforge.com/<專案 ID>` 也可以指定 [CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的基岩版附加包、資源包或世界專案，例如 `curseforge.com/1564118`。介面的「資源市場」頁面列出的則是 [levimc.org](https://levimc.org) 上的模組或 CurseForge 上的專案，一次顯示一個來源。詳見[指定一個套件](https://levimc.org/zh-Hant/lip/guides/managing_packages.html)。
+來自公開的 git 儲存庫，大多數託管在 GitHub 上。lip 沒有中央儲存庫，套件是透過儲存庫位址來指定，例如 `github.com/LiteLDev/LegacyScriptEngine`。自 lip 0.45 起，`curseforge.com/<專案 ID>` 也可以指定 [CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的基岩版附加包、資源包或世界專案，例如 `curseforge.com/1564118`。介面的「資源」頁面列出的則是 [levimc.org](https://levimc.org) 上的模組或 CurseForge 上的專案，一次顯示一個來源。詳見[指定一個套件](https://levimc.org/zh-Hant/lip/guides/managing_packages.html)。
 
 ### 怎麼安裝磁碟上的套件？
 

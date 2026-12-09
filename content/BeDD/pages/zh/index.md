@@ -66,7 +66,7 @@ bot.once('spawn', () => bot.setControlState('forward', true));
 
 ## 给谁用
 
-适合 LeviLamina 客户端模组作者，以及任何需要测试真实 Minecraft 基岩版客户端的人：CI 任务、回归测试，或是需要真实客户端而非协议模拟的机器人。只需装在测试机上。它不是 lip 包，也没在资源市场上架，安装方式见[安装](/zh/install)。
+适合 LeviLamina 客户端模组作者，以及任何需要测试真实 Minecraft 基岩版客户端的人：CI 任务、回归测试，或是需要真实客户端而非协议模拟的机器人。只需装在测试机上。它不是 lip 包，也未收录在资源中，安装方式见[安装](/zh/install)。
 
 第一次用？教程[用 Be.D.D. 驱动游戏客户端](https://levimc.org/zh-Hans/tutorials/automate/bedd/)会带你安装、配置电脑，并运行第一个脚本。
 

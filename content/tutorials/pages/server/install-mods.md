@@ -1,6 +1,6 @@
 # Install and manage mods
 
-By the end of this tutorial, your server will run two mods: LeviOptimize, which makes the server faster, and LegacyScriptEngine, which runs script plugins. You will find mods on the Marketplace on levimc.org, install them with `lip` (either in its interface or from the command line), verify that LeviLamina loads them, and learn how to update and remove them.
+By the end of this tutorial, your server will run two mods: LeviOptimize, which makes the server faster, and LegacyScriptEngine, which runs script plugins. You will find mods on Resources on levimc.org, install them with `lip` (either in its interface or from the command line), verify that LeviLamina loads them, and learn how to update and remove them.
 
 ## What you need
 
@@ -12,9 +12,9 @@ A server in Docker installs mods through its `PACKAGES` variable instead: see [A
 
 ## 1. Find a mod in the catalog
 
-1. Open the [Marketplace](https://levimc.org/mods/) and search for `LeviOptimize`.
+1. Open [Resources](https://levimc.org/mods/) and search for `LeviOptimize`.
 
-   ![The "Marketplace" on levimc.org, searched for "LeviOptimize": one result, "LeviOptimize" by LiteLDev, tagged "Client & Server".](./images/en/install-mods-01-search.svg)
+   ![Resources on levimc.org, searched for "LeviOptimize": one result, "LeviOptimize" by LiteLDev, tagged "Client & Server".](./images/en/install-mods-01-search.svg)
 
 2. Open its page. Check **Side**: a mod for your server must list the server. Check the game versions: one of them must match your server's version.
 3. The page selects the version marked **Latest**. To pick another one, click a row on the **Versions** tab. A mod with more than one variant also has a **Variant** menu beside its name.
@@ -26,22 +26,22 @@ A server in Docker installs mods through its `PACKAGES` variable instead: see [A
 
    If you omit `@<version>` at the end, `lip` automatically picks the newest version compatible with your server.
 
-   ![The Marketplace page of LeviOptimize with the "Install" menu open for version 0.18.0: "Client" and "Server" options, and "lip install github.com/LiteLDev/LeviOptimize@0.18.0" under "Or run this in your server folder:".](./images/en/install-mods-02-install.svg)
+   ![The Resources page of LeviOptimize with the "Install" menu open for version 0.18.0: "Client" and "Server" options, and "lip install github.com/LiteLDev/LeviOptimize@0.18.0" under "Or run this in your server folder:".](./images/en/install-mods-02-install.svg)
 
-You do not need the website to install mods: the **Marketplace** page in `lip` shows the same catalog. Choose one of the two methods below.
+You do not need the website to install mods: the **Resources** page in `lip` shows the same catalog. Choose one of the two methods below.
 
 ## 2. Install a mod
 
 ### In the interface
 
-1. Start `lip` in the server folder (`cd D:\servers\survival`, then `lip`). Press `Esc` to move to the sidebar, `↓` until **Marketplace** is selected, and `Enter`.
+1. Start `lip` in the server folder (`cd D:\servers\survival`, then `lip`). Press `Esc` to move to the sidebar, `↓` until **Resources** is selected, and `Enter`.
 2. Press `↑` until you reach **Search**, type `optim`, and press `Enter`. LeviOptimize is selected.
 3. Press `Enter`, then press `Enter` again on **Install…**.
 4. `lip` lists only the versions compatible with your game and LeviLamina. Keep the newest version selected and press `Enter`.
 5. `lip` shows its plan, such as `Dry run: would install LeviOptimize <version>`. If the mod requires other mods, they are listed too. Press `Enter` on **Apply**.
 6. You should see **✓ Done.**, and back in the list, LeviOptimize now has a **✓**.
 
-![The Marketplace page after the installation: the row of LeviOptimize starts with a tick.](https://levimc.org/lip/screenshots/en/first-server-19-mod-installed.svg)
+![The Resources page after the installation: the row of LeviOptimize starts with a tick.](https://levimc.org/lip/screenshots/en/first-server-19-mod-installed.svg)
 
 ### With a command
 
@@ -81,7 +81,7 @@ LegacyScriptEngine (LSE) runs plugins written in a scripting language. It comes 
    ```
 
    ```text [Interface]
-   Marketplace → search "LegacyScriptEngine" → Enter → Install…
+   Resources → search "LegacyScriptEngine" → Enter → Install…
    → choose the variant with ← and → → Enter → Apply
    ```
 
@@ -134,7 +134,7 @@ Stop the server first. Then:
 
 - Let other players join: [Let friends join your server](let-friends-join.md).
 - Change a mod's settings: [Config](https://levimc.org/lip/interface/config.html).
-- Search, sort, and filter the catalog in `lip`: [Marketplace](https://levimc.org/lip/interface/get_mods.html). Manage installed mods: [Mods](https://levimc.org/lip/interface/mods.html).
+- Search, sort, and filter the catalog in `lip`: [Resources](https://levimc.org/lip/interface/get_mods.html). Manage installed mods: [Mods](https://levimc.org/lip/interface/mods.html).
 - See every way to specify a package (versions, branches, ZIP files, folders, package files, CurseForge projects): [Managing packages](https://levimc.org/lip/guides/managing_packages.html).
 - Learn about the script engines and their languages: [LegacyScriptEngine](https://levimc.org/LegacyScriptEngine/).
 - Install mods for the game client rather than the server: [Play with mods](../play/install-mods.md).

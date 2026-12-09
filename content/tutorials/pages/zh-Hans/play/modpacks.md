@@ -1,6 +1,6 @@
 # 安装并游玩整合包
 
-学完这篇教程，你会在 LeviLauncher 中安装好一个整合包——无论是来自资源市场，还是别人分享给你的 `.zip` 文件——并准备好一个可直接游玩的实例，包含对应的 Minecraft 版本、LeviLamina、模组、内容包和世界。
+学完这篇教程，你会在 LeviLauncher 中安装好一个整合包——无论是来自资源，还是别人分享给你的 `.zip` 文件——并准备好一个可直接游玩的实例，包含对应的 Minecraft 版本、LeviLamina、模组、内容包和世界。
 
 ::: warning 需要 LeviLauncher 1.2.0（Windows、macOS）或 1.8.0（Android）及更高版本
 安装整合包需要 Windows 或 macOS 版 LeviLauncher 1.2.0 或更高版本，或 Android 版 LeviLauncher 1.8.0 或更高版本。
@@ -61,11 +61,11 @@
 
 :::
 
-## 2. 从资源市场安装整合包
+## 2. 从资源安装整合包
 
 如果你已经有别人发给你的整合包 `.zip` 文件，可以直接跳到第 3 步。
 
-1. 在**启动**页面打开**资源市场**（你也可以在 [levimc.org/mods](https://levimc.org/zh-Hans/mods/) 上浏览整合包）。
+1. 在**启动**页面打开**资源**（你也可以在 [levimc.org/mods](https://levimc.org/zh-Hans/mods/) 上浏览整合包）。
 2. 打开筛选条件。在**分类**下选择**整合包**（而不是**模组**）。列表中每个整合包都带有**整合包**标记。
 3. 使用搜索框（Windows 和 macOS 上显示为**搜索资源…**）或直接浏览列表，然后打开你想玩的整合包。
 4. 打开它的版本列表，选择你要安装的版本。
@@ -74,11 +74,11 @@
 
 == Windows
 
-![LeviLauncher 的“资源市场”页面，“筛选”已展开并在“类别”下选了“整合包”：列表中是 Steve 的“Skyblock Starter”，带有“整合包”标签。](../../play/images/zh-Hans/modpacks-01-category.svg)
+![LeviLauncher 的“资源”页面，“筛选”已展开并在“类别”下选了“整合包”：列表中是 Steve 的“Skyblock Starter”，带有“整合包”标签。](../../play/images/zh-Hans/modpacks-01-category.svg)
 
 == Android
 
-![Android 版 LeviLauncher“资源市场”上的“筛选”面板：“类别”下选中了“整合包（3）”，底部是“显示 3 个结果”按钮。](../../play/images/zh-Hans/modpacks-android-01-category.svg)
+![Android 版 LeviLauncher“资源”上的“筛选”面板：“类别”下选中了“整合包（3）”，底部是“显示 3 个结果”按钮。](../../play/images/zh-Hans/modpacks-android-01-category.svg)
 
 :::
 
@@ -91,7 +91,7 @@
 
    ![整合包“Survival Plus”版本 1.1.0 的“选择目标实例”对话框：“Survival”（1.26.60.05）与 Minecraft 1.26.51.01 及 LeviLamina 26.51.9 不兼容，下方是“新建 Minecraft 1.26.51.01 实例”按钮。](../../play/images/zh-Hans/modpacks-02-new-instance.svg)
 
-完成后，界面会提示“安装成功”，整合包里的模组也会出现在**启动**页面的**模组**卡片中。如果**资源市场**中没有显示任何结果，请清除除**分类** → **整合包**以外的其他筛选条件。如果游戏下载失败，请确认你已在**下载**页面登录 Microsoft 账户。
+完成后，界面会提示“安装成功”，整合包里的模组也会出现在**启动**页面的**模组**卡片中。如果**资源**中没有显示任何结果，请清除除**分类** → **整合包**以外的其他筛选条件。如果游戏下载失败，请确认你已在**下载**页面登录 Microsoft 账户。
 
 == macOS
 与 Windows 相同，但有以下区别：
@@ -100,7 +100,7 @@
 - 如果 Wine 尚未就绪，**安装实例**页面会显示带有**去 Wine 设置**的**设置 Wine** 卡片，且在 Wine 就绪前**安装**按钮会保持禁用状态。点击**去 Wine 设置**，然后点击**安装 MetalSharp Wine**（在未安装 Rosetta 2 的 Mac 上，这会打开**安装 Rosetta** 对话框，点击**同意并安装**）。
 - 包的安装脚本和模组会通过 Wine 运行。
 
-  ![macOS 版 LeviLauncher 的“资源市场”页面，打开了“筛选”并选中“整合包”：Skyblock Starter，作者是 Steve，标有“整合包”。](../../play/images/zh-Hans/modpacks-macos-01-category.svg)
+  ![macOS 版 LeviLauncher 的“资源”页面，打开了“筛选”并选中“整合包”：Skyblock Starter，作者是 Steve，标有“整合包”。](../../play/images/zh-Hans/modpacks-macos-01-category.svg)
 
   ![macOS 版 LeviLauncher 中整合包 Survival Plus 1.1.0 的“选择目标实例”对话框：Survival（1.26.60.05）与 Minecraft 1.26.51.01 和 LeviLamina 26.51.9 不兼容，下方有“新建 Minecraft 1.26.51.01 实例”按钮。](../../play/images/zh-Hans/modpacks-macos-02-new-instance.svg)
 

@@ -153,7 +153,7 @@ LeviLamina is hosted on GitHub. If `lip` cannot reach GitHub, it asks how to pro
 
    ![The Workspace page in D:\servers\survival: the details list the game and LeviLamina with their versions.](https://levimc.org/lip/screenshots/en/first-server-12-workspace-server.svg)
 
-2. Mods come later, from the **Marketplace** page. For now, start the server: press `Esc`, `↓` to select **Server**, and `Enter`, then press `Enter` on **Start**.
+2. Mods come later, from the **Resources** page. For now, start the server: press `Esc`, `↓` to select **Server**, and `Enter`, then press `Enter` on **Start**.
 3. `lip` starts the server. Wait for `Server started.` to appear in the output. Lines marked `[LeviLamina]` confirm that the loader is running.
 
    ![The Server page while the server runs. The output shows LeviLamina loading, the ports 19132 and 19133, and "Server started.". Below it is the input line.](https://levimc.org/lip/screenshots/en/first-server-21-running.svg)

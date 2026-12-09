@@ -10,7 +10,7 @@
 
 - 已安装 `lip` 0.47.0 或更高版本：见[安装 lip](https://levimc.org/zh-Hans/lip/install.html)。运行 `lip -v` 应当能输出版本号。
 - Windows 10、Windows 11 或 Windows Server 2019 及更高版本；或者 x64 的 Linux、macOS（`lip` 会在这些系统上用自带的 Wine 运行 Windows 服务器）。
-- 一个服务端整合包：可以是来自[资源市场](https://levimc.org/zh-Hans/mods/)的包 ID、指向整合包 ZIP 压缩包的 `https://` URL，或本地的整合包 ZIP 文件或文件夹（例如用 `lip pkg export` 导出的或手写的整合包；见[制作整合包](../develop/make-a-modpack.md)）。
+- 一个服务端整合包：可以是来自[资源](https://levimc.org/zh-Hans/mods/)的包 ID、指向整合包 ZIP 压缩包的 `https://` URL，或本地的整合包 ZIP 文件或文件夹（例如用 `lip pkg export` 导出的或手写的整合包；见[制作整合包](../develop/make-a-modpack.md)）。
 - 网络连接。
 
 ## 1. 为服务器建一个空文件夹
@@ -54,7 +54,7 @@ cd ~/servers/modpack
 
 服务端整合包是一种 `lip` 包，其 `deps` 包含 `"@modpack" = "*"` 和 `github.com/LiteLDev/bds`，还可选择包含 `github.com/LiteLDev/LeviLamina`。你可以从以下途径获取：
 
-- [资源市场](https://levimc.org/zh-Hans/mods/)：按**分类** → **整合包**筛选，打开某个服务端整合包的页面，复制它的包 ID（例如 `github.com/user/repo` 或 `github.com/user/repo@1.0.0`）。
+- [资源](https://levimc.org/zh-Hans/mods/)：按**分类** → **整合包**筛选，打开某个服务端整合包的页面，复制它的包 ID（例如 `github.com/user/repo` 或 `github.com/user/repo@1.0.0`）。
 - 本机上的本地整合包 ZIP 文件（或文件夹），例如用 `lip pkg export` 导出的或手写的整合包（见[制作整合包](../develop/make-a-modpack.md)）。
 - 指向整合包 ZIP 压缩包的 `https://` URL。
 
@@ -65,7 +65,7 @@ cd ~/servers/modpack
 == Windows
 
 ```powershell
-# From the Marketplace or a Git repository
+# From Resources or a Git repository
 lip install github.com/user/modpack --dry-run
 
 # Or from a local modpack ZIP file
@@ -77,7 +77,7 @@ lip install C:\Downloads\my-server-1.0.0.zip --dry-run
 == macOS
 
 ```bash
-# From the Marketplace or a Git repository
+# From Resources or a Git repository
 lip install github.com/user/modpack --dry-run
 
 # Or from a local modpack ZIP file
@@ -89,7 +89,7 @@ lip install ./my-server-1.0.0.zip --dry-run
 == Linux
 
 ```bash
-# From the Marketplace or a Git repository
+# From Resources or a Git repository
 lip install github.com/user/modpack --dry-run
 
 # Or from a local modpack ZIP file

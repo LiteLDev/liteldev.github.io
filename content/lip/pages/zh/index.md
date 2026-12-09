@@ -9,7 +9,7 @@
 用 `lip` 可以：
 
 - **搭建服务器。** `lip` 会下载彼此匹配的游戏版本和 LeviLamina 版本，并放入同一个文件夹。
-- **安装和移除模组。** `lip` 安装模组时会一并装好其依赖项，也支持更新和移除。[资源市场](https://levimc.org/zh-Hans/mods/)收录的模组都会显示在「资源市场」页面上，网站上每个模组的详情页也提供了对应的 `lip install` 安装命令。不在列表中的模组同样可以安装，支持从 Git 仓库、网址或本地文件安装。[CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的附加包、基岩版包和世界可以按项目 ID 安装，「资源市场」页面也能把它们作为第二个来源列出。
+- **安装和移除模组。** `lip` 安装模组时会一并装好其依赖项，也支持更新和移除。[资源](https://levimc.org/zh-Hans/mods/)收录的模组都会显示在「资源」页面上，网站上每个模组的详情页也提供了对应的 `lip install` 安装命令。不在列表中的模组同样可以安装，支持从 Git 仓库、网址或本地文件安装。[CurseForge](https://www.curseforge.com/minecraft-bedrock) 上的附加包、基岩版包和世界可以按项目 ID 安装，「资源」页面也能把它们作为第二个来源列出。
 - **运行服务器。** `lip` 负责启动服务器、显示输出、转发你输入的命令，并能在服务器崩溃后自动重启。
 - **修改配置。** `lip` 可以显示并修改 `server.properties`、白名单、权限，以及各个模组的配置文件。
 
@@ -36,7 +36,7 @@ LeviMC 的教程一步一步带你从零开始完成各项任务：
 
 - [开你的第一个服务器](https://levimc.org/zh-Hans/tutorials/server/first-server/)：安装 `lip`，在界面里从空文件夹开始，一步步搭建出装有模组并正常运行的服务器。
 - [用命令行开服](https://levimc.org/zh-Hans/tutorials/server/command-line/)：用 `lip setup`、`lip install` 和 `lip run` 完成同样的操作。
-- [用 lip 发布你的模组](https://levimc.org/zh-Hans/tutorials/develop/publish-a-package/)：将模组打包发布，并收录到资源市场。
+- [用 lip 发布你的模组](https://levimc.org/zh-Hans/tutorials/develop/publish-a-package/)：将模组打包发布，并收录到资源。
 
 ## 要认识的五个词
 

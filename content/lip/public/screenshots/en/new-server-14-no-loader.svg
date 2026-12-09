@@ -27,7 +27,7 @@
 <text x="220" y="142.5" textLength="135" lengthAdjust="spacingAndGlyphs" font-weight="700">[ Set up server</text>
 <text x="359.5" y="142.5" text-anchor="middle" font-weight="700">…</text>
 <text x="373" y="142.5" textLength="9" lengthAdjust="spacingAndGlyphs" font-weight="700">]</text>
-<text x="40" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Marketplace</text>
+<text x="40" y="162.5" textLength="81" lengthAdjust="spacingAndGlyphs">Resources</text>
 <text x="40" y="182.5" textLength="54" lengthAdjust="spacingAndGlyphs">Config</text>
 <text x="220" y="182.5" textLength="495" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">Installs a game version and a loader in this workspace.</text>
 <text x="40" y="202.5" textLength="90" lengthAdjust="spacingAndGlyphs">Develop To</text>

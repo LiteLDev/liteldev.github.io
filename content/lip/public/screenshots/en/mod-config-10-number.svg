@@ -34,7 +34,7 @@
 <text x="238" y="142.5" textLength="81" lengthAdjust="spacingAndGlyphs">Allowlist</text>
 <text x="517" y="142.5" textLength="81" lengthAdjust="spacingAndGlyphs" fill="#ffffff">def_money</text>
 <text x="670" y="142.5" textLength="27" lengthAdjust="spacingAndGlyphs" fill="#ffffff">100</text>
-<text x="40" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Marketplace</text>
+<text x="40" y="162.5" textLength="81" lengthAdjust="spacingAndGlyphs">Resources</text>
 <text x="238" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Permissions</text>
 <text x="517" y="162.5" textLength="63" lengthAdjust="spacingAndGlyphs">pay_tax</text>
 <text x="670" y="162.5" textLength="36" lengthAdjust="spacingAndGlyphs" font-weight="700">0.05</text>

@@ -91,9 +91,9 @@ const CASES = [
   ['a text of the interface in corner quotes', '打开「配置」。', '開啟「組態」。'],
   ['a text of the interface in curly quotes, which become corner quotes', '选择“应用”。', '選擇「套用」。'],
   [
-    'the words of the Marketplace',
-    '在**资源市场**里按热度排序，或选**最新发布**；预发布版本的依赖也列在资源市场中。',
-    '在**資源市場**裡按熱度排序，或選**最新發布**；預發行版本的相依也列在資源市場中。',
+    'the words of Resources',
+    '在**资源**里按热度排序，或选**最新发布**；预发布版本的依赖也列在资源中。',
+    '在**資源**裡按熱度排序，或選**最新發布**；預發行版本的相依也列在資源中。',
   ],
   ['bold that is no text of the interface is converted by words', '**服务器的文件**很重要。', '**伺服器的檔案**很重要。'],
   [

@@ -1,6 +1,6 @@
 # Install links
 
-This page explains `lip://` links: what they contain, what `lip` does when you open one, and how Windows knows that `lip` handles them. You can use them by clicking an **Install with lip** button on the [Marketplace on levimc.org](https://levimc.org/mods/), or by placing a link on your own page.
+This page explains `lip://` links: what they contain, what `lip` does when you open one, and how Windows knows that `lip` handles them. You can use them by clicking an **Install with lip** button on [Resources on levimc.org](https://levimc.org/mods/), or by placing a link on your own page.
 
 For the normative specification, see the [lip-uri(7)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-uri.md) protocol page.
 
@@ -28,7 +28,7 @@ Percent-encoded characters (`%2F`) are decoded, while `+` remains `+`. Any fragm
 
 A link corresponds to the `<module path>[#<variant>][@<version>]` package argument of [`lip install`](commands/install.md): the example above is equivalent to `lip install github.com/IceBlcokMC/PLand#headless@0.26.1`.
 
-LeviLauncher accepts `levilauncher://` links of the same form; the Marketplace on levimc.org shows an **Install with LeviLauncher** button for client-side mods.
+LeviLauncher accepts `levilauncher://` links of the same form; Resources on levimc.org shows an **Install with LeviLauncher** button for client-side mods.
 
 ## Opening a link
 
@@ -38,8 +38,8 @@ Opening a link only launches the interface. It installs nothing until you confir
 
 1. If the link is invalid, or if standard input or standard output is not a terminal, `lip` writes a message to standard error and exits with a non-zero code. On Windows, if `lip` is running in its own console, it waits for a key press first so you can read the message.
 2. The folder where `lip` was started is not added to the workspace list. Instead, the last workspace in the list is selected, or none if the list is empty.
-3. Before anything else, the **Install from a link** dialog asks whether to install the package. It shows the package, its details from the [Marketplace](../interface/get_mods.md) (**Name**, **Author**, **Version**, **Variant**, **Needs**), and the workspace it will be installed **Into**, which you can change directly in the dialog.
-4. If the Marketplace does not list the package or cannot be read, the dialog warns you and defaults to the option that installs nothing. It also warns you if the Marketplace does not list the requested version. You can still install the package, just as `lip install` would.
+3. Before anything else, the **Install from a link** dialog asks whether to install the package. It shows the package, its details from [Resources](../interface/get_mods.md) (**Name**, **Author**, **Version**, **Variant**, **Needs**), and the workspace it will be installed **Into**, which you can change directly in the dialog.
+4. If Resources does not list the package or cannot be read, the dialog warns you and defaults to the option that installs nothing. It also warns you if Resources does not list the requested version. You can still install the package, just as `lip install` would.
 5. **Install…** runs `lip install` for the package in the selected workspace: you review the plan and choose **Apply** or **Cancel**, just as with any other operation in the interface ([Preview, then Apply](../interface/tour.md#preview-then-apply)). If the workspace has no game yet, the interface offers to set up its server instead. If no workspace is selected, **Choose folder…** lets you pick one.
 6. If you decline, nothing is installed and the interface continues normally.
 
@@ -69,4 +69,4 @@ If clicking an **Install with lip** button in your browser does nothing, `lip` i
 - [Interface](interface.md)
 - [Command line](cli.md)
 - [lip install](commands/install.md)
-- [Marketplace](../interface/get_mods.md)
+- [Resources](../interface/get_mods.md)

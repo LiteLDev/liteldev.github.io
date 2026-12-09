@@ -31,7 +31,7 @@
 <text x="40" y="142.5" textLength="36" lengthAdjust="spacingAndGlyphs">Mods</text>
 <text x="238" y="142.5" textLength="81" lengthAdjust="spacingAndGlyphs">Allowlist</text>
 <text x="517" y="142.5" textLength="342" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">after a property name. Expected a ':'.</text>
-<text x="40" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Marketplace</text>
+<text x="40" y="162.5" textLength="81" lengthAdjust="spacingAndGlyphs">Resources</text>
 <text x="238" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Permissions</text>
 <text x="40" y="182.5" textLength="54" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Config</text>
 <text x="220" y="182.5" textLength="36" lengthAdjust="spacingAndGlyphs" font-weight="700">Mods</text>

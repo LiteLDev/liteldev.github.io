@@ -8,7 +8,7 @@ export interface Project {
   /** The project's logo (the kit's registry), shown at the top of its card. */
   logo: string;
   tags: string[];
-  /** Home page: the Marketplace page of an official mod, else the docs, else the repository. */
+  /** Home page: the Resources page of an official mod, else the docs, else the repository. */
   link: string;
 }
 

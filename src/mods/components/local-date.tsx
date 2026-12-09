@@ -3,7 +3,7 @@ import { useHydrated } from "../page-store";
 
 const intlLocale = (locale: Locale) => (locale === "en" ? "en-US" : locale);
 
-/** "Mar 5, 2026" / "2026年3月5日": the absolute dates of every Marketplace client. */
+/** "Mar 5, 2026" / "2026年3月5日": the absolute dates of every Resources client. */
 const DATE_FORMAT: Intl.DateTimeFormatOptions = { year: "numeric", month: "short", day: "numeric" };
 
 /** A date as the build prints it: UTC, so every visitor's browser hydrates the same text. */

@@ -1,6 +1,6 @@
 # 导出 LeviLauncher 整合包
 
-完成本教程后，你将把 LeviLauncher 中配置好的 Minecraft 基岩版实例导出为一个可分享的整合包 `.zip` 文件，检查其中包含的内容、进行测试，并了解如何将其发布到 LeviMC 资源市场。
+完成本教程后，你将把 LeviLauncher 中配置好的 Minecraft 基岩版实例导出为一个可分享的整合包 `.zip` 文件，检查其中包含的内容、进行测试，并了解如何将其发布到 LeviMC 资源。
 
 ::: warning 需要 LeviLauncher 1.2.0 或更高版本
 将实例导出为整合包需要在 Windows 或 macOS（测试版）上使用 LeviLauncher 1.2.0 或更高版本，或在 Android 上使用 LeviLauncher for Android 1.8.0 或更高版本。
@@ -134,7 +134,7 @@ LeviLauncher.exe instance export -i Survival --id modpack.local/survival --pack-
 
 你应该会在压缩包根目录看到 `lip.toml`，实例中的内容按如下方式组织：
 
-- **依赖（不打包进压缩包）：** LeviLamina、资源市场包和 CurseForge 包会以精确版本依赖的形式写入 `lip.toml`，而不会被复制到 `.zip` 中。
+- **依赖（不打包进压缩包）：** LeviLamina、资源包和 CurseForge 包会以精确版本依赖的形式写入 `lip.toml`，而不会被复制到 `.zip` 中。
 - **整合包或内容包：** 如果实例安装了 LeviLamina，`lip.toml` 会包含 `"@modpack" = "*"`，使其成为整合包。如果没有 LeviLamina，它就是一个内容包，可在其内容支持的任意游戏版本上使用。
 - **模组配置：** 每个模组 `config/` 文件夹下的 `.json` 和 `.toml` 文件，以及 `config.json` 和 `config.toml`，会被打包进压缩包（Windows 和 macOS 上位于 `files/` 下，Android 上位于 `config/mods/` 下）并列在 `preserve` 中。安装时，它们会覆盖对应依赖模组的默认配置文件。
 - **世界：** 导出的世界放在 `content/worlds/*.mcworld` 下。
@@ -168,7 +168,7 @@ LeviLauncher.exe instance export -i Survival --id modpack.local/survival --pack-
 如果导入失败：
 
 - 在 Android 上，如果看到提示要求开启版本隔离，请为目标实例开启版本隔离——基岩版内容无法安装到与其他实例共享数据的实例中。
-- 如果某个依赖下载失败，请检查网络连接，并确认该包在资源市场或 CurseForge 上仍然可用。
+- 如果某个依赖下载失败，请检查网络连接，并确认该包在资源或 CurseForge 上仍然可用。
 
 当测试实例顺利启动并加载了你的模组、配置、附加包和世界后，就可以把 `.zip` 文件发给朋友了（在 Android 上，导出后也可以直接从分享面板发送）。
 
@@ -178,26 +178,26 @@ LeviLauncher.exe instance export -i Survival --id modpack.local/survival --pack-
 
 ## 5. 发布你的整合包（可选）
 
-默认的包 ID（`modpack.local/<slug>`）适合直接分享 `.zip` 文件，但如果要发布到 [LeviMC 资源市场](https://levimc.org/zh-Hans/mods/)，则需要一个真实的包 ID 和一个 GitHub 发布版本。
+默认的包 ID（`modpack.local/<slug>`）适合直接分享 `.zip` 文件，但如果要发布到 [LeviMC 资源](https://levimc.org/zh-Hans/mods/)，则需要一个真实的包 ID 和一个 GitHub 发布版本。
 
 1. 在导出前，于导出对话框中设置一个真实的包 ID（例如 `github.com/owner/repo`），或者直接编辑压缩包内的 `lip.toml`。
 2. 参考[制作整合包](./make-a-modpack.md)检查并完善 `lip.toml` 中的元数据。
 3. 参考[用 lip 发布你的模组](./publish-a-package.md)，通过 GitHub 发布版本发布该包。
 
-发布后，玩家就能直接在 LeviLauncher 的**资源市场**中找到并安装你的整合包。如果其依赖中包含 `"@modpack" = "*"`，它会出现在**整合包**分类下，并在列表中标有**整合包**标记。如果它没有出现在**整合包**分类下，请确认导出时已包含 LeviLamina，且 `lip.toml` 中存在 `"@modpack" = "*"`。
+发布后，玩家就能直接在 LeviLauncher 的**资源**中找到并安装你的整合包。如果其依赖中包含 `"@modpack" = "*"`，它会出现在**整合包**分类下，并在列表中标有**整合包**标记。如果它没有出现在**整合包**分类下，请确认导出时已包含 LeviLamina，且 `lip.toml` 中存在 `"@modpack" = "*"`。
 
-![levimc.org 的 Marketplace 页面：分类筛选中有“模组”（170）和“整合包”（0），旁边是搜索框和资源列表。](../../develop/images/zh-Hans/export-modpack-06-marketplace.svg)
+![levimc.org 的资源页面：分类筛选中有“模组”（170）和“整合包”（0），旁边是搜索框和资源列表。](../../develop/images/zh-Hans/export-modpack-06-marketplace.svg)
 
 ## 你现在有了什么
 
-- 一个整合包（或内容包）`.zip` 文件，根目录包含 `lip.toml`，并为 LeviLamina、资源市场和 CurseForge 包声明了精确版本依赖。
+- 一个整合包（或内容包）`.zip` 文件，根目录包含 `lip.toml`，并为 LeviLamina、资源和 CurseForge 包声明了精确版本依赖。
 - 打包好的模组配置覆盖文件、世界、手动添加的附加包和本地模组，且不包含游戏文件、账号或选项。
-- 一个经过测试的压缩包，可直接分享或发布到资源市场。
+- 一个经过测试的压缩包，可直接分享或发布到资源。
 
 ## 下一步
 
 - 把导入方法发给朋友：[玩整合包](../play/modpacks.md)。
 - 手动编辑和维护整合包的 `lip.toml`：[制作整合包](./make-a-modpack.md)。
-- 将整合包发布到资源市场：[用 lip 发布你的模组](./publish-a-package.md)。
+- 将整合包发布到资源：[用 lip 发布你的模组](./publish-a-package.md)。
 - 在同一个整合包中结合 CurseForge 和 LeviMC 内容：[包含 CurseForge 和 LeviMC 内容的整合包](./mix-curseforge-and-levimc.md)。
 - 用整合包运行专用服务器：[使用整合包运行服务器](../server/use-a-modpack.md)。

@@ -24,7 +24,7 @@ LeviLauncher が初めての方は、チュートリアル[Play with mods](https
 
 ## 簡単な例
 
-Windows では、ランチャーのウィンドウでできる操作をすべてターミナルからも実行できます。次の 3 つのコマンドで、最新の Minecraft 正式版を LeviLamina 付きの新しいインスタンスとしてインストールして既定に設定し、[マーケット](https://levimc.org/mods/) の Mod を 1 つ追加して、ゲームを起動します。
+Windows では、ランチャーのウィンドウでできる操作をすべてターミナルからも実行できます。次の 3 つのコマンドで、最新の Minecraft 正式版を LeviLamina 付きの新しいインスタンスとしてインストールして既定に設定し、[リソース](https://levimc.org/mods/) の Mod を 1 つ追加して、ゲームを起動します。
 
 ```text
 LeviLauncher.exe install latest --loader --use
@@ -32,7 +32,7 @@ LeviLauncher.exe mod install LiteLDev/LegacyMoney
 LeviLauncher.exe play
 ```
 
-GDK 版をインストールするには、Minecraft を所有する Microsoft アカウントでサインインしておく必要があります（`LeviLauncher.exe account login`）。ウィンドウ上では、同じ手順を **ダウンロード** ページ、**リソースマーケット** ページ、**起動** ボタンで行えます。全コマンドの一覧は[コマンドライン](./reference/command-line)リファレンスを参照してください。
+GDK 版をインストールするには、Minecraft を所有する Microsoft アカウントでサインインしておく必要があります（`LeviLauncher.exe account login`）。ウィンドウ上では、同じ手順を **ダウンロード** ページ、**リソース** ページ、**起動** ボタンで行えます。全コマンドの一覧は[コマンドライン](./reference/command-line)リファレンスを参照してください。
 
 ## このサイトには何が載っていますか
 

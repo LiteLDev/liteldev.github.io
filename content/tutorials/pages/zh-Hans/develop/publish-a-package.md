@@ -1,6 +1,6 @@
 # 用 lip 发布模组
 
-完成本教程后，你的模组将在 GitHub 上拥有第一个发布版本，任何人只需运行一条命令 `lip install github.com/<you>/my-mod` 就能把它安装到自己的服务器上。你将在 `lip.toml` 中填写模组信息，通过 GitHub Actions 构建发布版本，确认 `lip` 能够读取该版本，在自己的服务器上安装测试，并让模组上架[资源市场](https://levimc.org/zh-Hans/mods/)。
+完成本教程后，你的模组将在 GitHub 上拥有第一个发布版本，任何人只需运行一条命令 `lip install github.com/<you>/my-mod` 就能把它安装到自己的服务器上。你将在 `lip.toml` 中填写模组信息，通过 GitHub Actions 构建发布版本，确认 `lip` 能够读取该版本，在自己的服务器上安装测试，并让模组上架[资源](https://levimc.org/zh-Hans/mods/)。
 
 整个过程大约需要半小时，其中大部分时间是在等待构建完成。
 
@@ -25,7 +25,7 @@ format = 4
 id = "github.com/<you>/my-mod"          # 包 ID：你的仓库
 version = "0.1.0"                       # 即将发布的版本，不带 "v"
 
-[info]                                  # 显示在资源市场和 LeviLauncher 中；lip 忽略它
+[info]                                  # 显示在资源和 LeviLauncher 中；lip 忽略它
 name = "My Mod"
 description = "Says hello."
 tags = ["utility"]
@@ -97,7 +97,7 @@ git push
    ![LiteLDev/LeviOptimize 的 v0.18.0 GitHub 发布页（“v0.18.0 Latest”）：上方是来自更新日志的发布说明，“Assets”下是 LeviOptimize-client-windows-x64.zip 和 LeviOptimize-server-windows-x64.zip，其后是“Source code (zip)”和“Source code (tar.gz)”。](../../develop/images/zh-Hans/publish-a-package-02-release.svg)
 
 ::: warning 标签必须与 `version` 一致
-标签格式为 `v` 加完整的[语义化版本](https://semver.org/lang/zh-CN/)（即 `v0.1.0`，不能写成 `0.1.0` 或 `v0.1`）。在标签 `v0.1.0` 处，`lip.toml` 中的版本必须为 `version = "0.1.0"`，否则 `lip`、资源市场和 LeviLauncher 都会跳过该标签。
+标签格式为 `v` 加完整的[语义化版本](https://semver.org/lang/zh-CN/)（即 `v0.1.0`，不能写成 `0.1.0` 或 `v0.1`）。在标签 `v0.1.0` 处，`lip.toml` 中的版本必须为 `version = "0.1.0"`，否则 `lip`、资源和 LeviLauncher 都会跳过该标签。
 :::
 
 ## 5. 确认 lip 能看到这个版本
@@ -131,9 +131,9 @@ git push
 
 模组上架后（见第 7 步），玩家还可以使用 LeviLauncher 安装同一个包的客户端构建：参见[玩模组](../play/install-mods.md)。
 
-## 7. 上架资源市场
+## 7. 收录到资源
 
-[资源市场](https://levimc.org/zh-Hans/mods/)是显示在 `lip`「资源市场」页和 LeviLauncher 中的模组目录，由 levimc.org 仓库中的 [`content/mods/repos.txt`](https://github.com/LiteLDev/liteldev.github.io/blob/main/content/mods/repos.txt) 仓库列表构建而成。
+[资源](https://levimc.org/zh-Hans/mods/)是显示在 `lip`「资源」页和 LeviLauncher 中的模组目录，由 levimc.org 仓库中的 [`content/mods/repos.txt`](https://github.com/LiteLDev/liteldev.github.io/blob/main/content/mods/repos.txt) 仓库列表构建而成。
 
 通常你无需进行任何操作：机器人每小时都会在 GitHub 上搜索包含 `lip.toml` 及可被 `lip` 读取的版本标签的仓库，并自动发起拉取请求将它们加入列表。维护者合并后，站点会立即重新构建，几分钟后就能看到你的模组。
 
@@ -147,7 +147,7 @@ git push
 
 收录完成后，你就能在 `https://levimc.org/zh-Hans/mods/github.com/<you>/my-mod/` 看到自己的模组页面，上面会展示模组的名称、描述、图标、标签和安装命令。
 
-![levimc.org 上 LeviOptimize 的 Marketplace 页面顶部：图标、“LeviOptimize”、作者 LiteLDev、来自 lip.toml 的描述、最新版本 0.18.0，以及“安装”按钮。](../../develop/images/zh-Hans/publish-a-package-05-marketplace.svg)
+![levimc.org 上 LeviOptimize 的资源页面顶部：图标、“LeviOptimize”、作者 LiteLDev、来自 lip.toml 的描述、最新版本 0.18.0，以及“安装”按钮。](../../develop/images/zh-Hans/publish-a-package-05-marketplace.svg)
 
 ## 发布下一个版本
 
@@ -159,7 +159,7 @@ git push
 
 - 模组在 GitHub 上的首个发布版本，由 GitHub Actions 自动构建。
 - 一个声明了 LeviLamina 依赖、可通过 `lip install github.com/<you>/my-mod` 安装的包。
-- 加入收录列表后，展示在资源市场上的模组页面。
+- 加入收录列表后，你的模组在资源中的页面。
 
 ## 下一步
 

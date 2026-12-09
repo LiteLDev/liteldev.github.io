@@ -103,7 +103,7 @@ function noJsDark(): Plugin {
         .map((o) => (o.type === "asset" && o.fileName.endsWith(".css") ? String(o.source) : ""))
         .join("\n");
       if (!css) return;
-      const dark = noJsDarkCss(css, { source: "the Marketplace build from the site stylesheet" });
+      const dark = noJsDarkCss(css, { source: "the Resources build from the site stylesheet" });
       const file = `assets/kit-nojs-dark.${createHash("sha256").update(dark).digest("hex").slice(0, 8)}.css`;
       mkdirSync(join(outDir, "assets"), { recursive: true });
       writeFileSync(join(outDir, file), dark);

@@ -54,10 +54,10 @@ The action becomes available again as soon as the files allow it—within two se
 
 3. Press `Ctrl+S`, or select **Save** at the bottom and press `Enter`. lip asks for confirmation before writing anything. If any value is marked `✗`, it writes nothing, displays **Fix the values marked ✗ first.**, and jumps to the first invalid value.
 
-   ![The dialog "Save lip.toml". Under Changes, "A new lip.toml is written:" and five lines that start with +: format = 4, the id, the version 0.1.0, side "server" and platform "win-x64". Under "Expected installation": "As the Marketplace tells, for a server with these versions. lip install decides.", a BDS version and a LeviLamina version, each between ‹ and ›, and a line with "✓", the id shortened in the middle, and "Has an entry for server on win-x64." At the bottom: Save and Cancel.](/screenshots/en/tools-08-init-save.svg)
+   ![The dialog "Save lip.toml". Under Changes, "A new lip.toml is written:" and five lines that start with +: format = 4, the id, the version 0.1.0, side "server" and platform "win-x64". Under "Expected installation": "As Resources tells, for a server with these versions. lip install decides.", a BDS version and a LeviLamina version, each between ‹ and ›, and a line with "✓", the id shortened in the middle, and "Has an entry for server on win-x64." At the bottom: Save and Cancel.](/screenshots/en/tools-08-init-save.svg)
 
    - **Changes**: the keys to be written, prefixed with `+` for an added key, `~` for a changed key (showing both old and new values), and `-` for a removed key.
-   - **Expected installation**: what would happen if the package were installed on a server with the selected **BDS** and **LeviLamina** versions, according to the Marketplace. Move up to a row with `↑` and change its value with `←` and `→`; if a package has more than one variant, a third **Variant** row appears. The package and each of its dependencies get a line: `✓` if it would be installed, or `✗` and the reason if it would not. This is only a forecast; [`lip install`](../reference/commands/install.md) makes the final decision.
+   - **Expected installation**: what would happen if the package were installed on a server with the selected **BDS** and **LeviLamina** versions, according to Resources. Move up to a row with `↑` and change its value with `←` and `→`; if a package has more than one variant, a third **Variant** row appears. The package and each of its dependencies get a line: `✓` if it would be installed, or `✗` and the reason if it would not. This is only a forecast; [`lip install`](../reference/commands/install.md) makes the final decision.
 
    The dialog opens with **Save** selected: press `Enter` to write the file. Press `Esc` or select **Cancel** to return to the form.
 
@@ -95,7 +95,7 @@ lip will not open the form if `lip.toml` is not a valid TOML file or if a key ha
 
 Each variant entry has a **Dependencies** row ending with **+ Add…**. Pressing `Enter` on it offers:
 
-- **Find in Marketplace…**: type a name, an ID, or a tag to search the resources of the [Marketplace](get_mods.md), then press `Enter` on one;
+- **Find in Resources…**: type a name, an ID, or a tag to search the resources of [Resources](get_mods.md), then press `Enter` on one;
 - **Type a package id…**: enter any package ID, adding `#` and a variant name for a non-default variant.
 
 lip then lists the package's versions, newest first; if the package has variants, choose one with `←` and `→` above the list. Press `Enter` on a version, or on the last row, **Without a version: type a range**. lip then offers version ranges:

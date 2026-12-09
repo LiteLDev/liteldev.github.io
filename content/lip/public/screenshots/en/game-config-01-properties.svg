@@ -33,7 +33,7 @@
 <text x="238" y="142.5" textLength="81" lengthAdjust="spacingAndGlyphs">Allowlist</text>
 <text x="409" y="142.5" textLength="90" lengthAdjust="spacingAndGlyphs">difficulty</text>
 <text x="697" y="142.5" textLength="54" lengthAdjust="spacingAndGlyphs">normal</text>
-<text x="40" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Marketplace</text>
+<text x="40" y="162.5" textLength="81" lengthAdjust="spacingAndGlyphs">Resources</text>
 <text x="238" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Permissions</text>
 <text x="409" y="162.5" textLength="108" lengthAdjust="spacingAndGlyphs">allow-cheats</text>
 <text x="697" y="162.5" textLength="27" lengthAdjust="spacingAndGlyphs">[ ]</text>
@@ -42,8 +42,8 @@
 <text x="409" y="182.5" textLength="99" lengthAdjust="spacingAndGlyphs">max-players</text>
 <text x="697" y="182.5" textLength="18" lengthAdjust="spacingAndGlyphs">10</text>
 <text x="40" y="202.5" textLength="117" lengthAdjust="spacingAndGlyphs">Develop Tools</text>
-<text x="238" y="202.5" textLength="99" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">Marketplace</text>
-<text x="341.5" y="202.5" text-anchor="middle" fill="#56c8d8" font-weight="700">…</text>
+<text x="238" y="202.5" textLength="81" lengthAdjust="spacingAndGlyphs" fill="#56c8d8" font-weight="700">Resources</text>
+<text x="323.5" y="202.5" text-anchor="middle" fill="#56c8d8" font-weight="700">…</text>
 <text x="409" y="202.5" textLength="99" lengthAdjust="spacingAndGlyphs">online-mode</text>
 <text x="697" y="202.5" textLength="27" lengthAdjust="spacingAndGlyphs" fill="#9ad17b">[x]</text>
 <text x="40" y="222.5" textLength="72" lengthAdjust="spacingAndGlyphs">Settings</text>

@@ -60,9 +60,9 @@
   },
   "source": "recorded: levimc.org, signed out",
   "title": {
-   "en": "The Marketplace page of LeviOptimize on levimc.org: \"Install\" at the top right, the \"Versions (39)\" tab, and the \"Compatibility\" panel with \"Side\" Server and Client and \"LeviLamina\" 26.60.*.",
-   "zh-Hans": "levimc.org 上 LeviOptimize 的 Marketplace 页面：右上角是“安装”按钮，有“版本 (39)”标签页，兼容性信息显示“运行端”为服务端和客户端、“LeviLamina”为 26.60.*。",
-   "zh-Hant": "levimc.org 上 LeviOptimize 的 Marketplace 頁面：右上角是「安裝」按鈕，有「版本 (39)」分頁，相容性資訊顯示「執行端」為伺服器端與使用者端、「LeviLamina」為 26.60.*。"
+   "en": "The Resources page of LeviOptimize on levimc.org: \"Install\" at the top right, the \"Versions (39)\" tab, and the \"Compatibility\" panel with \"Side\" Server and Client and \"LeviLamina\" 26.60.*.",
+   "zh-Hans": "levimc.org 上 LeviOptimize 的资源页面：右上角是“安装”按钮，有“版本 (39)”标签页，兼容性信息显示“运行端”为服务端和客户端、“LeviLamina”为 26.60.*。",
+   "zh-Hant": "levimc.org 上 LeviOptimize 的資源頁面：右上角是「安裝」按鈕，有「版本 (39)」分頁，相容性資訊顯示「執行端」為伺服器端與使用者端、「LeviLamina」為 26.60.*。"
   },
   "notes": [
    {
@@ -128,9 +128,9 @@
   ],
   "source": "recorded: levimc.org, signed out (the CurseForge site refuses an automated browser: its page is behind a bot check)",
   "title": {
-   "en": "The Marketplace page of LeviOptimize on levimc.org: the README is on the left, and the \"Details\" panel on the right shows \"Resource ID\" github.com/LiteLDev/LeviOptimize.",
-   "zh-Hans": "levimc.org 上 LeviOptimize 的 Marketplace 页面：左侧是 README，右侧的“详情”面板显示“资源 ID”为 github.com/LiteLDev/LeviOptimize。",
-   "zh-Hant": "levimc.org 上 LeviOptimize 的 Marketplace 頁面：左側是 README，右側的「詳情」面板顯示「資源 ID」為 github.com/LiteLDev/LeviOptimize。"
+   "en": "The Resources page of LeviOptimize on levimc.org: the README is on the left, and the \"Details\" panel on the right shows \"Resource ID\" github.com/LiteLDev/LeviOptimize.",
+   "zh-Hans": "levimc.org 上 LeviOptimize 的资源页面：左侧是 README，右侧的“详情”面板显示“资源 ID”为 github.com/LiteLDev/LeviOptimize。",
+   "zh-Hant": "levimc.org 上 LeviOptimize 的資源頁面：左側是 README，右側的「詳情」面板顯示「資源 ID」為 github.com/LiteLDev/LeviOptimize。"
   },
   "notes": [
    {
@@ -225,9 +225,9 @@
   },
   "source": "recorded: levimc.org, signed out",
   "title": {
-   "en": "The top of the Marketplace page of LeviOptimize on levimc.org: its logo, \"LeviOptimize\", \"By LiteLDev\", its description from lip.toml, version 0.18.0 (\"Latest\"), and the \"Install\" button.",
-   "zh-Hans": "levimc.org 上 LeviOptimize 的 Marketplace 页面顶部：图标、“LeviOptimize”、作者 LiteLDev、来自 lip.toml 的描述、最新版本 0.18.0，以及“安装”按钮。",
-   "zh-Hant": "levimc.org 上 LeviOptimize 的 Marketplace 頁面頂部：圖示、「LeviOptimize」、作者 LiteLDev、來自 lip.toml 的描述、最新版本 0.18.0，以及「安裝」按鈕。"
+   "en": "The top of the Resources page of LeviOptimize on levimc.org: its logo, \"LeviOptimize\", \"By LiteLDev\", its description from lip.toml, version 0.18.0 (\"Latest\"), and the \"Install\" button.",
+   "zh-Hans": "levimc.org 上 LeviOptimize 的资源页面顶部：图标、“LeviOptimize”、作者 LiteLDev、来自 lip.toml 的描述、最新版本 0.18.0，以及“安装”按钮。",
+   "zh-Hant": "levimc.org 上 LeviOptimize 的資源頁面頂部：圖示、「LeviOptimize」、作者 LiteLDev、來自 lip.toml 的描述、最新版本 0.18.0，以及「安裝」按鈕。"
   },
   "notes": [
    {
@@ -271,9 +271,9 @@
   },
   "source": "recorded: levimc.org, signed out (no modpack is listed yet, so the category shows 0)",
   "title": {
-   "en": "The Marketplace on levimc.org: the \"Category\" filter with \"Mods\" (170) and \"Modpacks\" (0), next to the search box and the list of resources.",
-   "zh-Hans": "levimc.org 的 Marketplace 页面：分类筛选中有“模组”（170）和“整合包”（0），旁边是搜索框和资源列表。",
-   "zh-Hant": "levimc.org 的 Marketplace 頁面：分類篩選中有「模組」（170）和「整合包」（0），旁邊是搜尋框與資源清單。"
+   "en": "Resources on levimc.org: the \"Category\" filter with \"Mods\" (170) and \"Modpacks\" (0), next to the search box and the list of resources.",
+   "zh-Hans": "levimc.org 的资源页面：分类筛选中有“模组”（170）和“整合包”（0），旁边是搜索框和资源列表。",
+   "zh-Hant": "levimc.org 的資源頁面：分類篩選中有「模組」（170）和「整合包」（0），旁邊是搜尋框與資源清單。"
   },
   "notes": [
    {

@@ -26,7 +26,7 @@
 <text x="40" y="122.5" textLength="54" lengthAdjust="spacingAndGlyphs">Server</text>
 <text x="220" y="122.5" textLength="162" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Migrate tooth.json</text>
 <text x="40" y="142.5" textLength="36" lengthAdjust="spacingAndGlyphs">Mods</text>
-<text x="40" y="162.5" textLength="99" lengthAdjust="spacingAndGlyphs">Marketplace</text>
+<text x="40" y="162.5" textLength="81" lengthAdjust="spacingAndGlyphs">Resources</text>
 <text x="220" y="162.5" textLength="495" lengthAdjust="spacingAndGlyphs">Converts the tooth.json in the workspace to a lip.toml.</text>
 <text x="40" y="182.5" textLength="54" lengthAdjust="spacingAndGlyphs">Config</text>
 <text x="220" y="182.5" textLength="261" lengthAdjust="spacingAndGlyphs" fill="#e5c07b">lip.toml already exists here.</text>

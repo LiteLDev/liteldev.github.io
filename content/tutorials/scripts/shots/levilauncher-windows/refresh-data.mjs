@@ -9,7 +9,7 @@
 //              LeviLamina versions of each game version (levilamina-client-version-db), as LeviLauncher fetches them.
 // mods         data/mods/...: the entry of LeviOptimize in the LeviMC Mods catalogue (levimc.org/api/v4/mods/index.json),
 //              its detail and its icon, served to the launcher in place of levimc.org (the play-with-mods pictures).
-// marketplace  data/marketplace/...: the Marketplace of the pictures of LeviLauncher's main branch (add-ons, shaders,
+// marketplace  data/marketplace/...: Resources of the pictures of LeviLauncher's main branch (add-ons, shaders,
 //              modpacks): LeviOptimize and Arke as the catalogue has them, with their details and icons (Arke's logo is
 //              on raw.githubusercontent.com: data/raw.githubusercontent.com/), and the modpacks of
 //              data/marketplace-modpacks.json. No modpack is in the catalogue yet: those are made up (example.com, by

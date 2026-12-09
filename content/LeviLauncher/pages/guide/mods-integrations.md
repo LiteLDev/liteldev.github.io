@@ -19,7 +19,7 @@ LeviLauncher supports mod workflows that go beyond a basic launcher.
 
 === "Android"
 
-    - browse the **Marketplace** and **External Mods** pages, and CurseForge content
+    - browse the **Resources** and **External Mods** pages, and CurseForge content
     - import mods as `.so` files, `.zip` mod packages, or `.levipack` / `.mcmod` packages
     - install LeviMC packages with the built-in, lip-compatible package manager (**Package Management** in Settings)
     - add built-in modules such as FPS Unlocker, FPS Display, CPS Display, Zoom, and Auto Sprint
@@ -46,7 +46,7 @@ Importing a `.dll` opens **Fill in the DLL mod manifest**: enter its **Name** an
 
 ## CurseForge <Badge platform="windows" />
 
-**CurseForge** on the **Marketplace** card lists CurseForge's Minecraft Bedrock worlds, add-ons, packs, and skins, so you can find content without leaving the launcher.
+**CurseForge** on the **Resources** card lists CurseForge's Minecraft Bedrock worlds, add-ons, packs, and skins, so you can find content without leaving the launcher.
 
 On an isolated GDK instance, installing a file (from its CurseForge page, or with `curseforge install`) installs it as the package `curseforge.com/<project id>`, together with the files it requires. The package manager tracks it, so it can be updated and uninstalled (see **All Packages** in [Content Management](./content-management)), and installing another file of the same project replaces it. A behavior pack and a resource pack that a project releases together as two files install together as one package. On UWP instances and instances without isolation, and for skin packs for games up to 1.26.0 and worlds that go to a player profile that is not chosen automatically, the file is downloaded and imported instead, without tracking.
 
@@ -68,9 +68,9 @@ Best practices:
 
 To add LeviLamina to a client version, follow the [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) tutorial.
 
-### Marketplace page
+### Resources page
 
-The **Marketplace** page, which **LeviMC** on the **Marketplace** card opens, lists the mods of [levimc.org](https://levimc.org/mods/) that have a Windows x64 client build (an entry with `side = "client"` and `platform = "win-x64"`). You can search them by name, id, author, tag, or description; sort them by relevance, popularity, last update, or newest (first release); and filter them by game version, LeviLamina version, tags (the featured tags, which are Modrinth's mod categories such as Library or Economy, appear first, and tags can also be excluded), license (a family such as Permissive, or an SPDX id), dependencies, and author (**More by …** on a mod's page). Installing a mod selects its `client` variant, or else its default variant, or else the first other variant with a client build; on a mod's page, you can also pick any of these variants manually. The **Install with LeviLauncher** button on a mod's page on levimc.org is a `levilauncher://install/<mod id>[?version=<version>][&variant=<variant>]` link: it opens the mod in the running launcher (or a new one) with that version and variant ready to install. Nothing is installed until you choose an instance and confirm; only instances whose game version the mod supports are listed (all of them if none does). When the version needs another game version, the launcher offers to create a new instance for it. Links to mods that are not in the catalogue, to versions that are not SemVer versions, or for other actions are refused.
+The **Resources** page, which **LeviMC** on the **Resources** card opens, lists the mods of [levimc.org](https://levimc.org/mods/) that have a Windows x64 client build (an entry with `side = "client"` and `platform = "win-x64"`). You can search them by name, id, author, tag, or description; sort them by relevance, popularity, last update, or newest (first release); and filter them by game version, LeviLamina version, tags (the featured tags, which are Modrinth's mod categories such as Library or Economy, appear first, and tags can also be excluded), license (a family such as Permissive, or an SPDX id), dependencies, and author (**More by …** on a mod's page). Installing a mod selects its `client` variant, or else its default variant, or else the first other variant with a client build; on a mod's page, you can also pick any of these variants manually. The **Install with LeviLauncher** button on a mod's page on levimc.org is a `levilauncher://install/<mod id>[?version=<version>][&variant=<variant>]` link: it opens the mod in the running launcher (or a new one) with that version and variant ready to install. Nothing is installed until you choose an instance and confirm; only instances whose game version the mod supports are listed (all of them if none does). When the version needs another game version, the launcher offers to create a new instance for it. Links to mods that are not in the catalogue, to versions that are not SemVer versions, or for other actions are refused.
 
 Each mod shows its downloads, its heat (a figure of popularity made from its stars and downloads, the same as on levimc.org), and how long ago it was updated. Mods from CurseForge are on their own page, **CurseForge** on the same card, and are never mixed with these.
 

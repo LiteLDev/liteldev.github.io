@@ -1,6 +1,6 @@
 # Managing packages
 
-This page shows how to install, list, update, and uninstall packages with `lip` commands, name a package in every way lip understands, and preview what a command will do before running it. In the interface, you can do the same on the [Mods](../interface/mods.md) and [Marketplace](../interface/get_mods.md) pages.
+This page shows how to install, list, update, and uninstall packages with `lip` commands, name a package in every way lip understands, and preview what a command will do before running it. In the interface, you can do the same on the [Mods](../interface/mods.md) and [Resources](../interface/get_mods.md) pages.
 
 ## What a package is
 
@@ -97,7 +97,7 @@ lip install curseforge.com/1564118
 lip install curseforge.com/1564118@9757437.0.0
 ```
 
-lip makes a package of each `.mcaddon`, `.mcpack` and `.mcworld` file of the project that CurseForge lets other programs download. Without a ref, lip installs the newest file for the game of your workspace; with `@<version>`, the file with that ID, and the package is pinned. lip writes the packs to `behavior_packs/` and `resource_packs/` and turns them on in the world of the server; it writes a world to `worlds/`. See [Packages of CurseForge](../concepts/lip_toml.md#packages-of-curseforge) and [Bedrock content](../concepts/lip_toml.md#bedrock-content). The [Marketplace](../interface/get_mods.md) page of the interface can list these projects too.
+lip makes a package of each `.mcaddon`, `.mcpack` and `.mcworld` file of the project that CurseForge lets other programs download. Without a ref, lip installs the newest file for the game of your workspace; with `@<version>`, the file with that ID, and the package is pinned. lip writes the packs to `behavior_packs/` and `resource_packs/` and turns them on in the world of the server; it writes a world to `worlds/`. See [Packages of CurseForge](../concepts/lip_toml.md#packages-of-curseforge) and [Bedrock content](../concepts/lip_toml.md#bedrock-content). The [Resources](../interface/get_mods.md) page of the interface can list these projects too.
 
 ## Install
 

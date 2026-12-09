@@ -43,7 +43,7 @@ You can import a map file you downloaded, or browse worlds from CurseForge insid
 
 **Install a world from CurseForge**
 
-1. On the **Launch** page, click **CurseForge** on the **Marketplace** card (called **Resource Market** in earlier builds).
+1. On the **Launch** page, click **CurseForge** on the **Resources** card (called **Resource Market** in earlier builds).
 2. Search for a Minecraft Bedrock world, open its page, and install the file into your instance.
 3. On an isolated GDK instance, LeviLauncher installs the world as a tracked package (`curseforge.com/<project id>`) together with any files it requires. You can see it in **All Packages** under **Resource Management**, and installing another file from the same project replaces it. On UWP instances, non-isolated instances, or worlds where no player profile can be chosen automatically, LeviLauncher downloads and imports the file without package tracking.
 

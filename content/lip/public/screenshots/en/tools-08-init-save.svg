@@ -29,7 +29,7 @@
 <text x="58" y="222.5" textLength="288" lengthAdjust="spacingAndGlyphs" fill="#9ad17b">+ variants.&quot;&quot;[0].side = &quot;server&quot;</text>
 <text x="58" y="242.5" textLength="333" lengthAdjust="spacingAndGlyphs" fill="#9ad17b">+ variants.&quot;&quot;[0].platform = &quot;win-x64&quot;</text>
 <text x="58" y="282.5" textLength="189" lengthAdjust="spacingAndGlyphs" font-weight="700">Expected installation</text>
-<text x="58" y="302.5" textLength="720" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">As the Marketplace tells, for a server with these versions. lip install decides.</text>
+<text x="58" y="302.5" textLength="666" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">As Resources tells, for a server with these versions. lip install decides.</text>
 <text x="76" y="322.5" textLength="27" lengthAdjust="spacingAndGlyphs" fill="#8b95a7">BDS</text>
 <text x="188.5" y="322.5" text-anchor="middle">‹</text>
 <text x="202" y="322.5" textLength="63" lengthAdjust="spacingAndGlyphs">1.26.60</text>

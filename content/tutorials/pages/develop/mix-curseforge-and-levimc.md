@@ -1,6 +1,6 @@
 # Create a CurseForge and LeviMC modpack
 
-By the end of this tutorial, you will have a single modpack that combines LeviLamina mods from the LeviMC Marketplace with Bedrock add-ons, resource packs, behavior packs, or worlds from CurseForge, so one `lip install` command or LeviLauncher import installs everything together.
+By the end of this tutorial, you will have a single modpack that combines LeviLamina mods from LeviMC Resources with Bedrock add-ons, resource packs, behavior packs, or worlds from CurseForge, so one `lip install` command or LeviLauncher import installs everything together.
 
 ## What you need
 
@@ -18,11 +18,11 @@ A mixed modpack lists both kinds of packages in the same `deps` block of `lip.to
 
 ### LeviMC packages
 
-1. Open the [Marketplace](https://levimc.org/mods/) and find each mod you want to include.
+1. Open [Resources](https://levimc.org/mods/) and find each mod you want to include.
 2. On the mod's page, check **Side** (server, client, or both) and the supported game versions so every package in your modpack shares a compatible game version.
 3. Note each package's Go-module-style ID (its repository address without `https://`), such as `github.com/LiteLDev/LeviOptimize`. If a package has multiple variants, append `#<variant>`, such as `github.com/LiteLDev/LegacyScriptEngine#lua`.
 
-   ![The Marketplace page of LeviOptimize on levimc.org: the README is on the left, and the "Details" panel on the right shows "Resource ID" github.com/LiteLDev/LeviOptimize.](./images/en/mix-curseforge-00-marketplace.svg)
+   ![The Resources page of LeviOptimize on levimc.org: the README is on the left, and the "Details" panel on the right shows "Resource ID" github.com/LiteLDev/LeviOptimize.](./images/en/mix-curseforge-00-marketplace.svg)
 
 ### CurseForge projects
 
@@ -79,7 +79,7 @@ Adjust the entries in `[variants."".deps]` for your pack:
 - `"@modpack" = "*"` marks the package as a modpack. Its value must be `"*"`, and `deps` must include `github.com/LiteLDev/bds` (or `github.com/LiteLDev/bds#linux` for a Linux server build).
 - `"github.com/LiteLDev/bds"` and `"github.com/LiteLDev/LeviLamina"` set the game and loader versions. `lip` matches each CurseForge file's listed game versions along with their hotfixes—for example, `26.60` and `26.62` both match `1.26.60` through `1.26.69`, and `1.21.130` matches `1.21.130` through `1.21.139`.
 - Replace `github.com/LiteLDev/LeviOptimize`, `curseforge.com/1564118`, and `curseforge.com/<another project id>` with your chosen packages. For example, to pin file ID `9757437` of `curseforge.com/1564118`, write `"curseforge.com/1564118" = "=9757437.0.0"`.
-- To support LeviLauncher on Windows as well, add a second `[[variants.""]]` entry with `side = "client"` and `platform = "win-x64"`, listing only mods whose Marketplace page includes the client side alongside your `curseforge.com/<project id>` packs (or **Shaders (Arke)** shader packs).
+- To support LeviLauncher on Windows as well, add a second `[[variants.""]]` entry with `side = "client"` and `platform = "win-x64"`, listing only mods whose Resources page includes the client side alongside your `curseforge.com/<project id>` packs (or **Shaders (Arke)** shader packs).
 
 Check that `lip` can read your file:
 
@@ -148,7 +148,7 @@ If installation fails partway through, `lip` undoes all file changes automatical
 
 Instead of writing `lip.toml` by hand, you can assemble a mixed client modpack directly in LeviLauncher 1.2.0 or later and export it:
 
-1. In an isolated GDK instance, install LeviMC mods from the **Marketplace** and add-ons, packs, worlds, or **Shaders (Arke)** from **CurseForge** (or with `curseforge install`). LeviLauncher tracks both kinds as packages—you can inspect them under **Resource Management** → **Packages**.
+1. In an isolated GDK instance, install LeviMC mods from **Resources** and add-ons, packs, worlds, or **Shaders (Arke)** from **CurseForge** (or with `curseforge install`). LeviLauncher tracks both kinds as packages—you can inspect them under **Resource Management** → **Packages**.
 
    ![The "All Packages" page of the instance "Survival" in LeviLauncher: "Complementary Shaders - Reimagined" and "Faithful 32x: Bedrock" with the "CurseForge" chip, and "LeviOptimize" 0.18.0 with the "LeviMC" chip, each with "Uninstall package".](./images/en/mix-curseforge-01-packages.svg)
 
@@ -158,7 +158,7 @@ Instead of writing `lip.toml` by hand, you can assemble a mixed client modpack d
 LeviLauncher writes a modpack `.zip` with `lip.toml` at its root automatically:
 
 - Game files are never included.
-- Packages installed from outside—LeviLamina, Marketplace mods, and CurseForge packages—become exact-version dependencies in `lip.toml`.
+- Packages installed from outside—LeviLamina, mods from Resources, and CurseForge packages—become exact-version dependencies in `lip.toml`.
 - Mod configuration files (`.json` and `.toml` files under `config/`, plus `config.json` and `config.toml`) are included and applied over the mods' own files.
 - Worlds, packs, and mods added by hand, along with files from local packages, are bundled into the `.zip`.
 - An exported pack that includes LeviLamina is marked as a modpack (`@modpack`); one without LeviLamina works on any game version its content supports.
@@ -167,7 +167,7 @@ When someone imports that `.zip` in LeviLauncher—using **Import** on the Conte
 
 ## What you have now
 
-- A working `lip.toml` modpack (or exported LeviLauncher modpack `.zip`) that combines LeviMC Marketplace mods with CurseForge add-ons, packs, worlds, or shader packs.
+- A working `lip.toml` modpack (or exported LeviLauncher modpack `.zip`) that combines mods from LeviMC Resources with CurseForge add-ons, packs, worlds, or shader packs.
 - A verified server installation where `lip` installs mods into `mods/`, extracts packs into `behavior_packs/` and `resource_packs/`, activates them in the world JSON files, and extracts any `.mcworld` into `worlds/`.
 - A repeatable way to pin exact CurseForge file versions or track the newest compatible release.
 

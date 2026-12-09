@@ -113,7 +113,7 @@ export function BrandMark({ className }: { className?: string }) {
 }
 
 /**
- * One project: the whole row leads to its home page (projectHome: Marketplace page, docs, or repository). A row that
+ * One project: the whole row leads to its home page (projectHome: Resources page, docs, or repository). A row that
  * leads to the repository says so with a GitHub mark beside the name.
  */
 function ProjectItem({ p, t, current, ctx }: { p: Project; t: UiStrings; current: boolean; ctx: LinkCtx }) {

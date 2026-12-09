@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 
-// Every script and module of the repository: the kit, levimc.org, the Marketplace, the build scripts, the docs sites'
+// Every script and module of the repository: the kit, levimc.org, Resources, the build scripts, the docs sites'
 // configs and scripts, and Doxygen's. Not linted: what a build writes, and the files served as they are.
 const eslintConfig = defineConfig([
   globalIgnores([

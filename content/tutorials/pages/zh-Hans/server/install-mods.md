@@ -1,6 +1,6 @@
 # 安装并管理模组
 
-学完这篇教程，你的服务器会运行两个模组：让服务器跑得更快的 LeviOptimize，以及运行脚本插件的 LegacyScriptEngine。你会在资源市场里找模组，用 `lip`（界面或命令）安装它们，确认 LeviLamina 已将它们加载，并学会更新和移除模组。
+学完这篇教程，你的服务器会运行两个模组：让服务器跑得更快的 LeviOptimize，以及运行脚本插件的 LegacyScriptEngine。你会在资源里找模组，用 `lip`（界面或命令）安装它们，确认 LeviLamina 已将它们加载，并学会更新和移除模组。
 
 ## 你需要准备
 
@@ -12,9 +12,9 @@
 
 ## 1. 在目录里找模组
 
-1. 打开[资源市场](https://levimc.org/zh-Hans/mods/)，搜索 `LeviOptimize`。
+1. 打开[资源](https://levimc.org/zh-Hans/mods/)，搜索 `LeviOptimize`。
 
-   ![levimc.org 的“资源市场”，搜索了“LeviOptimize”：一个结果，“LeviOptimize”，作者是 LiteLDev，标有“客户端和服务端”。](../../server/images/zh-Hans/install-mods-01-search.svg)
+   ![levimc.org 的“资源”，搜索了“LeviOptimize”：一个结果，“LeviOptimize”，作者是 LiteLDev，标有“客户端和服务端”。](../../server/images/zh-Hans/install-mods-01-search.svg)
 
 2. 打开它的页面。看**运行端**：给服务器用的模组必须包含服务端。再看游戏版本：其中必须有你的服务器版本。
 3. 页面默认选中标有**最新**的版本。要换一个，在**版本**标签页里点一行。有多个变体的模组，名称旁边还有**变体**菜单。
@@ -26,22 +26,22 @@
 
    去掉末尾的 `@<版本>`，`lip` 会自动选出与你的服务器相配的最新版本。
 
-   ![资源市场上 LeviOptimize 的页面，已打开 0.18.0 版本的“安装”菜单：提供客户端和服务端选项，并在“或在服务器目录中运行：”下方列出命令“lip install github.com/LiteLDev/LeviOptimize@0.18.0”。](../../server/images/zh-Hans/install-mods-02-install.svg)
+   ![资源中 LeviOptimize 的页面，已打开 0.18.0 版本的“安装”菜单：提供客户端和服务端选项，并在“或在服务器目录中运行：”下方列出命令“lip install github.com/LiteLDev/LeviOptimize@0.18.0”。](../../server/images/zh-Hans/install-mods-02-install.svg)
 
-安装时并不需要打开网站：`lip` 的「资源市场」页面显示的就是同样的资源。下面两种方式任选其一。
+安装时并不需要打开网站：`lip` 的「资源」页面显示的就是同样的资源。下面两种方式任选其一。
 
 ## 2. 安装模组
 
 ### 在界面里安装
 
-1. 在服务器的文件夹里启动 `lip`（`cd D:\servers\survival`，然后运行 `lip`）。按 `Esc` 移到侧边栏，按 `↓` 直到选中**资源市场**，按 `Enter`。
+1. 在服务器的文件夹里启动 `lip`（`cd D:\servers\survival`，然后运行 `lip`）。按 `Esc` 移到侧边栏，按 `↓` 直到选中**资源**，按 `Enter`。
 2. 按 `↑` 直到进入**搜索**，输入 `optim`，按 `Enter`。此时 LeviOptimize 已被选中。
 3. 按 `Enter`，再在**安装…**上按一次 `Enter`。
 4. `lip` 只列出与你的游戏和 LeviLamina 相配的版本。保持选中最新版本，按 `Enter`。
 5. `lip` 会给出计划，例如 `Dry run: would install LeviOptimize <版本>`。如果这个模组还需要别的模组，也会一并列出。在**应用**上按 `Enter`。
 6. 你应该看到 **✓ 完成。**；回到列表后，LeviOptimize 前面多了一个 **✓**。
 
-![安装之后的资源市场页面：LeviOptimize 这一行以对勾开头。](https://levimc.org/lip/screenshots/zh-Hans/first-server-19-mod-installed.svg)
+![安装之后的资源页面：LeviOptimize 这一行以对勾开头。](https://levimc.org/lip/screenshots/zh-Hans/first-server-19-mod-installed.svg)
 
 ### 用命令安装
 
@@ -81,7 +81,7 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
    ```
 
    ```text [界面]
-   资源市场 → 搜索 "LegacyScriptEngine" → Enter → 安装…
+   资源 → 搜索 "LegacyScriptEngine" → Enter → 安装…
    → 用 ← 和 → 选择变体 → Enter → 应用
    ```
 
@@ -134,7 +134,7 @@ LegacyScriptEngine（LSE）用于运行脚本语言编写的插件。它有四�
 
 - 让其他玩家连进来：[让朋友连上你的服务器](let-friends-join.md)。
 - 修改模组的设置：[配置](https://levimc.org/zh-Hans/lip/interface/config.html)。
-- 在 `lip` 里搜索、排序和筛选资源：[资源市场](https://levimc.org/zh-Hans/lip/interface/get_mods.html)。管理已安装的模组：[模组](https://levimc.org/zh-Hans/lip/interface/mods.html)。
+- 在 `lip` 里搜索、排序和筛选资源：[资源](https://levimc.org/zh-Hans/lip/interface/get_mods.html)。管理已安装的模组：[模组](https://levimc.org/zh-Hans/lip/interface/mods.html)。
 - 指定包的各种写法（版本、分支、ZIP 文件、文件夹、包文件、CurseForge 项目）：[管理包](https://levimc.org/zh-Hans/lip/guides/managing_packages.html)。
 - 脚本引擎及其支持的语言：[LegacyScriptEngine](https://levimc.org/zh-Hans/LegacyScriptEngine/)。
 - 给游戏客户端而不是服务器装模组：[玩模组](../play/install-mods.md)。

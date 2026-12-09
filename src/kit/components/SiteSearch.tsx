@@ -1,4 +1,4 @@
-// levimc-kit — the site-wide search for apps that are not docs sites (levimc.org, the Marketplace; kit 2.27): the LeviMC
+// levimc-kit — the site-wide search for apps that are not docs sites (levimc.org, Resources; kit 2.27): the LeviMC
 // bar's search button, Ctrl/⌘+K and "/", and the dialog over levimc.org's site-wide index of the page's language.
 //
 //   const search = useSiteSearch({ locale: chrome, onNavigate: (url) => … });
@@ -15,7 +15,7 @@ export interface UseSiteSearchOptions {
   locale: string;
   /** Go to a result's URL (absolute path + #hash). Default: a full page load. */
   onNavigate?: (url: string) => void;
-  /** "/" opens the search too (default); off where "/" focuses a search field of the page (the Marketplace's filter). */
+  /** "/" opens the search too (default); off where "/" focuses a search field of the page (the filter of Resources). */
   slashKey?: boolean;
 }
 

@@ -71,11 +71,11 @@
       ".kit-hero-paint",
       ".kit-footer-paint"
     ],
-    "source": "recorded: levimc.org/mods (the Marketplace), signed out, 8 December 2026; its decorative header art is hidden",
+    "source": "recorded: levimc.org/mods (Resources), signed out, 8 December 2026; its decorative header art is hidden",
     "title": {
-      "en": "The \"Marketplace\" on levimc.org, searched for \"LeviOptimize\": one result, \"LeviOptimize\" by LiteLDev, tagged \"Client & Server\".",
-      "zh-Hans": "levimc.org 的“资源市场”，搜索了“LeviOptimize”：一个结果，“LeviOptimize”，作者是 LiteLDev，标有“客户端和服务端”。",
-      "zh-Hant": "levimc.org 的「資源市場」，搜尋了「LeviOptimize」：一個結果，「LeviOptimize」，作者是 LiteLDev，標有「用戶端和伺服器端」。"
+      "en": "Resources on levimc.org, searched for \"LeviOptimize\": one result, \"LeviOptimize\" by LiteLDev, tagged \"Client & Server\".",
+      "zh-Hans": "levimc.org 的“资源”，搜索了“LeviOptimize”：一个结果，“LeviOptimize”，作者是 LiteLDev，标有“客户端和服务端”。",
+      "zh-Hant": "levimc.org 的「資源」，搜尋了「LeviOptimize」：一個結果，「LeviOptimize」，作者是 LiteLDev，標有「用戶端和伺服器端」。"
     },
     "notes": [
       {
@@ -138,9 +138,9 @@
     ],
     "source": "recorded: the page of LeviOptimize on levimc.org/mods with its Install menu open, signed out, 8 December 2026; its decorative header art is hidden",
     "title": {
-      "en": "The Marketplace page of LeviOptimize with the \"Install\" menu open for version 0.18.0: \"Client\" and \"Server\" options, and \"lip install github.com/LiteLDev/LeviOptimize@0.18.0\" under \"Or run this in your server folder:\".",
-      "zh-Hans": "资源市场上 LeviOptimize 的页面，已打开 0.18.0 版本的“安装”菜单：提供客户端和服务端选项，并在“或在服务器目录中运行：”下方列出命令“lip install github.com/LiteLDev/LeviOptimize@0.18.0”。",
-      "zh-Hant": "資源市場上 LeviOptimize 的頁面，已開啟 0.18.0 版本的「安裝」選單：提供用戶端和伺服器端選項，並在「或在伺服器目錄中執行：」下方列出指令「lip install github.com/LiteLDev/LeviOptimize@0.18.0」。"
+      "en": "The Resources page of LeviOptimize with the \"Install\" menu open for version 0.18.0: \"Client\" and \"Server\" options, and \"lip install github.com/LiteLDev/LeviOptimize@0.18.0\" under \"Or run this in your server folder:\".",
+      "zh-Hans": "资源中 LeviOptimize 的页面，已打开 0.18.0 版本的“安装”菜单：提供客户端和服务端选项，并在“或在服务器目录中运行：”下方列出命令“lip install github.com/LiteLDev/LeviOptimize@0.18.0”。",
+      "zh-Hant": "資源中 LeviOptimize 的頁面，已開啟 0.18.0 版本的「安裝」選單：提供用戶端和伺服器端選項，並在「或在伺服器目錄中執行：」下方列出指令「lip install github.com/LiteLDev/LeviOptimize@0.18.0」。"
     },
     "notes": [
       {

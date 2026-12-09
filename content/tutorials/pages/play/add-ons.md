@@ -39,7 +39,7 @@ You can import a pack file you already downloaded, or get one from CurseForge in
 
 **Install from CurseForge:**
 
-1. On the **Launch** page, click **CurseForge** on the **Marketplace** card (called **Resource Market** in earlier 1.2.0 beta builds).
+1. On the **Launch** page, click **CurseForge** on the **Resources** card (called **Resource Market** in earlier 1.2.0 beta builds).
 2. Find the add-on, behavior pack, or resource pack you want and install the file for your game version from its CurseForge page.
 
    ![The "CurseForge" page of LeviLauncher with "Class" set to "Addons": Minecraft Bedrock projects, starting with "Better on Bedrock v1.2.1" by xxpoggyislitxx.](./images/en/add-ons-02-curseforge.svg)

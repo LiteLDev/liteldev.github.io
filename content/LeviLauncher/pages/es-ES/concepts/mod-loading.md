@@ -28,16 +28,16 @@ Al iniciarse el juego, el cargador nativo recorre las carpetas de `mods\` por or
 
 ### LeviLamina
 
-[LeviLamina](https://levimc.org/LeviLamina/) es el cargador de mods de LeviMC. La mayoría de los mods del [Mercado](https://levimc.org/mods/) son para LeviLamina y requieren una versión de este compatible con la versión del juego de la instancia. LeviLauncher instala LeviLamina como un paquete mediante su gestor integrado en las instancias GDK de las versiones compatibles (usando el interruptor **Instalar LeviLamina** al instalar una versión, o desde la pestaña **Cargador** en **Configuración de instancia**).
+[LeviLamina](https://levimc.org/LeviLamina/) es el cargador de mods de LeviMC. La mayoría de los mods de [Recursos](https://levimc.org/mods/) son para LeviLamina y requieren una versión de este compatible con la versión del juego de la instancia. LeviLauncher instala LeviLamina como un paquete mediante su gestor integrado en las instancias GDK de las versiones compatibles (usando el interruptor **Instalar LeviLamina** al instalar una versión, o desde la pestaña **Cargador** en **Configuración de instancia**).
 
 ## Cuatro formas de añadir un mod <Badge platform="windows" />
 
 | Si añades | Qué hace LeviLauncher |
 | --- | --- |
-| Un mod del **Mercado de recursos** (o `mod install owner/repo`) | Lo instala como paquete con el gestor integrado, compatible con [lip](https://github.com/LiteLDev/lip): descarga la versión publicada para tu plataforma, instala sus dependencias y lo registra en el archivo `.lip\state.json` de la instancia. Si el mod requiere LeviLamina y no está instalado (o la versión instalada no es compatible), instala primero un LeviLamina compatible. Estos mods se pueden actualizar y desinstalar como paquetes. |
+| Un mod de **Recursos** (o `mod install owner/repo`) | Lo instala como paquete con el gestor integrado, compatible con [lip](https://github.com/LiteLDev/lip): descarga la versión publicada para tu plataforma, instala sus dependencias y lo registra en el archivo `.lip\state.json` de la instancia. Si el mod requiere LeviLamina y no está instalado (o la versión instalada no es compatible), instala primero un LeviLamina compatible. Estos mods se pueden actualizar y desinstalar como paquetes. |
 | Un paquete `.mcmod`, o un `.zip` o una carpeta con un `manifest.json` de mod | Lo extrae (o, si es una carpeta, lo copia) en una carpeta nueva dentro de `mods\`. |
 | Un único `.dll` | Pide su manifiesto en un formulario (**Nombre**, **Versión**, **Tipo** y, opcionalmente, **Autor**) y coloca el `.dll` en una carpeta nueva dentro de `mods\` con ese `manifest.json`. Desde la línea de comandos (`import` o `mod import`), el nombre es por defecto el del archivo, el tipo `preload-native` y la versión `0.0.0`. |
-| Un paquete LeviMC: un `.zip` o una carpeta con `lip.toml` en su raíz, o un archivo de paquete `.toml` | Lo instala como paquete, con los paquetes que necesita, igual que un mod del **Mercado de recursos**. Un archivo `.toml` por sí solo instala un paquete cuyos archivos se descargan todos. |
+| Un paquete LeviMC: un `.zip` o una carpeta con `lip.toml` en su raíz, o un archivo de paquete `.toml` | Lo instala como paquete, con los paquetes que necesita, igual que un mod de **Recursos**. Un archivo `.toml` por sí solo instala un paquete cuyos archivos se descargan todos. |
 
 Un paquete indica su entorno de ejecución mediante los campos `side` (`client` o `server`) y `platform` (por ejemplo, `win-x64`), tanto en su `lip.toml` como en `.lip\state.json`. Para el cliente, LeviLauncher instala la variante `client` del mod si existe y, de lo contrario, la variante predeterminada. Consulta [Mods e integraciones](../guide/mods-integrations) para más detalles, incluida la migración de paquetes antiguos.
 

@@ -75,7 +75,7 @@ On a Windows container host, use `ghcr.io/liteldev/levilamina-server:latest-wind
 
 ## 3. Add mods
 
-When setting up the server on its first start, the container installs the space-separated packages listed in the `PACKAGES` variable. Any mod on the [Marketplace](https://levimc.org/mods/) works; use the package name shown after `lip install` on the mod's page.
+When setting up the server on its first start, the container installs the space-separated packages listed in the `PACKAGES` variable. Any mod on [Resources](https://levimc.org/mods/) works; use the package name shown after `lip install` on the mod's page.
 
 To start a new server with mods, add the variable to the `docker run` command from step 1:
 

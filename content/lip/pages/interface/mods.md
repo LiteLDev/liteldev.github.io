@@ -2,7 +2,7 @@
 
 The Mods page lists what is installed on your server. After reading this page, you will know how to read the list, install a mod from a file, folder, or address, update and uninstall mods, and understand what each type of update does.
 
-To find and install mods from levimc.org, use the [Marketplace](./get_mods.md) page instead. If the keys or screen layout are new to you, read [A tour of the interface](./tour.md) first.
+To find and install mods from levimc.org, use the [Resources](./get_mods.md) page instead. If the keys or screen layout are new to you, read [A tour of the interface](./tour.md) first.
 
 ## The list
 
@@ -39,7 +39,7 @@ If a mod was not installed from a numbered version in its repository, a third ro
 
 | Source row | The mod was installed from |
 | --- | --- |
-| None | A version in its repository. This is what the Marketplace installs. |
+| None | A version in its repository. This is what Resources installs. |
 | `branch:main`, `tag:…` or `rev:…` | A branch, tag, or commit in its repository. |
 | An address starting with `https://` | A `.zip` file on the web. |
 | A path, such as `D:\downloads\SpawnTweaks` | A `.zip` file, `.toml` file or folder on your disk. |
@@ -54,14 +54,14 @@ The source determines what **Update** does; see [What an update does](#what-an-u
 
 In a folder without a server, the list is empty, and the first action row, **Set up server…**, takes you to the [Server](./server.md) page to set one up. Mods require a server.
 
-![The Mods page of an empty folder. The action rows are Set up server…, Install from source… and Marketplace, and the list says "No mods yet."](/screenshots/en/mods-05-no-server.svg)
+![The Mods page of an empty folder. The action rows are Set up server…, Install from source… and Resources, and the list says "No mods yet."](/screenshots/en/mods-05-no-server.svg)
 
 1. **Set up server…** appears only when the folder has no server.
 2. The details area shows a one-sentence description of the highlighted row.
 
-On a server without mods, the list is also empty, and **Marketplace** replaces Update all:
+On a server without mods, the list is also empty, and **Resources** replaces Update all:
 
-![The Mods page of a server without mods. "Marketplace" is highlighted, and the list says "No mods yet."](/screenshots/en/mods-06-no-mods.svg)
+![The Mods page of a server without mods. "Resources" is highlighted, and the list says "No mods yet."](/screenshots/en/mods-06-no-mods.svg)
 
 ## The menu of a mod
 
@@ -82,19 +82,19 @@ A dependency does not have an Uninstall option:
 
 ## Details
 
-**Details** shows the mod as it appears on the Marketplace page: its description, author, downloads, popularity, license, and dependencies.
+**Details** shows the mod as it appears on the Resources page: its description, author, downloads, popularity, license, and dependencies.
 
 ![The details of a mod in a dialog, with the buttons README, Open in browser and Close.](/screenshots/en/mods-03-details.svg)
 
 **README** opens the text written by the author about the mod. **Open in browser** opens the mod's page on levimc.org.
 
-The details come from the Marketplace on levimc.org. If the Marketplace does not list the mod—for example, one that you installed from your own disk—lip says "The Marketplace has no entry for this mod."
+The details come from Resources on levimc.org. If Resources does not list the mod—for example, one that you installed from your own disk—lip says "Resources has no entry for this mod."
 
-If the Marketplace cannot be read, lip says "Cannot read the Marketplace." Try again once your connection is back.
+If Resources cannot be read, lip says "Cannot read Resources." Try again once your connection is back.
 
 ## Installing from a source
 
-**Install from source…** installs a mod that you specify yourself, rather than one that you pick on the Marketplace page. Use it for a `.zip` file or folder that someone gave you, or for a mod not listed on levimc.org.
+**Install from source…** installs a mod that you specify yourself, rather than one that you pick on the Resources page. Use it for a `.zip` file or folder that someone gave you, or for a mod not listed on levimc.org.
 
 1. Press `↑` until the action row **Install from source…** is highlighted, then press `Enter`. lip asks how you want to specify the mod.
 
@@ -204,7 +204,7 @@ How Update and Update all handle a mod depends on where it was installed from. C
 
 | The mod was installed from | Update |
 | --- | --- |
-| A repository version, for example via the Marketplace | Moves it to the newest version compatible with your server. It does not stay at the version you originally picked. |
+| A repository version, for example via Resources | Moves it to the newest version compatible with your server. It does not stay at the version you originally picked. |
 | A branch, such as `branch:main` | Stays on that branch and updates to its latest state. |
 | A tag or a commit | Stays there. A commit never changes, and a tag changes only if its author moves it. |
 | A `.zip` file on the web | Downloads the file again and installs its current contents. |
@@ -220,7 +220,7 @@ To keep a mod at a specific version, do not update it. There is no way to pin a 
 
 ### When there is nothing newer
 
-When a mod is already at its newest version, there is nothing to apply: the plan says "Nothing would change." and shows only a **Close** button. This happens no matter how often you choose Update, even for a mod that the Marketplace installed at a specific version you picked.
+When a mod is already at its newest version, there is nothing to apply: the plan says "Nothing would change." and shows only a **Close** button. This happens no matter how often you choose Update, even for a mod that Resources installed at a specific version you picked.
 
 ![The plan of an update that changes nothing: "Nothing would change.", with a Close button.](/screenshots/en/mods-30-up-to-date.svg)
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The site-wide search of levimc.org (2026-11-23): one index per language over every LeviMC site this repository
-// publishes — levimc.org itself (home, about, community, support, the blog), the Marketplace, the tutorials, the FAQ and
+// publishes — levimc.org itself (home, about, community, support, the blog), Resources, the tutorials, the FAQ and
 // each project's docs — so the search of any page finds the pages of all of them. Before, each docs site searched
 // only itself and levimc.org's own pages and Mods had no search at all.
 //

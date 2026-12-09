@@ -51,7 +51,7 @@ const zhHant: typeof en = {
     androidMods: "Android 模組",
     launcherFeatures: [
       { title: "版本隔離", desc: "多個遊戲版本，資料各自獨立。" },
-      { title: "模組", desc: "載入資源市場上的或你自己的模組。" },
+      { title: "模組", desc: "載入資源中的或你自己的模組。" },
       { title: "存檔與資源包", desc: "匯入、匯出和備份存檔與資源包。" },
       { title: "帳戶", desc: "遊戲前切換 Xbox 帳戶。" },
     ],
@@ -125,7 +125,7 @@ const zhHant: typeof en = {
       "LeviLauncher 支援電腦、手機與 Mac（測試版）遊玩；LeviLamina 則在 Windows 伺服器與用戶端上載入模組。",
     oneCommand: "一條指令安裝",
     oneCommandDesc:
-      "lip 會連同相依套件一併安裝模組，資源市場則收錄了所有模組與安裝指令。",
+      "lip 會連同相依套件一併安裝模組，資源則收錄了所有模組與安裝指令。",
     multiLang: "你熟悉的語言",
     multiLangDesc:
       "使用現代 C++ 編寫原生模組，或透過 LegacyScriptEngine 以 JavaScript、Node.js、Lua、Python 編寫外掛。",

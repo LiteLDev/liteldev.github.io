@@ -105,7 +105,7 @@ export async function modJson(id: string, api: ApiVersion = 5): Promise<ModJson 
       return [
         {
           version,
-          // the version says it (a semver pre-release), as in every Marketplace client; GitHub's flag is not asked
+          // the version says it (a semver pre-release), as in every Resources client; GitHub's flag is not asked
           prerelease: isPrerelease(version),
           ...(release ? { released: release.date } : {}),
           releaseUrl: getReleaseUrl(repository, release),

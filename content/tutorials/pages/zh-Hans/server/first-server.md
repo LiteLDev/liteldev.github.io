@@ -153,7 +153,7 @@ LeviLamina 需要从 GitHub 下载。如果 `lip` 连不上 GitHub，会询问�
 
    ![D:\servers\survival 里的工作区页面：详情显示已安装的游戏和 LeviLamina 及其版本。](https://levimc.org/lip/screenshots/zh-Hans/first-server-12-workspace-server.svg)
 
-2. 模组稍后再从「资源市场」页面安装。现在先启动服务器：按 `Esc`，按 `↓` 选中**服务器**，按 `Enter`，再在**启动**上按 `Enter`。
+2. 模组稍后再从「资源」页面安装。现在先启动服务器：按 `Esc`，按 `↓` 选中**服务器**，按 `Enter`，再在**启动**上按 `Enter`。
 3. `lip` 会启动服务器。等待输出中出现 `Server started.` 这一行。其中带有 `[LeviLamina]` 的几行日志说明加载器已经在工作了。
 
    ![服务器运行时的服务器页面。输出显示 LeviLamina 正在加载、端口 19132 和 19133，以及“Server started.”，下面是输入行。](https://levimc.org/lip/screenshots/zh-Hans/first-server-21-running.svg)

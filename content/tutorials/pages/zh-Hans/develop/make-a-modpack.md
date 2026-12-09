@@ -1,6 +1,6 @@
 # 用 lip 制作整合包
 
-完成本教程后，你将学会手写整合包的 `lip.toml`，按需把基岩版资源包与行为包、世界或模组配置打包进去，在本地空服务器文件夹中用 `lip` 完成测试，并做好在 GitHub 和[资源市场](https://levimc.org/zh-Hans/mods/)上发布的准备。
+完成本教程后，你将学会手写整合包的 `lip.toml`，按需把基岩版资源包与行为包、世界或模组配置打包进去，在本地空服务器文件夹中用 `lip` 完成测试，并做好在 GitHub 和[资源](https://levimc.org/zh-Hans/mods/)上发布的准备。
 
 ## 你需要准备
 
@@ -19,7 +19,7 @@
 
 在编写 `lip.toml` 之前，先挑选要包含的模组，并确认它们支持相同的游戏版本和 LeviLamina 版本。
 
-1. 打开[资源市场](https://levimc.org/zh-Hans/mods/)，找到你想包含的各个模组，例如 `LeviOptimize` 和 `LegacyScriptEngine`。
+1. 打开[资源](https://levimc.org/zh-Hans/mods/)，找到你想包含的各个模组，例如 `LeviOptimize` 和 `LegacyScriptEngine`。
 2. 在每个模组的页面上，查看**适用端**以确认它支持服务端，并查看列出的游戏版本。
 3. 点击**安装**（或查看**版本**标签页），记下模组的包 ID 和版本号：
    - `github.com/LiteLDev/LeviOptimize`
@@ -35,7 +35,7 @@
 
 现在你应该有了一份包 ID 清单以及有交集的版本范围。如果某个模组不支持其他模组共用的游戏版本，请先将其移除或改选另一个游戏版本，再继续下一步。
 
-![levimc.org 上 LeviOptimize 的 Marketplace 页面：右上角是“安装”按钮，有“版本 (39)”标签页，兼容性信息显示“运行端”为服务端和客户端、“LeviLamina”为 26.60.*。](../../develop/images/zh-Hans/make-a-modpack-02-marketplace.svg)
+![levimc.org 上 LeviOptimize 的资源页面：右上角是“安装”按钮，有“版本 (39)”标签页，兼容性信息显示“运行端”为服务端和客户端、“LeviLamina”为 26.60.*。](../../develop/images/zh-Hans/make-a-modpack-02-marketplace.svg)
 
 ## 2. 编写 lip.toml
 
@@ -69,7 +69,7 @@ platform = "win-x64"
 - `format` 必须为 `4`。
 - `id` 是包 ID，需为有效的 [Go 模块路径](https://go.dev/ref/mod#module-path)。如果打算发布到 GitHub，它必须与你的仓库路径一致（`github.com/<you>/<repo>`）。
 - `version` 是不带前缀 `v` 的 [SemVer 2.0.0](https://semver.org/) 版本号。
-- `[info]` 设置在资源市场和 LeviLauncher 中显示的 `name`、`description`、`tags` 以及可选的 `logo`（指向图片的 `https://` 网址）。`lip` 本身会忽略 `[info]`。
+- `[info]` 设置在资源和 LeviLauncher 中显示的 `name`、`description`、`tags` 以及可选的 `logo`（指向图片的 `https://` 网址）。`lip` 本身会忽略 `[info]`。
 - `[[variants.""]]` 定义默认变体（`""`）下的一个条目。服务端整合包使用 `side = "server"` 和 `platform = "win-x64"`。即便在 Linux 和 macOS 上，`lip` 也使用 `win-x64`；如果目标平台是 Linux 服务端而非 Windows 服务端，只需把 `"github.com/LiteLDev/bds"` 替换为 `"github.com/LiteLDev/bds#linux"`，同时保持 `platform = "win-x64"`。
 - `[variants."".deps]` 列出依赖项。凡是包含 `/`、`.`、`#` 或 `@` 的键名都必须加上引号：
   - `"@modpack" = "*"` 将该包标记为整合包。设为 `"*"` 以外的任何值都会导致 `lip.toml` 无效。
@@ -87,7 +87,7 @@ platform = "win-x64"
 
 ## 3. 内嵌资源包与行为包、世界或模组配置（可选）
 
-如果你的整合包只需要资源市场上的模组，可直接跳到第 4 步。
+如果你的整合包只需要资源中的模组，可直接跳到第 4 步。
 
 要把 `.mcpack` 资源包或行为包、`.mcaddon` 附加包、`.mcworld` 世界或自定义模组配置文件一并打包进整合包文件夹，可以把它们放到 `my-modpack` 的子文件夹中，例如：
 
@@ -208,7 +208,7 @@ lip run
    ![位于 ~/modpacks/my-modpack 的终端：“git tag v0.1.0”没有输出，“git push origin v0.1.0”输出“To https://github.com/steve-example/my-modpack.git”和“ * [new tag]         v0.1.0 -> v0.1.0”。](../../develop/images/zh-Hans/make-a-modpack-05-tag.svg)
 
 ::: warning 标签必须与 `version` 一致
-在标签 `v0.1.0` 处，`lip.toml` 中必须写有 `version = "0.1.0"`。如果两者不一致，`lip`、资源市场和 LeviLauncher 都会跳过该标签。
+在标签 `v0.1.0` 处，`lip.toml` 中必须写有 `version = "0.1.0"`。如果两者不一致，`lip`、资源和 LeviLauncher 都会跳过该标签。
 :::
 
 标签发布后，在另一个空文件夹中测试从 GitHub 安装：
@@ -218,7 +218,7 @@ lip install github.com/<you>/my-modpack --dry-run
 lip install github.com/<you>/my-modpack
 ```
 
-关于完整的 GitHub 发布流程以及如何将包上架[资源市场](https://levimc.org/zh-Hans/mods/)，请参阅[用 lip 发布你的模组](./publish-a-package.md)。
+关于完整的 GitHub 发布流程以及如何将包上架[资源](https://levimc.org/zh-Hans/mods/)，请参阅[用 lip 发布你的模组](./publish-a-package.md)。
 
 ## 你现在有了什么
 
@@ -228,7 +228,7 @@ lip install github.com/<you>/my-modpack
 
 ## 下一步
 
-- 创建 GitHub 发布版本并将整合包上架资源市场：[用 lip 发布你的模组](./publish-a-package.md)。
+- 创建 GitHub 发布版本并将整合包收录到资源：[用 lip 发布你的模组](./publish-a-package.md)。
 - 在整合包中同时使用 CurseForge 附加包、资源与行为包、世界和 LeviMC 模组：[结合 CurseForge 与 LeviMC 内容的整合包](./mix-curseforge-and-levimc.md)。
 - 直接从 LeviLauncher 生成客户端整合包：[从 LeviLauncher 导出整合包](./export-modpack-from-levilauncher.md)。
 - 了解服主如何安装和更新整合包：[用整合包运行服务器](../server/use-a-modpack.md)。

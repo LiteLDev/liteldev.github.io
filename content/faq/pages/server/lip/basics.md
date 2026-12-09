@@ -115,7 +115,7 @@ Stop the server and move or copy the whole folder, including `.lip`. Then run li
 
 ### Where do packages come from?
 
-From public git repositories, mostly on GitHub. There is no central registry. A package is named by its repository address, such as `github.com/LiteLDev/LegacyScriptEngine`. Since lip 0.45, `curseforge.com/<project id>` also names a Bedrock add-on, pack or world project of [CurseForge](https://www.curseforge.com/minecraft-bedrock), such as `curseforge.com/1564118`. The Marketplace page in the interface lists the mods of [levimc.org](https://levimc.org) or the projects of CurseForge, one source at a time. See [Name a package](https://levimc.org/lip/guides/managing_packages.html#name-a-package).
+From public git repositories, mostly on GitHub. There is no central registry. A package is named by its repository address, such as `github.com/LiteLDev/LegacyScriptEngine`. Since lip 0.45, `curseforge.com/<project id>` also names a Bedrock add-on, pack or world project of [CurseForge](https://www.curseforge.com/minecraft-bedrock), such as `curseforge.com/1564118`. The Resources page in the interface lists the mods of [levimc.org](https://levimc.org) or the projects of CurseForge, one source at a time. See [Name a package](https://levimc.org/lip/guides/managing_packages.html#name-a-package).
 
 ### How do I install a package from my disk?
 

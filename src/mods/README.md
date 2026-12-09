@@ -1,6 +1,6 @@
-# Marketplace
+# Resources
 
-The Marketplace (资源市场 / 資源市場; it was LeviMC Mods, and pkg.levimc.org before that) is the catalogue of
+Resources (资源 / 資源; it was the Marketplace, 资源市场 / 資源市場, LeviMC Mods before that, and pkg.levimc.org before both) is the catalogue of
 resources for Minecraft Bedrock — LeviLamina mods and plugins, script engines and their plugins — served at
 <https://levimc.org/mods/>. Every resource in it can be installed with [lip](https://github.com/LiteLDev/lip), and
 lip, LeviLauncher and LeviLauncher-Android browse the same catalogue. The site, lip and LeviLauncher follow one set

@@ -1,6 +1,6 @@
 # 管理包
 
-读完本页，你就能用 `lip` 命令安装、列出、更新和卸载包，掌握指定包的各种写法，并在命令实际执行前预览它会做什么。在界面里，同样的操作在[模组](../interface/mods.md)和[资源市场](../interface/get_mods.md)页面完成。
+读完本页，你就能用 `lip` 命令安装、列出、更新和卸载包，掌握指定包的各种写法，并在命令实际执行前预览它会做什么。在界面里，同样的操作在[模组](../interface/mods.md)和[资源](../interface/get_mods.md)页面完成。
 
 ## 什么是包
 
@@ -97,7 +97,7 @@ lip install curseforge.com/1564118
 lip install curseforge.com/1564118@9757437.0.0
 ```
 
-对于项目中每个 CurseForge 允许其他程序下载的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，lip 各生成一个包。不带引用时，lip 安装适用于工作区游戏的最新文件；带 `@<version>` 时，安装该 ID 的文件，这个包也就被固定了。lip 把基岩版包写入 `behavior_packs/` 和 `resource_packs/`，并在服务器的世界中启用它们；世界则写入 `worlds/`。见 [CurseForge 的包](../concepts/lip_toml.md#curseforge-的包)和[基岩版内容](../concepts/lip_toml.md#基岩版内容)。界面的[资源市场](../interface/get_mods.md)页面也能列出这些项目。
+对于项目中每个 CurseForge 允许其他程序下载的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，lip 各生成一个包。不带引用时，lip 安装适用于工作区游戏的最新文件；带 `@<version>` 时，安装该 ID 的文件，这个包也就被固定了。lip 把基岩版包写入 `behavior_packs/` 和 `resource_packs/`，并在服务器的世界中启用它们；世界则写入 `worlds/`。见 [CurseForge 的包](../concepts/lip_toml.md#curseforge-的包)和[基岩版内容](../concepts/lip_toml.md#基岩版内容)。界面的[资源](../interface/get_mods.md)页面也能列出这些项目。
 
 ## 安装
 
