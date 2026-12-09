@@ -1952,9 +1952,6 @@
     flex: 1 1 auto;
     margin: 0;
   }
-  .mods-readme-langs {
-    margin: var(--px);
-  }
   .mods-readme-version {
     margin-left: auto;
     font-family: var(--font-mono);

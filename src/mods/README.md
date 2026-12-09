@@ -28,9 +28,13 @@ It is one part of levimc.org's one package and one build (the [root README](../.
 - **Mod pages** (`/mods/<id>/`, e.g. `/mods/github.com/LiteLDev/LegacyScriptEngine/`) are prerendered with the README and
   package file of the default variant's latest version; other variants and
   versions (`?variant=&version=`) are fetched in the browser: the package file's data from the mod's
-  JSON, the README from GitHub. A README is read at the version's tag, never the default branch, and only as
+  JSON, the README from GitHub. A README is read at the version's tag, never the default branch, as
   `README.md`, `README.zh-Hans.md`, `README.zh-Hant.md`, or `README.zh.md` (its script told from its text; an explicit
-  one wins), one per site language (`src/mods/lib/readme-language.ts`). Tabs: Description, Gallery (`?tab=gallery`, when the mod has one, see
+  one wins), and as the READMEs in English or Chinese that these link to, whatever their names (`README_EN.md`,
+  `README.zh-CN.md`, `docs/README_zh.md`), one per site language (`src/mods/lib/readme-language.ts`). The page shows
+  the one in its language, with no menu of its own: a README's link to itself in another language ("English | 简体中文")
+  leads to this page in that language, as the language menu does, and one in a language the site has no pages in
+  still leads to GitHub. Tabs: Description, Gallery (`?tab=gallery`, when the mod has one, see
   [Galleries](#galleries)), Versions (`?tab=versions`), Dependencies
   (`?tab=dependencies`). The sidebar shows the sides, platforms and LeviLamina range of the selection, the
   license's family and SPDX id, when it was first published (`created`, see [JSON](#json)) and last updated, the

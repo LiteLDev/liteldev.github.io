@@ -8,17 +8,23 @@ import {
   type ReactNode,
 } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
+import { useLocation } from "react-router";
+import { writePref } from "../../kit/components/prefs";
 import { PixelIcon, useTheme } from "../kit-ui";
 import { useI18n } from "../i18n";
 import { copyText } from "../lib/clipboard";
 import {
+  repositoryFileOf,
   resolveMarkdownUrl,
   resolveSrcSet,
   themedMedia,
   type RepositoryRenames,
 } from "../lib/markdown";
 import type { RepoBaseUrls } from "../lib/mods";
+import { localeOfReadmeLink, type Readme } from "../lib/readme-language";
 import { README_PLUGINS } from "../lib/readme-pipeline";
+import { localeInfo, stripLocale, withLocale } from "../locales";
+import { RouterLink } from "./router-link";
 
 export interface MarkdownProps {
   children: string;
@@ -28,11 +34,16 @@ export interface MarkdownProps {
   blobBase: string;
   /** Repositories that moved, so links to their old addresses can be updated. */
   renames: RepositoryRenames;
+  /** The README's folder in the repository (`docs/`), which its relative paths start from; the root when absent. */
+  dir?: string;
+  /** The READMEs of the version in each language: a link to one leads to this page in its language. */
+  readmes?: readonly Readme[];
 }
 
 interface ReadmeContextValue {
   bases: RepoBaseUrls;
   renames: RepositoryRenames;
+  readmes: readonly Readme[];
 }
 
 /**
@@ -43,6 +54,7 @@ interface ReadmeContextValue {
 const ReadmeContext = createContext<ReadmeContextValue>({
   bases: { raw: "", blob: "" },
   renames: {},
+  readmes: [],
 });
 
 /** A fenced block in the kit's code frame, with a copy button. */
@@ -84,9 +96,26 @@ function CodeBlock({ children }: { children?: ReactNode }) {
 
 const components: Components = {
   // READMEs link and embed files relative to their own repository.
+  // A link to the README in another language ("English | 简体中文") leads to this page in that language, as the
+  // language menu does; one in a language the site has no pages in still leads to the file.
   a: function ReadmeLink({ node, href, ...props }) {
-    const { bases, renames } = useContext(ReadmeContext);
-    return <a href={resolveMarkdownUrl(href, "link", bases, renames)} {...props} />;
+    const { bases, renames, readmes } = useContext(ReadmeContext);
+    const { locale } = useI18n();
+    const { pathname, search } = useLocation();
+    const resolved = resolveMarkdownUrl(href, "link", bases, renames);
+    const file = repositoryFileOf(resolved, bases);
+    const target = file === null ? null : localeOfReadmeLink(file, readmes, locale);
+    if (target === null) return <a href={resolved} {...props} />;
+    const { lang } = localeInfo(target);
+    return (
+      <RouterLink
+        href={withLocale(stripLocale(pathname), target) + search}
+        exact
+        hrefLang={lang}
+        onClick={() => target !== locale && writePref("lang", lang)}
+        {...props}
+      />
+    );
   },
   img: function ReadmeImage({ node, src, srcSet, ...props }) {
     const { bases, renames } = useContext(ReadmeContext);
@@ -122,6 +151,8 @@ const components: Components = {
   ),
 };
 
+const NO_READMES: readonly Readme[] = [];
+
 /**
  * A README, rendered the same way at build time and in the browser (when
  * another version is picked), into the kit's prose styles. Memoized: the
@@ -132,10 +163,12 @@ export const Markdown = memo(function Markdown({
   rawBase,
   blobBase,
   renames,
+  dir = "",
+  readmes = NO_READMES,
 }: MarkdownProps) {
   const context = useMemo(
-    () => ({ bases: { raw: rawBase, blob: blobBase }, renames }),
-    [rawBase, blobBase, renames],
+    () => ({ bases: { raw: rawBase, blob: blobBase, dir }, renames, readmes }),
+    [rawBase, blobBase, dir, renames, readmes],
   );
   return (
     <ReadmeContext value={context}>

@@ -281,7 +281,32 @@ export function resolveMarkdownUrl(
   // `#%E7%89%B9%E6%80%A7` names the heading `#特性`: spell it like its id.
   if (url.startsWith("#")) return decodeFragment(url);
   if (ABSOLUTE_URL.test(url)) return updateUrl(url, renames);
-  return resolveRelative(url, kind === "image" ? bases.raw : bases.blob, bases.blob);
+  // a README in a folder (`docs/README_EN.md`) links relative to that folder
+  const path = url.startsWith("/") ? url : (bases.dir ?? "") + url;
+  return resolveRelative(path, kind === "image" ? bases.raw : bases.blob, bases.blob);
+}
+
+/**
+ * The file of the repository that a link resolved by {@link resolveMarkdownUrl} leads to (`README.zh.md`,
+ * `docs/README_EN.md`), at whatever ref: under `bases.blob`, or a GitHub URL of the same repository; null for
+ * anything else.
+ */
+export function repositoryFileOf(href: string | undefined, bases: RepoBaseUrls): string | null {
+  if (!href) return null;
+  const url = href.replace(/[?#].*$/, "");
+  let path: string | undefined;
+  if (url.startsWith(bases.blob)) path = url.slice(bases.blob.length);
+  else {
+    const repository = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\//i.exec(bases.blob)?.[1];
+    const match = /^https:\/\/(?:www\.)?github\.com\/([^/]+\/[^/]+)\/(?:blob|tree|raw)\/[^/]+\/(.+)$/i.exec(url);
+    if (repository && match && match[1]!.toLowerCase() === repository.toLowerCase()) path = match[2];
+  }
+  if (!path) return null;
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
 }
 
 /**
