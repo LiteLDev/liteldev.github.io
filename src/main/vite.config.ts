@@ -8,6 +8,7 @@ import { FONT_HEAD_HTML } from '../kit/components/fonts.ts';
 import { noJsDarkCss } from '../kit/static/nojs-dark.mjs';
 import { PREPAINT_SCRIPT, ROOT_REDIRECT_SCRIPT } from './prepaint.ts';
 import { levimcBlog } from './blog/plugin.ts';
+import { levimcDonors } from './data/donors-plugin.ts';
 
 /**
  * Inlines the no-flash theme script, the root's language redirect and the kit's web fonts into index.html, and — like every docs page —
@@ -56,7 +57,8 @@ export default defineConfig({
     fs: { allow: [repo] },
   },
   // levimcBlog: content/blog → the /blog/ pages' data (virtual modules) and feeds
-  plugins: [levimcBlog(), react(), tailwindcss(), levimcHead()],
+  // levimcDonors: .cache/donors/supporters.json (scripts/donors.mjs) → /support/'s supporters
+  plugins: [levimcBlog(), levimcDonors(), react(), tailwindcss(), levimcHead()],
   build: {
     outDir: join(repo, 'dist'),
     emptyOutDir: true,

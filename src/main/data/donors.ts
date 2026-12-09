@@ -1,6 +1,7 @@
-// Supporters listed on /support/. The list lives in public/donors.csv (still served at /donors.csv) and is
-// read at build time, so the page is prerendered with every supporter instead of fetching the CSV later.
-import donorsCsv from '../../../public/donors.csv?raw';
+// One supporter on /support/. The list comes from three places, gathered at build time by
+// scripts/donors.mjs: public/donors.csv (still served at /donors.csv), OpenCollective's API and
+// Afdian's API. The build merges them into .cache/donors/supporters.json (see donors-plugin.ts),
+// so the page is prerendered with every supporter instead of fetching anything later.
 
 export interface DonorEntry {
   name: string;
@@ -73,4 +74,30 @@ export function parseDonorsCsv(csvText: string): DonorEntry[] {
     .filter((donor) => donor.name.length > 0);
 }
 
-export const DONORS: readonly DonorEntry[] = parseDonorsCsv(donorsCsv);
+/** How a name is compared across sources: trimmed, one space between words, case-insensitive. */
+export function donorKey(name: string): string {
+  return name.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+/**
+ * The sources' supporters, in the sources' order, each name once: a supporter who is in
+ * donors.csv and also on a donation platform is listed as the CSV spells them (the CSV comes
+ * first), and a platform whose entry is already there adds nothing. Within one source duplicate
+ * names are folded too — OpenCollective can hold the same display name twice.
+ */
+export function mergeDonors(...sources: readonly (readonly DonorEntry[])[]): DonorEntry[] {
+  const seen = new Set<string>();
+  const merged: DonorEntry[] = [];
+
+  for (const source of sources) {
+    for (const donor of source) {
+      const name = donor.name.trim();
+      const key = donorKey(name);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      merged.push({ ...donor, name });
+    }
+  }
+
+  return merged;
+}

@@ -10,6 +10,7 @@
 // the README); this one checks what this site does on top: its pages and languages, the blog, the 404 handling.
 // Needs Playwright's Chromium (`npx playwright install chromium`); $LEVIMC_PW_DIR names another node_modules
 // directory to take Playwright from.
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const args = process.argv.slice(2);
@@ -128,8 +129,17 @@ await check('prerendered HTML: every route in every language is real static HTML
   const support = await (await fetch(base + 'support/')).text();
   const csv = await (await fetch(base + 'donors.csv')).text();
   const rows = csv.split(/\r?\n/).filter((l) => l.trim()).length - 1;
+  // the build merged the CSV with what OpenCollective and Afdian answered (scripts/donors.mjs); the CSV's
+  // row count is the fallback when the build's cache is not beside the site being checked
+  let expected = rows;
+  try {
+    const merged = JSON.parse(readFileSync(new URL('../.cache/donors/supporters.json', import.meta.url), 'utf8'));
+    if (Array.isArray(merged.donors)) expected = merged.donors.length;
+  } catch {
+    /* no build cache: compare with the CSV alone */
+  }
   const cards = (support.match(/class="lm-donor"/g) || []).length;
-  assert(cards === rows, `support/: ${cards} donor cards prerendered, donors.csv has ${rows} rows`);
+  assert(cards === expected, `support/: ${cards} donor cards prerendered, the build merged ${expected} supporters (${rows} from donors.csv)`);
   return `${ROUTES.length} routes × ${Object.keys(PREFIX).length} languages; ${cards} supporters prerendered`;
 });
 

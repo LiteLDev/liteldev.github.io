@@ -41,17 +41,35 @@ jobs:
           key: mods-registry-v2-${{ github.run_id }}
           restore-keys: mods-registry-v2-
 
+      # What earlier builds fetched for /support/ (scripts/donors.mjs): a platform that cannot be asked this time
+      # (an outage, a rate limit) is shown from its last copy instead of disappearing from the page.
+      - uses: actions/cache/restore@v6
+        with:
+          path: .cache/donors
+          key: donors-${{ github.run_id }}
+          restore-keys: donors-
+
       # The whole site into dist/ (scripts/build.mjs). The token lets the Mods build read each package repository from
       # GitHub's GraphQL API (renamed repositories, stars, release dates, license).
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # The supporters' APIs (scripts/donors.mjs). Afdian's open API adds amounts and dates and needs both of
+          # its values; without them the public sponsor list is read. OpenCollective works without a token.
+          AFDIAN_USER_ID: ${{ secrets.AFDIAN_USER_ID }}
+          AFDIAN_TOKEN: ${{ secrets.AFDIAN_TOKEN }}
+          OPENCOLLECTIVE_TOKEN: ${{ secrets.OPENCOLLECTIVE_TOKEN }}
 
       # Saved only when it changed (the key is its hash).
       - uses: actions/cache/save@v6
         with:
           path: .cache/mods
           key: mods-registry-v2-${{ hashFiles('.cache/mods/registry.json') }}
+
+      - uses: actions/cache/save@v6
+        with:
+          path: .cache/donors
+          key: donors-${{ hashFiles('.cache/donors/*.json') }}
 
       # LeviLamina's API reference (/LeviLamina/api/): Doxygen over the headers of LiteLDev/LeviLamina, written into
       # dist/LeviLamina/api/ with the docs' chrome (doxygen/build.sh).

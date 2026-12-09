@@ -186,7 +186,7 @@ const en = {
     donorsError: "Could not load the donor list from donors.csv.",
     donorsEmptyTitle: "No donor entries yet",
     donorsEmpty:
-      "Add one or more rows to public/donors.csv and refresh this page.",
+      "Add rows to public/donors.csv, or configure the donation platforms for the build, and build the site again.",
     donorLinkLabel: "Open link",
   },
 

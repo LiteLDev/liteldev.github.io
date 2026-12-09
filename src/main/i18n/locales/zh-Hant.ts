@@ -179,7 +179,7 @@ const zhHant: typeof en = {
     donorsErrorTitle: "無法載入捐贈資料",
     donorsError: "無法從 donors.csv 讀取捐贈者列表。",
     donorsEmptyTitle: "還沒有捐贈記錄",
-    donorsEmpty: "在 public/donors.csv 中新增一或多行資料，再重新整理頁面即可。",
+    donorsEmpty: "在 public/donors.csv 新增資料，或在建置時設定捐助平台，然後重新建置網站。",
     donorLinkLabel: "開啟連結",
   },
 

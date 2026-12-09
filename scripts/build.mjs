@@ -35,6 +35,8 @@ function place(from, to) {
 
 const steps = {
   main() {
+    // the supporters of public/donors.csv, OpenCollective and Afdian → .cache/donors/supporters.json
+    node('scripts/donors.mjs');
     node(VITE, 'build', 'src/main');
     node(VITE, 'build', 'src/main', '--ssr', 'entry-server.tsx', '--outDir', join(REPO, '.kit/ssr'));
     node('src/main/prerender.mjs');

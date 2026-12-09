@@ -179,7 +179,7 @@ const zh: typeof en = {
     donorsErrorTitle: "无法加载捐赠数据",
     donorsError: "无法从 donors.csv 读取捐赠者列表。",
     donorsEmptyTitle: "还没有捐赠记录",
-    donorsEmpty: "向 public/donors.csv 中添加一行或多行数据后刷新页面即可。",
+    donorsEmpty: "向 public/donors.csv 添加数据，或在构建时配置捐助平台，然后重新构建站点。",
     donorLinkLabel: "打开链接",
   },
 

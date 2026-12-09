@@ -1,6 +1,6 @@
 import { PixelButton, PixelIcon } from '../../kit/components';
 import { PageHeader } from '../components/ui';
-import { DONORS } from '../data/donors';
+import { DONORS } from '../data/supporters';
 import { useI18n } from '../i18n';
 
 const DONATION_CHANNELS = [

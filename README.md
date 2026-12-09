@@ -54,6 +54,18 @@ npm run preview
 repository from GitHub: set `GITHUB_TOKEN` to avoid its rate limits. `npm run smoke -- docs mods` runs only those
 checks (`main`, `chrome`, `docs`, `mods`, `prefs`).
 
+The Supporters section of `/support/` is gathered at build time — `npm run build` runs `scripts/donors.mjs` before
+the site's build — from three sources: `public/donors.csv` (still served at `/donors.csv`),
+OpenCollective (`OPENCOLLECTIVE_SLUG`, default `levimc`; `OPENCOLLECTIVE_TOKEN` optionally raises its rate
+limit) and Afdian (`AFDIAN_USER_ID`, default the public id behind `afdian.com/a/liteldev`; it and
+`AFDIAN_TOKEN` come from `afdian.com/dashboard/dev`). With `AFDIAN_TOKEN` set, Afdian's creator API is asked,
+which adds amounts and first payment dates; without it, the public sponsor list Afdian's page shows is used
+(names and links only). The sources are merged — a supporter who is in the CSV and on a platform is listed as
+the CSV spells them — into `.cache/donors/supporters.json`. `deploy.yml` passes `AFDIAN_USER_ID`,
+`AFDIAN_TOKEN` and `OPENCOLLECTIVE_TOKEN` from the repository's secrets. `node scripts/donors.mjs --offline`
+merges the last fetched copies instead of asking the platforms, and `npm run dev` shows the CSV (or the last
+build's cache) without fetching anything.
+
 LeviLamina's API reference is made after the build, when Doxygen is installed: `bash doxygen/build.sh`.
 
 Workflows (`.github/workflows/`):
@@ -68,8 +80,8 @@ Workflows (`.github/workflows/`):
 
 What the workflows keep in the Actions cache, each under a key made from everything it depends on: `node_modules`
 (`.github/actions/setup-node/`, by `package-lock.json`), what the Mods build read from the mods' repositories
-(`.cache/mods/`) and, in `deploy.yml`, LeviLamina's API reference (by LeviLamina's commit, Doxygen's version,
-`doxygen/` and the docs' navigation).
+(`.cache/mods/`), what `/support/` fetched from OpenCollective and Afdian (`.cache/donors/`) and, in `deploy.yml`,
+LeviLamina's API reference (by LeviLamina's commit, Doxygen's version, `doxygen/` and the docs' navigation).
 
 ## Contributing
 
