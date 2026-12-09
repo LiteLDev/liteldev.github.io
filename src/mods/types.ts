@@ -112,7 +112,7 @@ export interface CatalogEntry {
   popularityRank: number;
   /** The popularity rows show (see `lib/popularity.ts`); 0 for an unlisted mod. */
   heat: number;
-  /** The default-order score (see `lib/ranking.ts`): higher first. */
+  /** The default order (see `lib/ranking.ts`): N for the first listed mod, down to 1 for the last; higher first. */
   rank: number;
   /** SPDX id; absent when GitHub reports none or was not asked. */
   license?: string;

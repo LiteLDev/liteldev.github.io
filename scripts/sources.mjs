@@ -9,8 +9,9 @@
 //   true. --dry-run only logs them.
 // - Prints a fingerprint of the rest: every version tag of every repository in repos.txt (Resources), and the
 //   commits LiteLDev/LeviLamina (the API reference, doxygen/build.sh) and LiteLDev/BeDD (its AsyncAPI document,
-//   content/BeDD/scripts/fetch-spec.mjs) are at. A new fingerprint means a deploy would publish something new. It is
-//   empty when a repository could not be asked: the next run tries again.
+//   content/BeDD/scripts/fetch-spec.mjs) are at, and the day (UTC), which seeds Resources' default order
+//   (src/mods/lib/ranking.ts): a new day is a new order. A new fingerprint means a deploy would publish something new.
+//   It is empty when a repository could not be asked: the next run tries again.
 //
 // Writes `removed=<owner/repo,…>` and `fingerprint=<sha256>` to standard output (as $GITHUB_OUTPUT takes them) and
 // logs to standard error. GITHUB_TOKEN, when set, is used for the API.
@@ -68,6 +69,8 @@ for (const [repo, ref] of Object.entries(BRANCHES)) {
     unknown++;
   }
 }
+
+lines.push(`day ${new Date().toISOString().slice(0, 10)}`);
 
 gone.sort();
 if (gone.length) {

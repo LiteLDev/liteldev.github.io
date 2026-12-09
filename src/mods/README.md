@@ -110,8 +110,8 @@ Version 4 (`/api/v4/mods/`) is frozen: the same files with every variant as publ
 before version 5; it goes away once they are no longer used.
 
 [`/api/v5/mods/index.json`](https://levimc.org/api/v5/mods/index.json) is the listing as `/mods/` shows it, unfiltered and in the
-default order (a query string does not reach the host, so filtering is left to the reader, by the rules of
-[Filters](#filters)):
+default order, which is drawn anew each day and is the same as the page's that day (see **Default order** below; a
+query string does not reach the host, so filtering is left to the reader, by the rules of [Filters](#filters)):
 
 ```
 { url, stats: { projects, authors, versions }, sort: "relevance",
@@ -270,15 +270,25 @@ variant's latest version), never the default branch, so it changes with the next
   references; embedded `data:image/png|webp|jpeg` sprites and `#id` references are fine). The build log says
   what it left out (`showcase: …`).
 
-**Default order** (relevance without a search, `src/mods/lib/ranking.ts`), fitted
-over the whole catalogue at every build, one row per repository:
-negative-binomial GLMs give the stars and dependents a mod like it would get
-(stars: covariates fixed before anyone could star it, chosen by BIC — age (from the repository's creation),
-owner, logo, license, a featured tag, sides; dependents: age
-only); a Poisson–Gamma model gives the posterior E[ln θ] of its quality from
-its actual stars and dependents against those; and each game version it is
-behind the newest costs ln q, q being how often the catalogue's mods keep
-supporting the next version. The build log prints the fitted model.
+**Default order** (relevance without a search, and the JSON's order; `src/mods/lib/ranking.ts`), worked out over the
+whole catalogue at every build, one row per repository: two orders take turns, quality first — places 1, 3, 5 … go
+to the best quality not shown yet, places 2, 4, 6 … to the best trend not shown yet — so the first page always
+shows what is being installed right now, mostly new mods, next to the catalogue's best.
+
+- **Quality**: negative-binomial GLMs give the stars and dependents a mod like it would get (stars: covariates fixed
+  before anyone could star it, chosen by BIC — age (from the repository's creation), owner, logo, license, a
+  featured tag, sides; dependents: age only); a Poisson–Gamma model gives the posterior of its quality θ from its
+  actual stars and dependents against those; and each game version it is behind the newest costs ln q, q being how
+  often the catalogue's mods keep supporting the next version.
+- **Trend**: how many times a day the mod is installed now — the downloads of its releases from the last 30 days
+  over the days since the oldest of them — with a Poisson–Gamma posterior of that rate λ fitted over the
+  catalogue. A mod without a release in that time has none. (GitHub does not say who starred most repositories
+  when, so stars cannot make a trend.)
+- Neither uses its posterior's mean but one draw from it, seeded by the build's day (UTC) and the repository
+  (Thompson sampling): a mod known from many stars or installs keeps its place, a young or little-known one comes
+  up some days, and the order changes every day (Discover starts a deploy on the first run of each day).
+
+The build log prints both models and the day.
 
 ### Popularity, and what rows show
 

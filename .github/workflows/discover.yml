@@ -3,7 +3,7 @@
 #   2. repositories GitHub no longer serves leave content/mods/repos.txt (scripts/sources.mjs);
 #   3. 1 and 2 are committed to main;
 #   4. a deploy is started when that commit was made or the sources' fingerprint (every mod's version tags, LeviLamina's
-#      and BeDD's commits; scripts/sources.mjs) is new: deploy.yml runs on nothing else but pushes and this. A push made
+#      and BeDD's commits, the day, which seeds Resources' default order; scripts/sources.mjs) is new: deploy.yml runs on nothing else but pushes and this. A push made
 #      with the workflow token starts no workflows, so the deploy is started by hand (workflow_dispatch is the exception);
 #   5. mod repositories repos.txt does not name yet are proposed, a pull request each (scripts/mods/discover.mjs).
 #      Merging one lists the repository at the deploy the merge starts; closing one keeps it out for good. Needs

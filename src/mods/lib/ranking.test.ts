@@ -1,6 +1,19 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { digamma, fitNegBin, lnGamma, rankScores, spreadAuthors, versionsBehind, type RankRow } from "./ranking.ts";
+import {
+  digamma,
+  fitNegBin,
+  interleave,
+  lnGamma,
+  random,
+  rankScores,
+  recentDownloads,
+  sampleGamma,
+  spreadAuthors,
+  trendScores,
+  versionsBehind,
+  type RankRow,
+} from "./ranking.ts";
 
 /** A seeded uniform generator (mulberry32), so the synthetic data is the same on every run. */
 function rng(seed: number) {
@@ -126,6 +139,95 @@ test("a repository listed under several tooths counts once in the fit", () => {
   assert.equal(twice.model.r, once.model.r);
   assert.deepEqual(twice.scores.slice(0, rows.length), once.scores);
   assert.equal(twice.scores.at(-2), once.scores[0]);
+});
+
+test("sampleGamma draws with the right mean and variance, small shapes too", () => {
+  for (const shape of [0.4, 3, 150]) {
+    const u = random(`gamma ${shape}`);
+    const draws = Array.from({ length: 20000 }, () => sampleGamma(shape, u));
+    const mean = draws.reduce((s, x) => s + x, 0) / draws.length;
+    const variance = draws.reduce((s, x) => s + (x - mean) ** 2, 0) / draws.length;
+    assert.ok(Math.abs(mean / shape - 1) < 0.05, `shape ${shape}: mean ${mean}`);
+    assert.ok(Math.abs(variance / shape - 1) < 0.1, `shape ${shape}: variance ${variance}`);
+  }
+});
+
+test("a seed draws the same scores every time, another seed others", () => {
+  const rows = catalogue();
+  const a = rankScores(rows, "2026-12-09").scores;
+  assert.deepEqual(rankScores(rows, "2026-12-09").scores, a);
+  assert.notDeepEqual(rankScores(rows, "2026-12-10").scores, a);
+  const twice = rankScores([...rows, { ...rows[0]! }], "2026-12-09").scores;
+  assert.equal(twice.at(-1), a[0]);
+});
+
+test("the draws average to the posterior mean, and a well-known mod moves less than an unknown one", () => {
+  const rows = [...catalogue(), mod("known", 600, 900), mod("unknown", 1, 900)];
+  const mean = rankScores(rows).scores;
+  const days = Array.from({ length: 120 }, (_, d) => rankScores(rows, `day ${d}`).scores);
+  const spread = (i: number) => {
+    const xs = days.map((s) => s[i]!);
+    const m = xs.reduce((s, x) => s + x, 0) / xs.length;
+    return { m, sd: Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / xs.length) };
+  };
+  const known = spread(rows.length - 2);
+  const unknown = spread(rows.length - 1);
+  assert.ok(Math.abs(known.m - mean[rows.length - 2]!) < 0.02, `known ${known.m} vs ${mean[rows.length - 2]}`);
+  assert.ok(Math.abs(unknown.m - mean[rows.length - 1]!) < 0.25, `unknown ${unknown.m} vs ${mean[rows.length - 1]}`);
+  assert.ok(known.sd < 0.1 && unknown.sd > 4 * known.sd, `sd known ${known.sd}, unknown ${unknown.sd}`);
+});
+
+test("recent downloads: releases of the last 30 days, over at least a day", () => {
+  assert.equal(recentDownloads(undefined), null);
+  assert.equal(recentDownloads([{ ageDays: 45, downloads: 900 }]), null);
+  assert.deepEqual(
+    recentDownloads([
+      { ageDays: 45, downloads: 900 },
+      { ageDays: 12, downloads: 300 },
+      { ageDays: 2, downloads: 100 },
+    ]),
+    { downloads: 400, days: 12 },
+  );
+  assert.deepEqual(recentDownloads([{ ageDays: 0.1, downloads: 50 }]), { downloads: 50, days: 1 });
+});
+
+/** A catalogue where most mods released lately, installed about 20 times a day. */
+const withReleases = () =>
+  catalogue().map((row, i) =>
+    i % 3 === 2 ? row : { ...row, releases: [{ ageDays: 2 + (i % 25), downloads: Math.round((2 + (i % 25)) * 20 * (0.3 + (i % 7) / 3)) }] },
+  );
+
+test("the trend: none without a recent release; a new mod installed a lot beats an old one installed a little", () => {
+  const rows = [
+    ...withReleases(),
+    { ...mod("launch", 2, 5), releases: [{ ageDays: 5, downloads: 2000 }] },
+    { ...mod("veteran", 400, 1500), releases: [{ ageDays: 20, downloads: 60 }, { ageDays: 400, downloads: 90000 }] },
+    { ...mod("quiet", 50, 900), releases: [{ ageDays: 200, downloads: 5000 }] },
+  ];
+  const { trend, model } = trendScores(rows);
+  const [launch, veteran, quiet] = trend.slice(-3);
+  assert.equal(quiet, null);
+  assert.ok(launch! > veteran!, `launch ${launch}, veteran ${veteran}`);
+  assert.ok(model.m > 5 && model.m < 60, `m ${model.m}`);
+  assert.deepEqual(trendScores(rows, "2026-12-09").trend, trendScores(rows, "2026-12-09").trend);
+  assert.notDeepEqual(trendScores(rows, "2026-12-09").trend, trendScores(rows, "2026-12-10").trend);
+});
+
+test("interleave: quality and trend take turns, quality first, each mod once, then quality alone", () => {
+  // quality order 0 1 2 3 4 5; trend order 5 0 4 (1–3 have none)
+  const quality = [6, 5, 4, 3, 2, 1];
+  const trend = [2, null, null, null, 1, 3];
+  const rank = interleave(quality, trend);
+  const order = [...rank.keys()].sort((a, b) => rank[b]! - rank[a]!);
+  assert.deepEqual(order, [0, 5, 1, 4, 2, 3]);
+  assert.deepEqual([...rank].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6]);
+});
+
+test("a mod launched this week reaches the first five", () => {
+  const rows = [...withReleases(), { ...mod("launch", 3, 6), releases: [{ ageDays: 6, downloads: 3000 }] }];
+  const rank = interleave(rankScores(rows, "2026-12-09").scores, trendScores(rows, "2026-12-09").trend);
+  const place = rows.length - rank.at(-1)!;
+  assert.ok(place < 5, `place ${place + 1}`);
 });
 
 test("spreadAuthors keeps the order and moves an author's fourth mod to the next block", () => {
