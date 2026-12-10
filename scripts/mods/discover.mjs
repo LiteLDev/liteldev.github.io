@@ -6,8 +6,8 @@
 //
 // A candidate is a repository GitHub's code search finds a lip.toml or a tooth.json at the top of (what lipr searched
 // for), not a fork, with a `v<semver>` tag whose package file lip can read: its lip.toml, else (only when it has none,
-// as lip does) its tooth.json. Whether it is a LeviLamina mod is left to the build (src/mods/lib/listing.ts), which knows every
-// package it could depend on. Merging the pull request lists it; closing it
+// as lip does) its tooth.json. Whether it is listed, and as what (a mod, a modpack, an add-on, a world), is left to the
+// build (src/mods/lib/listing.ts). Merging the pull request lists it; closing it
 // keeps it out: a repository that ever had a pull request (its branch, `mods/add/<owner>/<repo>`) is never
 // proposed again. Removing a line from repos.txt by hand works the same way only for repositories that came in
 // through a pull request, so close one rather than reverting it. A repository repos.txt names under a former name or

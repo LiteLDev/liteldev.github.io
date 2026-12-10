@@ -4,7 +4,7 @@ import { featuredTagsOf, plainTagsOf } from "../data/featured-tags";
 import { LICENSE_FAMILY_BY_ID, licenseFamily, licenseOf } from "../data/licenses";
 import { SIDE_BY_ID } from "../data/sides";
 import { useI18n } from "../i18n";
-import { DEFAULT_STATE, serializeQuery, type QueryState } from "../lib/catalog-query";
+import { categoriesOf, DEFAULT_STATE, serializeQuery, type QueryState } from "../lib/catalog-query";
 import { getManifestUrl, getReleaseUrl, ownerAvatar, ownerUrl, type ModSelection } from "../lib/mods";
 import type { CatalogEntry, ReleaseInfo, VersionTarget } from "../types";
 import { CopyButton } from "./copy-button";
@@ -60,7 +60,10 @@ export function ProjectSidebar({ modId, entry, repository, selection, targets, l
     platform: entry.platform,
     ...(entry.modpack ? { modpack: true as const } : {}),
   };
-  const category = CATEGORY_BY_ID.get(target.modpack ? "modpack" : "mod")!;
+  // the selection's own version is a modpack or not; the other kinds are the latest version's
+  const categories = (target.modpack ? ["modpack" as const] : categoriesOf({ kinds: entry.kinds.filter((k) => k !== "modpack") })).map(
+    (id) => CATEGORY_BY_ID.get(id)!,
+  );
   const release = releases[selection.version];
   const license = licenseOf(entry);
   const family = LICENSE_FAMILY_BY_ID.get(licenseFamily(license))!;
@@ -73,10 +76,12 @@ export function ProjectSidebar({ modId, entry, repository, selection, targets, l
           <div>
             <dt>{t.groupCategory}</dt>
             <dd className="mods-fact-chips">
-              <RouterLink href={listing({ category: [category.id] })} className="mods-chip mods-chip-link">
-                <Sprite name={category.icon} />
-                {category.label[locale]}
-              </RouterLink>
+              {categories.map((category) => (
+                <RouterLink key={category.id} href={listing({ category: [category.id] })} className="mods-chip mods-chip-link">
+                  <Sprite name={category.icon} />
+                  {category.label[locale]}
+                </RouterLink>
+              ))}
             </dd>
           </div>
           {target.side.length ? (

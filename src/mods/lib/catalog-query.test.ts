@@ -26,6 +26,7 @@ const entry = (id: string, over: Partial<CatalogEntry> = {}): CatalogEntry => ({
   gameVersions: [],
   games: {},
   deps: {},
+  kinds: ["mod"],
   stars: 0,
   popularityRank: 0,
   heat: 0,
@@ -327,7 +328,7 @@ test("category: mods and modpacks (OR), none selecting every resource; counted a
   const catalog = scored([
     entry("github.com/a/mod1"),
     entry("github.com/a/mod2", { side: ["client"] }),
-    entry("github.com/b/pack", { modpack: true }),
+    entry("github.com/b/pack", { modpack: true, kinds: ["modpack"] }),
   ]);
   const query = (q: string) => runQuery(catalog, parseQuery(new URLSearchParams(q)), null);
   const ids = (q: string) => query(q).matched.map((e) => e.id).sort();
@@ -335,9 +336,29 @@ test("category: mods and modpacks (OR), none selecting every resource; counted a
   assert.deepEqual(ids("category=modpack"), ["github.com/b/pack"]);
   assert.deepEqual(ids("category=mod"), ["github.com/a/mod1", "github.com/a/mod2"]);
   assert.deepEqual(ids("category=mod,modpack"), ids(""));
-  assert.deepEqual(query("side=server").counts.category, { mod: 1, modpack: 1 });
-  assert.deepEqual(query("category=modpack").counts.category, { mod: 2, modpack: 1 });
+  assert.deepEqual(query("side=server").counts.category, { mod: 1, modpack: 1, addon: 0, world: 0 });
+  assert.deepEqual(query("category=modpack").counts.category, { mod: 2, modpack: 1, addon: 0, world: 0 });
   assert.equal(filterCount(parseQuery(new URLSearchParams("category=mod"))), 1);
   assert.deepEqual(clearFilters(parseQuery(new URLSearchParams("category=mod&q=x"))).category, []);
   assert.deepEqual(facetOptions(catalog).category, ["mod", "modpack"]);
+});
+
+test("category: a resource is in each of its kinds; add-ons and worlds are categories of their own", () => {
+  const catalog = scored([
+    entry("github.com/a/mod"),
+    entry("github.com/a/both", { kinds: ["mod", "addon"] }),
+    entry("github.com/b/addon", { kinds: ["addon"] }),
+    entry("github.com/c/world", { kinds: ["world"] }),
+    // an index without kinds (before they were published): a modpack or a mod
+    entry("github.com/d/old-pack", { modpack: true, kinds: undefined as never }),
+  ]);
+  const query = (q: string) => runQuery(catalog, parseQuery(new URLSearchParams(q)), null);
+  const ids = (q: string) => query(q).matched.map((e) => e.id).sort();
+  assert.deepEqual(ids("category=addon"), ["github.com/a/both", "github.com/b/addon"]);
+  assert.deepEqual(ids("category=mod"), ["github.com/a/both", "github.com/a/mod"]);
+  assert.deepEqual(ids("category=world"), ["github.com/c/world"]);
+  assert.deepEqual(ids("category=modpack"), ["github.com/d/old-pack"]);
+  assert.deepEqual(ids("category=addon,world"), ["github.com/a/both", "github.com/b/addon", "github.com/c/world"]);
+  assert.deepEqual(query("").counts.category, { mod: 2, modpack: 1, addon: 2, world: 1 });
+  assert.deepEqual(facetOptions(catalog).category, ["mod", "modpack", "addon", "world"]);
 });

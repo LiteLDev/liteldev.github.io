@@ -6,18 +6,21 @@
 // - listed: in the listing, search, filters, counts and sitemap;
 // - unlisted: its page stays (dependency cards, old links and launchers
 //   looking up what they installed lead there), but it is not in the listing
-//   — the loader and what it depends on, what does not run on LeviLamina
-//   (its latest version does not depend on it, directly or through other
-//   packages), and the other ids of a repository the index has under several
-//   names;
+//   — the loader and what it depends on, and the other ids of a repository
+//   the index has under several names;
 // - excluded: no page at all.
+//
+// Whether a package needs LeviLamina does not matter: add-ons, worlds and
+// mods of other loaders are listed too. What a listed package is (`kindsOf`:
+// a modpack, else any of a mod, an add-on and a world) is read from the
+// types of its assets first, and only else from where it places files.
 //
 // The rules read only the packages' latest versions and their repositories, so a
 // new package is judged the moment it is in the index. Exclusions win over
 // duplicates: a template never stands in for its repository. Only what a
 // manifest places is evidence: a package whose manifest cannot be found, or
 // places nothing (older manifests often list no files), is not judged by it.
-import type { LipDoc } from "../types.ts";
+import type { Kind, LipAssetType, LipDoc, LipEntry } from "../types.ts";
 import { compareVersions } from "./game-versions.ts";
 
 /** The mod loader: it and everything it depends on are the platform, not mods. */
@@ -27,11 +30,21 @@ export const LOADERS: readonly string[] = ["github.com/liteldev/levilamina"];
 const LOADER_DIRS = ["plugins/", "mods/"];
 
 /**
- * Where the game loads add-ons from, at any depth (the server's folder, a
- * world's, the client's `com.mojang`), and add-on files themselves.
+ * Where the game loads behavior and resource packs from, at any depth (the
+ * server's folder, a world's, the client's `com.mojang`), and add-on files.
+ * Skin packs are not listed: lip installs them nowhere.
  */
-const ADDON_DIR = /(?:^|\/)(?:(?:development_)?(?:behavior|resource|skin)_packs|worlds|world_templates|minecraftWorlds)\//i;
-const ADDON_FILE = /\.(?:mcpack|mcaddon|mcworld|mctemplate)$/i;
+const ADDON_DIR = /(?:^|\/)(?:development_)?(?:behavior|resource)_packs\//i;
+const ADDON_FILE = /\.(?:mcpack|mcaddon)$/i;
+/** Where the game loads worlds and world templates from, at any depth, and world files. */
+const WORLD_DIR = /(?:^|\/)(?:worlds|world_templates|minecraftWorlds)\//i;
+const WORLD_FILE = /\.(?:mcworld|mctemplate)$/i;
+
+/** The kinds, in the order the Category filter shows them. */
+export const KINDS: readonly Kind[] = ["mod", "modpack", "addon", "world"];
+
+/** What an asset of each type that says what it holds installs (lip.toml(5)). */
+const ASSET_KINDS: Readonly<Record<LipAssetType, Kind>> = { mcmod: "mod", mcpack: "addon", mcaddon: "addon", mcworld: "world" };
 
 /** Repository names of templates, examples and tests. */
 const TEMPLATE_NAME = /(?:^|[-_.])(?:templates?|examples?|demos?|samples?|tests?)$/i;
@@ -41,8 +54,6 @@ export type ListingReason =
   | "platform"
   /** Another id of the same repository is listed (`canonical`). */
   | "duplicate"
-  /** Its latest version does not depend on LeviLamina, directly or transitively. */
-  | "no-levilamina"
   /** A template repository, or one named as a template, example, demo or test. */
   | "template"
   /** Places files, but none where the game or a loader loads mods and add-ons from (images, scripts, programs). */
@@ -50,7 +61,7 @@ export type ListingReason =
 
 export type Listing =
   | { status: "listed" }
-  | { status: "unlisted"; reason: "platform" | "no-levilamina" }
+  | { status: "unlisted"; reason: "platform" }
   | { status: "unlisted"; reason: "duplicate"; canonical: string }
   | { status: "excluded"; reason: "template" | "not-a-mod" };
 
@@ -68,20 +79,54 @@ export interface ListingInput {
 
 const normalizeDest = (dest: string) => dest.replace(/\\/g, "/").replace(/^(?:\.\/)+/, "");
 
-/** A placement puts mod content where the game or a loader loads it from. */
-export function isModContent(dest: string): boolean {
+/** What a placement puts where the game or a loader loads it from; `null`: nothing they load. */
+export function kindOfDest(dest: string): Exclude<Kind, "modpack"> | null {
   const path = normalizeDest(dest);
-  return LOADER_DIRS.some((dir) => path.startsWith(dir)) || ADDON_DIR.test(path) || ADDON_FILE.test(path);
+  if (LOADER_DIRS.some((dir) => path.startsWith(dir))) return "mod";
+  if (ADDON_DIR.test(path) || ADDON_FILE.test(path)) return "addon";
+  if (WORLD_DIR.test(path) || WORLD_FILE.test(path)) return "world";
+  return null;
 }
 
+/** A placement puts mod content where the game or a loader loads it from. */
+export const isModContent = (dest: string): boolean => kindOfDest(dest) !== null;
+
+const entriesOf = (doc: LipDoc) => Object.values(doc.variants).flat();
+
 /**
- * Whether the package installs a mod: some placement is mod content (true),
+ * What an entry installs: the kinds of its assets that say what they hold
+ * (`mcmod`, `mcpack`, `mcaddon`, `mcworld`) when it has any; only else
+ * those of where its other assets place files.
+ */
+function entryKinds(entry: LipEntry): Kind[] {
+  if (entry.assets?.length) return entry.assets.map((type) => ASSET_KINDS[type]);
+  return entry.dests.map(kindOfDest).filter((k) => k !== null);
+}
+
+/** Whether an entry places anything to tell by. */
+const placesSomething = (entry: LipEntry) => !!entry.assets?.length || entry.dests.some((dest) => normalizeDest(dest) !== "");
+
+/**
+ * Whether the package installs a mod: some entry installs mod content (true),
  * it places files but none is (false), or it places nothing to tell by (null).
  */
 export function installsMod(doc: LipDoc): boolean | null {
-  const dests = Object.values(doc.variants).flatMap((entries) => entries.flatMap((e) => e.dests));
-  const placed = dests.filter((dest) => normalizeDest(dest) !== "");
-  return placed.length ? placed.some(isModContent) : null;
+  const entries = entriesOf(doc);
+  if (!entries.some(placesSomething)) return null;
+  return entries.some((e) => entryKinds(e).length > 0);
+}
+
+/**
+ * What the package is, by its latest version's package file: a modpack when an
+ * entry has `@modpack` (and then nothing else); else the kinds its entries
+ * install, together; a mod when that tells nothing (no file, or nothing placed).
+ */
+export function kindsOf(doc: LipDoc | null): Kind[] {
+  if (!doc) return ["mod"];
+  const entries = entriesOf(doc);
+  if (entries.some((e) => e.modpack)) return ["modpack"];
+  const found = new Set(entries.flatMap(entryKinds));
+  return found.size ? KINDS.filter((k) => found.has(k)) : ["mod"];
 }
 
 /** The repository's name today (else the id's last segment). */
@@ -102,22 +147,6 @@ function platformIds(byId: Map<string, ListingInput>): Set<string> {
     for (const dep of depsOf(byId.get(id))) if (byId.has(dep)) queue.push(dep);
   }
   return platform;
-}
-
-/** Lower-case ids whose latest version depends on a loader, directly or through other packages of `inputs`. */
-function onLoader(byId: Map<string, ListingInput>): Set<string> {
-  const deps = new Map([...byId].map(([id, input]) => [id, depsOf(input)]));
-  const reached = new Set<string>(LOADERS);
-  for (let changed = true; changed; ) {
-    changed = false;
-    for (const [id, of] of deps) {
-      if (!reached.has(id) && [...of].some((d) => reached.has(d))) {
-        reached.add(id);
-        changed = true;
-      }
-    }
-  }
-  return reached;
 }
 
 /**
@@ -141,7 +170,6 @@ export function classifyListings(inputs: readonly ListingInput[]): Map<string, L
   const out = new Map<string, Listing>();
   const byId = new Map(inputs.map((i) => [i.id.toLowerCase(), i]));
   const platform = platformIds(byId);
-  const loaded = onLoader(byId);
   const candidates: ListingInput[] = [];
   for (const input of inputs) {
     if (input.repo?.isTemplate || TEMPLATE_NAME.test(repoName(input))) {
@@ -150,8 +178,6 @@ export function classifyListings(inputs: readonly ListingInput[]): Map<string, L
       out.set(input.id, { status: "unlisted", reason: "platform" });
     } else if (input.doc && installsMod(input.doc) === false) {
       out.set(input.id, { status: "excluded", reason: "not-a-mod" });
-    } else if (input.doc && !loaded.has(input.id.toLowerCase())) {
-      out.set(input.id, { status: "unlisted", reason: "no-levilamina" });
     } else {
       candidates.push(input);
     }

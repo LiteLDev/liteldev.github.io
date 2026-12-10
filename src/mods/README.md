@@ -80,7 +80,7 @@ The listing's state is its query string, written in this order:
 | Key | Filter | Matches |
 | --- | ------ | ------- |
 | `q` | search | every word, anywhere: the name (weighs most), the id and owner, the featured tags' names in every language and the tags, the description |
-| `category` | Category: `mod`, `modpack` (the first group of the sidebar) | any of them (OR); a mod is a `modpack` when its latest version is one (an entry's `deps` has `"@modpack" = "*"`, lip's virtual dependency), else a `mod` |
+| `category` | Category: `mod`, `modpack`, `addon`, `world` (the first group of the sidebar) | any of them (OR), on `kinds`; a resource is only a `modpack` when its latest version is one (an entry's `deps` has `"@modpack" = "*"`, lip's virtual dependency), else any of `mod`, `addon` and `world` (see [What is listed](#what-is-listed)) |
 | `gv` | Game version | any of them (OR), on the versions a mod runs on: on the sides filtered (`side=client`: its `games.client`), else on any (`games` and `gameVersions`); compared as `major.minor.patch` |
 | `side` | Side: `server`, `client` | any of them (OR) |
 | `platform` | Platform: .NET RIDs such as `win-x64`, `linux-arm64`, `android-arm64` | any of them (OR); only RIDs some mod has |
@@ -119,7 +119,7 @@ query string does not reach the host, so filtering is left to the reader, by the
 ```
 { url, stats: { projects, authors, versions }, sort: "relevance",
   mods: [ { id, name, description, owner, logo, tags, side, platform, gameVersions, games: { server?, client? }, deps,
-            modpack?, stars, downloads?, license?, updated, created?, url, json, requiredBy } ] }
+            modpack?, kinds, stars, downloads?, license?, updated, created?, url, json, requiredBy } ] }
 ```
 
 - `games`: the game versions any version runs on, per side, newest first, each `major.minor.patch` (a range's
@@ -139,8 +139,11 @@ query string does not reach the host, so filtering is left to the reader, by the
 - `deps`: what the latest version depends on, by bare id (without `#variant`) → range; ranges of one id that
   differ are joined with ` || `. A virtual dependency (a key starting with `@`, see lip.toml(5)) names no package
   and is left out.
-- `modpack`: `true` when the latest version is a modpack (an entry's `deps` has `"@modpack" = "*"`); absent for a
-  mod. The Category filter (`category=`) reads it.
+- `modpack`: `true` when the latest version is a modpack (an entry's `deps` has `"@modpack" = "*"`); absent
+  otherwise. Kept for readers that know only it.
+- `kinds`: what the latest version installs, in this order: `["modpack"]` alone for a modpack, else any of `mod`,
+  `addon` (behavior or resource packs, not told apart) and `world`; never empty. The Category filter (`category=`)
+  reads it. Not in `/api/v4/`. A mod's own JSON (`/api/v5/mods/<id>/index.json`) has it too.
 - `logo`: the mod's logo, else the one drawn for it (see [Drawn logos](#drawn-logos)). `owner` is the author.
 - `license`: the SPDX id GitHub reports (`NOASSERTION` when it cannot tell); absent without one.
 - `requiredBy`: how many listed mods' latest versions depend on it.
@@ -379,20 +382,30 @@ order.
 Every other tag follows, most used first. `lse`, `quickjs` and `nodejs` are ordinary tags: LegacyScriptEngine plugins
 rarely declare their dependency on it, so these are how they are found.
 
+### What is listed
+
 The registry has every package lip installs, so it also holds what is not a mod. The listing
 (search, filters, counts, sitemap) has only mods; `src/mods/lib/listing.ts` decides,
 from each package's latest manifest and its repository, again on every build:
 
 | Package | Shown as | Why |
 | ------- | -------- | --- |
-| places files, but none under `plugins/` or `mods/` nor where the game loads add-ons from (`behavior_packs/`, `resource_packs/`, `worlds/`, … at any depth, or `.mcpack`/`.mcaddon` files): images, scripts, programs | excluded: no page | not a mod |
+| places files, but none under `plugins/` or `mods/` nor where the game loads packs and worlds from (`behavior_packs/`, `resource_packs/`, `worlds/`, `world_templates/`, … at any depth, or `.mcpack`/`.mcaddon`/`.mcworld`/`.mctemplate` files): images, scripts, programs, skin packs (lip installs them nowhere) | excluded: no page | not a mod |
 | a GitHub template, or a repository named `…-template`, `-example`, `-demo`, `-sample`, `-test` | excluded: no page | not a mod |
 | LeviLamina and everything it depends on | unlisted: its page stays for dependency cards | the platform |
-| a package whose latest version does not depend on LeviLamina, directly or through other packages of the registry | unlisted: its page and JSON stay | not a LeviLamina mod |
 | another id of a repository the index already has (renamed, transferred, differing in case) | unlisted: its page points to the listed one as canonical | listed once, under the name GitHub serves it as, else the latest version |
 
 A package whose manifest places nothing (older manifests often list no files) is
-listed. The build log prints every package left out and why (`listing: …`).
+listed. Whether it depends on LeviLamina does not matter. The build log prints every package left out and why (`listing: …`).
+
+What a listed package is (`kinds`, `lib/listing.ts` kindsOf) is read from its latest version's entries, together:
+
+- an entry with `"@modpack" = "*"`: the package is a `modpack`, and nothing else;
+- else each entry's assets that say what they hold: `mcmod` a `mod`, `mcpack` and `mcaddon` an `addon`, `mcworld`
+  a `world`; an entry with any of them is judged by them alone;
+- else where the entry's `place` puts files: `plugins/` or `mods/` a `mod`; pack folders or `.mcpack`/`.mcaddon`
+  an `addon`; `worlds/`, `world_templates/`, `minecraftWorlds/` or `.mcworld`/`.mctemplate` a `world`;
+- nothing to tell by (no package file, nothing placed): a `mod`.
 
 ## Development
 

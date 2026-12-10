@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { classifyListings, installsMod, type ListingInput } from "./listing.ts";
-import type { LipDoc } from "../types.ts";
+import { classifyListings, installsMod, kindsOf, type ListingInput } from "./listing.ts";
+import type { LipAssetType, LipDoc, LipEntry } from "../types.ts";
 
 const LL = { "github.com/LiteLDev/LeviLamina": "1.*" };
 
@@ -37,7 +37,8 @@ test("mod content: a loader's folder, or where the game loads add-ons from", () 
   assert.equal(installsMod(manifest(["behavior_packs/X/"])), true);
   assert.equal(installsMod(manifest(["development_resource_packs/X/"])), true);
   assert.equal(installsMod(manifest(["worlds/Bedrock level/behavior_packs/X/"])), true);
-  assert.equal(installsMod(manifest(["games/com.mojang/skin_packs/X/"])), true);
+  // skin packs: lip installs them nowhere
+  assert.equal(installsMod(manifest(["games/com.mojang/skin_packs/X/"])), false);
   assert.equal(installsMod(manifest(["games/com.mojang/minecraftWorlds/X/"])), true);
   assert.equal(installsMod(manifest(["X.mcaddon"])), true);
   // where lib/lipfile.ts records mcpack, mcaddon and mcworld assets (lip v0.45+)
@@ -187,19 +188,21 @@ test("among old names only, the latest version wins", () => {
   );
 });
 
-test("what does not reach LeviLamina through its latest version's dependencies is unlisted; its page stays", () => {
+test("what does not depend on LeviLamina is listed all the same", () => {
   assert.deepEqual(
     statuses([
       mod("github.com/LiteLDev/LeviLamina", { doc: manifest(["LeviLamina.dll"], {}) }),
       mod("github.com/x/Direct"),
       mod("github.com/x/Client", { doc: manifest(["mods/Client/"], { "github.com/liteldev/levilamina#client": "1.*" }) }),
-      // through a library, and through an unlisted package (LSE plugins reach LeviLamina through LSE)
+      // through a library
       mod("github.com/x/Library", { doc: manifest(["plugins/Library/"], { "github.com/x/Direct": "1.*" }) }),
       mod("github.com/x/Plugin", { doc: manifest(["plugins/Plugin/"], { "github.com/x/Library#client": "1.*" }) }),
-      // no dependencies, or none reaching it (a cycle among themselves)
+      // no dependencies, or none reaching it (a cycle among themselves); an add-on, a world
       mod("github.com/x/Alone", { doc: manifest(["plugins/Alone/"], {}) }),
       mod("github.com/x/A", { doc: manifest(["plugins/A/"], { "github.com/x/B": "1" }) }),
       mod("github.com/x/B", { doc: manifest(["plugins/B/"], { "github.com/x/A": "1", "github.com/x/Missing": "1" }) }),
+      mod("github.com/x/Addon", { doc: manifest(["behavior_packs/", "resource_packs/"], {}) }),
+      mod("github.com/x/World", { doc: manifest(["worlds/"], {}) }),
       // a template is excluded first; what cannot be read is not judged
       mod("github.com/x/plugin-template", { doc: manifest(["plugins/T/"], {}) }),
       mod("github.com/x/Unknown", { doc: null }),
@@ -210,11 +213,70 @@ test("what does not reach LeviLamina through its latest version's dependencies i
       "github.com/x/Client": { status: "listed" },
       "github.com/x/Library": { status: "listed" },
       "github.com/x/Plugin": { status: "listed" },
-      "github.com/x/Alone": { status: "unlisted", reason: "no-levilamina" },
-      "github.com/x/A": { status: "unlisted", reason: "no-levilamina" },
-      "github.com/x/B": { status: "unlisted", reason: "no-levilamina" },
+      "github.com/x/Alone": { status: "listed" },
+      "github.com/x/A": { status: "listed" },
+      "github.com/x/B": { status: "listed" },
+      "github.com/x/Addon": { status: "listed" },
+      "github.com/x/World": { status: "listed" },
       "github.com/x/plugin-template": { status: "excluded", reason: "template" },
       "github.com/x/Unknown": { status: "listed" },
+    },
+  );
+});
+
+/** An entry of a package file: its typed assets (each writes where lip.toml(5) says), then `place` destinations. */
+const entry = (assets: LipAssetType[], place: string[] = [], extra: Partial<LipEntry> = {}): LipEntry => ({
+  side: "server",
+  platform: "win-x64",
+  deps: {},
+  dests: [
+    ...assets.flatMap((a) => (a === "mcmod" ? ["mods/"] : a === "mcworld" ? ["worlds/"] : ["behavior_packs/", "resource_packs/"])),
+    ...place,
+  ],
+  ...(assets.length ? { assets } : {}),
+  ...extra,
+});
+const doc = (...entries: LipEntry[]): LipDoc => ({ ...manifest([]), variants: { "": entries } });
+
+test("kinds: a modpack is only a modpack", () => {
+  assert.deepEqual(kindsOf(doc(entry(["mcmod", "mcpack", "mcworld"], [], { modpack: true }))), ["modpack"]);
+  assert.deepEqual(kindsOf(doc(entry(["mcworld"]), entry([], ["plugins/X/"], { modpack: true, side: "client" }))), ["modpack"]);
+});
+
+test("kinds: the types of the assets first, each entry's own", () => {
+  assert.deepEqual(kindsOf(doc(entry(["mcmod"]))), ["mod"]);
+  assert.deepEqual(kindsOf(doc(entry(["mcpack"]))), ["addon"]);
+  assert.deepEqual(kindsOf(doc(entry(["mcaddon"]))), ["addon"]);
+  assert.deepEqual(kindsOf(doc(entry(["mcworld"]))), ["world"]);
+  // several: all of them, in the Category filter's order
+  assert.deepEqual(kindsOf(doc(entry(["mcworld", "mcpack", "mcmod"]))), ["mod", "addon", "world"]);
+  // an entry with a typed asset is not judged by where its other assets place files
+  assert.deepEqual(kindsOf(doc(entry(["mcmod"], ["resource_packs/X/"]))), ["mod"]);
+  // another entry without one is judged by its places
+  assert.deepEqual(kindsOf(doc(entry(["mcmod"]), entry([], ["resource_packs/X/"], { side: "client" }))), ["mod", "addon"]);
+});
+
+test("kinds: else where the entry places files", () => {
+  assert.deepEqual(kindsOf(doc(entry([], ["plugins/X/"]))), ["mod"]);
+  assert.deepEqual(kindsOf(doc(entry([], ["development_behavior_packs/X/", "X.mcpack"]))), ["addon"]);
+  assert.deepEqual(kindsOf(doc(entry([], ["world_templates/X/"]))), ["world"]);
+  assert.deepEqual(kindsOf(doc(entry([], ["games/com.mojang/minecraftWorlds/X/", "X.mctemplate"]))), ["world"]);
+  assert.deepEqual(kindsOf(doc(entry([], ["mods/X/", "worlds/Bedrock level/behavior_packs/X/"]))), ["mod", "addon"]);
+  // nothing to tell by: a mod, as before kinds
+  assert.deepEqual(kindsOf(doc(entry([], ["photo/"]))), ["mod"]);
+  assert.deepEqual(kindsOf(doc(entry([]))), ["mod"]);
+  assert.deepEqual(kindsOf(null), ["mod"]);
+});
+
+test("a skin pack is not listed; a typed asset is mod content wherever it writes", () => {
+  assert.deepEqual(
+    statuses([
+      mod("github.com/x/Skins", { doc: manifest(["skin_packs/X/"], {}) }),
+      mod("github.com/x/Pack", { doc: doc(entry(["mcpack"])) }),
+    ]),
+    {
+      "github.com/x/Skins": { status: "excluded", reason: "not-a-mod" },
+      "github.com/x/Pack": { status: "listed" },
     },
   );
 });

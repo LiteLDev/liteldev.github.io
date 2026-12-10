@@ -29,7 +29,21 @@ export interface LipEntry {
   modpack?: true;
   /** Where its assets put files (`lib/listing.ts` tells mods by them); not in the site's JSON. */
   dests: string[];
+  /**
+   * The types of its assets that say what they hold (`mcmod`, `mcpack`, `mcaddon`, `mcworld`), each once;
+   * absent: none. `lib/listing.ts` reads the kinds of the package from them first; not in the site's JSON.
+   */
+  assets?: LipAssetType[];
 }
+
+/** An asset type that says what the asset holds (lip.toml(5)). */
+export type LipAssetType = "mcmod" | "mcpack" | "mcaddon" | "mcworld";
+
+/**
+ * What a listed package installs (its latest version): a modpack (an entry has `@modpack`, and then nothing else),
+ * else any of a mod, an add-on (behavior or resource packs) and a world. See `lib/listing.ts` `kindsOf`.
+ */
+export type Kind = "mod" | "modpack" | "addon" | "world";
 
 /** A version's package file, as far as the site uses it. */
 export interface LipDoc {
@@ -102,6 +116,8 @@ export interface CatalogEntry {
   deps: Record<string, string>;
   /** The latest version is a modpack (an entry has `@modpack`); absent: a mod. */
   modpack?: true;
+  /** What the latest version installs (`lib/listing.ts` kindsOf): `["modpack"]` alone, else any of mod, add-on and world. */
+  kinds: Kind[];
   /** Mods whose latest version depends on this one (absent: none). */
   requiredBy?: number;
   stars: number;
@@ -240,6 +256,11 @@ export interface CatalogEntryJson {
   deps: Record<string, string>;
   /** The latest version is a modpack; absent: a mod. */
   modpack?: true;
+  /**
+   * What the latest version installs: `["modpack"]` alone, else any of `mod`, `addon` (behavior or resource packs)
+   * and `world`, in that order. Only in the current JSON (not v4). `modpack` stays for launchers that read only it.
+   */
+  kinds?: Kind[];
   stars: number;
   /** How many times its GitHub releases' files were downloaded; absent when unknown. */
   downloads?: number;
@@ -334,6 +355,8 @@ export interface ModJson {
   platform: string[];
   gameVersions: string[];
   games: Games;
+  /** What the latest version installs, as the index's `kinds`. Only in the current JSON (not v4). */
+  kinds?: Kind[];
   tags: string[];
   /** What the page shows when its URL asks for nothing in particular. */
   latest: { variant: string; version: string; install: string; deeplinks: DeepLinksJson };

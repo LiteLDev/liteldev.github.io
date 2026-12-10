@@ -5,7 +5,7 @@
 // memoised per build.
 import { hasFeaturedTag } from "../data/featured-tags";
 import { CLIENT_VERSION_DB_URL, parseClientVersionDb, resolveGames, resolveGameVersions, type LauncherIndex, type ModGames } from "../lib/game-versions";
-import { classifyListings, type Listing } from "../lib/listing";
+import { classifyListings, kindsOf, type Listing } from "../lib/listing";
 import { LEVILAMINA_PATH, sidesIn, splitDependency, targetOf } from "../lib/manifest";
 import { popularity } from "../lib/popularity";
 import { interleave, rankScores, trendScores, type RankRow } from "../lib/ranking";
@@ -231,6 +231,7 @@ async function build(): Promise<BuildData> {
       games: games.get(id.toLowerCase())?.games ?? {},
       deps: deps.get(id) ?? {},
       ...(entries.some((e) => e.modpack) ? { modpack: true as const } : {}),
+      kinds: kindsOf(latest.get(id) ?? null),
       ...(dependents.get(id.toLowerCase())?.length ? { requiredBy: dependents.get(id.toLowerCase())!.length } : {}),
       stars: mod.stargazer_count ?? 0,
       ...(repo?.downloads !== undefined ? { downloads: repo.downloads } : {}),
