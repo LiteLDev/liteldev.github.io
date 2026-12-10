@@ -130,7 +130,7 @@ test("lip.toml: read with every string rendered against the whole document", () 
     info: { name: "utility mod", description: "for github.com/o/Mod@1.2.0", tags: ["utility", "tp"], logo: "https://github.com/o/Mod/raw/v1.2.0/logo.png" },
     variants: {
       "": [{ side: "server", platform: "win-x64", deps: { "github.com/LiteLDev/LeviLamina": ">=1.0.0" }, dests: ["plugins/Mod/"] }],
-      client: [{ side: "client", platform: "win-x64", deps: { "github.com/LiteLDev/LeviLamina#client": "1.*" }, dests: ["mods/"] }],
+      client: [{ side: "client", platform: "win-x64", deps: { "github.com/LiteLDev/LeviLamina#client": "1.*" }, dests: ["mods/"], assets: ["mcmod"] }],
     },
   });
   // a byte order mark, no info
@@ -183,6 +183,15 @@ test("lip.toml: mcpack, mcaddon and mcworld assets write add-on content, any num
     assert.match(entry(`{ type = "${type}" }`).error ?? "", /\.urls: is required/);
     assert.match(entry(`{ type = "${type}", urls = [] }`).error ?? "", /\.urls: must not be empty/);
   }
+  // the asset types, each once, for lib/listing.ts kindsOf
+  const assets = (list: string) => entry(list).doc?.variants[""]![0]!.assets;
+  assert.deepEqual(assets('{ type = "mcpack", urls = ["https://x/a"] }, { type = "mcworld", urls = ["https://x/w"] }, { type = "mcpack", urls = ["https://x/b"] }'), ["mcpack", "mcworld"]);
+  assert.equal(assets('{ type = "self", place = [{ src = "a", dest = "plugins/a" }] }'), undefined);
+  // an embedded asset (src, a file of the package's own archive), as lip's modpack export writes: exactly one of urls and src
+  assert.deepEqual(assets('{ type = "mcmod", src = "mods/a.zip" }, { type = "mcaddon", src = "addons/b.mcaddon" }'), ["mcmod", "mcaddon"]);
+  assert.match(entry('{ type = "mcpack", urls = ["https://x/a"], src = "a.mcpack" }').error ?? "", /has both "urls" and "src"/);
+  assert.match(entry('{ type = "mcpack", src = "packs/" }').error ?? "", /is not the path of a file/);
+  assert.match(entry('{ type = "mcpack", src = "*.mcpack" }').error ?? "", /is not the path of a file/);
   // at most one mcmod
   assert.match(entry('{ type = "mcmod", urls = ["https://x/a"] }, { type = "mcmod", urls = ["https://x/b"] }').error ?? "", /has more than one asset of type "mcmod"/);
   assert.equal(entry('{ type = "mcmod", urls = ["https://x/a"] }, { type = "mcpack", urls = ["https://x/b"] }').error, undefined);

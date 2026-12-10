@@ -9,7 +9,7 @@
 // That `id` is the repository's own address (in any case, or one GitHub
 // serves it under) is checked where repositories are known (server/registry.ts).
 import { parse as parseToml, TomlDate } from "smol-toml";
-import type { LipDoc, LipEntry, LipInfo, Side } from "../types.ts";
+import type { LipAssetType, LipDoc, LipEntry, LipInfo, Side } from "../types.ts";
 import { renderDocument, TemplateError, TemplateNumber, TemplateObject, type TemplateValue } from "./scriban.ts";
 import { isVirtualDependency, MODPACK_KEY, MODPACK_RANGE } from "./virtual-deps.ts";
 
@@ -126,10 +126,11 @@ const WHOLE_ASSETS: Readonly<Record<string, readonly string[]>> = {
   mcworld: ["worlds/"],
 };
 
-/** Where an entry's assets put files. */
-function readDests(v: TemplateValue | undefined, path: string): string[] {
-  if (v === undefined) return [];
+/** Where an entry's assets put files, and the types of its assets that are not `self` or `zip`. */
+function readAssets(v: TemplateValue | undefined, path: string): { dests: string[]; assets: LipAssetType[] } {
+  if (v === undefined) return { dests: [], assets: [] };
   const dests: string[] = [];
+  const assets: LipAssetType[] = [];
   let mcmods = 0;
   array(v, path).forEach((a, i) => {
     const at = `${path}[${i}]`;
@@ -148,16 +149,26 @@ function readDests(v: TemplateValue | undefined, path: string): string[] {
       }
     } else if (Object.hasOwn(WHOLE_ASSETS, type)) {
       if (asset.get("place") !== undefined) throw invalid(`${at}.place`, `is not allowed for an asset of type "${type}"`);
-      array(required(asset, "urls", at), `${at}.urls`, true);
+      // exactly one of urls (downloaded) and src (a file of the package's own archive, as lip's modpack export writes)
+      const urls = asset.get("urls");
+      const src = asset.get("src");
+      if (urls !== undefined && src !== undefined) throw invalid(at, 'has both "urls" and "src": it has exactly one of them');
+      if (src !== undefined) {
+        const file = string(src, `${at}.src`);
+        if (file === "" || file.endsWith("/") || /[*?[]/.test(file)) throw invalid(`${at}.src`, `'${file}' is not the path of a file`);
+      } else {
+        array(required(asset, "urls", at), `${at}.urls`, true);
+      }
       if (type === "mcmod") mcmods++;
       dests.push(...WHOLE_ASSETS[type]!);
+      if (!assets.includes(type as LipAssetType)) assets.push(type as LipAssetType);
     } else {
       throw invalid(`${at}.type`, 'must be "self", "zip", "mcmod", "mcpack", "mcaddon" or "mcworld"');
     }
   });
   // after every asset is read, as lip counts them
   if (mcmods > 1) throw invalid(path, 'has more than one asset of type "mcmod"');
-  return dests;
+  return { dests, assets };
 }
 
 function readEntry(v: TemplateValue, path: string): LipEntry {
@@ -165,7 +176,7 @@ function readEntry(v: TemplateValue, path: string): LipEntry {
   // before the keys are read: a file of an older lip fails with what to rename, not with "side is required"
   const platform = o.get("platform");
   if (o.get("runtime") !== undefined || platform === "server" || platform === "client") throw invalid(path, OLD_KEYS_MESSAGE);
-  const dests = readDests(o.get("assets"), `${path}.assets`);
+  const { dests, assets } = readAssets(o.get("assets"), `${path}.assets`);
   const side = required(o, "side", path);
   if (side !== "server" && side !== "client") throw invalid(`${path}.side`, 'must be "server" or "client"');
   const rid = string(required(o, "platform", path), `${path}.platform`);
@@ -189,7 +200,7 @@ function readEntry(v: TemplateValue, path: string): LipEntry {
       deps[key] = text;
     }
   }
-  return { side, platform: rid, deps, dests, ...(modpack ? { modpack: true as const } : {}) };
+  return { side, platform: rid, deps, dests, ...(assets.length ? { assets } : {}), ...(modpack ? { modpack: true as const } : {}) };
 }
 
 /** Validates a rendered package file (protocol/package.md §3, lip.schema.toml), in lip's order. */

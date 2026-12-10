@@ -5,7 +5,7 @@
 //
 // | Facet        | URL          | Matches                                                        |
 // |--------------|--------------|----------------------------------------------------------------|
-// | Category     | `category`   | any of them (OR): `mod`, `modpack` (`modpack` in the index)    |
+// | Category     | `category`   | any of them (OR): `mod`, `modpack`, `addon`, `world` (`kinds`) |
 // | Game version | `gv`         | any of them (OR), on `gameVersions`                            |
 // | Side         | `side`/`env` | any of them (OR)                                               |
 // | Platform     | `platform`   | any of them (OR); only RIDs some mod has                       |
@@ -36,12 +36,16 @@ export interface Facet {
   exc: string[];
 }
 
-/** What a listed resource is: a modpack (its latest version has `@modpack`) or a mod. */
-export const CATEGORIES = ["mod", "modpack"] as const;
+/**
+ * What a listed resource is (`lib/listing.ts` kindsOf): a modpack (its latest version has `@modpack`), else any of
+ * a mod, an add-on (behavior or resource packs) and a world.
+ */
+export const CATEGORIES = ["mod", "modpack", "addon", "world"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-/** A mod's category. */
-export const categoryOf = (e: Pick<CatalogEntry, "modpack">): Category => (e.modpack ? "modpack" : "mod");
+/** A mod's categories: its `kinds`, else (an index without them) a modpack or a mod. */
+export const categoriesOf = (e: Pick<CatalogEntry, "modpack" | "kinds">): readonly Category[] =>
+  e.kinds?.length ? e.kinds : e.modpack ? ["modpack"] : ["mod"];
 
 export interface QueryState {
   q: string;
@@ -256,7 +260,7 @@ type Filters = Pick<QueryState, "category" | "gv" | "side" | "platform" | "tags"
 export function matchesFilters(e: CatalogEntry, f: Filters): boolean {
   const facts = factsOf(e);
   return (
-    (!f.category.length || f.category.includes(categoryOf(e))) &&
+    (!f.category.length || categoriesOf(e).some((c) => f.category.includes(c))) &&
     (!f.gv.length || f.gv.some((v) => e.gameVersions.includes(v))) &&
     (!f.side.length || f.side.some((s) => e.side.includes(s))) &&
     (!f.platform.length || f.platform.some((p) => facts.platform.has(p.toLowerCase()))) &&
@@ -354,7 +358,7 @@ export function facetOptions(entries: readonly CatalogEntry[]): FacetOptions {
       ids: byFrequency(licenses.filter((l): l is string => !!l && licenseFamily(l) === family)),
     }));
   const options: FacetOptions = {
-    category: CATEGORIES.filter((c) => entries.some((e) => categoryOf(e) === c)),
+    category: CATEGORIES.filter((c) => entries.some((e) => categoriesOf(e).includes(c))),
     gv,
     side: SIDES.map((s) => s.id).filter((id) => entries.some((e) => e.side.includes(id))),
     platform,

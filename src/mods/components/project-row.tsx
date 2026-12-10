@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { CATEGORY_BY_ID } from "../data/categories";
+import { categoriesOf } from "../lib/catalog-query";
 import { featuredTagsOf, plainTagsOf } from "../data/featured-tags";
 import { SIDE_BY_ID } from "../data/sides";
 import type { SpriteName } from "../data/sprites";
@@ -28,12 +29,14 @@ export interface Chip {
 /** A chip's text, as the "+N" tooltip and its label read it. */
 const chipText = (c: Chip) => (c.raw ? `${c.label} (${c.raw})` : c.label);
 
-/** A modpack's category, the side, the featured tags (`data/featured-tags.ts`, each with its tag beside it), then the other tags. */
+/** The categories besides a mod's (a modpack, an add-on, a world), the side, the featured tags (`data/featured-tags.ts`, each with its tag beside it), then the other tags. */
 export function entryChips(entry: CatalogEntry, locale: Locale, t: Strings): Chip[] {
   const chips: Chip[] = [];
-  if (entry.modpack) {
-    const c = CATEGORY_BY_ID.get("modpack")!;
-    chips.push({ key: "category", label: c.label[locale], icon: c.icon });
+  // "mod" is what a row is unless it says otherwise; a mod that also installs packs shows them
+  for (const id of categoriesOf(entry)) {
+    if (id === "mod") continue;
+    const c = CATEGORY_BY_ID.get(id)!;
+    chips.push({ key: `category-${id}`, label: c.label[locale], icon: c.icon });
   }
   if (entry.side.length === 2) chips.push({ key: "side", label: t.sideBoth, icon: "menu" });
   else if (entry.side.length === 1) {
