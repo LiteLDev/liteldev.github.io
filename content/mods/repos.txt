@@ -163,6 +163,7 @@ PuceLi/NoteBot
 PuceLi/PlayerIPregion
 qing85566/ChiyanMap
 quizhizhe/Tooth-LLCheckBag
+QYCottage/BedrockTools
 RadiantByte/ColoredLights
 RadiantByte/FPSUnlocker
 seetch/FastReconnect
