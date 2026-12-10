@@ -200,6 +200,7 @@ Shulker-Studio/STweaks
 SkyEye-FAST/offer-flowers-faster-bedrock
 SnakyWarrior/Bedrock-Splitscreen
 SnakyWarrior/SplitScreenMod
+spygamingog/LeviLamroid
 sunxiaochuan2231/EnchantForge
 superx101/CALL
 SurvivalApparatusCommunication/BedrockBugFixes
