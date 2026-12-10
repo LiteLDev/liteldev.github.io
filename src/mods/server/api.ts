@@ -61,6 +61,8 @@ const entryJson = (e: CatalogEntry, api: ApiVersion): CatalogEntryJson => ({
   gameVersions: e.gameVersions,
   deps: e.deps,
   ...(e.modpack ? { modpack: true as const } : {}),
+  // v4 is frozen as published
+  ...(api === 4 ? {} : { kinds: e.kinds }),
   stars: e.stars,
   ...(e.downloads !== undefined ? { downloads: e.downloads } : {}),
   ...(e.license ? { license: e.license } : {}),
@@ -139,6 +141,8 @@ export async function modJson(id: string, api: ApiVersion = 5): Promise<ModJson 
     side: entry.side,
     platform: entry.platform,
     gameVersions: entry.gameVersions,
+    // v4 is frozen as published
+    ...(api === 4 ? {} : { kinds: entry.kinds }),
     tags: mod.info.tags ?? [],
     latest: {
       variant: latest.variant,
