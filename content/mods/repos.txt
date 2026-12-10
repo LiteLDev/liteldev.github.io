@@ -70,11 +70,6 @@ haojie06/CommBridge
 haojie06/LeviSafeZone
 heyhey123-git/plenty-healing
 honeymirror/RenderDragonShaderLoader
-HosihikariFramework/CSharpLoader
-HosihikariFramework/FSharpLoader
-HosihikariFramework/HostingShim
-HosihikariFramework/PluginManager
-HosihikariFramework/RpcLoader
 HuHoBot/BDSAdapter
 IceBlcokMC/DebugShape
 IceBlcokMC/PLand
