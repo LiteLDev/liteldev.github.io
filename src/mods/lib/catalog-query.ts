@@ -6,7 +6,8 @@
 // | Facet        | URL          | Matches                                                        |
 // |--------------|--------------|----------------------------------------------------------------|
 // | Category     | `category`   | any of them (OR): `mod`, `modpack` (`modpack` in the index)    |
-// | Game version | `gv`         | any of them (OR), on `gameVersions`                            |
+// | Game version | `gv`         | any of them (OR), on `games` of the sides filtered (all: both  |
+// |              |              | and `gameVersions`), as `major.minor.patch` (`gameVersionKey`) |
 // | Side         | `side`/`env` | any of them (OR)                                               |
 // | Platform     | `platform`   | any of them (OR); only RIDs some mod has                       |
 // | Tags         | `tags`       | every one (AND), none of the `-tag` ones; that very tag        |
@@ -228,6 +229,24 @@ interface Facts {
   deps: Set<string>;
   platform: Set<string>;
   owner: string;
+  /** Game versions (`gameVersionKey`) per side, and on any side (with `gameVersions`). */
+  games: Record<Side | "any", Set<string>>;
+}
+
+/**
+ * A game version as the Game Version filter offers it: its first three
+ * numbers (a client's `1.26.60.05` is `1.26.60`, as a server's is).
+ */
+export function gameVersionKey(version: string): string {
+  return /^\d+(?:\.\d+){0,2}/.exec(version)?.[0] ?? version;
+}
+
+/** A mod's game versions as the filter compares them (`gameVersionKey`), per side and on any side. */
+function gamesFacts(e: CatalogEntry): Record<Side | "any", Set<string>> {
+  const keys = (list: readonly string[] | undefined) => new Set((list ?? []).map(gameVersionKey));
+  const server = keys(e.games?.server);
+  const client = keys(e.games?.client);
+  return { server, client, any: new Set([...server, ...client, ...keys(e.gameVersions)]) };
 }
 
 const factsCache = new WeakMap<CatalogEntry, Facts>();
@@ -243,6 +262,7 @@ function factsOf(e: CatalogEntry): Facts {
       deps: new Set(Object.keys(e.deps).map((d) => d.toLowerCase())),
       platform: new Set(e.platform.map((p) => p.toLowerCase())),
       owner: e.owner.toLowerCase(),
+      games: gamesFacts(e),
     };
     factsCache.set(e, facts);
   }
@@ -257,7 +277,8 @@ export function matchesFilters(e: CatalogEntry, f: Filters): boolean {
   const facts = factsOf(e);
   return (
     (!f.category.length || f.category.includes(categoryOf(e))) &&
-    (!f.gv.length || f.gv.some((v) => e.gameVersions.includes(v))) &&
+    // on the sides browsed: a client's game versions when only clients are
+    (!f.gv.length || f.gv.some((v) => (f.side.length ? f.side.some((s) => facts.games[s].has(v)) : facts.games.any.has(v)))) &&
     (!f.side.length || f.side.some((s) => e.side.includes(s))) &&
     (!f.platform.length || f.platform.some((p) => facts.platform.has(p.toLowerCase()))) &&
     f.tags.inc.every((key) => facts.tags.has(key)) &&
@@ -342,7 +363,7 @@ const optionsCache = new WeakMap<readonly CatalogEntry[], FacetOptions>();
 export function facetOptions(entries: readonly CatalogEntry[]): FacetOptions {
   const cached = optionsCache.get(entries);
   if (cached) return cached;
-  const gv = [...new Set(entries.flatMap((e) => e.gameVersions))].sort((a, b) => compareVersionStrings(b, a));
+  const gv = [...new Set(entries.flatMap((e) => [...factsOf(e).games.any]))].sort((a, b) => compareVersionStrings(b, a));
   const platform = [...new Set(entries.flatMap((e) => e.platform))].sort(comparePlatforms);
   const tagCounts = byFrequency(entries.flatMap((e) => [...factsOf(e).tags]));
   const featured = FEATURED_TAGS.map((f) => f.id).filter((id) => tagCounts.includes(id));

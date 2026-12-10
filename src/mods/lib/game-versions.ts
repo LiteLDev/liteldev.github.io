@@ -1,8 +1,12 @@
-// Which Minecraft versions a mod runs on, for the Game Version filter.
-// No manifest says so directly: LeviLamina's versions depend on a `bds`
-// version, and every other mod reaches LeviLamina through its
-// dependency ranges (directly, or through LegacyScriptEngine and the like).
-// Resolved at build time from every version's dependencies (see server/registry.ts).
+// Which Minecraft versions a mod runs on, for the Game Version filter and the
+// JSON's `gameVersions` and `games`. Few manifests say so directly:
+// LeviLamina's server entries depend on a `bds` version and its client entries
+// on a `minecraft` one (older client builds on neither: the
+// levilamina-client-version-db says which game each runs on), and every other
+// mod reaches LeviLamina through its dependency ranges (directly, or through
+// LegacyScriptEngine and the like). Resolved at build time from every
+// version's dependencies (see server/catalog.ts).
+import type { Games, LipDoc, LipEntry, Side } from "../types.ts";
 
 /** Every version's dependencies, per variant (lipr's levilauncher.json). */
 export interface LauncherIndex {
@@ -11,6 +15,13 @@ export interface LauncherIndex {
 
 const LEVILAMINA = "github.com/liteldev/levilamina";
 const BDS = "github.com/liteldev/bds";
+const MINECRAFT = "github.com/liteldev/minecraft";
+
+/** The package whose versions are the game's, per side: `bds` (the dedicated server) and `minecraft` (the client). */
+export const GAME_PACKAGES: Record<Side, string> = { server: BDS, client: MINECRAFT };
+
+/** Where the client game each LeviLamina version runs on is listed, for the versions whose client entries name no `minecraft` range. */
+export const CLIENT_VERSION_DB_URL = "https://raw.githubusercontent.com/LiteLDev/levilamina-client-version-db/refs/heads/main/v2/version-db.json";
 
 interface Version {
   nums: number[];
@@ -99,7 +110,7 @@ export function satisfies(version: string, range: string): boolean {
 }
 
 /**
- * The game versions a `bds` range names: each exact version (`1.20.50 ||
+ * The game versions a `bds` (or `minecraft`) range names: each exact version (`1.20.50 ||
  * 1.20.51`), or the lower bound of an interval (`>=1.21.0 <1.21.10`), without
  * build suffixes (`1.21.132-patch.3` → `1.21.132`).
  */
@@ -169,6 +180,111 @@ export function resolveGameVersions(launcher: LauncherIndex): Map<string, string
       for (const version of Object.keys(versions)) for (const g of ofVersion(tooth, variant, version)) all.add(g);
     }
     result.set(tooth, [...all].sort((a, b) => compareVersions(b, a)));
+  }
+  return result;
+}
+
+/**
+ * LeviLamina version → the client game versions it runs on, from the
+ * levilamina-client-version-db (`{ versions: { <game>: [<LeviLamina>…] } }`).
+ * A game build there (`1.26.60.05`) is named as {@link bdsVersions} names one
+ * (`1.26.60`, as lip reads `a.b.c.d` as a build of `a.b.c`).
+ */
+export function parseClientVersionDb(json: unknown): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  const versions = (json as { versions?: unknown } | null)?.versions;
+  if (!versions || typeof versions !== "object") return out;
+  for (const [build, list] of Object.entries(versions as Record<string, unknown>)) {
+    const game = /^\d+\.\d+\.\d+/.exec(build)?.[0];
+    if (!game || !Array.isArray(list)) continue;
+    for (const ll of list) {
+      if (typeof ll !== "string") continue;
+      const seen = out.get(ll) ?? [];
+      if (!seen.includes(game)) out.set(ll, [...seen, game]);
+    }
+  }
+  return out;
+}
+
+/** What {@link resolveGames} found for a mod: over all its versions, and per version. */
+export interface ModGames {
+  games: Games;
+  versions: Map<string, Games>;
+}
+
+const SIDES: readonly Side[] = ["server", "client"];
+
+const newestFirst = (set: Iterable<string>) => [...set].sort((a, b) => compareVersions(b, a));
+
+const gamesOf = (sets: Record<Side, Set<string>>): Games =>
+  Object.fromEntries(SIDES.filter((side) => sets[side].size).map((side) => [side, newestFirst(sets[side])]));
+
+/**
+ * The game versions of every mod (lower-case id → {@link ModGames}), per side,
+ * along its dependencies: an entry of `side` names the game's versions
+ * directly (`bds` for a server, `minecraft` for a client), or reaches them
+ * through the entries of the same side of each dependency version its range
+ * allows. A `#client` dependency on a package without that variant is on its
+ * default variant's client entries (as lip reads it). `clientDb`: LeviLamina
+ * version → client game versions, for the LeviLamina versions whose client
+ * entries name none.
+ */
+export function resolveGames(docs: ReadonlyMap<string, ReadonlyMap<string, LipDoc>>, clientDb: ReadonlyMap<string, string[]> = new Map()): Map<string, ModGames> {
+  const mods = new Map([...docs].map(([id, versions]) => [id.toLowerCase(), versions]));
+  const memo = new Map<string, Set<string>>();
+  const visiting = new Set<string>();
+
+  function entriesOf(doc: LipDoc, variant: string, side: Side): LipEntry[] {
+    const entries = doc.variants[variant] ?? (variant === "client" ? doc.variants[""] : undefined) ?? [];
+    return entries.filter((e) => e.side === side);
+  }
+
+  function ofVersion(tooth: string, variant: string, version: string, side: Side): Set<string> {
+    const id = `${side}:${tooth}#${variant}@${version}`;
+    const cached = memo.get(id);
+    if (cached) return cached;
+    const out = new Set<string>();
+    if (visiting.has(id)) return out;
+    visiting.add(id);
+    const doc = mods.get(tooth)?.get(version);
+    for (const entry of doc ? entriesOf(doc, variant, side) : []) {
+      for (const [key, range] of Object.entries(entry.deps)) {
+        const depTooth = toothOf(key);
+        if (depTooth === tooth) continue;
+        if (depTooth === GAME_PACKAGES[side]) {
+          // as `major.minor.patch`: a build (`1.20.61.01`) is one of its game version
+          for (const g of bdsVersions(range)) out.add(/^\d+\.\d+\.\d+/.exec(g)?.[0] ?? g);
+          continue;
+        }
+        const depVariant = variantOf(key);
+        for (const v of mods.get(depTooth)?.keys() ?? []) {
+          if (satisfies(v, range)) for (const g of ofVersion(depTooth, depVariant, v, side)) out.add(g);
+        }
+      }
+    }
+    if (tooth === LEVILAMINA && side === "client" && !out.size) for (const g of clientDb.get(version) ?? []) out.add(g);
+    visiting.delete(id);
+    memo.set(id, out);
+    return out;
+  }
+
+  const result = new Map<string, ModGames>();
+  for (const [tooth, versions] of mods) {
+    const all: Record<Side, Set<string>> = { server: new Set(), client: new Set() };
+    const byVersion = new Map<string, Games>();
+    for (const [version, doc] of versions) {
+      const sets: Record<Side, Set<string>> = { server: new Set(), client: new Set() };
+      for (const variant of Object.keys(doc.variants)) {
+        for (const side of SIDES) {
+          for (const g of ofVersion(tooth, variant, version, side)) {
+            sets[side].add(g);
+            all[side].add(g);
+          }
+        }
+      }
+      byVersion.set(version, gamesOf(sets));
+    }
+    result.set(tooth, { games: gamesOf(all), versions: byVersion });
   }
   return result;
 }

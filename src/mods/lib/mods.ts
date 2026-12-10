@@ -1,6 +1,6 @@
 import { BASE } from "../base-path.ts";
 import { stripLocale } from "../locales.ts";
-import type { EntryJson, ModJson, RawModEntry, VersionJson } from "../types";
+import type { DeepLinksJson, EntryJson, ModJson, RawModEntry, Side, VersionJson } from "../types";
 import { labelReadmes, linkedReadmes, README_FILES, type Readme } from "./readme-language.ts";
 import { isVirtualDependency } from "./virtual-deps.ts";
 
@@ -357,31 +357,42 @@ export function installCommand(tooth: string, variant: string, version: string):
 /** The apps a mod page's install buttons open: lip (servers) and LeviLauncher (clients). */
 export type InstallApp = "lip" | "levilauncher";
 
+/** The app that installs into each side: LeviLauncher into clients, lip into server folders. */
+export const SIDE_APP: Record<Side, InstallApp> = { client: "levilauncher", server: "lip" };
+
+/** The side each app installs into. */
+export const APP_SIDE: Record<InstallApp, Side> = { levilauncher: "client", lip: "server" };
+
 /**
- * A deep link that asks lip or LeviLauncher to install a selection, as agreed
- * with both: `lip://install/<module-path>[?version=<semver>][&variant=<variant>]`
- * (the same with `levilauncher://`). The module path keeps its case, the
- * version has no leading `v`, and the default variant (`""`) is left out.
+ * A deep link that asks the app of `side` to install a selection, as agreed
+ * with lip, LeviLauncher and LeviLauncher-Android:
+ * `levimc://install/<module-path>[?version=<semver>][&variant=<variant>]&side=<client|server>`.
+ * The module path keeps its case, the version has no leading `v`, and the
+ * default variant (`""`) is left out. The variant is the one the page and
+ * version 5 of the JSON show (legacy client variants folded): each app finds
+ * a `tooth.json` version's client build itself.
  */
-export function deepLink(app: InstallApp, tooth: string, variant: string, version: string): string {
+export function deepLink(tooth: string, variant: string, version: string, side: Side): string {
   const query = new URLSearchParams();
   const semver = version.replace(/^v/, "");
   if (semver) query.set("version", semver);
   if (variant) query.set("variant", variant);
+  query.set("side", side);
   const path = tooth.split("/").map(encodeURIComponent).join("/");
-  const qs = query.toString();
-  return `${app}://install/${path}${qs ? `?${qs}` : ""}`;
+  return `levimc://install/${path}?${query.toString()}`;
 }
 
 /**
- * Both deep links of a selection (the JSON's `deeplinks`). `launcherVariant`
- * is the variant LeviLauncher is asked for, when it is not `variant`: a
- * `tooth.json` version's `<y>` keeps its client build in `client_<y>`, and a
- * LeviLauncher that reads version 4 of the JSON installs a label as it is named
- * (see `lib/legacy-variants.ts`).
+ * A selection's deep links, one per side its entries run on (the JSON's
+ * `deeplinks`); a selection whose sides are not known (`undefined`, or none)
+ * gets both.
  */
-export function deepLinks(tooth: string, variant: string, version: string, launcherVariant: string = variant): Record<InstallApp, string> {
-  return { lip: deepLink("lip", tooth, variant, version), levilauncher: deepLink("levilauncher", tooth, launcherVariant, version) };
+export function deepLinks(tooth: string, variant: string, version: string, sides: readonly Side[] | undefined): DeepLinksJson {
+  const out: DeepLinksJson = {};
+  for (const side of ["server", "client"] as const) {
+    if (!sides?.length || sides.includes(side)) out[side] = deepLink(tooth, variant, version, side);
+  }
+  return out;
 }
 
 /**

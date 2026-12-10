@@ -96,6 +96,8 @@ export interface CatalogEntry {
   platform: string[];
   /** Minecraft versions any version runs on (through its LeviLamina ranges), newest first; empty when unknown. */
   gameVersions: string[];
+  /** The game versions any version runs on, per side (`lib/game-versions.ts` resolveGames). */
+  games: Games;
   /** What the latest version depends on: bare id (as the index spells it) → range (several ranges joined by ` || `). */
   deps: Record<string, string>;
   /** The latest version is a modpack (an entry has `@modpack`); absent: a mod. */
@@ -120,6 +122,19 @@ export interface CatalogEntry {
   updated: string;
   /** The first GitHub release's date, else the repository's creation (needs GitHub data): the "Newest" sort's key. */
   created?: string;
+}
+
+/**
+ * The game versions something runs on, per side, newest first: `server` the
+ * `github.com/LiteLDev/bds` versions its server entries reach through their
+ * dependencies, `client` the `github.com/LiteLDev/minecraft` versions its client
+ * entries reach (for a LeviLamina version that names none, the
+ * levilamina-client-version-db's), each as `major.minor.patch` (a range's lower
+ * bound or exact version, without a build). A side with none known is left out.
+ */
+export interface Games {
+  server?: string[];
+  client?: string[];
 }
 
 /** What one version of a variant runs on, and the LeviLamina it needs (the versions table, the install buttons and panel). */
@@ -219,7 +234,9 @@ export interface CatalogEntryJson {
   tags: string[];
   side: Side[];
   platform: string[];
+  /** Server game versions, through LeviLamina's `bds` ranges (kept for clients released before `games`). */
   gameVersions: string[];
+  games: Games;
   deps: Record<string, string>;
   /** The latest version is a modpack; absent: a mod. */
   modpack?: true;
@@ -253,12 +270,13 @@ export interface EntryJson {
 }
 
 /**
- * Deep links that ask lip or LeviLauncher to install a selection
- * (`lib/mods.ts` deepLink): `lip://install/<id>[?version=<semver>][&variant=<variant>]`.
+ * Deep links that install a selection, one per side it runs on (`lib/mods.ts`
+ * deepLink): `levimc://install/<id>[?version=<semver>][&variant=<variant>]&side=<side>`.
+ * `client` opens LeviLauncher, `server` lip.
  */
 export interface DeepLinksJson {
-  lip: string;
-  levilauncher: string;
+  server?: string;
+  client?: string;
 }
 
 /** A version of a mod, newest first in {@link ModJson.versions}. */
@@ -282,7 +300,9 @@ export interface VersionJson {
   info: LipInfo;
   /** Variant name → its entries. */
   variants: Record<string, EntryJson[]>;
-  /** Variant name (the keys of `variants`) → the deep links that install this version of it. */
+  /** The game versions this version (any variant) runs on, per side. */
+  games: Games;
+  /** Variant name (the keys of `variants`) → the deep links that install this version of it, per side. */
   deeplinks: Record<string, DeepLinksJson>;
 }
 
@@ -313,6 +333,7 @@ export interface ModJson {
   side: Side[];
   platform: string[];
   gameVersions: string[];
+  games: Games;
   tags: string[];
   /** What the page shows when its URL asks for nothing in particular. */
   latest: { variant: string; version: string; install: string; deeplinks: DeepLinksJson };

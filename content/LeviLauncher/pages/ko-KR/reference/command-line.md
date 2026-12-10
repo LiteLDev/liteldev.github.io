@@ -183,4 +183,4 @@ macOS에서는 `LeviLauncher.exe` 대신 `/Applications/LeviLauncher.app/Content
 | --- | --- |
 | `--launch=<instance>` | 런처를 열고 인스턴스를 시작합니다(바탕 화면 바로 가기에서 사용). 런처가 이미 실행 중이면 기존 런처에서 인스턴스를 시작합니다. |
 | `--debug` | 런처 로그를 콘솔 창에도 표시합니다(`debug`, `-debug`, `/debug`도 동작). |
-| `.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod` 파일 또는 `levilauncher://install/…` 링크 | 그 파일의 가져오기 화면이나, 링크가 가리키는 모드를 설치할 준비가 된 상태로 런처를 엽니다. 설치 프로그램이 이 파일 형식과 `levilauncher://` 스킴을 등록합니다. |
+| `.mcworld`, `.mcpack`, `.mcaddon`, `.mcmod` 파일 또는 `levimc://install/…` 링크 | 그 파일의 가져오기 화면이나, 링크가 가리키는 모드를 설치할 준비가 된 상태로 런처를 엽니다. 설치 프로그램이 이 파일 형식과 `levimc://` 스킴을 등록합니다. 서버용 링크(`side=server`)는 `lip --uri`로 넘겨집니다. lip이 없으면 런처가 받을 곳을 안내합니다. |

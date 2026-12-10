@@ -20,7 +20,7 @@ In a synopsis, `word` is written literally, `<name>` is replaced by a value, `[x
 | `lip` | Runs the [interface](interface.md) when standard input and standard output are both terminals. Otherwise, writes the help for `lip` to standard output. |
 | `lip -h`, `lip --help` | Writes the help for `lip` to standard output, regardless of what follows. |
 | `lip -v`, `lip --version` | Writes its version (a [SemVer](https://semver.org/spec/v2.0.0.html) version) and a line break to standard output, regardless of what follows. |
-| `lip --uri <link>` | Opens a `lip://` [install link](links.md): the interface asks whether to install its package. Valid only as the first of exactly two arguments. |
+| `lip --uri <link>` | Opens a `levimc://` [install link](links.md): the interface asks whether to install its package (a link for the client is handed to LeviLauncher). Valid only as the first of exactly two arguments. |
 | `lip cache -h`, `lip config -h`, `lip daemon -h`, `lip pkg -h` | Writes the help for the command group to standard output. `--help` does the same. |
 | `lip --daemon` | Runs as the [daemon](commands/daemon.md) until it exits, and writes nothing. lip starts the daemon this way itself; you never need to. |
 | `lip <command> ...` | Runs the command. |

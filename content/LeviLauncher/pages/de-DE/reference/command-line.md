@@ -183,4 +183,4 @@ Diese Argumente öffnen das Programmfenster, statt einen Befehl auszuführen:
 | --- | --- |
 | `--launch=<instance>` | Öffnet den Launcher und startet die Instanz (wird von Desktop-Verknüpfungen verwendet). Läuft der Launcher bereits, wird die Instanz dort gestartet. |
 | `--debug` | Zeigt das Launcher-Protokoll zusätzlich in einem Konsolenfenster an (`debug`, `-debug` und `/debug` funktionieren ebenfalls). |
-| Eine `.mcworld`-, `.mcpack`-, `.mcaddon`- oder `.mcmod`-Datei oder ein Link `levilauncher://install/…` | Öffnet den Launcher beim Import dieser Datei oder bei der im Link genannten Mod, bereit zur Installation. Setup registriert diese Dateitypen und das Schema `levilauncher://`. |
+| Eine `.mcworld`-, `.mcpack`-, `.mcaddon`- oder `.mcmod`-Datei oder ein Link `levimc://install/…` | Öffnet den Launcher beim Import dieser Datei oder bei der im Link genannten Mod, bereit zur Installation. Setup registriert diese Dateitypen und das Schema `levimc://`. Ein Link für den Server (`side=server`) wird an `lip --uri` übergeben; ohne lip zeigt der Launcher, wo es erhältlich ist. |

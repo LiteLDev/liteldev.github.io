@@ -183,4 +183,4 @@ These arguments open the launcher window instead of running a command:
 | --- | --- |
 | `--launch=<instance>` | Open the launcher and start the instance (used by desktop shortcuts). If the launcher is already running, it starts the instance in the existing window. |
 | `--debug` | Also show the launcher log in a console window (`debug`, `-debug`, and `/debug` work too). |
-| A `.mcworld`, `.mcpack`, `.mcaddon`, or `.mcmod` file, or a `levilauncher://install/…` link | Opens the launcher on the import of that file, or on the mod the link names, ready to install. Setup registers these file types and the `levilauncher://` scheme. |
+| A `.mcworld`, `.mcpack`, `.mcaddon`, or `.mcmod` file, or a `levimc://install/…` link | Opens the launcher on the import of that file, or on the mod the link names, ready to install. Setup registers these file types and the `levimc://` scheme. A link for the server (`side=server`) is handed to `lip --uri`; without lip, the launcher says where to get it. |

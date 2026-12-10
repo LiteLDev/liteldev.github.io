@@ -183,4 +183,4 @@ LeviLauncher.exe instance list --json
 | --- | --- |
 | `--launch=<instance>` | 開啟啟動器並啟動指定實例（桌面捷徑即使用此參數）。若啟動器已在執行，則直接在該啟動器中啟動實例。 |
 | `--debug` | 同時在主控台視窗中顯示啟動器記錄（亦可寫作 `debug`、`-debug` 或 `/debug`）。 |
-| `.mcworld`、`.mcpack`、`.mcaddon` 或 `.mcmod` 檔案，或 `levilauncher://install/…` 連結 | 開啟啟動器並進入該檔案的匯入，或進入連結指定的模組並準備安裝。安裝程式會註冊這些檔案類型與 `levilauncher://` 協定。 |
+| `.mcworld`、`.mcpack`、`.mcaddon` 或 `.mcmod` 檔案，或 `levimc://install/…` 連結 | 開啟啟動器並進入該檔案的匯入，或進入連結指定的模組並準備安裝。安裝程式會註冊這些檔案類型與 `levimc://` 協定。 伺服器端的連結（`side=server`）會轉交給 `lip --uri`；未安裝 lip 時，啟動器會提示從哪裡取得。 |

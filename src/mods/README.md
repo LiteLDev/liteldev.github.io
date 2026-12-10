@@ -52,11 +52,14 @@ It is one part of levimc.org's one package and one build (the [root README](../.
   link, "Install with LeviLauncher") and/or "Server" ("Install with lip", and under it the `lip install` command,
   for the server that is another machine); the menu stays open after a link was followed, for the hint below. The
   sidebar only informs: it has no control.
-- **Deep links**, agreed with lip and LeviLauncher (`lib/mods.ts` `deepLink`):
-  `lip://install/<id>[?version=<semver>][&variant=<variant>]` and the same with `levilauncher://`. The id keeps its
-  case, the version has no `v`, and the default variant is left out. A page cannot tell whether the app is
-  installed, so a followed link shows only a hint in the Install menu: "Nothing happened?" with a link to get
-  LeviLauncher or install lip.
+- **Deep links**, agreed with lip, LeviLauncher and LeviLauncher-Android (`lib/mods.ts` `deepLink`):
+  `levimc://install/<id>[?version=<semver>][&variant=<variant>]&side=<client|server>`, one per side the selection
+  runs on: `side=client` is LeviLauncher's (on a phone, LeviLauncher-Android's), `side=server` lip's; whichever of
+  them opens a link of the other's side hands it on. The id keeps its case, the version has no `v`, the default
+  variant is left out, and the variant is the one the page shows (legacy client variants folded: each app finds a
+  `tooth.json` version's client build itself). A page cannot tell whether the app is installed, so a followed link
+  shows only a hint in the Install menu, for the side followed: "Nothing happened?" with a link to get LeviLauncher
+  (client) or install lip (server).
 - **JSON**: every page has its data under `/api/v5/mods/` (linked from the page as `rel="alternate"`), see
   [JSON](#json).
 - Pages hydrate into a single-page app: following a link fetches the target's
@@ -78,7 +81,7 @@ The listing's state is its query string, written in this order:
 | --- | ------ | ------- |
 | `q` | search | every word, anywhere: the name (weighs most), the id and owner, the featured tags' names in every language and the tags, the description |
 | `category` | Category: `mod`, `modpack` (the first group of the sidebar) | any of them (OR); a mod is a `modpack` when its latest version is one (an entry's `deps` has `"@modpack" = "*"`, lip's virtual dependency), else a `mod` |
-| `gv` | Game version | any of them (OR), on the versions a mod runs on |
+| `gv` | Game version | any of them (OR), on the versions a mod runs on: on the sides filtered (`side=client`: its `games.client`), else on any (`games` and `gameVersions`); compared as `major.minor.patch` |
 | `side` | Side: `server`, `client` | any of them (OR) |
 | `platform` | Platform: .NET RIDs such as `win-x64`, `linux-arm64`, `android-arm64` | any of them (OR); only RIDs some mod has |
 | `tags` | Tags | every one (AND); `-tag` excludes. A featured tag matches only that very tag (see [Tags](#tags)) |
@@ -105,7 +108,7 @@ Version 5 shows a `tooth.json` version's variants as the page does: its legacy c
 (`src/mods/lib/legacy-variants.ts`). `client` (or `client_<y>`) with a client entry is part of `""` (or `<y>`): its
 client entries take the place of the base's on their platforms, its server entries are left out. A launcher installing
 such a version on a client asks for the legacy variant itself (`<id>#client`, `<id>#client_<y>`), which is where the
-`tooth.json` keeps that build. A `lip.toml` version (`format: 4`) has no legacy client variants and is as published.
+`tooth.json` keeps that build (a deep link names the folded variant, and the launcher does the same). A `lip.toml` version (`format: 4`) has no legacy client variants and is as published.
 Version 4 (`/api/v4/mods/`) is frozen: the same files with every variant as published, for launchers released
 before version 5; it goes away once they are no longer used.
 
@@ -115,9 +118,21 @@ query string does not reach the host, so filtering is left to the reader, by the
 
 ```
 { url, stats: { projects, authors, versions }, sort: "relevance",
-  mods: [ { id, name, description, owner, logo, tags, side, platform, gameVersions, deps, modpack?, stars, downloads?,
-            license?, updated, created?, url, json, requiredBy } ] }
+  mods: [ { id, name, description, owner, logo, tags, side, platform, gameVersions, games: { server?, client? }, deps,
+            modpack?, stars, downloads?, license?, updated, created?, url, json, requiredBy } ] }
 ```
+
+- `games`: the game versions any version runs on, per side, newest first, each `major.minor.patch` (a range's
+  exact version or lower bound, without a build: `1.21.132-patch.3` and a client's `1.26.60.05` are `1.21.132` and
+  `1.26.60`); a side with none known is left out. Followed along the dependencies, each side through the entries of
+  that side: `server` to the `github.com/LiteLDev/bds` ranges (LeviLamina's server entries name one), `client` to the
+  `github.com/LiteLDev/minecraft` ranges (LeviLamina's client entries name one from 26.60; for a LeviLamina version
+  whose client entries name none, the
+  [levilamina-client-version-db](https://github.com/LiteLDev/levilamina-client-version-db)'s `v2/version-db.json`
+  says). A `#client` dependency on a package without that variant is on its default variant's client entries, as lip
+  reads it.
+- `gameVersions`: the older form, for readers released before `games`: the `bds` versions of every LeviLamina version
+  any version's ranges reach, whichever side depends on it.
 
 - `tags`: the latest version's `info.tags`, as published (normalising and grouping them is left to the reader).
 - `side` (`"server"`, `"client"`, server first) and `platform` (RIDs): what any entry of the latest version runs on.
@@ -140,20 +155,20 @@ query string does not reach the host, so filtering is left to the reader, by the
 ```
 { url, id, canonical?, name, description, owner, logo, repository, issues?, releases, stars, downloads?, updated,
   published?,
-  created?, license?, side, platform, gameVersions, tags,
-  latest: { variant, version, install, deeplinks: { lip, levilauncher } },
+  created?, license?, side, platform, gameVersions, games: { server?, client? }, tags,
+  latest: { variant, version, install, deeplinks: { server?, client? } },
   readmes: [ { file, lang, text } ], gallery: [ … ],
   versions: [ { version, prerelease, released?, releaseUrl, manifestUrl, format?, info: { name, description, tags, logo? },
-                variants: { "<name>": [ { side, platform, deps } ] }, deeplinks: { "<name>": { lip, levilauncher } } } ],
+                variants: { "<name>": [ { side, platform, deps } ] }, games: { server?, client? },
+                deeplinks: { "<name>": { server?, client? } } } ],
   dependencies: { "<lower-case id>": { id, name, owner, url? } }, requiredBy: [ { id, name, owner, url? } ] }
 ```
 
 - `canonical`: the page of the repository's current id, when this is an old one.
 - `latest`: what the page shows by default: the default variant (see [Data](#data)), its latest version, the `lip install` command for it
-  and its `deeplinks` (`lip://install/…` and `levilauncher://install/…`, see Deep links above). Each version's
-  `deeplinks` has the two for each of its `variants`, under the same names. For a folded variant the
-  `levilauncher://` link (and the page's) names the legacy client variant (`variant=client`, `variant=client_<y>`):
-  a LeviLauncher that reads version 4 installs a variant as it is named.
+  and its `deeplinks`: `levimc://install/…&side=<side>` under each side its entries run on (see Deep links above).
+  Each version's `deeplinks` has them for each of its `variants`, under the same names. `games` (the mod's, as in the
+  listing; and each version's, over its variants) is described above.
 - `versions`: newest first. `prerelease`: the version has a `-` (a semver pre-release; GitHub's pre-release flag is
   not asked). `manifestUrl` is the version's `lip.toml`, or its `tooth.json` when it has none;
   `format` is `4` when it is a `lip.toml` (lip v0.40's format 4), left out otherwise (the same as `manifestUrl`
@@ -208,7 +223,8 @@ At build time (`src/mods/server/catalog.ts`) the registry is enriched with:
 | Source | Used for | Without it |
 | ------ | -------- | ---------- |
 | the latest version's package file | tags (shown as published; see [Tags](#tags)), sides and platforms (any entry's), dependencies, the default variant (among those with a `server` entry, else a `client` one: for a `lip.toml` version the default `""`, then `client`, then the others by name; for a `tooth.json` version `client`, then `""`, then the others — rule A2, which LeviLauncher and LeviLauncher-Android use for the client) | — |
-| every version's package file | "Required by", Game Version (every version's dependency ranges, followed to LeviLamina and its `bds` version), each version's sides, platforms and LeviLamina range | — |
+| every version's package file | "Required by", Game Version and `games` (every version's dependency ranges, followed per side to the `bds` and `minecraft` versions), each version's sides, platforms and LeviLamina range | — |
+| [levilamina-client-version-db](https://github.com/LiteLDev/levilamina-client-version-db) (`v2/version-db.json`) | the client game versions of LeviLamina versions whose client entries name no `minecraft` range | those versions (and the mods reaching only them) have no `games.client` |
 | GitHub GraphQL (`GITHUB_TOKEN`) | where renamed repositories live, stars, release dates, creation date, license (SPDX id; `src/mods/data/licenses.ts` overrides the few GitHub cannot tell), organization owner | links keep the id's path, no stars, dates are when the build first saw a version, no "Newest" sort and no License filter |
 | GitHub REST releases (`GITHUB_TOKEN`; one request per repository, as GraphQL refuses release files for a batch) | downloads: release files' download counts, over every release | no downloads (they count as 0 in the popularity) |
 | `docs/showcase/showcase.json` at the tag of the version a mod's page shows (its default variant's latest version) | the Gallery tab (`src/mods/server/showcase.ts`) | no Gallery tab |
