@@ -113,14 +113,16 @@ test("release links: the exact tag when known, else the releases page", () => {
   assert.equal(getReleaseUrl(repo, undefined), `${repo}/releases`);
 });
 
-test("deep links: lip:// and levilauncher://install/<module-path>[?version=][&variant=]", () => {
+test("deep links: levimc://install/<module-path>[?version=][&variant=]&side=", () => {
   // the module path keeps its case; no leading v; the default variant is left out
-  assert.equal(deepLink("lip", "github.com/IceBlcokMC/PLand", "", "0.18.0"), "lip://install/github.com/IceBlcokMC/PLand?version=0.18.0");
-  assert.equal(deepLink("levilauncher", TOOTH, "client", "v1.0.0-rc.1"), `levilauncher://install/${TOOTH}?version=1.0.0-rc.1&variant=client`);
-  assert.equal(deepLink("lip", TOOTH, "", ""), `lip://install/${TOOTH}`);
-  assert.deepEqual(deepLinks(TOOTH, "lua", "1.1.0"), {
-    lip: `lip://install/${TOOTH}?version=1.1.0&variant=lua`,
-    levilauncher: `levilauncher://install/${TOOTH}?version=1.1.0&variant=lua`,
+  assert.equal(deepLink("github.com/IceBlcokMC/PLand", "", "0.18.0", "server"), "levimc://install/github.com/IceBlcokMC/PLand?version=0.18.0&side=server");
+  assert.equal(deepLink(TOOTH, "lua", "v1.0.0-rc.1", "client"), `levimc://install/${TOOTH}?version=1.0.0-rc.1&variant=lua&side=client`);
+  assert.equal(deepLink(TOOTH, "", "", "server"), `levimc://install/${TOOTH}?side=server`);
+  // one per side the selection runs on; both when that is not known
+  assert.deepEqual(deepLinks(TOOTH, "lua", "1.1.0", ["client"]), { client: `levimc://install/${TOOTH}?version=1.1.0&variant=lua&side=client` });
+  assert.deepEqual(deepLinks(TOOTH, "", "1.1.0", undefined), {
+    server: `levimc://install/${TOOTH}?version=1.1.0&side=server`,
+    client: `levimc://install/${TOOTH}?version=1.1.0&side=client`,
   });
 });
 

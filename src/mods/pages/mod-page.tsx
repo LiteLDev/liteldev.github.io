@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ModDetail, type ModPageData } from "../components/mod-detail";
-import { foldEntries, foldMod, foldRequestedVariant, foldSelection, foldTargets, launcherVariantOf, legacyVariantFold } from "../lib/legacy-variants";
+import { foldEntries, foldMod, foldRequestedVariant, foldSelection, foldTargets, legacyVariantFold } from "../lib/legacy-variants";
 import { fetchManifest, fetchReadmes, parseTab, resolveSelection, type ModSelection } from "../lib/mods";
 import type { ModDetails } from "../page-data";
 import { useHydrated } from "../page-store";
@@ -28,7 +28,7 @@ function foldPageData(data: ModPageData) {
       variants: prerendered.variants && foldEntries(prerendered.variants, prerendered.version, fold),
     },
   };
-  return { view, fold, launcherVariant: launcherVariantOf(data.mod, fold) };
+  return { view, fold };
 }
 
 /**
@@ -41,7 +41,7 @@ function foldPageData(data: ModPageData) {
  * mod.)
  */
 export function ModPage({ data: raw }: { data: ModPageData }) {
-  const { view: data, fold, launcherVariant } = useMemo(() => foldPageData(raw), [raw]);
+  const { view: data, fold } = useMemo(() => foldPageData(raw), [raw]);
   const { id: modId, mod, repository, prerendered } = data;
   const [searchParams] = useSearchParams();
   const hydrated = useHydrated();
@@ -87,7 +87,6 @@ export function ModPage({ data: raw }: { data: ModPageData }) {
         info={details.info ?? null}
         variants={details.variants}
         readmes={details.readmes}
-        launcherVariant={launcherVariant}
       />
     </main>
   );

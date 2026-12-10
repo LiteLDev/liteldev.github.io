@@ -501,7 +501,7 @@ await check("install: the Install menu's deep link and command are the selection
   const latest = (await mod.locator(".mods-project-version").innerText()).trim();
   const lip = mod.locator('.mods-project-actions a.mods-install-app[data-app="lip"]');
   const href = await lip.getAttribute("href");
-  assert(href === `lip://install/github.com/LiteLDev/LeviLamina?version=${latest}`, `deep link ${href}`);
+  assert(href === `levimc://install/github.com/LiteLDev/LeviLamina?version=${latest}&side=server`, `deep link ${href}`);
   const command = ((await mod.locator(".mods-project-actions .mods-install-command").textContent()) ?? "").replace(/\s+/g, " ").trim();
   assert(command === `lip install github.com/LiteLDev/LeviLamina@${latest}`, `command "${command}"`);
   // one Install button: its menu has an entry per side the version runs on, and the server's command
@@ -541,7 +541,7 @@ await check("tabs: the Versions tab is where the version is picked — anywhere 
   await mod.waitForFunction((v) => document.querySelector('.mods-versions-table tr[aria-current="true"] .mods-vt-version a')?.textContent === v, picked);
   await mod.waitForFunction((v) => document.querySelector(".mods-project-version")?.textContent === v, picked);
   const href = await mod.locator('.mods-project-actions a.mods-install-app[data-app="lip"]').getAttribute("href");
-  assert(href?.endsWith(`?version=${picked}`), `deep link ${href}`);
+  assert(href?.endsWith(`?version=${picked}&side=server`), `deep link ${href}`);
   const command = ((await mod.locator(".mods-project-actions .mods-install-command").textContent()) ?? "").replace(/\s+/g, " ").trim();
   assert(command.endsWith(`@${picked}`), `command "${command}"`);
   // an older version says so, with the way back (still in the tab)
@@ -622,6 +622,19 @@ await check("JSON: version 5 folds tooth.json versions' legacy client variants, 
     assert(!left.length, `v5 ${v.version} still has ${left.join(", ")}`);
     assert(Object.keys(v.deeplinks).every((n) => n in v.variants), `v5 ${v.version}: deeplinks name other variants`);
   }
+  // a deep link per side a variant runs on: levimc://…&side=<side>
+  for (const v of v5.versions) {
+    for (const [name, links] of Object.entries(v.deeplinks)) {
+      const sides = new Set(v.variants[name].map((e) => e.side));
+      for (const [side, link] of Object.entries(links)) {
+        assert(sides.has(side) && link.startsWith("levimc://install/") && link.endsWith(`side=${side}`), `v5 ${v.version} ${name}: ${side} ${link}`);
+      }
+    }
+  }
+  // games per side, through LeviLamina's own bds and minecraft dependencies (or the client version db)
+  assert(v5.games?.server?.length && v5.games?.client?.length, `LeviLamina's games: ${JSON.stringify(v5.games)}`);
+  assert(v5.versions.every((v) => v.games && typeof v.games === "object"), "a version has no games");
+  assert(Array.isArray(v5.gameVersions), "gameVersions is gone");
   assert(v4.versions.length === v5.versions.length, "v4 and v5 list different versions");
   const listing = await get("/api/v5/mods/index.json");
   assert(listing.mods.every((m) => m.json.includes("/api/v5/mods/")), "the v5 listing links to other JSON");

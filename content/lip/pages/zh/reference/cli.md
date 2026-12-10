@@ -20,7 +20,7 @@ lip <command> [<argument>...]
 | `lip` | 标准输入和标准输出都是终端时，运行[界面](interface.md)；否则将 `lip` 的帮助写到标准输出。 |
 | `lip -h`、`lip --help` | 将 `lip` 的帮助写到标准输出，无论后面跟什么参数。 |
 | `lip -v`、`lip --version` | 将自身的版本号（[SemVer](https://semver.org/spec/v2.0.0.html) 格式）加一个换行写到标准输出，无论后面跟什么参数。 |
-| `lip --uri <link>` | 打开一个 `lip://` [安装链接](links.md)，在界面中询问是否安装其中的包。仅当总共恰好有两个参数且它位于第一位时，才视为选项。 |
+| `lip --uri <link>` | 打开一个 `levimc://` [安装链接](links.md)，在界面中询问是否安装其中的包（客户端的链接会转交给 LeviLauncher）。仅当总共恰好有两个参数且它位于第一位时，才视为选项。 |
 | `lip cache -h`、`lip config -h`、`lip daemon -h`、`lip pkg -h` | 将该命令组的帮助写到标准输出。`--help` 相同。 |
 | `lip --daemon` | 作为[守护进程](commands/daemon.md)运行直至退出，不输出任何内容。此命令由 lip 自行启动，无需手动运行。 |
 | `lip <command> ...` | 执行该命令。 |

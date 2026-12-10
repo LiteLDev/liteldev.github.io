@@ -11,7 +11,8 @@
 import { BASE } from "../base-path";
 import { DEFAULT_STATE, runQuery } from "../lib/catalog-query";
 import { compareVersions } from "../lib/game-versions";
-import { foldEntries, foldSelection, launcherVariantOf, legacyVariantFold } from "../lib/legacy-variants";
+import { foldEntries, foldSelection, legacyVariantFold } from "../lib/legacy-variants";
+import { sidesIn } from "../lib/manifest";
 import { versionFormat } from "../lib/manifest";
 import {
   API_BASE,
@@ -59,6 +60,7 @@ const entryJson = (e: CatalogEntry, api: ApiVersion): CatalogEntryJson => ({
   side: e.side,
   platform: e.platform,
   gameVersions: e.gameVersions,
+  games: e.games,
   deps: e.deps,
   ...(e.modpack ? { modpack: true as const } : {}),
   // v4 is frozen as published
@@ -95,7 +97,7 @@ export async function modJson(id: string, api: ApiVersion = 5): Promise<ModJson 
   const origins = data.origins.get(id);
   // version 4 names every variant as published
   const fold = api === 5 ? legacyVariantFold(page.lipToml, page.targets) : (name: string) => name;
-  const launcherVariant = api === 5 ? launcherVariantOf(mod, fold) : (variant: string) => variant;
+  const games = data.games.get(id.toLowerCase());
   const versions: VersionJson[] = getAllVersions(mod)
     .sort((a, b) => compareVersions(b, a))
     .flatMap((version) => {
@@ -115,11 +117,13 @@ export async function modJson(id: string, api: ApiVersion = 5): Promise<ModJson 
           ...versionFormat(file),
           info: doc.info,
           variants,
-          deeplinks: Object.fromEntries(Object.keys(variants).map((variant) => [variant, deepLinks(id, variant, version, launcherVariant(variant, version))])),
+          games: games?.versions.get(version) ?? {},
+          deeplinks: Object.fromEntries(Object.entries(variants).map(([variant, entries]) => [variant, deepLinks(id, variant, version, sidesIn(entries))])),
         },
       ];
     });
   const latest = foldSelection(prerendered, fold);
+  const latestEntries = versions.find((v) => v.version === latest.version)?.variants[latest.variant];
   const published = Object.values(releases).reduce<string | undefined>((min, r) => (!min || r.date < min ? r.date : min), undefined);
   return {
     url: url(modPath(id)),
@@ -141,6 +145,7 @@ export async function modJson(id: string, api: ApiVersion = 5): Promise<ModJson 
     side: entry.side,
     platform: entry.platform,
     gameVersions: entry.gameVersions,
+    games: entry.games,
     // v4 is frozen as published
     ...(api === 4 ? {} : { kinds: entry.kinds }),
     tags: mod.info.tags ?? [],
@@ -148,7 +153,7 @@ export async function modJson(id: string, api: ApiVersion = 5): Promise<ModJson 
       variant: latest.variant,
       version: latest.version,
       install: installCommand(id, latest.variant, latest.version),
-      deeplinks: deepLinks(id, latest.variant, latest.version, launcherVariant(latest.variant, latest.version)),
+      deeplinks: deepLinks(id, latest.variant, latest.version, latestEntries && sidesIn(latestEntries)),
     },
     readmes: prerendered.readmes,
     gallery: page.showcase,

@@ -50,7 +50,7 @@ LeviLauncher 支援超出「基礎啟動器」範圍的模組工作流程。
 
 在隔離的 GDK 實例上，安裝某個檔案（從其 CurseForge 頁面，或使用 `curseforge install`）時，會把它連同所需的檔案安裝為套件 `curseforge.com/<專案 ID>`。套件管理器會追蹤它，因此可以更新與解除安裝（詳見[內容管理](./content-management)中的 **所有套件**）；安裝同一專案的另一個檔案會取代它。專案以兩個檔案同時發布的行為包與資源包，會合併為一個套件一起安裝。在 UWP 實例與未開啟隔離的實例上，以及 1.26.0 及更早版本遊戲的外觀包、需要放入無法自動選定之玩家設定檔的世界，檔案仍會先下載再匯入，不會被追蹤。
 
-模組可以相依 `curseforge.com/<專案 ID>`；`levilauncher://install/curseforge.com/<id>` 連結會在啟動器中開啟該專案的 CurseForge 頁面。
+模組可以相依 `curseforge.com/<專案 ID>`；`levimc://install/curseforge.com/<id>?side=client` 連結會在啟動器中開啟該專案的 CurseForge 頁面。
 
 ## LeviMC 套件與 LeviLamina <Badge platform="windows" />
 
@@ -70,7 +70,7 @@ LeviLauncher 內置相容 [lip](https://github.com/LiteLDev/lip) 的套件管理
 
 ### LeviMC 頁面
 
-**資源中心** 卡片上的 **LeviMC** 會開啟 **LeviMC** 頁面，它會列出 [levimc.org](https://levimc.org/zh-Hant/mods/) 上提供 Windows x64 用戶端建置的模組（即含有 `side = "client"` 且 `platform = "win-x64"` 項目的模組）。你可按名稱、ID、作者、標籤或簡介搜尋；按相關性、熱度、最近更新或最新發布（首次發布）排序；並按遊戲版本、LeviLamina 版本、標籤（推薦標籤即 Modrinth 的模組分類，如前置庫、經濟，置頂，亦可排除特定標籤）、授權條款（寬鬆等類別或 SPDX ID）、依賴項目，以及作者（模組頁面上的 **…的更多專案**）篩選。安裝模組時會優先選用 `client` 變體，若無則選預設變體，再無則選第一個提供用戶端建置的其他變體；你也可以在模組頁面中改選其他符合條件的變體。levimc.org 模組頁面上的 **用 LeviLauncher 安裝** 按鈕為 `levilauncher://install/<mod id>[?version=<version>][&variant=<variant>]` 連結：它會在正在執行的啟動器（或新開啟的啟動器）中開啟該模組，並準備好對應的版本與變體。在你選擇實例並確認之前不會安裝任何內容；清單只列出遊戲版本受該模組支援的實例（若沒有，則列出全部實例）。若所選版本需要其他遊戲版本，啟動器會提議為它新增實例。指向不在目錄中的模組、非 SemVer 版本或其他操作的連結會被拒絕。
+**資源中心** 卡片上的 **LeviMC** 會開啟 **LeviMC** 頁面，它會列出 [levimc.org](https://levimc.org/zh-Hant/mods/) 上提供 Windows x64 用戶端建置的模組（即含有 `side = "client"` 且 `platform = "win-x64"` 項目的模組）。你可按名稱、ID、作者、標籤或簡介搜尋；按相關性、熱度、最近更新或最新發布（首次發布）排序；並按遊戲版本、LeviLamina 版本、標籤（推薦標籤即 Modrinth 的模組分類，如前置庫、經濟，置頂，亦可排除特定標籤）、授權條款（寬鬆等類別或 SPDX ID）、依賴項目，以及作者（模組頁面上的 **…的更多專案**）篩選。安裝模組時會優先選用 `client` 變體，若無則選預設變體，再無則選第一個提供用戶端建置的其他變體；你也可以在模組頁面中改選其他符合條件的變體。levimc.org 模組頁面上的 **用 LeviLauncher 安裝** 按鈕為 `levimc://install/<mod id>[?version=<version>][&variant=<variant>]&side=client` 連結：它會在正在執行的啟動器（或新開啟的啟動器）中開啟該模組，並準備好對應的版本與變體。在你選擇實例並確認之前不會安裝任何內容；清單只列出遊戲版本受該模組支援的實例（若沒有，則列出全部實例）。若所選版本需要其他遊戲版本，啟動器會提議為它新增實例。指向不在目錄中的模組、非 SemVer 版本或其他操作的連結會被拒絕。
 
 每個模組都會顯示下載次數、熱度（由星標和下載次數算出，與 levimc.org 一致）以及距上次更新的時間。CurseForge 的模組位於同一卡片上 **CurseForge** 開啟的獨立頁面，不會與這些模組混在一起。
 

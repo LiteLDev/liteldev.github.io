@@ -12,8 +12,8 @@
 //
 // The page and version 5 of the JSON (`server/api.ts`) fold them; version 4 of
 // the JSON keeps every version's variants as published, for the launchers
-// released before version 5. A deep link to LeviLauncher still names the legacy
-// variant (`launcherVariantOf`): those launchers install a label as it is named.
+// released before version 5. A deep link names the folded variant: each app
+// finds a `tooth.json` version's client build itself.
 import { comparePlatforms } from "./manifest.ts";
 import { compareVersions } from "./game-versions.ts";
 import { latestVersionOf, type ModSelection } from "./mods.ts";
@@ -41,18 +41,6 @@ export function legacyVariantFold(lipToml: readonly string[], targets: Record<st
     if (base === null || native.has(version)) return name;
     const target = targets[name]?.[version];
     return !target || target.side.includes("client") ? base : name;
-  };
-}
-
-/**
- * The variant to ask LeviLauncher for, for a folded variant of a version: the
- * legacy client variant it was folded from (`""` → `client`, `<y>` →
- * `client_<y>`), else the variant itself. `mod` is the mod as published.
- */
-export function launcherVariantOf(mod: RawModEntry, fold: VariantFold): (variant: string, version: string) => string {
-  return (variant, version) => {
-    const legacy = variant === "" ? "client" : `client_${variant}`;
-    return mod.variants[legacy]?.versions.includes(version) && fold(legacy, version) === variant ? legacy : variant;
   };
 }
 

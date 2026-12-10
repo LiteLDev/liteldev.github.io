@@ -183,4 +183,4 @@ macOS では、`LeviLauncher.exe` の代わりに `/Applications/LeviLauncher.ap
 | --- | --- |
 | `--launch=<instance>` | ランチャーを開いてインスタンスを起動します（デスクトップショートカットが使用）。ランチャーがすでに実行中なら、そちらでインスタンスを起動します。 |
 | `--debug` | ランチャーのログをコンソールウィンドウにも表示します（`debug`、`-debug`、`/debug` でも可）。 |
-| `.mcworld`、`.mcpack`、`.mcaddon`、`.mcmod` ファイル、または `levilauncher://install/…` リンク | そのファイルのインポート、またはリンクが示す Mod をインストールできる状態でランチャーを開きます。セットアップがこれらのファイルの種類と `levilauncher://` スキームを登録します。 |
+| `.mcworld`、`.mcpack`、`.mcaddon`、`.mcmod` ファイル、または `levimc://install/…` リンク | そのファイルのインポート、またはリンクが示す Mod をインストールできる状態でランチャーを開きます。セットアップがこれらのファイルの種類と `levimc://` スキームを登録します。 サーバー向けのリンク（`side=server`）は `lip --uri` に渡されます。lip がない場合は、ランチャーが入手先を案内します。 |

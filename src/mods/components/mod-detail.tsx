@@ -72,11 +72,9 @@ interface ModDetailProps {
   variants: Record<string, EntryJson[]> | null | undefined;
   /** The version's README in each of its languages (empty: none), `undefined` while they load. */
   readmes: Readme[] | undefined;
-  /** The variant to ask LeviLauncher for, for a variant of a version (see `launcherVariantOf`). */
-  launcherVariant: (variant: string, version: string) => string;
 }
 
-export function ModDetail({ data, selection, tab: requestedTab, info: manifestInfo, variants, readmes, launcherVariant }: ModDetailProps) {
+export function ModDetail({ data, selection, tab: requestedTab, info: manifestInfo, variants, readmes }: ModDetailProps) {
   const { t, locale, href } = useI18n();
   const navigate = useNavigate();
   // the README in the site's language: a README in another language is that language's page of the site
@@ -171,7 +169,6 @@ export function ModDetail({ data, selection, tab: requestedTab, info: manifestIn
           modId={modId}
           repository={repository}
           selection={selection}
-          launcherVariant={launcherVariant(selection.variant, selection.version)}
           side={side}
         />
       </header>

@@ -6,6 +6,7 @@ import {
   DEFAULT_STATE,
   facetOptions,
   filterCount,
+  gameVersionKey,
   parseQuery,
   runQuery,
   serializeQuery,
@@ -23,6 +24,7 @@ const entry = (id: string, over: Partial<CatalogEntry> = {}): CatalogEntry => ({
   side: ["server"],
   platform: ["win-x64"],
   gameVersions: [],
+  games: {},
   deps: {},
   kinds: ["mod"],
   stars: 0,
@@ -293,6 +295,21 @@ test("game version (OR) and its counts", () => {
   const result = run({ tags: { inc: ["economy"], exc: [] } });
   assert.equal(result.counts.gv["1.26.40"], 2);
   assert.equal(result.counts.gv["1.21.132"], 0);
+});
+
+test("game version on the sides browsed: a client's games when only clients are, as major.minor.patch", () => {
+  const entries = [
+    entry("github.com/x/Server", { side: ["server"], gameVersions: ["1.26.51"], games: { server: ["1.26.51"] } }),
+    entry("github.com/x/Both", { side: ["server", "client"], gameVersions: ["1.26.40"], games: { server: ["1.26.40"], client: ["1.26.51.01"] } }),
+    entry("github.com/x/Client", { side: ["client"], gameVersions: [], games: { client: ["1.26.60.05"] } }),
+  ];
+  const run = (state: Partial<QueryState>) => runQuery(entries, { ...DEFAULT_STATE, ...state }, null);
+  assert.equal(gameVersionKey("1.26.60.05"), "1.26.60");
+  assert.deepEqual(facetOptions(entries).gv, ["1.26.60", "1.26.51", "1.26.40"]);
+  assert.deepEqual(names(run({ gv: ["1.26.51"] }).matched).sort(), ["Both", "Server"]);
+  assert.deepEqual(names(run({ gv: ["1.26.51"], side: ["client"] }).matched), ["Both"]);
+  assert.deepEqual(names(run({ gv: ["1.26.51"], side: ["server"] }).matched), ["Server"]);
+  assert.deepEqual(names(run({ gv: ["1.26.60"] }).matched), ["Client"]);
 });
 
 test("without a search, relevance is the rank, at most three mods of one author per page", () => {

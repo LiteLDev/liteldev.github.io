@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { BrandIcon, PixelIcon, useDismissableDetails } from "../kit-ui";
 import { SIDE_BY_ID } from "../data/sides";
 import { useI18n } from "../i18n";
-import { deepLink, installAppsFor, type InstallApp, type ModSelection } from "../lib/mods";
+import { APP_SIDE, deepLink, installAppsFor, type InstallApp, type ModSelection } from "../lib/mods";
 import { InstallCommand } from "./install-commands";
 import { Sprite } from "./sprite";
 
@@ -10,7 +10,8 @@ import { Sprite } from "./sprite";
 export const APP_NAMES: Record<InstallApp, string> = { lip: "lip", levilauncher: "LeviLauncher" };
 
 /**
- * After a deep link was followed, where to get the app: a page cannot tell
+ * After a deep link was followed, where to get the app of its side (LeviLauncher
+ * for a client, lip for a server): a page cannot tell
  * whether a protocol handler is installed, so it never blocks or guesses — it
  * only says what to do when nothing opened. A live region, so it is announced.
  */
@@ -34,26 +35,21 @@ interface InstallActionsProps {
   modId: string;
   repository: string;
   selection: ModSelection;
-  /** The variant LeviLauncher is asked for: a `tooth.json` version's legacy client variant, else the selection's. */
-  launcherVariant: string;
   /** The sides the selected version runs on (`undefined`: unknown, both apps are offered). */
   side: readonly string[] | undefined;
 }
-
-/** The side each app installs into. */
-const APP_SIDE = { levilauncher: "client", lip: "server" } as const;
 
 /**
  * The page's one way to install its selection, in the header: one "Install"
  * button, whose menu asks the only question there is — where to: the client
  * (LeviLauncher) or the server (lip), by the sides the version runs on. Each
- * is a plain link to its deep link; the server also gets the `lip install`
+ * is a plain link to its side's deep link (`levimc://…&side=`); the server also gets the `lip install`
  * command, as a server is often another machine, where a link opened in this
  * browser installs nothing. A `<details>`, so it works before the page
  * hydrates; the menu stays open after a link was followed, to show
  * {@link DeepLinkHint}.
  */
-export function InstallActions({ modId, repository, selection, launcherVariant, side }: InstallActionsProps) {
+export function InstallActions({ modId, repository, selection, side }: InstallActionsProps) {
   const { t, locale } = useI18n();
   const ref = useRef<HTMLDetailsElement>(null);
   useDismissableDetails(ref);
@@ -81,7 +77,7 @@ export function InstallActions({ modId, repository, selection, launcherVariant, 
               const target = SIDE_BY_ID.get(APP_SIDE[app])!;
               return (
                 <li key={app}>
-                  <a className="mods-install-app" href={deepLink(app, modId, app === "levilauncher" ? launcherVariant : selection.variant, selection.version)} data-app={app} onClick={() => setFollowed(app)}>
+                  <a className="mods-install-app" href={deepLink(modId, selection.variant, selection.version, APP_SIDE[app])} data-app={app} onClick={() => setFollowed(app)}>
                     <span className="mods-install-app-icon">
                       <Sprite name={target.icon} />
                     </span>

@@ -183,4 +183,4 @@ Ces arguments ouvrent la fenêtre au lieu d'exécuter une commande :
 | --- | --- |
 | `--launch=<instance>` | Ouvre le lanceur et démarre l'instance (utilisé par les raccourcis du bureau). Si le lanceur est déjà ouvert, l'instance y est lancée directement. |
 | `--debug` | Affiche également le journal du lanceur dans une fenêtre de console (`debug`, `-debug` et `/debug` fonctionnent aussi). |
-| Un fichier `.mcworld`, `.mcpack`, `.mcaddon` ou `.mcmod`, ou un lien `levilauncher://install/…` | Ouvre le lanceur sur l'importation de ce fichier, ou sur le mod désigné par le lien, prêt à être installé. Le programme d'installation enregistre ces types de fichiers et le schéma `levilauncher://`. |
+| Un fichier `.mcworld`, `.mcpack`, `.mcaddon` ou `.mcmod`, ou un lien `levimc://install/…` | Ouvre le lanceur sur l'importation de ce fichier, ou sur le mod désigné par le lien, prêt à être installé. Le programme d'installation enregistre ces types de fichiers et le schéma `levimc://`. Un lien destiné au serveur (`side=server`) est transmis à `lip --uri` ; sans lip, le lanceur indique où l'obtenir. |
