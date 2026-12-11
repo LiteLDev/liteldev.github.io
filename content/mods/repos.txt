@@ -162,6 +162,7 @@ QYCottage/BedrockTools
 RadiantByte/ColoredLights
 RadiantByte/FPSUnlocker
 RealBatu20/3DSkinLayers-LL-Android
+RealBatu20/EnhancedFallingTrees-LL-Android
 seetch/FastReconnect
 SeraKyrie/Better-First-Person
 sh-ayu/3DSkinLayers
