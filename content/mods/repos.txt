@@ -228,3 +228,4 @@ ZMBlocks/LL-BetterStop
 ZMBlocks/LL-FuckVanillaCmd
 ZMBlocks/LL-OrganicFertilizer
 ZMBlocks/LL-TpOfflinePlayer
+MOJANG-dream/Genshin-Instruments-bedrock
