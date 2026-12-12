@@ -90,6 +90,7 @@ lgc-LLDev/FormAPIEx
 lgc-LLDev/NBSPlayer
 liNoyn/ItemScroller
 liNoyn/MiniHUD
+liNoyn/WorldAtlas
 LiteLDev/Arke
 LiteLDev/iListenAttentively
 LiteLDev/LegacyMoney
