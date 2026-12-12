@@ -6,7 +6,6 @@ version = "1.3.4"
 name = "Legal-Bedrock-Cosmos"
 description = "New 4D Skinpacks and Capes for Minecraft: Pocket/Bedrock Edition!"
 tags = ["Cosmetics,  QOL"]
-logo = "https://raw.githubusercontent.com/Viablecobra/ViableVeinCapatitor-levi/refs/heads/master/assets/ViableVeinCapatitor.png"
 
 [[variants.""]]
 side = "client"
