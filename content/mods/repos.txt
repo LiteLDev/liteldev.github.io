@@ -188,6 +188,7 @@ sh-ayu/LootBeams
 sh-ayu/MotionBlur
 sh-ayu/Neat
 sh-ayu/RadialCommandMod
+sh-ayu/SmoothBoot
 sh-ayu/SoundRadar
 sh-ayu/Sounds
 sh-ayu/Strontium
@@ -195,12 +196,12 @@ sh-ayu/SubtleEffects
 sh-ayu/Visuality
 ShangguanXi/Advancements-ll-release
 ShangguanXi/FarmersDelight-ll-release
+Shisizhou0706/LitematicaBE
 ShrBox/BackupHelper
 ShrBox/ResourcePackEncryption
 Shulker-Studio/InventoryBackup
 Shulker-Studio/Shop
 Shulker-Studio/STweaks
-Shisizhou0706/LitematicaBE
 SkyEye-FAST/offer-flowers-faster-bedrock
 SnakyWarrior/Bedrock-Splitscreen
 SnakyWarrior/SplitScreenMod
