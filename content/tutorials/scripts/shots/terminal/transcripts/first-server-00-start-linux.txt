@@ -1,2 +1,0 @@
-[01;32msteve@ubuntu[0m:[01;34m~[0m$ cd ~/servers
-[01;32msteve@ubuntu[0m:[01;34m~/servers[0m$ lip

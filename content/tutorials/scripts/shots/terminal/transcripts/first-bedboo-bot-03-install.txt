@@ -1,10 +1,0 @@
-Scope: all 5 workspace projects
-[K[0J[32m✓[39m Lockfile passes supply-chain policies (verified 1m ago)
-[K[0JProgress: resolved [96m0[39m, reused [96m60[39m, downloaded [96m0[39m, added [96m0[39m
-[K[0J[1A[33;43m[[0m[30;43mWARN[0m[33;43m][0m [31m14 deprecated subdependencies found:[39m @humanwhocodes/config-array@0.13.0, @humanwhocodes/object-schema@2.0.3, are-we-there-yet@1.0.6, eslint@8.57.1, fstream@1.0.12, gauge@1.2.7, glob@7.2.3, inflight@1.0.6, npmlog@1.2.1, rimraf@2.7.1, rimraf@3.0.2, tar@4.4.19, uuid@10.0.0, uuid@8.3.2[0K
-Progress: resolved [96m0[39m, reused [96m96[39m, downloaded [96m0[39m, added [96m0[39m[0K
-[0K[K[0J[1AAlready up to date[0K
-Progress: resolved [96m0[39m, reused [96m97[39m, downloaded [96m0[39m, added [96m0[39m
-[K[0J[1AProgress: resolved [96m0[39m, reused [96m97[39m, downloaded [96m0[39m, added [96m0[39m, done
-[K[0JDone in 4.7s using pnpm v12.14.0
-[K[0J

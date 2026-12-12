@@ -1,4 +1,0 @@
-lip.toml
-files/mods/LeviOptimize/config/config.json
-content/worlds/Survival World.mcworld
-content/worlds/Skyblock.mcworld

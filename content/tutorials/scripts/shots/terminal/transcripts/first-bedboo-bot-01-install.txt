@@ -1,305 +1,0 @@
-Scope: all 4 workspace projects
-[K[0J[32m✓[39m Lockfile passes supply-chain policies (verified 12m ago)
-Lockfile is up to date, resolution step is skipped
-[K[0JProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m1[39m, added [96m0[39m
-[K[0J[1AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m20[39m, added [96m0[39m
-Downloading typescript@4.9.5: [96m0.00 B[39m/[96m11.62 MB[39m
-[K[0J[2APackages are cloned from the content-addressable store to the virtual store.
-  Content-addressable store is at: ~/Library/pnpm/store/v11[0K  Virtual store is at:             
-node_modules/.pnpm[0K
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m32[39m, added [96m0[39m[0K
-Downloading typescript@4.9.5: [96m611.00 B[39m/[96m11.62 MB[39m[0K
-[0K[K[0J[2AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m64[39m, added [96m41[39m
-[1B[K[0J[2AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m65[39m, added [96m64[39m
-[1B[K[0J[2AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m84[39m, added [96m64[39m
-Downloading typescript@4.9.5: [96m72.28 kB[39m/[96m11.62 MB[39m
-[K[0J[2AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m92[39m, added [96m64[39m
-[1BDownloading typescript@3.9.10: [96m0.00 B[39m/[96m9.58 MB[39m
-[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m96[39m, added [96m94[39m
-[1BDownloading typescript@3.9.10: [96m615.00 B[39m/[96m9.58 MB[39m
-[K[0J[3A[33;43m[[0m[30;43mWARN[0m[33;43m][0m Tarball download average speed 13 KiB/s (size 13 KiB) is below 50 KiB/s: https://registry.npmjs.org/prismarine-windows/-/prismarine-windows-2.10.0.tgz (GET)[0K
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m96[39m, added [96m96[39m[0K
-Downloading typescript@4.9.5: [96m93.43 kB[39m/[96m11.62 MB[39m[0K
-Downloading typescript@3.9.10: [96m615.00 B[39m/[96m9.58 MB[39m[0K
-[0K[K[0J[3A[33;43m[[0m[30;43mWARN[0m[33;43m][0m Tarball download average speed 12 KiB/s (size 13 KiB) is below 50 KiB/s: https://registry.npmjs.org/mojangson/-/mojangson-2.1.0.tgz (GET)[0K
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m96[39m, added [96m96[39m[0K
-Downloading typescript@4.9.5: [96m93.43 kB[39m/[96m11.62 MB[39m[0K
-Downloading typescript@3.9.10: [96m615.00 B[39m/[96m9.58 MB[39m[0K
-[0K[K[0J[3A[33;43m[[0m[30;43mWARN[0m[33;43m][0m Tarball download average speed 14 KiB/s (size 15 KiB) is below 50 KiB/s: https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz (GET)[0K
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m96[39m, added [96m96[39m[0K
-Downloading typescript@4.9.5: [96m93.43 kB[39m/[96m11.62 MB[39m[0K
-Downloading typescript@3.9.10: [96m615.00 B[39m/[96m9.58 MB[39m[0K
-[0K[K[0J[3A[33;43m[[0m[30;43mWARN[0m[33;43m][0m Tarball download average speed 20 KiB/s (size 21 KiB) is below 50 KiB/s: https://registry.npmjs.org/json5/-/json5-1.0.2.tgz (GET)[0K
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m99[39m, added [96m96[39m[0K
-Downloading typescript@4.9.5: [96m93.43 kB[39m/[96m11.62 MB[39m[0K
-Downloading typescript@3.9.10: [96m615.00 B[39m/[96m9.58 MB[39m[0K
-[0K[K[0J[3A[33;43m[[0m[30;43mWARN[0m[33;43m][0m Tarball download average speed 21 KiB/s (size 22 KiB) is below 50 KiB/s: https://registry.npmjs.org/@xboxreplay/xboxlive-auth/-/xboxlive-auth-5.1.0.tgz (GET)[0K
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m99[39m, added [96m96[39m[0K
-Downloading typescript@4.9.5: [96m93.43 kB[39m/[96m11.62 MB[39m[0K
-Downloading typescript@3.9.10: [96m615.00 B[39m/[96m9.58 MB[39m[0K
-[0K[K[0J[3A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 1 other warnings[0K
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m99[39m, added [96m96[39m
-Downloading typescript@4.9.5: [96m93.43 kB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m615.00 B[39m/[96m9.58 MB[39m
-[K[0J[4A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 2 other warnings
-[3B[K[0J[4A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 3 other warnings
-[3B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m115[39m, added [96m96[39m
-[1BDownloading typescript@3.9.10: [96m311.29 kB[39m/[96m9.58 MB[39m
-[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m128[39m, added [96m97[39m
-[2B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m128[39m, added [96m103[39m
-[2B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m128[39m, added [96m108[39m
-[2B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m128[39m, added [96m114[39m
-[2B[K[0J[4A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 4 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m150[39m, added [96m128[39m
-Downloading typescript@4.9.5: [96m638.13 kB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m409.60 kB[39m/[96m9.58 MB[39m
-[K[0J[4A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 5 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m155[39m, added [96m128[39m
-[2B[K[0J[4A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 6 other warnings
-[3B[K[0J[4A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 7 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m157[39m, added [96m128[39m
-[2B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m160[39m, added [96m158[39m
-[2B[K[0J[4A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 8 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m182[39m, added [96m160[39m
-[2B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m192[39m, added [96m161[39m
-[2B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m192[39m, added [96m184[39m
-[2B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m192[39m, added [96m190[39m
-[2B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m192[39m, added [96m191[39m
-[2B[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m201[39m, added [96m192[39m
-Downloading typescript@4.9.5: [96m1.11 MB[39m/[96m11.62 MB[39m[0K
-Downloading typescript@3.9.10: [96m720.89 kB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m0.00 B[39m/[96m26.83 MB[39m
-[K[0J[4AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m224[39m, added [96m214[39m
-[2BDownloading minecraft-data@3.119.0: [96m613.00 B[39m/[96m26.83 MB[39m
-[K[0J[4AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m256[39m, added [96m225[39m
-[3B[K[0J[4AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m256[39m, added [96m235[39m
-[3B[K[0J[5A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 9 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m285[39m, added [96m256[39m
-Downloading typescript@4.9.5: [96m1.14 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m753.66 kB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m3.35 kB[39m/[96m26.83 MB[39m[0K
-[K[0J[5A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 10 other warnings
-[4B[K[0J[5A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 11 other warnings
-[4B[K[0J[5A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 12 other warnings
-[4B[K[0J[5A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 13 other warnings
-[4B[K[0J[5A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 14 other warnings
-[4B[K[0J[5A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 15 other warnings
-[4B[K[0J[5A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 16 other warnings
-[4B[K[0J[4AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m289[39m, added [96m288[39m
-[3B[K[0J[4AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m320[39m, added [96m318[39m
-[3B[K[0J[4AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m339[39m, added [96m320[39m
-Downloading typescript@4.9.5: [96m2.14 MB[39m/[96m11.62 MB[39m
-[2BDownloading @typescript/typescript-darwin-arm64@7.0.2: [96m0.00 B[39m/[96m9.27 MB[39m
-[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m352[39m, added [96m320[39m
-[1BDownloading typescript@3.9.10: [96m1.11 MB[39m/[96m9.58 MB[39m[0K
-Downloading minecraft-data@3.119.0: [96m325.84 kB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m608.00 B[39m/[96m9.27 MB[39m
-[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m352[39m, added [96m341[39m
-[4B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m352[39m, added [96m348[39m
-[4B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m352[39m, added [96m352[39m
-[4B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 17 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m356[39m, added [96m352[39m
-[4B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 18 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m357[39m, added [96m352[39m
-Downloading typescript@4.9.5: [96m2.17 MB[39m/[96m11.62 MB[39m
-[2BDownloading @typescript/typescript-darwin-arm64@7.0.2: [96m3.34 kB[39m/[96m9.27 MB[39m[0K
-[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 19 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 20 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 21 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 22 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 23 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 24 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 25 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 26 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 27 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 28 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 29 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 30 other warnings
-[5B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m384[39m, added [96m359[39m
-[1BDownloading typescript@3.9.10: [96m1.13 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m339.64 kB[39m/[96m26.83 MB[39m
-[1B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m384[39m, added [96m380[39m
-[4B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 31 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m388[39m, added [96m384[39m
-[4B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 32 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m389[39m, added [96m384[39m
-Downloading typescript@4.9.5: [96m2.19 MB[39m/[96m11.62 MB[39m
-[3B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 33 other warnings
-[4BDownloading @typescript/typescript-darwin-arm64@7.0.2: [96m4.71 kB[39m/[96m9.27 MB[39m
-[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 34 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 35 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 36 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 37 other warnings
-[5B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m416[39m, added [96m385[39m
-[1BDownloading typescript@3.9.10: [96m1.14 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m372.41 kB[39m/[96m26.83 MB[39m
-[1B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m416[39m, added [96m414[39m
-[4B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m416[39m, added [96m416[39m
-[4B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 38 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m421[39m, added [96m416[39m
-Downloading typescript@4.9.5: [96m2.21 MB[39m/[96m11.62 MB[39m
-[2BDownloading @typescript/typescript-darwin-arm64@7.0.2: [96m7.63 kB[39m/[96m9.27 MB[39m
-[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 39 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m425[39m, added [96m416[39m
-[1BDownloading typescript@3.9.10: [96m1.16 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m388.80 kB[39m/[96m26.83 MB[39m
-[1B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 40 other warnings
-[5B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m448[39m, added [96m447[39m
-[4B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 41 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m456[39m, added [96m448[39m
-[4B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 42 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 43 other warnings
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m461[39m, added [96m448[39m
-[4B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 44 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 45 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 46 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 47 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 48 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 49 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 50 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 51 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 52 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 53 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 54 other warnings
-[5B[K[0J[6A[33;43m[[0m[30;43mWARN[0m[33;43m][0m 55 other warnings
-[5B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m470[39m, added [96m448[39m
-[1BDownloading typescript@3.9.10: [96m1.50 MB[39m/[96m9.58 MB[39m
-[2B[K[0J[4ADownloading typescript@4.9.5: [96m3.24 MB[39m/[96m11.62 MB[39m
-[1BDownloading minecraft-data@3.119.0: [96m1.40 MB[39m/[96m26.83 MB[39m[0K
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m351.68 kB[39m/[96m9.27 MB[39m
-[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m480[39m, added [96m458[39m
-Downloading typescript@4.9.5: [96m3.91 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m1.76 MB[39m/[96m9.58 MB[39m
-[1BDownloading @typescript/typescript-darwin-arm64@7.0.2: [96m892.35 kB[39m/[96m9.27 MB[39m
-[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m480[39m, added [96m473[39m
-[4B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m480[39m, added [96m478[39m
-[4B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m483[39m, added [96m480[39m
-Downloading typescript@4.9.5: [96m4.04 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m1.83 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m1.47 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m1.56 MB[39m/[96m9.27 MB[39m[0K
-[K[0J[4ADownloading typescript@4.9.5: [96m5.53 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m2.12 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m2.01 MB[39m/[96m26.83 MB[39m
-[1B[K[0J[5AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m484[39m, added [96m480[39m
-[1BDownloading typescript@3.9.10: [96m2.19 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m2.37 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m1.92 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m6.01 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m2.47 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m2.51 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m2.15 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m6.27 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m2.58 MB[39m/[96m9.58 MB[39m
-[1BDownloading @typescript/typescript-darwin-arm64@7.0.2: [96m2.49 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m7.01 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m2.63 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m2.56 MB[39m/[96m26.83 MB[39m
-[1B[K[0J[4ADownloading typescript@4.9.5: [96m7.43 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m2.89 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m2.83 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m3.00 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m8.09 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m3.12 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m3.05 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m3.34 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m8.51 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m3.37 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m3.37 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m3.74 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m8.78 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m3.45 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m3.58 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m4.00 MB[39m/[96m9.27 MB[39m
-[K[0J[3ADownloading typescript@3.9.10: [96m3.57 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m3.79 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m4.28 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m9.19 MB[39m/[96m11.62 MB[39m
-[3B[K[0J[3ADownloading typescript@3.9.10: [96m3.73 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m3.96 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m4.44 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m9.87 MB[39m/[96m11.62 MB[39m
-[3B[K[0J[3ADownloading typescript@3.9.10: [96m3.91 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m4.02 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m5.33 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m9.97 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m4.01 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m4.33 MB[39m/[96m26.83 MB[39m
-[1B[K[0J[1ADownloading @typescript/typescript-darwin-arm64@7.0.2: [96m5.74 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m10.69 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m4.25 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m4.59 MB[39m/[96m26.83 MB[39m
-[1B[K[0J[1ADownloading @typescript/typescript-darwin-arm64@7.0.2: [96m6.13 MB[39m/[96m9.27 MB[39m
-[K[0J[4ADownloading typescript@4.9.5: [96m11.23 MB[39m/[96m11.62 MB[39m
-Downloading typescript@3.9.10: [96m4.40 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m4.77 MB[39m/[96m26.83 MB[39m
-[1B[K[0J[5ADownloading typescript@4.9.5: [96m11.62 MB[39m/[96m11.62 MB[39m, done[0K
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m485[39m, added [96m480[39m
-[2BDownloading @typescript/typescript-darwin-arm64@7.0.2: [96m6.59 MB[39m/[96m9.27 MB[39m
-[K[0J[2ADownloading minecraft-data@3.119.0: [96m5.10 MB[39m/[96m26.83 MB[39m
-[1B[K[0J[3ADownloading typescript@3.9.10: [96m4.76 MB[39m/[96m9.58 MB[39m
-[1BDownloading @typescript/typescript-darwin-arm64@7.0.2: [96m7.41 MB[39m/[96m9.27 MB[39m
-[K[0J[2ADownloading minecraft-data@3.119.0: [96m5.48 MB[39m/[96m26.83 MB[39m
-[1B[K[0J[3ADownloading typescript@3.9.10: [96m5.06 MB[39m/[96m9.58 MB[39m
-[1BDownloading @typescript/typescript-darwin-arm64@7.0.2: [96m8.10 MB[39m/[96m9.27 MB[39m
-[K[0J[3ADownloading typescript@3.9.10: [96m5.32 MB[39m/[96m9.58 MB[39m
-[2B[K[0J[2ADownloading minecraft-data@3.119.0: [96m5.77 MB[39m/[96m26.83 MB[39m
-Downloading @typescript/typescript-darwin-arm64@7.0.2: [96m8.51 MB[39m/[96m9.27 MB[39m
-[K[0J[3ADownloading typescript@3.9.10: [96m5.57 MB[39m/[96m9.58 MB[39m
-[2B[K[0J[4ADownloading @typescript/typescript-darwin-arm64@7.0.2: [96m9.27 MB[39m/[96m9.27 MB[39m, done
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m485[39m, added [96m480[39m
-Downloading typescript@3.9.10: [96m5.57 MB[39m/[96m9.58 MB[39m[0K
-Downloading minecraft-data@3.119.0: [96m6.04 MB[39m/[96m26.83 MB[39m[0K
-[K[0J[3AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m486[39m, added [96m480[39m
-[1BDownloading minecraft-data@3.119.0: [96m6.41 MB[39m/[96m26.83 MB[39m
-[K[0J[2ADownloading typescript@3.9.10: [96m5.91 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m6.74 MB[39m/[96m26.83 MB[39m
-[K[0J[2ADownloading typescript@3.9.10: [96m6.50 MB[39m/[96m9.58 MB[39m
-[1B[K[0J[1ADownloading minecraft-data@3.119.0: [96m7.25 MB[39m/[96m26.83 MB[39m
-[K[0J[2ADownloading typescript@3.9.10: [96m6.71 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m7.59 MB[39m/[96m26.83 MB[39m
-[K[0J[2ADownloading typescript@3.9.10: [96m7.04 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m7.99 MB[39m/[96m26.83 MB[39m
-[K[0J[2ADownloading typescript@3.9.10: [96m7.43 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m8.35 MB[39m/[96m26.83 MB[39m
-[K[0J[2ADownloading typescript@3.9.10: [96m7.86 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m8.69 MB[39m/[96m26.83 MB[39m
-[K[0J[2ADownloading typescript@3.9.10: [96m8.29 MB[39m/[96m9.58 MB[39m
-[1B[K[0J[1ADownloading minecraft-data@3.119.0: [96m9.07 MB[39m/[96m26.83 MB[39m
-[K[0J[2ADownloading typescript@3.9.10: [96m8.79 MB[39m/[96m9.58 MB[39m
-[1B[K[0J[2ADownloading typescript@3.9.10: [96m9.33 MB[39m/[96m9.58 MB[39m
-Downloading minecraft-data@3.119.0: [96m9.33 MB[39m/[96m26.83 MB[39m
-[K[0J[3ADownloading typescript@3.9.10: [96m9.58 MB[39m/[96m9.58 MB[39m, done[0K
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m486[39m, added [96m480[39m
-Downloading minecraft-data@3.119.0: [96m9.82 MB[39m/[96m26.83 MB[39m
-[K[0J[2AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m487[39m, added [96m480[39m
-Downloading minecraft-data@3.119.0: [96m10.21 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m10.66 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m11.12 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m11.77 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m12.41 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m13.10 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m13.95 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m14.92 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m16.06 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m17.19 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m18.78 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m20.36 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m21.86 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m24.03 MB[39m/[96m26.83 MB[39m
-[K[0J[1ADownloading minecraft-data@3.119.0: [96m26.06 MB[39m/[96m26.83 MB[39m
-[K[0J[2ADownloading minecraft-data@3.119.0: [96m26.83 MB[39m/[96m26.83 MB[39m, done
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m487[39m, added [96m480[39m
-[K[0J[1AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m488[39m, added [96m486[39m
-[K[0J[1AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m488[39m, added [96m488[39m
-[K[0J[1APackages: [32m+488[39m[0K
-[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m
-Progress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m488[39m, added [96m488[39m
-[K[0J[1AProgress: resolved [96m488[39m, reused [96m0[39m, downloaded [96m488[39m, added [96m488[39m, done
-[K[0J
-[96mdevDependencies:[39m
-[32m+[39m bedboo [90m<- packages/bedboo[39m
-[32m+[39m standard [90m17.1.2[39m
-[K[0J
-Done in 39.3s using pnpm v12.14.0
-[K[0J

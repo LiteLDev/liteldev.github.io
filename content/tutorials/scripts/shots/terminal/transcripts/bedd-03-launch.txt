@@ -1,8 +1,0 @@
-{
-  "pid": 12345,
-  "instance": "1.26.60.05-1",
-  "instanceDir": "C:\\Users\\you\\AppData\\Local\\BeDD\\instances\\1.26.60.05-1",
-  "url": "ws://127.0.0.1:53021/v1",
-  "token": "9f3c41d07a2e8b65c19f04d3a8e27b6150c9e4f2a7d38b06e15c92f4a0b7d3e8",
-  "label": "you"
-}

@@ -1,7 +1,0 @@
-instance: 1.26.60.05-1 | default mode: bedboo
-screen start_screen
-- button "Play" [e1]
-- button "Settings" [e2]
-- text "v26.60/LeviLamina-26.60.7"
-under: toast_screen, debug_screen, cubemap_background_screen
-saved screen.png (960x540)

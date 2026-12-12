@@ -1,2 +1,0 @@
-steve@Steves-Mac ~ % cd ~/servers/modpack
-steve@Steves-Mac modpack % 

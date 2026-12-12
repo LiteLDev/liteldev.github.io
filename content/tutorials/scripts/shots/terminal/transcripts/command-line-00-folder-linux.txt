@@ -1,2 +1,0 @@
-[01;32msteve@ubuntu[0m:[01;34m~[0m$ cd ~/servers/survival
-[01;32msteve@ubuntu[0m:[01;34m~/servers/survival[0m$ 

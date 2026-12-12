@@ -1,4 +1,0 @@
-spawned at (4.5, 64, -2.5)
-PASS: received "<Steve> hello from test"
-PS C:\Users\you\bedboo> [32m$LASTEXITCODE[0m
-0

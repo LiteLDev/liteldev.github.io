@@ -1,2 +1,0 @@
-  NAME        GAME VERSION  CHANNEL  TYPE  DATA  REGISTERED  LOADER   STATUS
-* 1.26.60.05  1.26.60.05    release  gdk   own   no          26.60.7  -
