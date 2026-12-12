@@ -1,1 +1,17 @@
+format = 4
+id = "https://github.com/zhyion071/Legalbedrockcosmos-LL-ANDROID/"
+version = "1.2.0"
 
+[info]
+name = "Legal-Bedrock-Cosmos"
+description = "New 4D Skinpacks and Capes for Minecraft: Pocket/Bedrock Edition!"
+tags = ["Cosmetics,  QOL"]
+logo = "https://raw.githubusercontent.com/Viablecobra/ViableVeinCapatitor-levi/refs/heads/master/assets/ViableVeinCapatitor.png"
+
+[[variants.""]]
+side = "client"
+platform = "android-arm64"
+
+[[variants."".assets]]
+type = "mcmod"
+urls = ["https://{{id}}/releases/download/v{{version}}/LegalBedrockCosmos_LL.mcmod"]
