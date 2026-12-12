@@ -183,6 +183,7 @@ sh-ayu/HotbarKeyLabels
 sh-ayu/ImmersiveHotbar
 sh-ayu/ItemPhysicLite
 sh-ayu/JavaChat
+sh-ayu/JavaUI
 sh-ayu/LeviCurios
 sh-ayu/LootBeams
 sh-ayu/MotionBlur
@@ -195,12 +196,12 @@ sh-ayu/SubtleEffects
 sh-ayu/Visuality
 ShangguanXi/Advancements-ll-release
 ShangguanXi/FarmersDelight-ll-release
+Shisizhou0706/LitematicaBE
 ShrBox/BackupHelper
 ShrBox/ResourcePackEncryption
 Shulker-Studio/InventoryBackup
 Shulker-Studio/Shop
 Shulker-Studio/STweaks
-Shisizhou0706/LitematicaBE
 SkyEye-FAST/offer-flowers-faster-bedrock
 SnakyWarrior/Bedrock-Splitscreen
 SnakyWarrior/SplitScreenMod
