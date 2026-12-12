@@ -24,6 +24,29 @@ An open-source custom proxy launcher for Minecraft Bedrock Edition on Android (b
 • Launcher: LeviLauncher v1.7.3
 • Minecraft Version: 1.26.60+
 
+## Credits
+
+Bedrock Cosmos / Pocket Cosmos
+Special thanks to the Bedrock Cosmos team for creating Bedrock Cosmos and Pocket Cosmos.
+
+BionicBen - Bedrock Cosmos development and releases
+Clyraz - Bedrock Cosmos Launcher contributions
+Foxyz the bear - Windows Launcher contributions
+zk_glxt837 - Russian translation
+centerxx - German translation
+staccato_music - Ukrainian translation
+itzmehector_55171 - Bengali translation
+new_vietnam_9000 - Vietnamese translation
+
+Source code:
+
+Bedrock Cosmos: https://github.com/Bedrock-Cosmos
+Pocket Cosmos: https://github.com/Bedrock-Cosmos/PocketCosmosLevi
+
+Also thanks to the Minecraft Bedrock community and the creators whose work made this project possible.
+
+This project is not affiliated with Mojang Studios or Microsoft.
+
 ## Notes:
 
 • Please do not request official Mojang Bedrock capes (such as the Snowman cape or Aurora cape).
