@@ -16,8 +16,6 @@ Source code:
 
 Bedrock Cosmos: https://github.com/Bedrock-Cosmos
 Pocket Cosmos: https://github.com/Bedrock-Cosmos/PocketCosmosLevi
-Launcher: https://github.com/Bedrock-Cosmos/Launcher
-Capes: https://github.com/Bedrock-Cosmos/Capes
 
 Also thanks to the Minecraft Bedrock community and the creators whose work made this project possible.
 
