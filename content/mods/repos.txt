@@ -88,6 +88,7 @@ LeafKnife/Stats
 LeafKnife/ToolStats
 lgc-LLDev/FormAPIEx
 lgc-LLDev/NBSPlayer
+liNoyn/MiniHUD
 LiteLDev/Arke
 LiteLDev/iListenAttentively
 LiteLDev/LegacyMoney
