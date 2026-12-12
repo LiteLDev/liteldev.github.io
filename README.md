@@ -1,92 +1,30 @@
-# levimc.org
+# Legal Bedrock Cosmos (Android / PocketCosmosLevi)
 
-[![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
+An open-source custom proxy launcher for Minecraft Bedrock Edition on Android (built on LeviLauncher) that lets you equip custom capes, Java Edition capes, and 4D skin packs directly in-game.
 
-Source of the LeviMC website at [levimc.org](https://levimc.org/), including Resources and the project docs.
+## Features
 
-It is one static site, built by one package into `dist/`:
+• Extensive Cape Library: Equips custom creator capes, Minecraft Dungeons capes, and unported Java Edition capes (such as Minecon capes) with custom Elytra textures (Note: Does not permanently unlock capes on your Microsoft account, and excludes the official bedrock capes).
+• New Skins & 4D Skin Packs: Adds new skins and 4D skin packs directly into your Dressing Room.
+• Marketplace Integration: Surfaces added 4D skin packs and restored content through the promotional banners at the bottom of the Dressing Room.
 
-| Folder | What |
-| --- | --- |
-| `src/main/` | levimc.org itself: home, about, community, support and the blog |
-| `src/mods/` | Resources (`/mods/`) |
-| `src/kit/` | the shared design system and the docs engine ([README](src/kit/README.md)) |
-| `src/versions/` | Minecraft's release versions (`/api/v4/mc/versions/`) |
-| `content/` | what the site says: the blog, the list of mods, the tutorials, the FAQ and every project's docs ([README](content/README.md)) |
-| `public/` | static files of levimc.org itself |
-| `doxygen/` | LeviLamina's API reference (`/LeviLamina/api/`), made by Doxygen after the build |
-| `scripts/` | the build and its checks |
+## How to Access
 
-## Install
+1. Launch Minecraft Bedrock Edition using LeviLauncher.
+2. Open the Dressing Room from the main menu.
+3. Go to the Classic Skins tab and equip a classic skin.
+4. Leave the Classic Skins tab to return to the main Dressing Room screen.
+5. Check the Capes tab to equip your capes, or look at the Marketplace ads at the bottom of the Dressing Room screen to access the new 4D skin packs.
 
-This project needs Node.js 22.22 or later.
+## System Requirements
 
-```sh
-npm ci
-```
+• License: Legitimate, licensed copy of Minecraft Bedrock Edition installed from Google Play
+• Operating System: Android 9.0+
+• Architecture: ARM64
+• Launcher: LeviLauncher v1.7.3
+• Minecraft Version: 1.26.60+
 
-## Usage
+## Notes:
 
-```sh
-# Start a development server
-npm run dev                  # levimc.org itself
-npm run dev:mods             # Resources
-npm run dev:docs -- lip      # one docs site (node scripts/docs-sites.mjs list)
+• Please do not request official Mojang Bedrock capes (such as the Snowman cape or Aurora cape).
 
-# Build the whole static site into dist/
-npm run build
-
-# Check the sources
-npm run typecheck            # TypeScript and JavaScript
-npm run lint                 # ESLint, no warnings allowed
-npm test                     # unit tests
-
-# Check the built site
-npm run linkcheck            # every link
-npm run budget               # size budgets of Resources
-npm run smoke                # the browser checks (npx playwright install chromium, once)
-
-# Serve dist/ at http://127.0.0.1:4173/
-npm run preview
-```
-
-`npm run build -- main docs` builds only those parts (`main`, `mods`, `docs`, `search`). The Mods build reads each
-repository from GitHub: set `GITHUB_TOKEN` to avoid its rate limits. `npm run smoke -- docs mods` runs only those
-checks (`main`, `chrome`, `docs`, `mods`, `prefs`).
-
-The Supporters section of `/support/` is gathered at build time — `npm run build` runs `scripts/donors.mjs` before
-the site's build — from three sources: `public/donors.csv` (still served at `/donors.csv`),
-OpenCollective (`OPENCOLLECTIVE_SLUG`, default `levimc`; `OPENCOLLECTIVE_TOKEN` optionally raises its rate
-limit) and Afdian (`AFDIAN_USER_ID`, default the public id behind `afdian.com/a/liteldev`; it and
-`AFDIAN_TOKEN` come from `afdian.com/dashboard/dev`). With `AFDIAN_TOKEN` set, Afdian's creator API is asked,
-which adds amounts, first payment dates and the messages donors left with their orders; without it, the
-public sponsor list Afdian's page shows is used (names and links only). The sources are merged — a supporter who is in the CSV and on a platform is listed as
-the CSV spells them — into `.cache/donors/supporters.json`. `deploy.yml` passes `AFDIAN_USER_ID`,
-`AFDIAN_TOKEN` and `OPENCOLLECTIVE_TOKEN` from the repository's secrets. `node scripts/donors.mjs --offline`
-merges the last fetched copies instead of asking the platforms, and `npm run dev` shows the CSV (or the last
-build's cache) without fetching anything.
-
-LeviLamina's API reference is made after the build, when Doxygen is installed: `bash doxygen/build.sh`.
-
-Workflows (`.github/workflows/`):
-
-- `ci.yml`, on every pull request: lint, the unit tests and the build. The other checks above are run by hand before
-  a pull request.
-- `deploy.yml`, on every push to `main` and when `discover.yml` starts it: builds the site and publishes it.
-- `discover.yml`, every hour: adds the new Minecraft release to `src/versions/versions.json`, takes the mod
-  repositories GitHub no longer serves out of `content/mods/repos.txt` and commits both; starts a deploy when it
-  committed or when a mod's version tags, LeviLamina or BeDD changed (`scripts/sources.mjs`); proposes newly found
-  mod repositories in pull requests (`scripts/mods/discover.mjs`).
-
-What the workflows keep in the Actions cache, each under a key made from everything it depends on: `node_modules`
-(`.github/actions/setup-node/`, by `package-lock.json`), what the Mods build read from the mods' repositories
-(`.cache/mods/`), what `/support/` fetched from OpenCollective and Afdian (`.cache/donors/`) and, in `deploy.yml`,
-LeviLamina's API reference (by LeviLamina's commit, Doxygen's version, `doxygen/` and the docs' navigation).
-
-## Contributing
-
-PRs accepted. Open an issue at [LiteLDev/liteldev.github.io](https://github.com/LiteLDev/liteldev.github.io/issues) for anything else.
-
-## License
-
-[MIT](LICENSE) © LeviMC
