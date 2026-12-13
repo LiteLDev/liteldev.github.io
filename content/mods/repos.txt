@@ -214,6 +214,7 @@ sunxiaochuan2231/EnchantForge
 superx101/CALL
 SurvivalApparatusCommunication/BedrockBugFixes
 TelluriumDev/BanExplosion
+TerserahGw/Aurelis-Lyra
 Thakurlavish0/Java-tick-command
 Thakurlavish0/UraniumClient
 theaddonn/Do-A-Barrel-Roll-Bedrock
