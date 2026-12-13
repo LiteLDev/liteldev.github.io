@@ -88,6 +88,7 @@ LeafKnife/Stats
 LeafKnife/ToolStats
 lgc-LLDev/FormAPIEx
 lgc-LLDev/NBSPlayer
+liNoyn/InventorySync
 liNoyn/ItemScroller
 liNoyn/MiniHUD
 liNoyn/WorldAtlas
@@ -105,9 +106,9 @@ LiteLDev/mimalloc
 LiteLDev/MoreDimensions
 LL-LSE-Lab/MelonRind
 loitietu/LOICollectionA
+Long-Zixuan/EMC-LeviLamina-Release
 Long-Zixuan/Enchanted-Golden-Apple-Crafting-LeviLamina
 Long-Zixuan/SophisticatedBackpacks-LeviLamina-Release
-Long-Zixuan/EMC-LeviLamina-Release
 Long-Zixuan/Twilightforest-LeviLamina
 LordBombardir/LLPlaceholderApi
 LordBombardir/LLPowerRanks
@@ -237,6 +238,7 @@ XiaViolet/YsmBedrock
 yhzx233/CustomMap
 yhzx233/FixChunkLeak
 YoumiHa/Lip-Sese
+zhyion071/LegalBedrockCosmos-LL-ANDROID
 ZMBlocks/Lac-IgnoreOperator
 ZMBlocks/LL-BetterStop
 ZMBlocks/LL-FuckVanillaCmd
@@ -246,4 +248,3 @@ Zxwmwmwm/Cosmix-LL-Android
 Zxwmwmwm/LeviRec-LL-Android
 Zxwmwmwm/Screen-Stretch-LL-Android
 Zxwmwmwm/ZxWorldoutline-LL-Android
-zhyion071/LegalBedrockCosmos-LL-ANDROID
