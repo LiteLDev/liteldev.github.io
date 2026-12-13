@@ -106,6 +106,7 @@ LL-LSE-Lab/MelonRind
 loitietu/LOICollectionA
 Long-Zixuan/Enchanted-Golden-Apple-Crafting-LeviLamina
 Long-Zixuan/SophisticatedBackpacks-LeviLamina-Release
+Long-Zixuan/EMC-LeviLamina-Release
 Long-Zixuan/Twilightforest-LeviLamina
 LordBombardir/LLPlaceholderApi
 LordBombardir/LLPowerRanks
