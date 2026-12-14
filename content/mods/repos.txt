@@ -224,6 +224,7 @@ tutinoko2048/anti-bot
 tutinoko2048/q-log
 Unknown-Bloom/LOICollectionA
 Unny984/Zoomidy
+Viablecobra/AirSwing
 Viablecobra/ViableVeinCapatitor-levi
 VincentZyuApps/levilamina-plugin-mclistener-ws-server
 wardenre/ModerationX
