@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Minecraft's release versions behind /api/v4/mc/versions/ (src/versions/versions.json, published as
-// /api/v4/mc/versions/index.json by deploy.yml). Mojang's download API names only the latest release of each download,
-// so the history is this file: every run adds the version Mojang names now, if it is new.
+// Minecraft Bedrock Dedicated Server release versions behind /api/v5/mc/bds/versions/ (and legacy
+// /api/v4/mc/versions/), sourced from src/versions/bds.json. Mojang's download API names only the latest
+// release of each download, so the history is this file: every run adds the version Mojang names now,
+// if it is new.
 //
-//   node src/versions/update.mjs            # fetch, merge, write src/versions/versions.json when it changed
-//   node src/versions/update.mjs --dry-run  # fetch and merge, print what would change
+//   node src/versions/bds.mjs            # fetch, merge, write src/versions/bds.json when it changed
+//   node src/versions/bds.mjs --dry-run  # fetch and merge, print what would change
 //
 // Keys are lip's `<side>/<platform>` (platform: a .NET RID); each value lists the release versions, newest first,
 // exactly as Mojang spells them (`1.16.1.02` keeps its zero: it is part of the download's file name). Previews and
@@ -13,8 +14,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { VERSION_RE, compareDesc, formatJson } from './common.mjs';
 
-export const FILE = join(dirname(fileURLToPath(import.meta.url)), 'versions.json');
+export { compareDesc };
+
+export const FILE = join(dirname(fileURLToPath(import.meta.url)), 'bds.json');
 
 export const SOURCE = 'https://net-secondary.web.minecraft-services.net/api/v1.0/download/links';
 
@@ -24,19 +28,6 @@ export const DOWNLOADS = {
   serverBedrockLinux: 'server/linux-x64',
 };
 
-const VERSION = /^\d+(?:\.\d+){3}$/;
-
-/** Newest first, by the numbers (`1.16.1.02` and `1.16.1.2` are the same version). */
-export function compareDesc(a, b) {
-  const x = a.split('.').map(Number);
-  const y = b.split('.').map(Number);
-  for (let i = 0; i < Math.max(x.length, y.length); i++) {
-    const d = (y[i] ?? 0) - (x[i] ?? 0);
-    if (d) return d;
-  }
-  return 0;
-}
-
 /** The latest release per key, from the download API's answer: `{ "server/win-x64": "1.26.63.1", … }`. */
 export function latestOf(answer) {
   const out = {};
@@ -44,7 +35,7 @@ export function latestOf(answer) {
     const key = DOWNLOADS[downloadType];
     if (!key) continue;
     const version = /bedrock-server-([\d.]+)\.zip$/.exec(downloadUrl ?? '')?.[1];
-    if (!version || !VERSION.test(version)) throw new Error(`${downloadType}: no version in ${downloadUrl}`);
+    if (!version || !VERSION_RE.test(version)) throw new Error(`${downloadType}: no version in ${downloadUrl}`);
     out[key] = version;
   }
   for (const key of Object.values(DOWNLOADS)) {
@@ -55,7 +46,9 @@ export function latestOf(answer) {
 
 /** `versions` with each latest version added (unless the same version is there already); returns what was added. */
 export function merge(versions, latest) {
+  /** @type {Record<string, string[]>} */
   const next = {};
+  /** @type {Array<[string, string]>} */
   const added = [];
   for (const key of new Set([...Object.keys(versions), ...Object.keys(latest)])) {
     const list = [...(versions[key] ?? [])];
@@ -69,7 +62,7 @@ export function merge(versions, latest) {
   return { versions: next, added };
 }
 
-export const format = (versions) => JSON.stringify(versions, null, 2) + '\n';
+export const format = formatJson;
 
 async function main() {
   const dryRun = process.argv.includes('--dry-run');

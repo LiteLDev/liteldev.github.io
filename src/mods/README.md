@@ -126,11 +126,10 @@ query string does not reach the host, so filtering is left to the reader, by the
   exact version or lower bound, without a build: `1.21.132-patch.3` and a client's `1.26.60.05` are `1.21.132` and
   `1.26.60`); a side with none known is left out. Followed along the dependencies, each side through the entries of
   that side: `server` to the `github.com/LiteLDev/bds` ranges (LeviLamina's server entries name one), `client` to the
-  `github.com/LiteLDev/minecraft` ranges (LeviLamina's client entries name one from 26.60; for a LeviLamina version
-  whose client entries name none, the
-  [levilamina-client-version-db](https://github.com/LiteLDev/levilamina-client-version-db)'s `v2/version-db.json`
-  says). A `#client` dependency on a package without that variant is on its default variant's client entries, as lip
-  reads it.
+  `github.com/LiteLDev/minecraft` ranges (for a LeviLamina version whose client entries name none, derived directly
+  from its client entries' `github.com/LiteLDev/bedrock-runtime-data` dependency for 26.x+ and a frozen historical map
+  for the 12 pre-26.x client releases `1.8.0-rc.1..2` and `1.9.0..9`). A `#client` dependency on a package without that
+  variant is on its default variant's client entries, as lip reads it.
 - `gameVersions`: the older form, for readers released before `games`: the `bds` versions of every LeviLamina version
   any version's ranges reach, whichever side depends on it.
 
@@ -163,7 +162,7 @@ query string does not reach the host, so filtering is left to the reader, by the
   readmes: [ { file, lang, text } ], gallery: [ … ],
   versions: [ { version, prerelease, released?, releaseUrl, manifestUrl, format?, info: { name, description, tags, logo? },
                 variants: { "<name>": [ { side, platform, deps } ] }, games: { server?, client? },
-                deeplinks: { "<name>": { server?, client? } } } ],
+                builds?: { server?, client? }, deeplinks: { "<name>": { server?, client? } } } ],
   dependencies: { "<lower-case id>": { id, name, owner, url? } }, requiredBy: [ { id, name, owner, url? } ] }
 ```
 
@@ -177,6 +176,11 @@ query string does not reach the host, so filtering is left to the reader, by the
   `format` is `4` when it is a `lip.toml` (lip v0.40's format 4), left out otherwise (the same as `manifestUrl`
   ending in `/lip.toml`, which launchers read); a variant's entries are lip v0.40's: one per side and platform it installs on, with the entry's `deps`
   (`<id>[#variant]` → range), as published (a `#client_<y>` dependency too): a modpack's keep `"@modpack": "*"` first.
+  `builds` (only in v5, left out when none are known) holds exact 4-segment game builds per side, newest first (e.g.
+  `1.26.60.05` on client, `1.21.132.3` on server), derived from exact 4-segment / `-patch.N` `bds` and `minecraft`
+  ranges plus LeviLamina's 26.x+ `bedrock-runtime-data` dependency and frozen pre-26.x map; `games` stays 3-segment
+  `major.minor.patch` for backward compatibility. Companion Minecraft version lists live alongside `/api/v5/mods/` at
+  `/api/v5/mc/{bds,gdk,android}/versions/index.json`.
 - `dependencies` names the ids the versions' `deps` use (virtual dependencies left out); `requiredBy` lists the listed mods whose latest version
   depends on this one.
 
@@ -226,8 +230,7 @@ At build time (`src/mods/server/catalog.ts`) the registry is enriched with:
 | Source | Used for | Without it |
 | ------ | -------- | ---------- |
 | the latest version's package file | tags (shown as published; see [Tags](#tags)), sides and platforms (any entry's), dependencies, the default variant (among those with a `server` entry, else a `client` one: for a `lip.toml` version the default `""`, then `client`, then the others by name; for a `tooth.json` version `client`, then `""`, then the others — rule A2, which LeviLauncher and LeviLauncher-Android use for the client) | — |
-| every version's package file | "Required by", Game Version and `games` (every version's dependency ranges, followed per side to the `bds` and `minecraft` versions), each version's sides, platforms and LeviLamina range | — |
-| [levilamina-client-version-db](https://github.com/LiteLDev/levilamina-client-version-db) (`v2/version-db.json`) | the client game versions of LeviLamina versions whose client entries name no `minecraft` range | those versions (and the mods reaching only them) have no `games.client` |
+| every version's package file | "Required by", Game Version, `games`, and v5 `builds` (every version's dependency ranges, followed per side to `bds` and `minecraft` versions, plus LeviLamina's 26.x+ `bedrock-runtime-data` dependency and frozen pre-26.x historical map), each version's sides, platforms and LeviLamina range | — |
 | GitHub GraphQL (`GITHUB_TOKEN`) | where renamed repositories live, stars, release dates, creation date, license (SPDX id; `src/mods/data/licenses.ts` overrides the few GitHub cannot tell), organization owner | links keep the id's path, no stars, dates are when the build first saw a version, no "Newest" sort and no License filter |
 | GitHub REST releases (`GITHUB_TOKEN`; one request per repository, as GraphQL refuses release files for a batch) | downloads: release files' download counts, over every release | no downloads (they count as 0 in the popularity) |
 | `docs/showcase/showcase.json` at the tag of the version a mod's page shows (its default variant's latest version) | the Gallery tab (`src/mods/server/showcase.ts`) | no Gallery tab |

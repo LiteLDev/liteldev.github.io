@@ -11,7 +11,7 @@ It is one static site, built by one package into `dist/`:
 | `src/main/` | levimc.org itself: home, about, community, support and the blog |
 | `src/mods/` | Resources (`/mods/`) |
 | `src/kit/` | the shared design system and the docs engine ([README](src/kit/README.md)) |
-| `src/versions/` | Minecraft's release versions (`/api/v4/mc/versions/`) |
+| `src/versions/` | Minecraft's version APIs (`/api/v5/mc/{bds,gdk,android}/versions/` and compatibility copy `/api/v4/mc/versions/`) |
 | `content/` | what the site says: the blog, the list of mods, the tutorials, the FAQ and every project's docs ([README](content/README.md)) |
 | `public/` | static files of levimc.org itself |
 | `doxygen/` | LeviLamina's API reference (`/LeviLamina/api/`), made by Doxygen after the build |
@@ -72,11 +72,17 @@ Workflows (`.github/workflows/`):
 
 - `ci.yml`, on every pull request: lint, the unit tests and the build. The other checks above are run by hand before
   a pull request.
-- `deploy.yml`, on every push to `main` and when `discover.yml` starts it: builds the site and publishes it.
-- `discover.yml`, every hour: adds the new Minecraft release to `src/versions/versions.json`, takes the mod
-  repositories GitHub no longer serves out of `content/mods/repos.txt` and commits both; starts a deploy when it
-  committed or when a mod's version tags, LeviLamina or BeDD changed (`scripts/sources.mjs`); proposes newly found
-  mod repositories in pull requests (`scripts/mods/discover.mjs`).
+- `deploy.yml`, on every push to `main` and when `discover.yml` or `versions-gdk.yml` starts it: builds the site and publishes it.
+- `discover.yml`, every hour: adds new Minecraft BDS releases to `src/versions/bds.json` (`src/versions/bds.mjs`), syncs
+  Android versions to `src/versions/android.json` (`src/versions/android.mjs`), takes the mod repositories GitHub no
+  longer serves out of `content/mods/repos.txt` and commits them; starts a deploy when it committed or when a mod's
+  version tags, LeviLamina or BeDD changed (`scripts/sources.mjs`); proposes newly found mod repositories in pull
+  requests (`scripts/mods/discover.mjs`).
+- `versions-gdk.yml`, on Mojang's release-window schedule (and `workflow_dispatch`): queries Xbox Live for Minecraft
+  Windows GDK `release` and `preview` packages, verifies `.msixvc` MD5 across mirrors, updates `src/versions/gdk.json`
+  (`src/versions/gdk.mjs`), and starts a deploy when it changed. Needs the repository secrets `GDK_REFRESH_TOKEN` (MSA
+  OAuth2 refresh token; skips gracefully when unset) and `GDK_SECRET_TOKEN` (token with `secrets: write` to rotate
+  `GDK_REFRESH_TOKEN`).
 
 What the workflows keep in the Actions cache, each under a key made from everything it depends on: `node_modules`
 (`.github/actions/setup-node/`, by `package-lock.json`), what the Mods build read from the mods' repositories

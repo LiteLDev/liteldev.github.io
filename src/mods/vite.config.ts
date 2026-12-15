@@ -114,6 +114,18 @@ function noJsDark(): Plugin {
   };
 }
 
+const VERSIONS_DIR = join(import.meta.dirname, "../versions");
+const VERSION_API_FILES: Record<string, string> = {
+  "/api/v5/mc/bds/versions/": join(VERSIONS_DIR, "bds.json"),
+  "/api/v5/mc/bds/versions/index.json": join(VERSIONS_DIR, "bds.json"),
+  "/api/v4/mc/versions/": join(VERSIONS_DIR, "bds.json"),
+  "/api/v4/mc/versions/index.json": join(VERSIONS_DIR, "bds.json"),
+  "/api/v5/mc/gdk/versions/": join(VERSIONS_DIR, "gdk.json"),
+  "/api/v5/mc/gdk/versions/index.json": join(VERSIONS_DIR, "gdk.json"),
+  "/api/v5/mc/android/versions/": join(VERSIONS_DIR, "android.json"),
+  "/api/v5/mc/android/versions/index.json": join(VERSIONS_DIR, "android.json"),
+};
+
 /**
  * `npm run dev:mods` renders every page on the server like the production build
  * does, so the dev server and `dist/` share one code path.
@@ -146,14 +158,21 @@ function devServerRender(): Plugin {
           next(error);
         }
       };
-      // The JSON is written by prerender.mjs; built on request here, under
-      // /api/v5/mods/ and /api/v4/mods/ (outside the base, so before Vite's own handling).
+      // The JSON is written by prerender.mjs and scripts/build.mjs; served on request here, under
+      // /api/v5/mods/, /api/v4/mods/, /api/v5/mc/{bds,gdk,android}/versions/ and /api/v4/mc/versions/
+      // (outside the base, so before Vite's own handling).
       server.middlewares.use(async (req, res, next) => {
         const url = req.originalUrl ?? "/";
         // the pages in the other languages (/zh-Hans/mods/…) are outside the base too
         const path = url.split(/[?#]/)[0] ?? "";
         if (!path.startsWith(BASE) && isSitePath(path)) {
           await renderHtml(url, req, res, next);
+          return;
+        }
+        const versionFile = VERSION_API_FILES[path];
+        if (versionFile) {
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.end(readFileSync(versionFile, "utf8"));
           return;
         }
         const json = /^\/api\/v([45])\/mods\/(?:(.+)\/)?index\.json$/.exec(url.split("?")[0] ?? "");

@@ -631,16 +631,63 @@ await check("JSON: version 5 folds tooth.json versions' legacy client variants, 
       }
     }
   }
-  // games per side, through LeviLamina's own bds and minecraft dependencies (or the client version db)
+  // games per side, through LeviLamina's own bds, minecraft and bedrock-runtime-data dependencies
   assert(v5.games?.server?.length && v5.games?.client?.length, `LeviLamina's games: ${JSON.stringify(v5.games)}`);
   assert(v5.versions.every((v) => v.games && typeof v.games === "object"), "a version has no games");
   assert(Array.isArray(v5.gameVersions), "gameVersions is gone");
   assert(v4.versions.length === v5.versions.length, "v4 and v5 list different versions");
+  // v5 exposes exact 4-segment builds (including LeviLamina client builds); v4 stays frozen without builds
+  const withClientBuilds = v5.versions.filter((v) => v.builds?.client?.length);
+  assert(withClientBuilds.length > 0, "v5 LeviLamina has no builds.client");
+  for (const v of v5.versions) {
+    for (const side of ["server", "client"]) {
+      const list = v.builds?.[side];
+      if (!list) continue;
+      assert(Array.isArray(list) && list.length > 0 && list.every((b) => /^\d+\.\d+\.\d+\.\d+$/.test(b)), `v5 ${v.version} builds.${side}: ${JSON.stringify(list)}`);
+    }
+  }
+  assert(v4.versions.every((v) => !("builds" in v)), "v4 LeviLamina exposes builds");
   const listing = await get("/api/v5/mods/index.json");
   assert(listing.mods.every((m) => m.json.includes("/api/v5/mods/")), "the v5 listing links to other JSON");
   const old = await get("/api/v4/mods/index.json");
   assert(old.mods.every((m) => m.json.includes("/api/v4/mods/")), "the v4 listing links to other JSON");
-  return `${tooth(v5.versions).length} tooth.json versions folded`;
+  return `${tooth(v5.versions).length} tooth.json versions folded; ${withClientBuilds.length} versions with builds.client`;
+});
+
+await check("JSON: Minecraft v5 version APIs (bds, gdk, android) and v4 compatibility copy", async () => {
+  const get = async (path) => {
+    const res = await fetch(new URL(path, root));
+    assert(res.ok, `${path}: ${res.status}`);
+    return res.json();
+  };
+  const bds = await get("/api/v5/mc/bds/versions/index.json");
+  const v4Bds = await get("/api/v4/mc/versions/index.json");
+  assert(JSON.stringify(bds) === JSON.stringify(v4Bds), "/api/v4/mc/versions/ differs from /api/v5/mc/bds/versions/");
+  for (const key of ["server/win-x64", "server/linux-x64"]) {
+    assert(Array.isArray(bds[key]) && bds[key].length > 0 && bds[key].every((v) => typeof v === "string" && /^\d+(?:\.\d+)+$/.test(v)), `bds ${key}`);
+  }
+
+  const gdk = await get("/api/v5/mc/gdk/versions/index.json");
+  for (const channel of ["release", "preview"]) {
+    assert(Array.isArray(gdk[channel]) && gdk[channel].length > 0, `gdk ${channel} empty`);
+    for (const entry of gdk[channel]) {
+      assert(typeof entry.version === "string" && /^\d+(?:\.\d+)+$/.test(entry.version), `gdk ${channel} version: ${entry.version}`);
+      assert(Array.isArray(entry.urls) && entry.urls.length > 0 && entry.urls.every((u) => typeof u === "string" && u.length > 0), `gdk ${channel} ${entry.version} urls`);
+      if (entry.md5 !== undefined) {
+        assert(typeof entry.md5 === "string" && /^[0-9a-f]{32}$/.test(entry.md5), `gdk ${channel} ${entry.version} md5: ${entry.md5}`);
+      }
+    }
+  }
+
+  const android = await get("/api/v5/mc/android/versions/index.json");
+  assert(Array.isArray(android["arm64-v8a"]) && android["arm64-v8a"].length > 0, "android arm64-v8a empty");
+  for (const entry of android["arm64-v8a"]) {
+    assert(Number.isInteger(entry.code) && entry.code > 0, `android code: ${entry.code}`);
+    assert(typeof entry.version === "string" && entry.version.length > 0, `android version: ${entry.version}`);
+    assert(typeof entry.beta === "boolean", `android beta: ${entry.beta}`);
+  }
+
+  return `bds ${bds["server/win-x64"].length}, gdk ${gdk.release.length}/${gdk.preview.length}, android ${android["arm64-v8a"].length}`;
 });
 
 await check("unknown paths get the themed 404 page", async () => {

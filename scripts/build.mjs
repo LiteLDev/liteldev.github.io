@@ -2,7 +2,7 @@
 // Builds levimc.org into dist/: one static site, made of
 //
 //   main    levimc.org itself (src/main/: home, about, community, support, the blog) and its 404 page
-//   mods    Resources (src/mods/) → /mods/, /<lang>/mods/, /api/v5/mods/ and /api/v4/mods/; and /api/v4/mc/versions/ (src/versions/)
+//   mods    Resources (src/mods/) → /mods/, /<lang>/mods/, /api/v5/mods/ and /api/v4/mods/; and /api/v5/mc/{bds,gdk,android}/versions/ + /api/v4/mc/versions/ (src/versions/)
 //   docs    the docs sites (content/<Site>/, scripts/docs-sites.mjs): tutorials, FAQ and every project's docs
 //   search  the site-wide search index over all of the above (scripts/search-index.mjs)
 //
@@ -48,8 +48,11 @@ const steps = {
     place(join(MODS_BUILD, 'dist'), 'mods');
     for (const lang of readdirSync(join(MODS_BUILD, 'dist-locales'))) place(join(MODS_BUILD, 'dist-locales', lang), `${lang}/mods`);
     place(join(MODS_BUILD, 'dist-api'), 'api');
-    // the release versions (kept by .github/workflows/discover.yml)
-    place(join(REPO, 'src/versions/versions.json'), 'api/v4/mc/versions/index.json');
+    // the Minecraft version APIs (kept by .github/workflows/discover.yml and .github/workflows/versions-gdk.yml)
+    place(join(REPO, 'src/versions/bds.json'), 'api/v5/mc/bds/versions/index.json');
+    place(join(REPO, 'src/versions/bds.json'), 'api/v4/mc/versions/index.json');
+    place(join(REPO, 'src/versions/gdk.json'), 'api/v5/mc/gdk/versions/index.json');
+    place(join(REPO, 'src/versions/android.json'), 'api/v5/mc/android/versions/index.json');
   },
   docs() {
     node('scripts/docs-sites.mjs', 'build');

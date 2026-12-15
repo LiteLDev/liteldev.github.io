@@ -106,6 +106,7 @@ export async function modJson(id: string, api: ApiVersion = 5): Promise<ModJson 
       const release = releases[version];
       const file = origins?.get(version)?.file;
       const variants = foldEntries(variantsJson(doc), version, fold);
+      const versionBuilds = games?.builds.get(version);
       return [
         {
           version,
@@ -118,6 +119,7 @@ export async function modJson(id: string, api: ApiVersion = 5): Promise<ModJson 
           info: doc.info,
           variants,
           games: games?.versions.get(version) ?? {},
+          ...(api === 5 && versionBuilds && (versionBuilds.server?.length || versionBuilds.client?.length) ? { builds: versionBuilds } : {}),
           deeplinks: Object.fromEntries(Object.entries(variants).map(([variant, entries]) => [variant, deepLinks(id, variant, version, sidesIn(entries))])),
         },
       ];

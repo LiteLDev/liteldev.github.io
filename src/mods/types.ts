@@ -144,9 +144,10 @@ export interface CatalogEntry {
  * The game versions something runs on, per side, newest first: `server` the
  * `github.com/LiteLDev/bds` versions its server entries reach through their
  * dependencies, `client` the `github.com/LiteLDev/minecraft` versions its client
- * entries reach (for a LeviLamina version that names none, the
- * levilamina-client-version-db's), each as `major.minor.patch` (a range's lower
- * bound or exact version, without a build). A side with none known is left out.
+ * entries reach (for a LeviLamina version that names none, derived from its
+ * 26.x+ `bedrock-runtime-data` dependency or the frozen historical pre-26.x map),
+ * each as `major.minor.patch` (a range's lower bound or exact version, without a
+ * build). A side with none known is left out.
  */
 export interface Games {
   server?: string[];
@@ -323,6 +324,13 @@ export interface VersionJson {
   variants: Record<string, EntryJson[]>;
   /** The game versions this version (any variant) runs on, per side. */
   games: Games;
+  /**
+   * Exact 4-segment game builds this version (any variant) runs on, per side,
+   * newest first (e.g. `1.26.60.05` on client, `1.21.132.3` on server). Only in
+   * v5 (not v4), left out when none are known; `games` stays 3-segment
+   * `major.minor.patch` for backward compatibility.
+   */
+  builds?: Games;
   /** Variant name (the keys of `variants`) → the deep links that install this version of it, per side. */
   deeplinks: Record<string, DeepLinksJson>;
 }

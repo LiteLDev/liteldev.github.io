@@ -4,13 +4,13 @@
 // left out. Only the server bundle (prerender, dev server) imports this; it is
 // memoised per build.
 import { hasFeaturedTag } from "../data/featured-tags";
-import { CLIENT_VERSION_DB_URL, parseClientVersionDb, resolveGames, resolveGameVersions, type LauncherIndex, type ModGames } from "../lib/game-versions";
+import { resolveGames, resolveGameVersions, type LauncherIndex, type ModGames } from "../lib/game-versions";
 import { classifyListings, kindsOf, type Listing } from "../lib/listing";
 import { LEVILAMINA_PATH, sidesIn, splitDependency, targetOf } from "../lib/manifest";
 import { popularity } from "../lib/popularity";
 import { interleave, rankScores, trendScores, type RankRow } from "../lib/ranking";
 import { updateUrl, type RepositoryRenames } from "../lib/markdown";
-import { fetchWithRetry, getAllVersions, getDefaultSelection, ownerOf } from "../lib/mods";
+import { getAllVersions, getDefaultSelection, ownerOf } from "../lib/mods";
 import type { Catalog, CatalogEntry, LipDoc, LipEntry, ModIndex, RelatedMod, VersionTarget } from "../types";
 import { fetchRepoMeta, repositoryRenames, type RepoMeta } from "./github";
 import { checkIcons, generateLogos } from "./icons";
@@ -85,24 +85,6 @@ function rankRow(e: UnrankedEntry, repo: RepoMeta | undefined, withOwner: boolea
     gameVersions: e.gameVersions,
     releases: (repo?.releaseDownloads ?? []).map((r) => ({ ageDays: Math.max(0, (Date.now() - Date.parse(r.date)) / DAY), downloads: r.downloads })),
   };
-}
-
-/**
- * LeviLamina version → the client game versions it runs on, from the
- * levilamina-client-version-db (for the versions whose client entries name no
- * `minecraft` range); empty when it cannot be read.
- */
-async function loadClientVersionDb(): Promise<Map<string, string[]>> {
-  try {
-    const res = await fetchWithRetry(CLIENT_VERSION_DB_URL);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const db = parseClientVersionDb(await res.json());
-    console.log(`games: the client version db lists ${db.size} LeviLamina versions`);
-    return db;
-  } catch (error) {
-    console.warn(`::warning::games: could not read the client version db (${String(error).split("\n")[0]}); older LeviLamina versions have no client game versions`);
-    return new Map();
-  }
 }
 
 async function build(): Promise<BuildData> {
@@ -205,7 +187,7 @@ async function build(): Promise<BuildData> {
     ),
   );
   const gameVersions = resolveGameVersions(launcher);
-  const games = resolveGames(docs, await loadClientVersionDb());
+  const games = resolveGames(docs);
 
   const unranked: UnrankedEntry[] = paged.map((id) => {
     const mod = index.packages[id]!;

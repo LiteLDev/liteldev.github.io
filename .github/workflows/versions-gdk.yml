@@ -1,0 +1,106 @@
+# Fetches Minecraft Windows GDK versions from Xbox Live on Mojang's release-window schedule, verifies .msixvc MD5
+# across CDN mirrors, backfills any missing MD5s, updates src/versions/gdk.json, rotates GDK_REFRESH_TOKEN, and
+# starts deploy.yml when gdk.json changed.
+#
+# Required repository secrets for live runs:
+#   GDK_REFRESH_TOKEN  MSA OAuth2 refresh token (when unset, src/versions/gdk.mjs skips gracefully with exit code 0)
+#   GDK_SECRET_TOKEN   Token with secrets: write to persist rotated GDK_REFRESH_TOKEN values via `gh secret set`
+name: Versions (GDK)
+
+on:
+  schedule:
+    - cron: "0,30 15-19 * * 2-4"
+    - cron: "0 17-19 * * 1,5"
+    - cron: "0 19 * * 0,6"
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only log what it would change (skips MD5 downloads, secret rotation and commits)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: versions-gdk
+  cancel-in-progress: false
+
+jobs:
+  gdk:
+    runs-on: ubuntu-latest
+    env:
+      DRY_RUN: ${{ inputs.dry-run && '--dry-run' || '' }}
+    steps:
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DISCOVER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DISCOVER_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+      - uses: ./.github/actions/setup-node
+
+      - id: gdk
+        env:
+          GDK_REFRESH_TOKEN: ${{ secrets.GDK_REFRESH_TOKEN }}
+          GDK_NEXT_TOKEN_FILE: ${{ runner.temp }}/gdk-next-token
+        run: |
+          added=$(node src/versions/gdk.mjs $DRY_RUN)
+          if [ -n "$added" ]; then echo "$added"; fi
+          { echo "added<<EOF"; echo "$added"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+
+      - name: Rotate GDK refresh token
+        if: ${{ !cancelled() && !inputs.dry-run }}
+        env:
+          GH_TOKEN: ${{ secrets.GDK_SECRET_TOKEN }}
+          TOKEN_FILE: ${{ runner.temp }}/gdk-next-token
+        run: |
+          if [ -s "$TOKEN_FILE" ]; then
+            if [ -n "${GH_TOKEN:-}" ]; then
+              gh secret set GDK_REFRESH_TOKEN -R "$GITHUB_REPOSITORY" < "$TOKEN_FILE"
+            else
+              echo "::warning::GDK_SECRET_TOKEN is not set; skipping GDK_REFRESH_TOKEN rotation."
+            fi
+            rm -f "$TOKEN_FILE"
+          fi
+
+      - name: Clean up temporary token file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/gdk-next-token"
+
+      - id: commit
+        if: ${{ !inputs.dry-run }}
+        env:
+          ADDED: ${{ steps.gdk.outputs.added }}
+        run: |
+          git add src/versions/gdk.json
+          if git diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          subject="versions: update GDK metadata"
+          if [ -n "$ADDED" ]; then subject="versions: add GDK $(echo "$ADDED" | awk '{print $2}' | sort -u | paste -sd, -)"; fi
+          message=(-m "$subject")
+          if [ -n "$ADDED" ]; then message+=(-m "$ADDED"); fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q "${message[@]}"
+          # main may have moved since the checkout
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 5
+          done
+          git diff --quiet origin/main -- src/versions/gdk.json
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - if: ${{ !inputs.dry-run && steps.commit.outputs.pushed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml -R "$GITHUB_REPOSITORY" --ref main

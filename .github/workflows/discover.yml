@@ -1,5 +1,7 @@
 # Every hour, what levimc.org is built from outside this repository:
-#   1. the release Mojang's download API names now joins src/versions/versions.json (src/versions/update.mjs);
+#   1. the BDS release Mojang's download API names now joins src/versions/bds.json (src/versions/bds.mjs), and Android
+#      versions from mcpelauncher-versiondb join src/versions/android.json (src/versions/android.mjs); Windows GDK
+#      versions are kept on their own release-window schedule in versions-gdk.yml;
 #   2. repositories GitHub no longer serves leave content/mods/repos.txt (scripts/sources.mjs);
 #   3. 1 and 2 are committed to main;
 #   4. a deploy is started when that commit was made or the sources' fingerprint (every mod's version tags, LeviLamina's
@@ -53,8 +55,10 @@ jobs:
 
       - id: versions
         run: |
-          added=$(node src/versions/update.mjs $DRY_RUN)
-          echo "$added"
+          bds_added=$(node src/versions/bds.mjs $DRY_RUN)
+          android_added=$(node src/versions/android.mjs $DRY_RUN)
+          added=$(printf '%s\n%s\n' "$bds_added" "$android_added" | sed '/^$/d')
+          if [ -n "$added" ]; then echo "$added"; fi
           { echo "added<<EOF"; echo "$added"; echo "EOF"; } >> "$GITHUB_OUTPUT"
 
       - id: sources
@@ -68,7 +72,7 @@ jobs:
           ADDED: ${{ steps.versions.outputs.added }}
           REMOVED: ${{ steps.sources.outputs.removed }}
         run: |
-          git add src/versions/versions.json content/mods/repos.txt
+          git add src/versions/bds.json src/versions/android.json content/mods/repos.txt
           if git diff --cached --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -76,6 +80,7 @@ jobs:
           subject=""
           if [ -n "$ADDED" ]; then subject="versions: add $(echo "$ADDED" | awk '{print $2}' | sort -u | paste -sd, -)"; fi
           if [ -n "$REMOVED" ]; then subject="${subject:+$subject; }Resources: remove ${REMOVED//,/, } (gone from GitHub)"; fi
+          if [ -z "$subject" ]; then subject="versions: update metadata"; fi
           message=(-m "$subject")
           if [ -n "$ADDED" ]; then message+=(-m "$ADDED"); fi
           git config user.name "github-actions[bot]"
@@ -86,7 +91,7 @@ jobs:
             git pull -q --rebase origin main && git push -q origin HEAD:main && break
             sleep 5
           done
-          git diff --quiet origin/main -- src/versions/versions.json content/mods/repos.txt
+          git diff --quiet origin/main -- src/versions/bds.json src/versions/android.json content/mods/repos.txt
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       # The fingerprint the last deploy started here was made for: a cache entry named after it.
