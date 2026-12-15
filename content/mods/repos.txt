@@ -35,6 +35,7 @@ Dofes/DataDrivenTagRegistry
 Dofes/FuckCursorItemDump-release
 dreamguxiang/DynamicLights
 dreamguxiang/Glacie-Release
+dip-playzzz/LeviTunes
 easybot-team/EasyBot-LeviLamina
 edshPC/PlayerRegister
 Electrocharge/Better-Third-Person
