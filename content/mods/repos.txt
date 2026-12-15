@@ -3,6 +3,7 @@ AFAlimru/Tessera
 amatouhake/LaminaPeek
 amatouhake/LaminaSort
 amatouhake/Lamium
+bamdaniyanaresh-png/Proximity-voice-chat-bedrock
 carefly/RLXMoney
 carefly/RLXTeleport
 ch1-k-mc/BetterF3-Bedrock
@@ -28,6 +29,7 @@ CoralFans-Dev/CFSP
 CoralFans-Dev/CoralFans
 CoralFans-Dev/CoralMap
 Deredaya03/JocsPrint-Distribution
+dip-playzzz/LeviTunes
 dmbkstudio/HitokotoWelcome
 dmblock/levibox
 Dofes/ContentLogBlocker
@@ -35,7 +37,6 @@ Dofes/DataDrivenTagRegistry
 Dofes/FuckCursorItemDump-release
 dreamguxiang/DynamicLights
 dreamguxiang/Glacie-Release
-dip-playzzz/LeviTunes
 easybot-team/EasyBot-LeviLamina
 edshPC/PlayerRegister
 Electrocharge/Better-Third-Person
@@ -170,6 +171,7 @@ quizhizhe/Tooth-LLCheckBag
 QYCottage/BedrockTools
 RadiantByte/ColoredLights
 RadiantByte/FPSUnlocker
+rahafburghli-wq/Instant-ui
 RealBatu20/3DSkinLayers-LL-Android
 RealBatu20/EnhancedFallingTrees-LL-Android
 RealBatu20/ForceSleepMonstersNearby-LL-Mod
@@ -255,4 +257,3 @@ Zxwmwmwm/LeviRec-LL-Android
 Zxwmwmwm/Screen-Stretch-LL-Android
 Zxwmwmwm/ZxAchievements-LL-Android
 Zxwmwmwm/ZxWorldoutline-LL-Android
-bamdaniyanaresh-png/Proximity-voice-chat-bedrock
