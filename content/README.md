@@ -38,8 +38,8 @@ npm run smoke -- docs                        # every docs site in a browser (npx
 npm run preview                              # http://127.0.0.1:4173/
 ```
 
-`build` runs, per site: its `scripts/prebuild.mjs` when it has one (lip writes its Traditional Chinese pages, BeDD
-downloads the protocol's AsyncAPI document), the build, and the link check of its own pages. `npm run build` then
+`build` runs, per site: its `scripts/prebuild.mjs` when it has one (lip writes its Traditional Chinese pages), the
+build, and the link check of its own pages. `npm run build` then
 copies each site's build into `dist/`, without its `404.html` and `.nojekyll` (the site's root `404.html` serves
 every missing path); a file two builds publish fails the build.
 

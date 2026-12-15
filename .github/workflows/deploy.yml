@@ -1,5 +1,5 @@
 # Builds levimc.org and publishes it to GitHub Pages: on each push to main, and when discover.yml finds something new
-# outside this repository (a mod's version tag, LeviLamina's or BeDD's commit) or commits to main. The checks are
+# outside this repository (a mod's version tag, LeviLamina's commit) or commits to main. The checks are
 # ci.yml's, on pull requests.
 name: Deploy to GitHub Pages
 

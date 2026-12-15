@@ -1,8 +1,7 @@
 // levimc.org/BeDD/: the Be.D.D. documentation, built from this folder by levimc.org's deploy (until 2026-11 it was
 // built in LiteLDev/BeDD, docs/). English at /BeDD/, Simplified Chinese at /zh-Hans/BeDD/ (sources in content/zh/),
 // Traditional Chinese at /zh-Hant/BeDD/, converted from it: levimc.org's one scheme, the language first. The
-// WebSocket API's AsyncAPI document is BeDD's
-// spec/bedd.asyncapi.yaml, downloaded into public/ before every build (scripts/fetch-spec.mjs).
+// WebSocket API's AsyncAPI document lives in LiteLDev/BeDD (spec/bedd.asyncapi.yaml).
 import { defineDocsConfig, type NavEntry } from '../../src/kit/docs/node/config.ts';
 
 const repo = 'https://github.com/LiteLDev/BeDD';

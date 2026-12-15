@@ -7,11 +7,10 @@
 //   cannot be listed and GitHub's API answers 404 for it. A renamed or transferred repository is still served (GitHub
 //   redirects it) and stays. The build skips such a line anyway (src/mods/server/registry.ts); this keeps the list
 //   true. --dry-run only logs them.
-// - Prints a fingerprint of the rest: every version tag of every repository in repos.txt (Resources), and the
-//   commits LiteLDev/LeviLamina (the API reference, doxygen/build.sh) and LiteLDev/BeDD (its AsyncAPI document,
-//   content/BeDD/scripts/fetch-spec.mjs) are at, and the day (UTC), which seeds Resources' default order
-//   (src/mods/lib/ranking.ts): a new day is a new order. A new fingerprint means a deploy would publish something new.
-//   It is empty when a repository could not be asked: the next run tries again.
+// - Prints a fingerprint of the rest: every version tag of every repository in repos.txt (Resources), the
+//   commit LiteLDev/LeviLamina (the API reference, doxygen/build.sh) is at, and the day (UTC), which seeds Resources'
+//   default order (src/mods/lib/ranking.ts): a new day is a new order. A new fingerprint means a deploy would publish
+//   something new. It is empty when a repository could not be asked: the next run tries again.
 //
 // Writes `removed=<owner/repo,…>` and `fingerprint=<sha256>` to standard output (as $GITHUB_OUTPUT takes them) and
 // logs to standard error. GITHUB_TOKEN, when set, is used for the API.
@@ -24,7 +23,7 @@ import { listTags, resolveRepo } from "../src/mods/server/registry.ts";
 
 const REPOS_PATH = "content/mods/repos.txt";
 /** Repositories the site is built from besides the mods, and the branch of each that is read. */
-const BRANCHES = { "LiteLDev/LeviLamina": "HEAD", "LiteLDev/BeDD": "refs/heads/main" };
+const BRANCHES = { "LiteLDev/LeviLamina": "HEAD" };
 
 const dryRun = process.argv.includes("--dry-run");
 const text = readFileSync(REPOS_PATH, "utf8");

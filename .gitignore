@@ -9,7 +9,6 @@ dist/
 
 # generated before a docs build (content/<Site>/scripts/prebuild.mjs)
 /content/lip/pages/zh-Hant/
-/content/BeDD/public/bedd.asyncapi.yaml
 
 # Logs
 *.log

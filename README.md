@@ -76,7 +76,7 @@ Workflows (`.github/workflows/`):
 - `discover.yml`, every hour: adds new Minecraft BDS releases to `src/versions/bds.json` (`src/versions/bds.mjs`), syncs
   Android versions to `src/versions/android.json` (`src/versions/android.mjs`), takes the mod repositories GitHub no
   longer serves out of `content/mods/repos.txt` and commits them; starts a deploy when it committed or when a mod's
-  version tags, LeviLamina or BeDD changed (`scripts/sources.mjs`); proposes newly found mod repositories in pull
+  version tags or LeviLamina changed (`scripts/sources.mjs`); proposes newly found mod repositories in pull
   requests (`scripts/mods/discover.mjs`).
 - `versions-gdk.yml`, on Mojang's release-window schedule (and `workflow_dispatch`): queries Xbox Live for Minecraft
   Windows GDK `release` and `preview` packages, verifies `.msixvc` MD5 across mirrors, updates `src/versions/gdk.json`
