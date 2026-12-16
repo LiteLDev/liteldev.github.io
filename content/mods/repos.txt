@@ -30,6 +30,7 @@ CoralFans-Dev/CFSP
 CoralFans-Dev/CoralFans
 CoralFans-Dev/CoralMap
 Deredaya03/JocsPrint-Distribution
+dip-playzzz/AppleSkin-bedrock
 dip-playzzz/LeviTunes
 dmbkstudio/HitokotoWelcome
 dmblock/levibox
