@@ -175,6 +175,7 @@ RadiantByte/ColoredLights
 RadiantByte/FPSUnlocker
 rahafburghli-wq/Instant-ui
 RealBatu20/3DSkinLayers-LL-Android
+RealBatu20/DxrkEmotes-LL-Android
 RealBatu20/EnhancedFallingTrees-LL-Android
 RealBatu20/ForceSleepMonstersNearby-LL-Mod
 seetch/FastReconnect
