@@ -32,6 +32,7 @@ CoralFans-Dev/CoralMap
 Deredaya03/JocsPrint-Distribution
 dip-playzzz/AppleSkin-bedrock
 dip-playzzz/LeviTunes
+dip-playzzz/Ampere-Lite
 dmbkstudio/HitokotoWelcome
 dmblock/levibox
 Dofes/ContentLogBlocker
