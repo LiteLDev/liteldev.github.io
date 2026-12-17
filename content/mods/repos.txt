@@ -232,6 +232,7 @@ tutinoko2048/anti-bot
 tutinoko2048/q-log
 Unknown-Bloom/LOICollectionA
 Unny984/Zoomidy
+VENOM-P2-GM/BetterF3-Android
 VENOM-P2-GM/BetterTools
 Viablecobra/AirSwing
 Viablecobra/ViableVeinCapatitor-levi
