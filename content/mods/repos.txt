@@ -235,6 +235,7 @@ Unknown-Bloom/LOICollectionA
 Unny984/Zoomidy
 VENOM-P2-GM/BetterF3-Android
 VENOM-P2-GM/BetterTools
+VENOM-P2-GM/TrajectoryPreview
 Viablecobra/AirSwing
 Viablecobra/ViableVeinCapatitor-levi
 VincentZyuApps/levilamina-plugin-mclistener-ws-server
