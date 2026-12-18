@@ -8,7 +8,7 @@ lip 的设置不多，分成两组，称为作用域：
 
 | 作用域 | 适用于 | 键 | 命令 |
 | --- | --- | --- | --- |
-| **用户** | 你本人，在每个工作区里 | `github_proxy`、`language` | `lip config …` |
+| **用户** | 你本人，在每个工作区里 | `github_proxy`、`language`、`run_hooks` | `lip config …` |
 | **工作区** | 某一个服务器文件夹 | `restart` | `lip config … --workspace` |
 
 带 `--workspace` 的命令作用于你当前所在的文件夹。不带它的命令作用于你的用户设置，与你在哪个文件夹无关。
@@ -29,6 +29,7 @@ lip config list
 ├──────────────┼───────────┤
 │ github_proxy │ (not set) │
 │ language     │ (not set) │
+│ run_hooks    │ true      │
 └──────────────┴───────────┘
 ```
 
@@ -88,8 +89,8 @@ lip 如何连接 GitHub。大多数包都是从那里下载的。
 
 | 值 | lip 的做法 |
 | --- | --- |
-| 未设置 | 直接连接 GitHub。界面连不上 GitHub 时，可能会请你做出选择。 |
-| 空 | 直接连接 GitHub，界面也不再询问。 |
+| 未设置 | 在中国大陆（按系统时区或用户区域判断）自动使用内置代理（`https://gh-proxy.org/https://github.com`），失败时回退直连；在其他地区直接连接，界面连不上 GitHub 时可能会请你做出选择。 |
+| 空 | 无论所在地区如何都始终直接连接 GitHub，界面也不再询问。 |
 | 一个 URL | 发往 GitHub 的请求先走这个地址，失败后再直接连接。 |
 
 见 [GitHub 很慢或被屏蔽时](#github-很慢或被屏蔽时)。
@@ -105,6 +106,16 @@ lip config set language zh-Hant
 ```
 
 这只改变界面。命令在终端里输出的内容始终是英语。
+
+### run_hooks
+
+作用域：用户。值：`true` 或 `false`。默认：`true`。
+
+控制工作区操作是否运行包的钩子命令。为 `true` 时，lip 会在终端上请用户确认尚未确认过的钩子（除非传入 `-y`/`--yes` 或非交互式运行）；为 `false` 时，不运行任何钩子命令，等同于每次操作都带上 `--no-hooks`。
+
+```sh
+lip config set run_hooks false
+```
 
 ### restart
 
@@ -180,13 +191,13 @@ curl -s -o /dev/null -w "%{http_code}\n" "https://proxy.example.com/https://gith
 
 ### 移除代理
 
-不再使用代理，并让界面在连不上 GitHub 时重新询问：
+移除自定义代理并恢复按地区决定（中国大陆使用自动代理，其他地区直连并在启动时检查）：
 
 ```sh
 lip config delete github_proxy
 ```
 
-不再使用代理，并告诉 lip 直接连接（这样界面不会再询问），做法是把它设成空值：
+若要强制在所有地区（包括中国大陆）直接连接，并让界面不再检查，做法是把它设成空值：
 
 ::: code-group
 
@@ -200,7 +211,7 @@ lip config set github_proxy ""
 
 :::
 
-在 PowerShell 里需要加上 `--%`：不加的话，Windows PowerShell 会把空值丢掉。在界面里，可以在设置页面为 GitHub 代理选择“直接连接”。
+在 PowerShell 里需要加上 `--%`：不加的话，Windows PowerShell 会把空值丢掉。在界面里，可以在设置页面为 GitHub 代理选择**直连**或**按地区决定**。
 
 ### 系统代理
 

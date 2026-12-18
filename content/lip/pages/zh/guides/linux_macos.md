@@ -30,7 +30,7 @@ lip 仅提供前五种系统的版本，没有 arm64 Linux 版：见[限制和�
 ```sh
 mkdir -p ~/servers/survival
 cd ~/servers/survival
-lip setup --game 1.26.50
+lip setup --game 1.26.50 --loader levilamina
 lip run
 ```
 
@@ -85,7 +85,7 @@ Wine 将其“Windows”环境（注册表和 `C:` 盘）放在一个称为“�
 
 ```sh
 export WINEPREFIX="$HOME/.wine-bedrock"
-lip setup --game 1.26.50
+lip setup --game 1.26.50 --loader levilamina
 lip run
 ```
 
@@ -97,7 +97,7 @@ lip 的 Wine 是 x64 程序，Apple 芯片的 Mac 通过 Rosetta 2 运行它。�
 - 加上 `--accept-rosetta-license` 时，lip 不会询问：传入该选项即表示你接受许可协议。`lip setup`、`lip install`、`lip update`、`lip uninstall` 和 `lip run` 均支持该选项，适用于脚本和无人值守的终端：
 
   ```sh
-  lip setup --game 1.26.50 --accept-eula --accept-rosetta-license
+  lip setup --game 1.26.50 --loader levilamina --accept-eula --accept-rosetta-license
   ```
 
 - 如果 lip 无法询问（其输入或错误输出不是终端），且未传入该选项，命令就会失败。由 `lip run --managed` 启动且未带该选项的[托管服务器](../reference/commands/run.md#托管服务器)也是如此，因为它不会提问；而在界面中启动的服务器则由界面询问。
@@ -135,7 +135,8 @@ lip 从运行它的终端读取以下变量。
 | `XDG_STATE_HOME` | 界面的工作区列表所在位置：`$XDG_STATE_HOME/lip`。默认 `~/.local/state`。 |
 | `XDG_RUNTIME_DIR` | 守护进程的套接字所在位置：`$XDG_RUNTIME_DIR/lip/daemon.sock`。未设置时，套接字位于状态目录中。 |
 | `HTTPS_PROXY`、`HTTP_PROXY`、`ALL_PROXY`、`NO_PROXY` | 网络代理。见[系统代理](configuration.md#系统代理)。 |
-| `LC_ALL`、`LC_MESSAGES`、`LANG` | 界面的语言，除非 `language` 设置已指定语言。 |
+| `LC_ALL`、`LC_MESSAGES`、`LANG` | 界面的语言，除非 `language` 设置已指定语言；未设置 `github_proxy` 时也用于判断是否位于中国大陆。 |
+| `TZ` | 未设置 `github_proxy` 时用于判断是否位于中国大陆。 |
 
 未设置、为空或不是绝对路径的 `XDG_` 变量将采用默认值。macOS 使用与 Linux 相同的目录。
 

@@ -2,9 +2,9 @@
 
 本页说明 `lip.toml` 的每一个字段。读完后，你将能够看懂任何包的包文件，并编写自己的包文件。分步讲解参见[用 lip 发布你的模组](https://levimc.org/zh-Hans/tutorials/develop/publish-a-package/)。
 
-lip 包是根目录带有**包文件** `lip.toml` 的归档。`lip.toml` 给出包的名称和版本，并按变体、运行端和平台描述 lip 要安装的内容：依赖、要放置的文件、要安装的模组以及要运行的命令。规范性定义见协议的 [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/protocol/lip.toml.md) 页。
+lip 包是根目录带有**包文件** `lip.toml` 的归档。`lip.toml` 给出包的名称和版本，并按变体、运行端和平台描述 lip 要安装的内容：依赖、要放置的文件、要安装的模组以及要运行的命令。规范性定义见协议的 [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/prot/lip.toml.5.scd) 页。
 
-`lip.toml` 是格式 4 的 [TOML 1.0](https://toml.io/cn/v1.0.0) 文件，由以 TOML 编写的 JSON Schema [`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/lip.schema.toml) 描述。lip 也可读取 lip v0.x 包的 `tooth.json`（格式 1 到 3），参见[早期格式](#早期格式)。
+`lip.toml` 是格式 4 的 [TOML 1.0](https://toml.io/cn/v1.0.0) 文件，由以 TOML 编写的 JSON Schema [`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/lip.schema.toml) 描述。lip 也可读取 lip v0.x 包的 `tooth.json`（格式 1 到 3），参见[早期格式](#早期格式)。
 
 ## 归档
 
@@ -14,7 +14,7 @@ lip 包是根目录带有**包文件** `lip.toml` 的归档。`lip.toml` 给出�
 - **ZIP 归档**：一个 ZIP 文件，可通过 HTTPS 下载，也可位于本地磁盘上。一个文件是否为 ZIP 归档只看内容，与文件名无关。其条目必须是普通文件或目录，路径以 `/` 分隔，不得以 `/` 开头，也不得包含 `..` 段或 `\`；
 - **目录归档**：本地磁盘上的一个目录，以其内容作为归档。其中文件和目录的名字不得包含 `\`。
 
-有一个包既没有归档也没有 `lip.toml`：游戏 `github.com/LiteLDev/bds`。lip 会根据服务器构建列表自行生成它的包文件；参见 [`lip setup`](../reference/commands/setup.md#游戏版本与构建)和[服务器文件](../reference/files.md#服务器文件)。CurseForge 的包同样没有；参见[CurseForge 的包](#curseforge-的包)。
+游戏（`github.com/LiteLDev/minecraft`，旧别名 `github.com/LiteLDev/bds`）不是包，既没有归档也没有 `lip.toml`：lip 会根据服务器构建列表自行安装服务器；参见 [`lip setup`](../reference/commands/setup.md#游戏版本与构建)和[服务器文件](../reference/files.md#服务器文件)。CurseForge 的包同样没有归档（参见[CurseForge 的包](#curseforge-的包)）；本地的 `.mcmod`、`.mcpack`、`.mcaddon` 和 `.mcworld` 文件则会包装为内部内容包（`levimc.internal/<类型>/<键>`）。
 
 ## 示例
 
@@ -139,7 +139,13 @@ tags = ["management", "economy"]
 
 ### 依赖
 
-`deps` 把 `<包 ID>` 或 `<包 ID>#<variant>` 映射到版本范围：
+`deps` 中的每个键按以下五种**依赖类型**分类（参见 [lip-package(7)](https://github.com/LiteLDev/lip/blob/main/prot/lip-package.7.scd)）：
+
+- **伪依赖**：`"@modpack" = "*"`（将条目标记为整合包，见[整合包](#整合包)）和 `"@library" = "*"`（将包标记为前置库——即加载器、运行库等供其他包依赖的包——供目录和启动器展示，不改变安装行为）。两者区分大小写，值不为 `"*"` 会使 `lip.toml` 无效。（过渡期内，`github.com/LiteLDev/LeviLamina`、`CrashLogger`、`bedrock-runtime-data`、`PeEditor` 和 `PreLoader` 即使尚未写入，也按带有 `"@library" = "*"` 处理。）
+- **忽略的键**：其他任何以 `@` 开头的键（例如 `@foo`、`@Modpack` 或 `@Library`）无论值是什么都会被忽略，为后续扩展留出空间。
+- **简写依赖**：位置不含 `/` 的键会展开为 `github.com/LiteLDev/<键>`（保留 `#<variant>`）。例如，`LeviLamina` 即 `github.com/LiteLDev/LeviLamina`，`minecraft#linux` 即 `github.com/LiteLDev/minecraft#linux`。
+- **虚拟依赖（游戏）**：`github.com/LiteLDev/minecraft`（规范名称）及其旧别名 `github.com/LiteLDev/bds`。它依赖工作区的游戏而非某个包，从不读取 git 仓库。在 `server` 端接受无变体（`""`）、`#windows` 或 `#linux`（构建提示）；在 `client` 端只接受无变体。新编写的包文件应使用 `github.com/LiteLDev/minecraft`。
+- **普通依赖**：把 `<包 ID>` 或 `<包 ID>#<variant>` 映射到版本范围：
 
 ```toml
 [variants."".deps]
@@ -147,24 +153,24 @@ tags = ["management", "economy"]
 "github.com/LiteLDev/LegacyScriptEngine#lua" = "^0.9.0"
 ```
 
-对于每个依赖，lip 会从对应仓库的版本标签中，选择一个版本在指定范围内且包含当前环境条目的版本（及变体）进行安装。对于从 git 引用（例如 `@branch:main`）安装的包，只要其版本在指定范围内，且该仓库有可供 lip 为该依赖安装的版本，它也能满足对同一包 ID 和变体的依赖。
+对于每个普通依赖，lip 会从对应仓库的版本标签中，选择一个版本在指定范围内且包含当前环境条目的版本（及变体）进行安装。对于从 git 引用（例如 `@branch:main`）安装的包，只要其版本在指定范围内，且该仓库有可供 lip 为该依赖安装的版本，它也能满足对同一包 ID 和变体的依赖。不以 `@` 开头却以 `#` 结尾（空变体）的键无效。
 
 版本范围采用 [Semver for .NET 3.0.0](https://github.com/WalkerCodeRanger/semver/tree/v3.0.0) 中 `SemVersionRange.Parse` 在默认选项下的语法和语义，例如 `^1.2.0`、`~1.2.0`、`>=1.0.0 <2.0.0`、`1.2.*` 或 `>=1.0.0 || 0.9.0`。不带运算符的完整版本（如 `1.2.3`）只匹配该版本。
 
 #### 整合包
 
-以 `@` 开头的键是**虚拟依赖**：它不指向任何包，也不会安装任何东西。目前唯一的虚拟依赖是 `@modpack`，其值必须为 `"*"`；它让这个包成为**整合包**：
+伪依赖 `"@modpack" = "*"` 将条目标记为**整合包**（并允许该条目包含任意数量的 `mcmod` 资源）：
 
 ```toml
 [[variants.""]]
 side = "server"
 platform = "win-x64"
-deps = { "@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*", "github.com/LiteLDev/LeviLamina" = "^1.0.0" }
+deps = { "@modpack" = "*", "github.com/LiteLDev/minecraft" = "1.21.*", "github.com/LiteLDev/LeviLamina" = "^1.0.0" }
 ```
 
-用 [`lip install`](../reference/commands/install.md#整合包) 安装整合包时，会设置它所依赖的游戏，以及它所依赖的 LeviLamina（如果有）。整合包必须依赖 `github.com/LiteLDev/bds`。其他以 `@` 开头的键，或值不为 `"*"` 的 `@modpack`，都会使 `lip.toml` 无效。
+用 [`lip install`](../reference/commands/install.md#整合包) 安装整合包时，会设置它所依赖的游戏，以及它所依赖的 LeviLamina（如果有）。整合包必须依赖 `github.com/LiteLDev/minecraft`（或其旧别名 `github.com/LiteLDev/bds`）。
 
-[`lip pkg export`](../reference/commands/pkg_export.md) 可将工作区导出为整合包。
+[`lip pkg export`](../reference/commands/pkg_export.md) 可将工作区导出为 `.mcmodpack` 整合包。
 
 #### CurseForge 的包
 
@@ -175,7 +181,7 @@ deps = { "@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*", "github.com/Lit
 "curseforge.com/1564118" = "*"
 ```
 
-`curseforge.com/<项目 ID>` 不是仓库：对于项目中每个 CurseForge 允许其他程序下载的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，lip 各生成一个包。ID 为 9757437 的文件版本是 `9757437.0.0`，因此越新的文件版本越高；beta 文件是 `9757437.0.0-beta`，alpha 文件是 `9757437.0.0-alpha`，只有指明预发布版本的范围才会选中它们。`"*"` 安装最新的 release 文件，`"=9757437.0.0"` 只安装那一个文件。该包把文件作为与其扩展名同类型的资源安装（参见[基岩版内容](#基岩版内容)），并一同安装其**发布**中的其他文件：许多项目把同一次发布的行为包和资源包作为两个 `.mcpack` 文件上传，例如 `Frontline_BP_v1.2.mcpack` 和 `Frontline_RP_v1.2.mcpack`。两个 `.mcpack` 文件的发布类型和游戏版本都相同、上传时间相差不超过 30 分钟，并且去掉 `b`、`r`、`bp`、`rp`、`beh`、`res`、`behavior`、`behaviour`、`behaviors`、`resource`、`resources`、`pack` 这些词和 `v1` 这样的版本号后名称相同时，它们属于同一次发布；一次发布就是通过这样的文件对与该文件相连的所有文件。因此安装两者中的任何一个，都会装上行为包和资源包。该包为发布中的每个文件各有一个资源，按文件 ID 排序，并依赖发布中各文件在 CurseForge 上列出的必需依赖。它还会按该文件在 CurseForge 上列出的游戏版本依赖游戏，每个版本都包括其热修复：`26.60` 和 `26.62` 都允许 `1.26.60` 到 `1.26.69`，`1.21.130` 允许 `1.21.130` 到 `1.21.139`。因此 `"*"` 会像 mod 一样，安装适用于工作区游戏的最新文件；如果项目没有适用于该游戏的文件，就要先设置一个它支持的游戏才能安装。安装 CurseForge 的包从不改变游戏，即使用的是 `lip install`。`lip install curseforge.com/1564118` 和 `lip install curseforge.com/1564118@9757437.0.0` 同理。若 CurseForge 不允许其他程序下载某个项目的文件，该项目就没有包。lip 无法单独安装 `.mcpack`、`.mcaddon` 或 `.mcworld` 文件；要安装这样的文件，请把它放到可以通过 HTTPS 下载的地方，再安装一个条目中带有对应类型资源的包。
+`curseforge.com/<项目 ID>` 不是仓库：对于项目中每个 CurseForge 允许其他程序下载的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，lip 各生成一个包。ID 为 9757437 的文件版本是 `9757437.0.0`，因此越新的文件版本越高；beta 文件是 `9757437.0.0-beta`，alpha 文件是 `9757437.0.0-alpha`，只有指明预发布版本的范围才会选中它们。`"*"` 安装最新的 release 文件，`"=9757437.0.0"` 只安装那一个文件。该包把文件作为与其扩展名同类型的资源安装（参见[基岩版内容](#基岩版内容)），并一同安装其**发布**中的其他文件：许多项目把同一次发布的行为包和资源包作为两个 `.mcpack` 文件上传，例如 `Frontline_BP_v1.2.mcpack` 和 `Frontline_RP_v1.2.mcpack`。两个 `.mcpack` 文件的发布类型和游戏版本都相同、上传时间相差不超过 30 分钟，并且去掉 `b`、`r`、`bp`、`rp`、`beh`、`res`、`behavior`、`behaviour`、`behaviors`、`resource`、`resources`、`pack` 这些词和 `v1` 这样的版本号后名称相同时，它们属于同一次发布；一次发布就是通过这样的文件对与该文件相连的所有文件。因此安装两者中的任何一个，都会装上行为包和资源包。该包为发布中的每个文件各有一个资源，按文件 ID 排序，并依赖发布中各文件在 CurseForge 上列出的必需依赖。它还会按该文件在 CurseForge 上列出的游戏版本依赖游戏，每个版本都包括其热修复：`26.60` 和 `26.62` 都允许 `1.26.60` 到 `1.26.69`，`1.21.130` 允许 `1.21.130` 到 `1.21.139`。因此 `"*"` 会像 mod 一样，安装适用于工作区游戏的最新文件；如果项目没有适用于该游戏的文件，就要先设置一个它支持的游戏才能安装。安装 CurseForge 的包从不改变游戏，即使用的是 `lip install`。`lip install curseforge.com/1564118` 和 `lip install curseforge.com/1564118@9757437.0.0` 同理。若 CurseForge 不允许其他程序下载某个项目的文件，该项目就没有包。本地的 `.mcmod`、`.mcpack`、`.mcaddon` 和 `.mcworld` 文件也可以直接将路径传给 `lip install`（或通过 `lip --open <文件>`）安装：lip 会将它们包装为内部内容包（`levimc.internal/mcmod/<名称>`、`levimc.internal/mcpack/<UUID>`、`levimc.internal/mcaddon/<名称>`、`levimc.internal/mcworld/<名称>`），保存在 `.lip/local/` 中。
 
 ### 资源
 
@@ -190,7 +196,7 @@ deps = { "@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*", "github.com/Lit
 | `mcaddon` | `urls` 或 `src` | 包含若干 Bedrock 资源包或行为包（以 `.mcpack` 文件或目录的形式）的 ZIP 归档，每个都按 `mcpack` 资源的方式写入。 |
 | `mcworld` | `urls` 或 `src` | 包含一个 Bedrock 世界的 ZIP 归档，写入 `worlds/`，除非那里已有同名的世界。 |
 
-`urls` 是由指向同一文件的 HTTPS URL 组成的非空数组，lip 会按顺序尝试下载。一个条目最多只能包含一个 `mcmod` 资源，`mcpack`、`mcaddon` 和 `mcworld` 资源则不限数量。资源按顺序写入；当两个资源或放置规则写入同一路径时，以后者为准。
+`urls` 是由指向同一文件的 HTTPS URL 组成的非空数组，lip 会按顺序尝试下载。普通条目最多只能包含一个 `mcmod` 资源，整合包条目（`"@modpack" = "*"`）则不限数量；所有条目都可包含任意数量的 `mcpack`、`mcaddon` 和 `mcworld` 资源。资源按顺序写入；当两个资源或放置规则写入同一路径时，以后者为准。
 
 `mcmod`、`mcpack`、`mcaddon` 和 `mcworld` 资源没有 `place`，并且 `urls` 和 `src` 二者必须恰有其一。有 `urls` 时，其 ZIP 归档从网上下载；有 `src` 时，它是**内嵌资源**：其 ZIP 归档就是包自身归档中的文件 `src`，这样包无需另行托管就能带上自己的资源包和世界：
 
@@ -246,6 +252,8 @@ lip 拒绝写入以下路径：`.lip` 及其下的一切、其他已安装包拥
 
 命令在工作区根目录中以 lip 的环境变量运行：若工作区[环境](#环境)的平台为 Windows 平台，则以 `cmd /s /c "<命令>"` 运行，让 `cmd` 按原样执行该命令；否则以 `sh -c <命令>` 运行，`sh` 通过 `PATH` 查找。在非 Windows 系统上，Windows 平台的命令通过 Wine 运行（参见[Linux 和 macOS](../guides/linux_macos.md)），此时含有 `"` 的命令无法按原样传给 `cmd`。在 Windows 上，若 Visual C++ 运行库仅为当前用户安装，lip 会将其目录置于命令 `PATH` 的最前面（参见[系统依赖](internals.md#系统依赖)）。若命令以非零退出码退出，操作即告失败。操作失败时，lip 会回滚文件改动，但不会撤销钩子命令已执行的操作，因此钩子命令应当可以安全地重复运行。
 
+钩子命令只在用户允许时才会运行：首次安装带有钩子的包（或钩子内容变化）时，lip 会展示将要运行的命令并在终端上询问确认（除非传入 `-y`/`--yes` 或标准流非交互式），然后将已确认的哈希记录到 `state.json`。传入 `--no-hooks` 或将 [`run_hooks`](../reference/configuration.md#run-hooks) 设为 `false` 会跳过所有钩子命令。
+
 ## 模板
 
 与 lip v0.37.0 的 `tooth.json` 一样，`lip.toml` 中除键以外的每个字符串都是 [Scriban 语言](https://github.com/scriban/scriban/blob/7.5.0/site/docs/language.md)模板。lip 在读取文件前会先渲染所有模板，因此上文所述的版本检查、URL 和 glob 校验等规则都作用于渲染后的值。模板变量即按字面书写的顶层字段：`{{version}}`、`{{id}}`、`{{format}}`、`{{info.name}}`、`{{variants}}`，以及你添加的任何其他顶层键。变量保存的是字段的原始内容，其中包含的模板不会预先渲染。
@@ -274,7 +282,7 @@ lip 只读取 `manifest.json` 的 `name` 来命名模组目录，不会检查或
 
 ## 基岩版内容
 
-资源类型 `mcpack`、`mcaddon` 和 `mcworld` 用于安装 Minecraft 基岩版的附加包、基岩版包和世界，例如 [CurseForge 的包](#curseforge-的包)所安装的那些。它们需要 `urls`，没有 `place`。
+资源类型 `mcpack`、`mcaddon` 和 `mcworld` 用于安装 Minecraft 基岩版的附加包、基岩版包和世界，例如 [CurseForge 的包](#curseforge-的包)或本地内容文件所安装的那些。它们需要 `urls` 或 `src`（内嵌资源），没有 `place`。
 
 - **基岩版包**是一个带有 `manifest.json` 的目录，其中 `header.uuid` 是一个 UUID，即它的**基岩版包 ID**（小写），并且有 `header.version`。当它的 `modules` 中有类型为 `data`、`script` 或 `javascript` 的模块时，lip 把它写入 `behavior_packs/<基岩版包 ID>/`；有类型为 `resources` 的模块时，写入 `resource_packs/<基岩版包 ID>/`。这些文件归该包所有。
 - `mcpack`：基岩版包是归档中离根部最近、带有 `manifest.json` 的目录。
@@ -296,7 +304,7 @@ lip 只读取 `manifest.json` 的 `name` 来命名模组目录，不会检查或
 工作区的环境是一个二元组 `(side, platform)`：
 
 - **运行端**（side）：`server` 或 `client`，表示工作区属于游戏的哪一端。lip 只管理服务端工作区，因此始终使用 `server`。客户端工作区由 LeviLauncher 等启动器管理；若工作区的[状态文件](state_file.md)记录为 `client`，lip 会拒绝处理。
-- **平台**（platform）：一个 [.NET RID](https://learn.microsoft.com/dotnet/core/rid-catalog)，无论 lip 运行在什么系统上都固定为 `win-x64`。在非 Windows 系统上，lip 通过 Wine 运行工作区中的程序（参见[Linux 和 macOS](../guides/linux_macos.md)）。Linux 版服务器并不是另一个平台，而是 `github.com/LiteLDev/bds` 的 `linux` 变体，其条目的平台同样是 `win-x64`。早期版本 lip 写入的 `linux-x64` 状态文件会按 `win-x64` 读取（参见[状态文件](state_file.md#linux-x64-的工作区)）。以 `win` 开头的平台称为 **Windows 平台**。
+- **平台**（platform）：一个 [.NET RID](https://learn.microsoft.com/dotnet/core/rid-catalog)，无论 lip 运行在什么系统上都固定为 `win-x64`。在非 Windows 系统上，lip 通过 Wine 运行工作区中的程序（参见[Linux 和 macOS](../guides/linux_macos.md)）。Linux 版服务器并不是另一个平台，而是游戏的 `linux` 构建提示（`github.com/LiteLDev/minecraft#linux`），包条目的平台同样是 `win-x64`。早期版本 lip 写入的 `linux-x64` 状态文件会按 `win-x64` 读取（参见[状态文件](state_file.md#linux-x64-的工作区)）。以 `win` 开头的平台称为 **Windows 平台**。
 
 ## 早期格式
 

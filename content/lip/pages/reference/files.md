@@ -18,7 +18,7 @@ A **workspace** is the directory for a single server. It is either the current d
 | `world_behavior_packs.json`, `world_resource_packs.json` in a world | The packs that are active in the world. lip adds the packs of the packages it installs, and removes those of the packages it uninstalls, in the world named by `level-name` in `server.properties` and in the worlds it installs. No package owns them. | lip and you |
 | Everything else | Files from the game and file packages, plus files created by the running server. | lip and the server |
 | `lip.toml`, `tooth.json` | In the directory of a package you are developing: its [package file](../concepts/lip_toml.md), and the package file from lip v0.x. | [`lip pkg init`](commands/pkg_init.md), [`lip pkg migrate`](commands/pkg_migrate.md) (which deletes `tooth.json`), and the [Develop Tools](../interface/tools.md) page |
-| `<name>-<version>.zip` | By default, the modpack archive of the workspace. | [`lip pkg export`](commands/pkg_export.md) |
+| `<name>-<version>.mcmodpack` | By default, the modpack archive of the workspace. | [`lip pkg export`](commands/pkg_export.md) |
 | `tooth_lock.json` | The workspace state from lip v0.x. See [State file](../concepts/state_file.md#workspaces-of-lip-v0-x). | lip v0.x |
 
 lip creates `mods/` before an operation modifies the workspace. `mods` must be a real directory; if it is a link, the operation fails.
@@ -31,7 +31,7 @@ On Windows, `.lip` has the hidden attribute.
 
 | Entry | Is | If you delete it |
 | --- | --- | --- |
-| `state.json` | The [state file](../concepts/state_file.md), which tracks installed packages and the files each one owns. | lip no longer knows what is installed. The files remain, but lip cannot uninstall or update them. Do not delete it. |
+| `state.json` | The [state file](../concepts/state_file.md), which tracks the workspace's game, installed packages, and the files each one owns. | lip no longer knows what is installed. The files remain, but lip cannot uninstall or update them. Do not delete it. |
 | `state.json.tmp` | The state file while it is being written. | Do not touch it while a command is running. |
 | `journal` | The record of an in-progress operation, which lip uses to complete or undo an interrupted operation. It exists only during an operation, or after one is interrupted. | lip can no longer undo the interrupted operation. Do not delete it; run `install`, `uninstall`, `update`, `setup`, or `run` to recover. |
 | `lock` | The **workspace lock** file. A process holds this lock during an operation so that two operations never modify the workspace at the same time. Its contents are meaningless. | Harmless when no command is running. Never delete, rename, or replace it while a command is running. |
@@ -40,6 +40,7 @@ On Windows, `.lip` has the hidden attribute.
 | `logs/` | The [failure reports](#failure-reports). | You lose the reports. Safe to delete at any time. |
 | `wine/` | On Linux and macOS: the Wine prefix in which the Windows server and hook commands run. | Wine recreates it. Stop the server first. |
 | `overrides/` | Saved copies of the files that installed packages [override](../concepts/lip_toml.md#overriding-the-files-of-a-dependency), each named by the SHA-256 of its content. Copies that the state file no longer names are removed when an operation completes. | lip can no longer restore the overridden files when it uninstalls the packages that override them. Do not delete it. |
+| `local/` | Saved archives of local content packages (`.mcmod`, `.mcpack`, `.mcaddon`, `.mcworld`), each named by the SHA-256 of its content. Archives no longer referenced by the state file are removed when an operation completes. | lip can no longer reinstall or rebuild those content packages if needed. Do not delete it. |
 
 lip may store other entries in `.lip`. Do not rely on them.
 
@@ -49,7 +50,7 @@ The two locks are independent. An operation does not acquire the server lock, an
 
 ### The server files
 
-The game is the package `github.com/LiteLDev/bds`. Installing it extracts the entire Bedrock Dedicated Server archive, downloaded from `www.minecraft.net`, to the workspace root.
+The game is the Minecraft Bedrock Dedicated Server, installed by lip itself (it is not a package) and recorded in `state.json`. Installing it extracts the entire Bedrock Dedicated Server archive, downloaded from `www.minecraft.net`, to the workspace root.
 
 | The workspace has | Server file |
 | --- | --- |
@@ -59,16 +60,16 @@ The game is the package `github.com/LiteLDev/bds`. Installing it extracts the en
 
 On Linux and macOS, lip sets the mode of `bedrock_server` to `0755` when writing it.
 
-When the game is installed, replaced, or uninstalled, two lists govern what happens to its files:
+When the game is installed or replaced (`lip uninstall` never removes the game), two lists govern what happens to its files:
 
 | List | Paths | Effect |
 | --- | --- | --- |
-| Preserved | `server.properties`, `allowlist.json`, `permissions.json` | Existing files are kept during installation and are not deleted during uninstallation. |
-| Purged | `bedrock_server.exe.bak` (build `windows` only), `packet-statistics.txt`, `valid_known_packs.json`, `behavior_packs/`, `config/`, `definitions/`, `development_behavior_packs/`, `development_resource_packs/`, `development_skin_packs/`, `resource_packs/`, `world_templates/` | Deleted during uninstallation along with all their contents, including files not installed by the game. Paths owned by another installed package are kept. |
+| Preserved | `server.properties`, `allowlist.json`, `permissions.json` | Existing files are kept when installing or replacing the game. |
+| Purged | `bedrock_server.exe.bak` (build `windows` only), `packet-statistics.txt`, `valid_known_packs.json`, `behavior_packs/`, `config/`, `definitions/`, `development_behavior_packs/`, `development_resource_packs/`, `development_skin_packs/`, `resource_packs/`, `world_templates/` | Deleted when replacing the game along with all their contents, including files not installed by the game. Paths owned by an installed package are kept. |
 
 ### What survives a game change
 
-Changing the game version with [`lip setup`](commands/setup.md) uninstalls the old game and installs the new one:
+Changing the game version with [`lip setup`](commands/setup.md) removes the old server and installs the new one:
 
 | Kept | Replaced or deleted |
 | --- | --- |
@@ -105,7 +106,7 @@ If an `XDG_*` variable is unset, empty, or not an absolute path, lip uses its de
 | `config.toml` | The [user configuration](configuration.md#user-configuration). |
 | `liprc.json` | The configuration from lip v0.x. lip [converts it](configuration.md#liprc-json) to `config.toml` and deletes it. |
 
-Deleting the config directory resets `github_proxy` and `language`.
+Deleting the config directory resets `github_proxy`, `language`, and `run_hooks`.
 
 ### Cache directory
 
@@ -114,6 +115,7 @@ The cache stores files that lip has downloaded and can download again. [`lip cac
 | Entry | Is |
 | --- | --- |
 | `http-<H>` | A file containing the response body of a successful HTTPS GET for a single URL. `<H>` is the lowercase hexadecimal SHA-256 of the URL (excluding its fragment) as written by the package, regardless of any proxy used. |
+| `http-<H>.meta` | Revalidation metadata (JSON) for an `http-<H>` entry such as a catalogue file: `fetched`, `sha256`, and optional `etag` and `last_modified`. |
 | `<name>.tmp` | A file currently being written. |
 | `self-update/` | Files downloaded and extracted by [`lip self-update`](commands/self_update.md), present only while it runs. |
 

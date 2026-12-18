@@ -2,7 +2,7 @@
 
 本页是 lip 交互界面的简明参考，涵盖按键、各个页面及其对应的命令，以及所有页面通用的规则。如需循序渐进地了解界面，请从[界面导览](../interface/tour.md)开始。
 
-规范性定义见协议的 [lip-tui(1)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-tui.md) 页。
+规范性定义见协议的 [lip-tui(1)](https://github.com/LiteLDev/lip/blob/main/prot/lip-tui.1.scd) 页。
 
 ## 启动
 
@@ -12,7 +12,7 @@ lip
 
 标准输入和标准输出都是终端时，不带参数的 `lip` 会打开界面；否则输出帮助（见[命令行](cli.md)）。
 
-- 界面同一时间只操作一个工作区，即**当前工作区**，初始为启动 `lip` 时所在的文件夹。从[安装链接](links.md)打开时（`lip --uri`），它不会添加文件夹，而是选中列表中的最后一个工作区，然后询问是否安装链接中的包。顶部一行显示当前工作区；[工作区](../interface/workspace.md)页面用于切换、添加或移除工作区。
+- 界面同一时间只操作一个工作区，即**当前工作区**，初始为启动 `lip` 时所在的文件夹。从[安装链接](links.md)（`lip --uri`）或本地文件（`lip --open`）打开时，它不会添加文件夹，而是选中列表中的最后一个工作区，然后询问是否安装该包或文件（打开 `.mcmodpack` 时则引导创建新工作区）。顶部一行显示当前工作区；[工作区](../interface/workspace.md)页面用于切换、添加或移除工作区。
 - 界面由 lip 的[守护进程](../concepts/how_lip_works.md)运行，支持同时打开多个界面。
 - 终端至少要有 60 列、16 行。如果终端太小，lip 会提示你放大终端；此时唯一可用的按键是 `Ctrl+C`，按后会直接退出，不作询问。
 - 终端不足 80 列且焦点在页面上时，侧边栏中的每个页面只显示为一个符号。
@@ -116,7 +116,7 @@ lip
 
 ## GitHub 检查
 
-界面启动时，如果未设置 `github_proxy`，lip 会在后台检查一次能否连上 GitHub，最多等待 10 秒。连不上时，界面会询问连接方式：
+界面启动时，如果未设置 `github_proxy` 且系统不在中国大陆（在中国大陆时，lip 会直接使用自动代理而不检查），lip 会在后台检查一次能否连上 GitHub，最多等待 10 秒。连不上时，界面会询问连接方式：
 
 | 回答 | 作用 |
 | --- | --- |
@@ -141,9 +141,9 @@ lip
 | `mods/` 下模组的配置文件 | 读取；**保存**时写入。 |
 | 工作区里的 `lip.toml` | 在“开发工具”页读取；保存表单并确认后写入。 |
 | 工作区里的 `.lip/logs/` | 命令失败时写入失败报告。 |
-| 缓存目录里的 `http-<hash>` | 保存模组配置文件中以 `https://` 网址给出的 schema（[Schema](../interface/config.md#schema)）。 |
+| 缓存目录里的 `http-<hash>` 和 `http-<hash>.meta` | 保存模组配置文件中以 `https://` 网址给出的 schema（[Schema](../interface/config.md#schema)），以及来自 `levimc.org` 的目录缓存。 |
 | 模组配置文件的 `https://` schema | 每次打开文件时下载，不经过 `github_proxy`。 |
-| `https://levimc.org/api/v5/mods/` | 读取资源的目录，供“资源”页和 `lip.toml` 表单中的依赖项使用。内容不写入磁盘，也不经过 `github_proxy`。 |
+| `https://levimc.org/api/v5/mods/` | 读取资源的目录，供“资源”页和 `lip.toml` 表单中的依赖项使用。缓存在 `http-<hash>` 和 `http-<hash>.meta` 中（10 分钟内复用，超时后通过 `If-None-Match` / `If-Modified-Since` 重新验证），不经过 `github_proxy`。 |
 | `https://api.curseforge.com/v1/` | 读取 CurseForge 项目的类别、搜索结果和描述，以及项目的文件，供“资源”页的 CurseForge 来源和 `lip.toml` 表单中的 CurseForge 依赖项使用；请求带 `x-api-key` 请求头，只在界面运行期间发送。内容不写入磁盘。没有 API 密钥的 lip 构建不会发送这些请求。 |
 
 界面执行的命令会读写各自页面所说明的文件。lip 的所有文件和目录见[文件](files.md)。

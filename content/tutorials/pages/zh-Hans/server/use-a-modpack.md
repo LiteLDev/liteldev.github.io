@@ -52,11 +52,11 @@ cd ~/servers/modpack
 
 ## 2. 找一个整合包并预览安装
 
-服务端整合包是一种 `lip` 包，其 `deps` 包含 `"@modpack" = "*"` 和 `github.com/LiteLDev/bds`，还可选择包含 `github.com/LiteLDev/LeviLamina`。你可以从以下途径获取：
+服务端整合包是一种 `lip` 包，其 `deps` 包含 `"@modpack" = "*"` 和 `github.com/LiteLDev/minecraft`（或其旧别名 `github.com/LiteLDev/bds`），还可选择包含 `github.com/LiteLDev/LeviLamina`。你可以从以下途径获取：
 
 - [资源](https://levimc.org/zh-Hans/mods/)：按**分类** → **整合包**筛选，打开某个服务端整合包的页面，复制它的包 ID（例如 `github.com/user/repo` 或 `github.com/user/repo@1.0.0`）。
-- 本机上的本地整合包 ZIP 文件（或文件夹），例如用 `lip pkg export` 导出的或手写的整合包（见[制作整合包](../develop/make-a-modpack.md)）。
-- 指向整合包 ZIP 压缩包的 `https://` URL。
+- 本机上的本地整合包 `.mcmodpack` 或 `.zip` 文件（或文件夹），例如用 `lip pkg export` 导出的或手写的整合包（见[制作整合包](../develop/make-a-modpack.md)）。
+- 指向整合包归档的 `https://` URL。
 
 在做出任何更改之前，先加上 `--dry-run`（或 `-n`）进行预演，看看 `lip` 将安装哪些内容：
 
@@ -100,25 +100,25 @@ lip install ./my-server-1.0.0.zip --dry-run
 
 :::
 
-你应该会看到预演信息，列出将要安装的包——包括 `github.com/LiteLDev/bds`、`github.com/LiteLDev/LeviLamina`（如果整合包依赖它）、整合包本身及其依赖——同时不会改动文件夹中的任何文件。
+你应该会看到预演信息，列出游戏配置和将要安装的包——包括 `github.com/LiteLDev/LeviLamina`（如果整合包依赖它）、整合包本身及其依赖——同时不会改动文件夹中的任何文件。
 
 如果预演失败，不会对文件夹做任何更改。常见原因包括：
 
 - **没有适用于 `server` 和 `win-x64` 的条目**：该包不支持服务端（例如它是一个仅限客户端的整合包）。
-- **缺少 `github.com/LiteLDev/bds` 依赖，或使用了不受支持的 `bds` 变体**：服务端整合包必须依赖 `github.com/LiteLDev/bds`（不指定变体，或指定 `#windows`、`#linux`）。
+- **缺少游戏依赖，或使用了不受支持的构建变体**：服务端整合包必须依赖 `github.com/LiteLDev/minecraft`（或旧别名 `github.com/LiteLDev/bds`，不指定变体，或指定 `#windows`、`#linux`）。
 - **没有匹配的 LeviLamina 和游戏版本**：整合包版本范围内的任何 LeviLamina 版本都不支持其范围内的游戏版本。请查看整合包页面是否有更新的版本，或向作者反馈该问题。
-- **包冲突**：两个模组使用了相同的模组名，或者你在同一条命令中传入了多个整合包（或同时传入了整合包与 `bds` 或 `LeviLamina`）。
+- **包冲突**：两个模组使用了相同的模组名，或者你在同一条命令中传入了多个整合包。
 
 ## 3. 安装整合包
 
-去掉 `--dry-run`，运行同一条命令，并将 `<modpack>` 替换为你的包 ID、ZIP 路径或 `https://` URL：
+去掉 `--dry-run`，运行同一条命令，并将 `<modpack>` 替换为你的包 ID、`.mcmodpack`/`.zip` 路径或 `https://` URL：
 
 ```bash
 lip install <modpack>
 ```
 
 1. 因为该包是整合包，`lip install` 会以 `lip setup` 的方式运行：
-   - 如果整合包依赖 `github.com/LiteLDev/bds#linux`，它会选择 `linux` 服务端构建；如果依赖 `github.com/LiteLDev/bds`（或 `bds#windows`），则选择 `windows` 构建。
+   - 如果整合包依赖 `github.com/LiteLDev/minecraft#linux`（或 `bds#linux`），它会选择 `linux` 服务端构建；如果依赖 `github.com/LiteLDev/minecraft`（或 `#windows`），则选择 `windows` 构建。
    - 如果整合包依赖 LeviLamina，`lip` 会在整合包指定的范围内选出支持该范围内某个游戏版本的最高 LeviLamina 版本，以及对应的最高游戏版本。如果整合包不依赖 LeviLamina，`lip` 不会安装加载器，而是直接安装整合包范围内的最高游戏版本。
 2. `lip` 会列出《Minecraft 最终用户许可协议》和《Microsoft 隐私政策》，请你接受。阅读后，输入 `yes` 并按 `Enter`。输入其他任何内容都会中止命令，不会做任何更改。
 
@@ -130,7 +130,7 @@ lip install <modpack>
    - 随附的世界仅在 `worlds/<world name>/` 目录尚不存在时才会写入该目录。
    - 随附的模组配置文件会覆盖整合包所依赖模组的默认文件。
 
-安装完成后，运行 `lip list` 确认其中已列出整合包、游戏、LeviLamina（如包含）以及整合包的依赖。如果安装在中途失败，`lip` 会撤销对文件的更改并以非零状态码退出；请查看错误信息或参阅[故障排查](https://levimc.org/zh-Hans/lip/guides/troubleshooting.html)。
+安装完成后，运行 `lip list` 确认其中已列出整合包、LeviLamina（如包含）以及整合包的依赖。如果安装在中途失败，`lip` 会撤销对文件的更改并以非零状态码退出；请查看错误信息或参阅[故障排查](https://levimc.org/zh-Hans/lip/guides/troubleshooting.html)。
 
 ::: details 在脚本或容器里
 在非交互式环境中，`lip` 无法交互提问，因此除非在命令行中接受许可协议，否则命令会失败：
@@ -212,23 +212,23 @@ lip update
 
    ![~/servers/my-server 中的终端运行“lip pkg export --dry-run”后：列出“Packages pinned by version (3):”（bds 1.26.60、LeviLamina 26.60.14、LeviOptimize 0.18.0）、“Worlds (1): worlds/Bedrock level/ (2 files)”、“Mod configuration files (1): mods/LeviOptimize/config/config.json”，以及“✓ Would write the modpack ~/servers/my-server/my-server-1.0.0.zip.”。](../../server/images/zh-Hans/use-a-modpack-05-export-dry-run.svg)
 
-3. 导出整合包 ZIP：
+3. 导出整合包归档：
 
    ```bash
    lip pkg export
    ```
 
-   默认情况下，`lip` 会在当前文件夹中生成 `<name>-<version>.zip`（使用文件夹名和版本号 `1.0.0`）。如需指定输出路径、自定义元数据或不包含世界存档，可以传入选项：
+   默认情况下，`lip` 会在当前文件夹中生成 `<name>-<version>.mcmodpack`（使用文件夹名和版本号 `1.0.0`）。如需指定输出路径、自定义元数据或不包含世界存档，可以传入选项：
 
    ![~/servers/my-server 中的终端运行“lip pkg export”后：列出导出的包、世界和配置文件，最后显示“✓ Wrote the modpack ~/servers/my-server/my-server-1.0.0.zip. Install it elsewhere with 'lip install <path to it>'.”。](../../server/images/zh-Hans/use-a-modpack-06-export.svg)
 
    ```bash
-   lip pkg export ../survival-2.0.0.zip --id github.com/example/survival --version 2.0.0 --name "Survival" --no-worlds
+   lip pkg export ../survival-2.0.0.mcmodpack --id github.com/example/survival --version 2.0.0 --name "Survival" --no-worlds
    ```
 
-   如果 `lip pkg export` 失败，不会写入任何文件。请检查目标 ZIP 文件是否尚不存在、该文件夹是否为已安装游戏的 `server` 工作区，以及是否没有因操作中断而残留 `.lip/journal` 文件（如有残留，请先运行任意工作区操作将其恢复）。
+   如果 `lip pkg export` 失败，不会写入任何文件。请检查目标文件是否尚不存在、该文件夹是否为已安装游戏的 `server` 工作区，以及是否没有因操作中断而残留 `.lip/journal` 文件（如有残留，请先运行任意工作区操作将其恢复）。
 
-4. 将 ZIP 文件复制到新机器，在那里新建一个空文件夹并安装：
+4. 将 `.mcmodpack` 文件复制到新机器，在那里新建一个空文件夹并安装：
 
    ::: tabs
 
@@ -237,7 +237,7 @@ lip update
    ```powershell
    mkdir D:\servers\new-server
    cd D:\servers\new-server
-   lip install C:\path\to\my-server-1.0.0.zip
+   lip install C:\path\to\my-server-1.0.0.mcmodpack
    ```
 
    ![D:\servers\new-server 中的 Windows PowerShell 运行“lip install C:\path\to\my-server-1.0.0.zip”后：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.”、Minecraft EULA 和 Microsoft 隐私声明的链接，以及提示“Enter yes to accept the Minecraft EULA and the Privacy Policy:”。](../../server/images/zh-Hans/use-a-modpack-07-copy-windows.svg)
@@ -247,7 +247,7 @@ lip update
    ```bash
    mkdir -p ~/servers/new-server
    cd ~/servers/new-server
-   lip install /path/to/my-server-1.0.0.zip
+   lip install /path/to/my-server-1.0.0.mcmodpack
    ```
 
    ![macOS 上的终端在 ~/servers/new-server 中运行“lip install ~/servers/my-server/my-server-1.0.0.zip”后的输出：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.”、Minecraft EULA 和 Microsoft 隐私声明的链接，以及询问“Enter yes to accept the Minecraft EULA and the Privacy Policy:”。](../../server/images/zh-Hans/use-a-modpack-07-copy-macos.svg)
@@ -257,7 +257,7 @@ lip update
    ```bash
    mkdir -p ~/servers/new-server
    cd ~/servers/new-server
-   lip install /path/to/my-server-1.0.0.zip
+   lip install /path/to/my-server-1.0.0.mcmodpack
    ```
 
    ![Ubuntu 上的 GNOME 终端在 ~/servers/new-server 中运行“lip install /home/steve/my-server/my-server-1.0.0.zip”后的输出：显示“Setting up the game 1.26.60 (windows) with LeviLamina 26.60.14.”、Minecraft EULA 和 Microsoft 隐私声明的链接，以及询问“Enter yes to accept the Minecraft EULA and the Privacy Policy:”。](../../server/images/zh-Hans/use-a-modpack-07-copy-linux.svg)

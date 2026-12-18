@@ -19,7 +19,7 @@
 | 你的模组 | 你主动安装的模组。 | 勾选、更新、卸载。 |
 | 依赖 | 因其他模组需要而安装的模组。 | 更新。不能单独卸载：没有模组需要它时会自动移除。 |
 
-游戏（`github.com/LiteLDev/bds`）、加载器（`github.com/LiteLDev/LeviLamina`）以及仅它们需要的包不在列表中：lip 将它们与服务器一起管理。要更改它们的版本，请在[服务器](./server.md)页面使用**更改版本…**。
+游戏、加载器（`github.com/LiteLDev/LeviLamina`）以及仅它们需要的包不在列表中：lip 将它们与服务器一起管理。要更改它们的版本，请在[服务器](./server.md)页面使用**更改版本…**。
 
 列表表头“已安装（5）”统计的是所有行，包括你的模组及其依赖。
 
@@ -104,12 +104,12 @@
 
 ### 浏览…
 
-要安装磁盘上的 `.zip` 文件、`.toml` 文件或文件夹，请选择**浏览…**。lip 会打开[文件浏览器](./tour.md#文件夹和文件浏览器)，列出其中的文件夹、`.zip` 文件和 `.toml` 文件。
+要安装磁盘上的本地包、`.mcpack`、`.mcaddon`、`.mcworld` 文件或文件夹，请选择**浏览…**。lip 会打开[文件浏览器](./tour.md#文件夹和文件浏览器)，列出其中的文件夹和受支持的文件（`.zip`、`.mcmodpack`、`.mcmod`、`.mcpack`、`.mcaddon`、`.mcworld` 和 `.toml`）。
 
 ![文件浏览器位于 D:\downloads。一个 .zip 文件处于高亮。](/screenshots/zh-Hans/mods-15-browse.svg)
 
-1. 如果是 `.zip` 文件，或只含一个包的 `lip.toml` 内容的 `.toml` 文件，将其高亮并按 `Enter`。从 `.toml` 文件安装的包不能有 `self` 资产（参见 [lip.toml](../concepts/lip_toml.md)）。
-2. 如果包是一个文件夹，打开该文件夹，然后选择**选择此文件夹**。
+1. 如果是 `.zip`、`.mcmodpack`、`.mcmod`、`.mcpack`、`.mcaddon`、`.mcworld` 或 `.toml` 文件，将其高亮并按 `Enter`。从 `.toml` 文件安装的包不能有 `self` 或内嵌资源（参见 [lip.toml](../concepts/lip_toml.md)）。
+2. 如果包或内容是一个文件夹，打开该文件夹，然后选择**选择此文件夹**。
 
 接着 lip 会显示计划：
 

@@ -4,7 +4,7 @@
 
 ## 什么是包
 
-**包**是 lip 安装到工作区里的任何内容：模组、加载器、游戏，或是其他包所需的一组文件。本页的所有命令都要在服务器文件夹（即工作区）里运行。
+**包**是 lip 安装到工作区里的任何内容：模组、加载器、基岩版内容，或是其他包所需的一组文件（游戏本身由 lip 提供，不是包）。本页的所有命令都要在服务器文件夹（即工作区）里运行。
 
 lip 将已安装的包分为两类：
 
@@ -22,7 +22,7 @@ lip 将已安装的包分为两类：
 | git 仓库 | `github.com/LiteLDev/LegacyScriptEngine` |
 | CurseForge 上的项目 | `curseforge.com/1564118` |
 | 网上的 ZIP 文件 | `https://example.com/downloads/my-mod.zip` |
-| 磁盘上的 ZIP 文件 | `./my-mod.zip` |
+| 磁盘上的本地文件 | `./my-mod.zip`、`./pack.mcmodpack`、`./MyPack.mcpack` |
 | 磁盘上的文件夹 | `../MyMod` |
 | 磁盘上的 `lip.toml` | `./my-mod.toml` |
 
@@ -82,7 +82,9 @@ lip install ../MyMod
 
 :::
 
-如果一个包的文件全部从 `urls` 下载、没有 `self` 资产，那么它只需要自己的 `lip.toml`。这样的包可以直接从这个文件安装：给出一个名称以 `.toml` 结尾的文件路径，例如 `./my-mod.toml`。文件名不限，lip 会把它当作这个包的 `lip.toml` 读取。有 `self` 资产的包不能这样安装，因为它的文件不在其中，请改用 ZIP 文件或文件夹。
+如果一个包的文件全部从 `urls` 下载、没有 `self` 或内嵌资源，那么它只需要自己的 `lip.toml`。这样的包可以直接从这个文件安装：给出一个名称以 `.toml` 结尾的文件路径，例如 `./my-mod.toml`。文件名不限，lip 会把它当作这个包的 `lip.toml` 读取。有 `self` 或内嵌资源的包不能这样安装，因为它的文件不在其中，请改用 ZIP 文件或文件夹。
+
+你也可以直接传入本地的 `.mcmodpack`（整合包）、`.mcmod`、`.mcpack`、`.mcaddon` 和 `.mcworld` 文件。lip 会把内容文件包装为内部内容包（`levimc.internal/<类型>/<键>`），并在 `.lip/local/` 中保存副本。
 
 要让 lip 把名字当作路径而非仓库，请以 `./` 或 `../`（Windows 上是 `.\` 或 `..\`）开头，或者使用绝对路径。URL 和路径后面同样可以跟变体，例如 `./my-mod.zip#lua`。
 
@@ -115,10 +117,10 @@ lip 会找出一组彼此兼容、且与你的游戏和加载器兼容的版本�
 
 需要注意以下几点：
 
-- **模组需要游戏。** 在没有游戏的工作区里安装模组会失败，并提示运行 `lip setup`。
-- **重复安装已由你安装的包会失败。** lip 会提示改用 `lip update`，更换版本应使用该命令。
+- **没有游戏的工作区只能安装整合包。** 在没有游戏的工作区里安装除[整合包](../concepts/lip_toml.md#整合包)之外的任何包都会失败，并提示运行 `lip setup`。
+- **重复安装已由你安装的包会失败。** lip 会提示改用 `lip update`，更换版本应使用该命令。（例外：再次安装本地内容包时，若版本不同则会直接替换。）
 - **依赖可以变成由你安装的包。** 直接点名安装即可。lip 会记下这是你要安装的包，即使之后没有其他包需要它，也会将它保留下来。
-- **游戏和加载器保持不变。** 如果某个包所需的游戏或加载器与工作区现有的不一致，命令会失败，并提示运行 `lip setup`。例外情况：执行 `lip install LeviLamina`、在安装时点名游戏 `github.com/LiteLDev/bds`，或安装[整合包](../concepts/lip_toml.md#整合包)，本身就相当于一次服务器安装。见 [`lip setup`](../reference/commands/setup.md)。
+- **游戏和加载器保持不变。** 如果某个包所需的游戏或加载器与工作区现有的不一致，命令会失败，并提示运行 `lip setup`。向 `lip install` 传入 `github.com/LiteLDev/minecraft` 或 `github.com/LiteLDev/bds` 同样会失败并提示使用 `lip setup`。唯一的例外是安装[整合包](../concepts/lip_toml.md#整合包)，它本身就相当于一次服务器设置。见 [`lip setup`](../reference/commands/setup.md)。
 
 ## 列出
 
@@ -130,7 +132,6 @@ lip list
 
 ```text
 User-Requested
-├── github.com/LiteLDev/bds@<version>
 ├── github.com/LiteLDev/LeviLamina@<version>
 ├── github.com/LiteLDev/LegacyMoney@<version>
 └── github.com/LiteLDev/LegacyScriptEngine#lua@<version>
@@ -139,7 +140,7 @@ Dependencies
 └── …
 ```
 
-每行显示一个包名，`#` 后面是变体，`@` 后面是版本。游戏显示为 `github.com/LiteLDev/bds`。
+每行显示一个包名，`#` 后面是变体，`@` 后面是版本。游戏不是包，不在此列出。
 
 如果供脚本调用，可以让它输出 JSON：
 
@@ -204,10 +205,10 @@ lip 会删除该包安装的文件，并清理所有不再需要的依赖。
 
 - **只能卸载由你安装的包。** 当需要某个依赖的所有包都被卸载后，该依赖会自动移除。
 - **仍被别的包需要的包会留下**，并转为依赖。lip 会提示：`<name> is still required by other packages; keeping it as a dependency.`
-- **你可能改过的文件会被保留**（前提是包对此作了声明）。例如，卸载游戏会保留 `server.properties`。见[更换游戏后保留什么](../reference/files.md#更换游戏后保留什么)。
+- **你可能改过的文件会被保留**（前提是包对此作了声明）。例如，更换游戏会保留 `server.properties`。见[更换游戏后保留什么](../reference/files.md#更换游戏后保留什么)。
 - **被该包覆盖的文件会恢复原样。** 如果包替换过它所依赖的包的文件（例如整合包为某个模组带了自己的配置），lip 会放回保存的副本，而不是删除该文件。见[覆盖依赖的文件](../concepts/lip_toml.md#覆盖依赖的文件)。
 - **世界会保留。** 包安装到 `worlds/` 中的世界从不删除。该包的基岩版包在 `server.properties` 的 `level-name` 所指的世界中不再启用。
-- **游戏和加载器可以像其他包一样卸载。** 不过，没有游戏的工作区就无法运行服务器了。
+- **加载器可以卸载，游戏绝不会被卸载。** `lip uninstall LeviLamina` 会移除加载器；游戏不是包，`lip uninstall` 绝不会移除它。
 
 ## 试运行
 

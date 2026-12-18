@@ -38,6 +38,7 @@ git commit -m "Migrate tooth.json to lip.toml"
 - 每个标签变为同名变体；空标签变为变体 `""`。
 - 对于某个标签适用的每个平台（将其各变体的 `platform` 中的模式和非 RID 值展开为你给出的 RID），该标签下适用于该平台的变体会按 lip v0.37.0 的方式合并，结果变为该 `platform` 的一个条目。合并后的变体依赖 `github.com/LiteLDev/LeviLamina#client` 时，其 `side` 为 `client`；依赖 `github.com/LiteLDev/LeviLamina` 的其他变体时，为 `server`；不依赖 LeviLamina 时，结果会变为两个条目，每个运行端各一个。
 - LeviLamina 从 26.60.8（首个带 `lip.toml` 的版本）起不再有 `client` 变体，客户端构建也包含在 `""` 变体中。对于 `github.com/LiteLDev/LeviLamina#client`（或 `#client_<y>`）的依赖，如果版本范围允许至少 26.60.8 的版本，就会变为对 `github.com/LiteLDev/LeviLamina`（或 `#<y>`）的依赖，并将范围收窄为其中至少 26.60.8 的版本；如果不允许任何这类版本，或者条目同时还依赖 `github.com/LiteLDev/LeviLamina`（或 `#<y>`），则该依赖保持原样。随后，在标签 `client`（或 `client_<y>`）中，因此改变了依赖的客户端条目会移到 `""`（或 `<y>`）变体中，除非目标变体已有相同平台的客户端条目。每一处改动都会给出警告。
+- 对 `github.com/LiteLDev/bds` 的依赖（无论是否带有变体，包括简写 `bds`）会变为对 `github.com/LiteLDev/minecraft` 的依赖，保留原有的变体和版本范围，并给出警告。
 - `dependencies` 连同其范围变为 `deps`。对于现在无效的范围，命令会在终端上询问，直到输入有效范围为止；没有终端时，命令会失败且不做任何更改。
 - 每个资源保留其 `type` 和 `urls`，`placements` 则变为 `place`。转换方式与 lip 读取[早期格式](../concepts/lip_toml.md#早期格式) `tooth.json` 时完全相同：先将 `\` 替换为 `/`，并移除空段和 `.` 段；随后，`dir` 放置规则采用目录形式（`src` 和 `dest` 以 `/` 结尾，或为 `""`），`src` 含 `*`、`?` 或 `[` 的 `file` 放置规则采用 glob 形式（`dest` 以 `/` 结尾，或为 `""`），其余 `file` 放置规则采用文件形式。在 `lip.toml` 中无效的放置规则会被省略，并给出警告。
 - `lip.toml` 没有 `tar`、`tgz` 和 `uncompressed` 资源类型。如果某个平台合并后的变体含有这类资源，则不会生成该平台的条目，并会给出警告；这与 lip 在该平台下不安装其任何条目的行为一致。

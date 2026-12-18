@@ -43,7 +43,7 @@ LeviMC's step-by-step tutorials take you from scratch to a finished task:
 - A **workspace** is a folder that holds one server. `lip` works in one workspace at a time: either the folder where you start it or one you pick in the interface. `lip` stores its data for a workspace in its `.lip` folder.
 - The **game** is a specific version of the Minecraft Bedrock Dedicated Server, such as 1.26.60. A workspace has one game.
 - The **loader** is LeviLamina. It lets the server run mods. A server without a loader is a plain Minecraft server.
-- A **mod** adds features to the server. To `lip`, a mod is a **package**: a versioned item with dependencies that it can install from a Git repository, CurseForge, a URL, or a file on your disk. The game and the loader are packages too.
+- A **mod** adds features to the server. To `lip`, a mod is a **package**: a versioned item with dependencies that it can install from a Git repository, CurseForge, a URL, or a file on your disk. The loader is a package too.
 - The **daemon** is a `lip` process that runs in the background. It carries out actions from the interface and the command line, and it keeps a server running after you close the interface. `lip` starts it when needed, and it exits automatically when idle.
 
 [How lip works](concepts/how_lip_works.md) explains each of these in depth.

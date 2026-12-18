@@ -28,13 +28,14 @@ lip always writes the state file atomically: it writes `.lip/state.json.tmp` and
 
 ## Structure
 
-The state file is a JSON file defined by the JSON Schema [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/protocol/state.schema.json):
+The state file is a JSON file defined by the JSON Schema [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/prot/state.schema.json):
 
 ```json
 {
   "format": 4,
   "side": "server",
   "platform": "win-x64",
+  "game": { "build": "1.26.60.05", "build_hint": "windows" },
   "packages": [...]
 }
 ```
@@ -44,22 +45,24 @@ The state file is a JSON file defined by the JSON Schema [`state.schema.json`](h
 *   **`format`**: The format of the state file, `4`.
 *   **`side`**: The side of the workspace, `"server"` or `"client"`. lip writes `"server"`.
 *   **`platform`**: The platform of the workspace, a [.NET RID](https://learn.microsoft.com/dotnet/core/rid-catalog).
-*   **`packages`**: The installed packages, in installation order: each package appears after the packages that satisfy its dependencies.
+*   **`game`**: Optional. The game of the workspace, as installed by the host's game provider: an object with required `build` (string, e.g. `"1.26.60.05"`) and optional `build_hint` (`""`, `"windows"`, or `"linux"`; `""` is read as `"windows"` for a server workspace and used for client instances). The game is not a package and is never removed by `lip uninstall`. Without `game`, the workspace has no game installed by an operation.
+*   **`packages`**: The installed packages, in installation order: each package appears after the packages that satisfy its dependencies. No member of `packages` is `github.com/LiteLDev/minecraft` or `github.com/LiteLDev/bds`.
 
 `side` and `platform` are always present and never `null`; a state file without them is invalid. A workspace without a state file gets its environment from its first `setup`, `install`, `uninstall`, or `update` command (see [`lip install`](../reference/commands/install.md)).
 
 ### Package Entry
 
-Each package is recorded with these members, `overrides` only when it has any:
+Each package is recorded with these members (`commit`, `hooks_confirmed`, and `overrides` only when present):
 
 *   **`manifest`**: The full package file that the package was installed with. For a `tooth.json` in an [earlier format](lip_toml.md#earlier-formats), this is the package file that lip derived from it for the workspace environment. Its `id` is the package ID and its `version` is the installed version.
 *   **`variant`**: The variant of the source the package was installed from, or `""` for the default variant. Combined with the `id` in `manifest`, this forms the package's [identity](lip_toml.md#identity).
 *   **`explicit`**:
     *   `true`: The user installed the package directly (for example, `lip install <package>`).
     *   `false`: The package was installed as a dependency of another package.
-*   **`ref`**: What the package was installed from: the argument passed to `lip install` or `lip update` (for example, `github.com/user/repo`, `github.com/user/repo#lua@branch:main`, or an `https://` URL; a local path is recorded as the `file:` URI of its absolute path), the source from which [`lip setup`](../reference/commands/setup.md) installed the game or loader (for example, `github.com/LiteLDev/bds@1.21.0`), or, for a dependency, the dependency key. [`lip update`](../reference/commands/update.md) requests this source again.
-*   **`commit`**: Present only for packages from a git repository: the commit of its archive, in lowercase hexadecimal. Packages from a URL or local path have no `commit`, and neither do the game, `github.com/LiteLDev/bds`, and the packages of CurseForge, `curseforge.com/<project ID>`, which do not come from a repository.
+*   **`ref`**: What the package was installed from: the argument passed to `lip install` or `lip update` (for example, `github.com/user/repo`, `github.com/user/repo#lua@branch:main`, or an `https://` URL; a local path is recorded as the `file:` URI of its absolute path, and a content package as the `file:` URI of its saved copy in `.lip/local/<sha256>`), the source from which [`lip setup`](../reference/commands/setup.md) installed the loader (for example, `github.com/LiteLDev/LeviLamina@26.60.14`), or, for a dependency, the dependency key. [`lip update`](../reference/commands/update.md) requests this source again.
+*   **`commit`**: Present only for packages from a git repository: the commit of its archive, in lowercase hexadecimal. Packages from a URL, a local path, or CurseForge (`curseforge.com/<project ID>`) do not come from a git repository and have no `commit`.
 *   **`files`**: The files owned by the package, relative to the workspace root and separated by `/`.
+*   **`hooks_confirmed`**: Optional. 64 lowercase hexadecimal digits: the SHA-256 hash of the package's hook commands that the user allowed to run. While a package's hooks hash matches `hooks_confirmed`, lip does not ask to confirm its hooks again.
 *   **`overrides`**: Optional. The files of other installed packages that this package [overrode](lip_toml.md#overriding-the-files-of-a-dependency), each an object with `path` (relative to the workspace root), `owner` (the identity of the package it overrode), `backup` (64 lowercase hexadecimal digits, the SHA-256 of the saved copy of the old file, `.lip/overrides/<backup>`), and the optional `executable` (`true` when the saved copy was executable, off Windows; `false` by default). Uninstalling the package puts each copy back and returns the file to its `owner`.
 
 The installed entry is the entry in `manifest.variants[variant]` whose `side` and `platform` match the workspace.
@@ -75,6 +78,10 @@ When lip needs an installed package's files again, it reinstalls the package usi
   "format": 4,
   "side": "server",
   "platform": "win-x64",
+  "game": {
+    "build": "1.26.60.05",
+    "build_hint": "windows"
+  },
   "packages": [
     {
       "manifest": {
@@ -113,7 +120,7 @@ The state file in lip v0.39.x (also format 4) named the side `platform` and the 
 
 ## Workspaces of linux-x64
 
-Earlier versions of lip used `--platform` to install packages for platforms other than `win-x64`. lip reads a state file with the platform `linux-x64` as `win-x64`, treating `github.com/LiteLDev/bds` as its Linux server variant `github.com/LiteLDev/bds#linux`, and records it as such on the next `setup`, `install`, `uninstall`, or `update`. If a `linux-x64` state file records any other package, every command that reads it fails with a message naming that package; reinstall the packages in a new workspace instead. A state file that records any other platform fails `setup`, `install`, `uninstall`, `update`, and `run`.
+Earlier versions of lip recorded the server as a package of `github.com/LiteLDev/bds` in `packages`, and earlier versions also used `--platform` to install packages for platforms other than `win-x64`. lip reads a `github.com/LiteLDev/bds` entry in `packages` as the top-level `game` record (with `build_hint` `"linux"` when its variant was `"linux"` and `"windows"` otherwise), and reads a state file with the platform `linux-x64` as `win-x64` with `game.build_hint` `"linux"`, writing the migrated form on the next `setup`, `install`, `uninstall`, or `update`. If a `linux-x64` state file records any package other than `bds`, every command that reads it fails with a message naming that package; reinstall the packages in a new workspace instead. A state file that records any other platform fails `setup`, `install`, `uninstall`, `update`, and `run`.
 
 ## Workspaces of lip v0.x
 

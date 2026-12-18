@@ -17,7 +17,7 @@ The commands of the group `config` read and write the configuration of one scope
 
 | Scope | File | Keys |
 | --- | --- | --- |
-| User (the default) | `config.toml` in the config directory | `github_proxy`, `language` |
+| User (the default) | `config.toml` in the config directory | `github_proxy`, `language`, `run_hooks` |
 | Workspace (with `--workspace`) | `.lip/config.toml` in the current directory | `restart` |
 
 [Configuration](../configuration.md) describes every key and its values.
@@ -31,7 +31,7 @@ The commands of the group `config` read and write the configuration of one scope
 | `lip config list` | Writes every key of the scope with its value. Changes nothing. |
 | `lip config delete <KEY>` | Removes `<KEY>` from the file, so that it takes its default, or has no value when it has no default. |
 
-`<VALUE>` may be empty, written as `""` in a shell: `lip config set github_proxy ""`. The empty value is given as an operand; an option value can never be empty.
+`<VALUE>` may be empty, written as `""` in a shell: `lip config set github_proxy ""`. The empty value is given as an operand; an option value can never be empty. Boolean keys such as `run_hooks` are written as `true` or `false` on the command line and in results (including JSON strings `"true"` and `"false"` with `--json`).
 
 `set` and `delete` rewrite the whole file of the scope: `format = 4` and the keys that have a value other than their default. With `--workspace`, they create `.lip` when it is missing. They take no workspace lock, so they work while the server runs.
 
@@ -55,6 +55,7 @@ Without `--json`, the result is a table for people. A key without a value shows 
 ├──────────────┼───────────┤
 │ github_proxy │ (not set) │
 │ language     │ zh-Hans   │
+│ run_hooks    │ true      │
 └──────────────┴───────────┘
 ```
 
@@ -80,7 +81,8 @@ lip config list --json
 ```json
 {
   "github_proxy": null,
-  "language": "zh-Hans"
+  "language": "zh-Hans",
+  "run_hooks": "true"
 }
 ```
 
@@ -93,11 +95,17 @@ lip config list --json
 
 ## Examples
 
-Send GitHub requests through a proxy, then go back to asking:
+Send GitHub requests through a proxy, then go back to region-based defaults:
 
 ```shell
 lip config set github_proxy https://proxy.example.com/
 lip config delete github_proxy
+```
+
+Disable package hook commands globally:
+
+```shell
+lip config set run_hooks false
 ```
 
 Reach GitHub directly, and stop the interface from asking:

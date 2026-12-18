@@ -146,13 +146,13 @@ If the folder has no server yet, it is now the selected workspace. To install a 
 
 ## Import a modpack
 
-A modpack is a `.zip` that names a game, a loader and mods, and may hold worlds, packs and configuration files: one made by [Export modpack…](tools.md#export-modpack) or [`lip pkg export`](../reference/commands/pkg_export.md), for example. **Import modpack…** sets up a new workspace from one.
+A modpack is a `.mcmodpack` (or `.zip`) file that names a game, a loader and mods, and may hold worlds, packs and configuration files: one made by [Export modpack…](tools.md#export-modpack) or [`lip pkg export`](../reference/commands/pkg_export.md), for example. **Import modpack…** sets up a new workspace from one.
 
 1. Move to **Import modpack…** and press `Enter`.
 
    ![The row "Import modpack…", below "Add folder…", is highlighted. The details say "Sets up a new workspace in an empty folder from a modpack file."](/screenshots/en/workspaces-19-import-row.svg)
 
-2. The file browser **Import modpack** lists the folders and the `.zip` files. Choose the modpack and press `Enter`.
+2. The file browser **Import modpack** lists the folders, `.mcmodpack` files, and `.zip` files. Choose the modpack and press `Enter`.
 3. The folder browser **Workspace folder** asks where to put the workspace: a folder that is empty, or a new one. **New folder…** names a folder that lip creates once you choose it, and **Select this folder** chooses the folder shown. A folder that is not empty is refused with **The folder is not empty**, and the browser opens again; `Esc` goes back to the choice of the modpack.
 
    ![The browser "Workspace folder" shows D:\servers with the folders creative, skyblock and survival. The button "New folder…" is marked.](/screenshots/en/workspaces-20-import-folder.svg)
@@ -220,7 +220,7 @@ It works like the list of this page, with these differences: it has no **Import 
 
 ## When GitHub cannot be reached
 
-lip downloads LeviLamina and most mods from GitHub. Each time the interface starts, lip checks in the background whether it can reach GitHub. It waits up to 10 seconds for a response, and you can use the interface while it waits.
+lip downloads LeviLamina and most mods from GitHub. Each time the interface starts—when `github_proxy` is unset and your system is outside mainland China (in mainland China, lip uses the automatic proxy without checking)—lip checks in the background whether it can reach GitHub. It waits up to 10 seconds for a response, and you can use the interface while it waits.
 
 When the check fails, lip asks how it should reach GitHub. It asks only when nothing else is open, so the question never interrupts a dialog.
 

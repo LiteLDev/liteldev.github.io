@@ -5,7 +5,7 @@ Install packages into the workspace.
 ## Synopsis
 
 ```
-lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [-n | --dry-run] [-h | --help]
+lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [--no-hooks] [-y | --yes] [-n | --dry-run] [-h | --help]
 ```
 
 ## Description
@@ -23,7 +23,7 @@ lip install <PACKAGES>... [--accept-eula] [--accept-rosetta-license] [-n | --dry
 | `curseforge.com/<project ID>` | `curseforge.com/1564118` | The newest file of that Bedrock add-on, pack or world on CurseForge that fits the game. It is not a Git repository; see [Packages of CurseForge](../../concepts/lip_toml.md#packages-of-curseforge). |
 | `curseforge.com/<project ID>@<version>` | `curseforge.com/1564118@9757437.0.0` | That file: the version of the file with the ID 9757437 is `9757437.0.0` (`-beta` or `-alpha` for a beta or alpha file). |
 | An `https://` URL | `https://example.com/package.zip` | The ZIP archive at that URL. `#<variant>` may follow. |
-| A local path | `./package.zip`, `../MyTool`, `./package.toml`, `C:\Downloads\package.zip` | A ZIP file or directory on your disk, or a `.toml` file holding just the `lip.toml` of a package without a `self` asset. `#<variant>` may follow. |
+| A local path | `./modpack.mcmodpack`, `./MyPack.mcpack`, `./package.zip`, `../MyTool`, `./package.toml`, `C:\Downloads\package.zip` | A `.mcmodpack` archive (modpacks only), a `.mcmod`/`.mcpack`/`.mcaddon`/`.mcworld` content file (installed as an internal content package `levimc.internal/<type>/<key>`, saved in `.lip/local/`), a ZIP file or directory on your disk, or a `.toml` file holding just the `lip.toml` of a package without a `self` or embedded asset. `#<variant>` may follow. |
 
 A `<repo>` without a `/` refers to a LiteLDev repository: `LeviLamina` expands to `github.com/LiteLDev/LeviLamina`.
 
@@ -39,7 +39,7 @@ What it does:
 What it rejects before making any changes:
 
 - An invalid package argument, or one that has no package for the `server` side and `win-x64` platform.
-- A package that is already explicitly installed. Use [`lip update`](update.md) to change its version.
+- A package that is already explicitly installed. Use [`lip update`](update.md) to change its version. (Exception: re-installing an already explicitly installed local content package replaces it if its version differs.)
 - Two arguments that name the same package.
 - A set of packages that cannot be installed together, such as two mods with the same mod name or dependencies that no version can satisfy.
 - Anything that would change the game or the loader (see below).
@@ -48,49 +48,37 @@ The version of a package installed from `@branch:`, `@tag:`, or `@rev:` is the `
 
 ### The game and the loader
 
-The **game** and the **loader** are the installed packages of `github.com/LiteLDev/bds` and `github.com/LiteLDev/LeviLamina`; see [`lip setup`](setup.md#terms).
+The **game** is the workspace's Bedrock Dedicated Server (not a package), and the **loader** is the installed `github.com/LiteLDev/LeviLamina` package; see [`lip setup`](setup.md#terms).
 
-Except as described in [Setting up with install](#setting-up-with-install), `lip install` never installs, uninstalls, or replaces the game or the loader. If the requested packages are incompatible with the current game or loader—for example, if a mod requires a newer LeviLamina—the command fails and reports the game version, the loader version, and `lip setup`. Use [`lip setup`](setup.md) to set up a compatible game and loader, then install the mod.
+Except when installing a [pack](#packs), `lip install` never changes the game or installs, uninstalls, or replaces the loader. If the requested packages are incompatible with the current game or loader—for example, if a mod requires a newer LeviLamina—the command fails and reports the game version, the loader version, and `lip setup`. Use [`lip setup`](setup.md) to set up a compatible game and loader, then install the mod.
 
-In a workspace without a game, `lip install` fails and points to `lip setup` if any package you name—or any dependency it would install—is a mod, the server, or LeviLamina. File packages that do not depend on any of these can be installed without a game.
+Passing `github.com/LiteLDev/minecraft` or `github.com/LiteLDev/bds` as a package argument always fails before anything changes, directing you to `lip setup`: the game is not a package.
+
+In a workspace without a game, `lip install` installs **only a modpack**. Passing any other package argument (whether a mod, `LeviLamina`, or a file package) fails before anything changes and directs you to `lip setup` or to installing a modpack.
 
 ### Setting up with install
 
-An argument **names the server** if it is `github.com/LiteLDev/bds`, with or without a variant or ref. An argument **names the loader** if it is `github.com/LiteLDev/LeviLamina` with no variant, and with either no ref or `@<version>`. Both comparisons are case-insensitive.
-
-If an argument names the server or the loader, `lip install` runs as [`lip setup`](setup.md), together with the other arguments, in a single operation:
-
-| Setting | Value |
-| --- | --- |
-| Build | `linux` when the server is named as `github.com/LiteLDev/bds#linux`; `windows` otherwise. |
-| Loader | No loader if no argument names LeviLamina. Otherwise LeviLamina: at the `@<version>` specified; if none is specified, the latest version compatible with the game version from the server argument; or the latest LeviLamina if no argument gives a game version. |
-| Game version | The `@<version>` of the server argument. If none is specified, the latest game version supported by the resolved LeviLamina, or the latest game version if no argument names LeviLamina. |
-
-| Command | Sets up |
-| --- | --- |
-| `lip install LeviLamina` | The latest LeviLamina, with the latest game it supports. |
-| `lip install LeviLamina@1.0.0` | LeviLamina 1.0.0, with the latest game it supports. |
-| `lip install github.com/LiteLDev/bds@1.21.0 LeviLamina` | Game 1.21.0, with the latest compatible LeviLamina. |
-| `lip install github.com/LiteLDev/bds@1.21.0` | Windows server 1.21.0, without a loader. |
-| `lip install github.com/LiteLDev/bds#linux` | The latest Linux server, without a loader. |
-
 #### Packs
 
-A package whose `deps` has `"@modpack" = "*"` is a **pack** (a modpack; see [Modpacks](../../concepts/lip_toml.md#modpacks)). It states which game it needs by depending on `github.com/LiteLDev/bds`, and optionally which LeviLamina; a modpack without a dependency on `github.com/LiteLDev/bds` fails the command. Depending on `github.com/LiteLDev/bds` alone does not make a package a pack: such a package is installed like any other, without changing the game. An argument that names neither the server nor the loader is a pack when the package it names first is one. Installing a pack also runs `lip install` as `lip setup`, with the game and the loader chosen for the pack:
+A package whose `deps` has `"@modpack" = "*"` is a **pack** (a modpack; see [Modpacks](../../concepts/lip_toml.md#modpacks)). It states which game it needs by depending on `github.com/LiteLDev/minecraft` (or its legacy alias `github.com/LiteLDev/bds`), and optionally which LeviLamina; a modpack without a game dependency fails the command. Depending on `github.com/LiteLDev/minecraft` alone does not make a package a pack: such a package is installed like any other, without changing the game.
+
+When a package argument is a pack, `lip install` runs as [`lip setup`](setup.md) together with the other package arguments, choosing the game and loader for the pack:
 
 | Setting | Value |
 | --- | --- |
-| Build | `linux` when the pack depends on `github.com/LiteLDev/bds#linux`; `windows` when it depends on it without a variant or with `#windows`. Any other variant fails the command. |
-| Loader and game version | When neither the pack nor an argument names LeviLamina: no loader, and the latest game version within the pack's range. Otherwise: the latest LeviLamina within the pack's range (or the one the argument names) that supports a game version within the pack's range, with the latest such game version. When there is none, the command fails. |
+| Build | `linux` when the pack depends on `github.com/LiteLDev/minecraft#linux` (or `bds#linux`); `windows` when it depends on it without a variant or with `#windows`. Any other variant fails the command. |
+| Loader and game version | When the pack has no LeviLamina dependency: no loader, and the latest game version within the pack's range. Otherwise: the latest LeviLamina within the pack's range that fits a game version within the pack's range, with the latest such game version. When none exists, the command fails. |
 
-Passing two arguments that name the server or are packs, or two that name the loader or are packs that depend on LeviLamina, causes the command to fail. Everything documented for [`lip setup`](setup.md) applies: the license prompt, `--accept-eula`, left-out packages, and system dependencies.
+Passing two arguments that are packs causes the command to fail. In a workspace that already has a game, the setup keeps that game if it satisfies the pack. Everything documented for [`lip setup`](setup.md) applies: the license prompt, `--accept-eula`, left-out packages, hook confirmation, and system dependencies.
 
 ## Options
 
 | Option | Description |
 | --- | --- |
-| `--accept-eula` | Accept the [game license](setup.md#the-license) without prompting when `lip install` runs as a setup. Has no effect otherwise. |
+| `--accept-eula` | Accept the [game license](setup.md#the-license) without prompting when `lip install` runs as a setup for a pack. Has no effect otherwise. |
 | `--accept-rosetta-license` | Accept the Rosetta 2 license so lip installs it without prompting when a Mac with Apple silicon lacks it. See [macOS on Apple silicon](../../guides/linux_macos.md#macos-on-apple-silicon). |
+| `--no-hooks` | Run no package hook commands during this operation. |
+| `-y`, `--yes` | Run unconfirmed package hook commands without asking. Answers no other prompt (such as the EULA or left-out packages). |
 | `-n`, `--dry-run` | Perform a [dry run](../cli.md#dry-run). Messages list the packages that would be installed, uninstalled, or marked as explicitly installed, without making any changes. |
 | `-h`, `--help` | Print help and exit. |
 
@@ -142,10 +130,16 @@ lip install curseforge.com/1564118
 lip install curseforge.com/1564118@9757437.0.0
 ```
 
-Set up a server and install a mod in one step in a script:
+Install a local Bedrock pack or world file:
 
 ```shell
-lip install LeviLamina github.com/user/repo --accept-eula
+lip install ./MyPack.mcpack
+```
+
+Set up a server from a modpack in an empty directory in a script:
+
+```shell
+lip install ./my-server-1.0.0.mcmodpack --accept-eula
 ```
 
 ## See also

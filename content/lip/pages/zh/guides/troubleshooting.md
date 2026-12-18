@@ -106,7 +106,7 @@ lip 的大多数包都从 GitHub 下载。提示会指明你遇到的是哪类�
 
 如果你设置了 GitHub 代理，而错误信息提示代理不支持 git 仓库，说明这个代理无法满足 lip 的要求。请运行 `lip config delete github_proxy` 将其移除，或者换一个代理。
 
-界面启动时会检查能否连接 GitHub。如果连不上，且你之前还没做过选择，它会询问你是设置代理、直接连接，还是以后再说。
+界面启动时会检查能否连接 GitHub（当 `github_proxy` 未设置且系统不在中国大陆时）。如果连不上，且你之前还没做过选择，它会询问你是设置代理、直接连接，还是以后再说。
 
 ## 服务器无法启动
 
@@ -114,7 +114,7 @@ lip 的大多数包都从 GitHub 下载。提示会指明你遇到的是哪类�
 
 **`There is no server to run: this workspace has no game.`**
 
-当前文件夹还没有安装服务器，或者你进错了文件夹。请切换到服务器文件夹，或者安装一个服务器：`lip setup --game <version>`。见 [`lip setup`](../reference/commands/setup.md)。
+当前文件夹还没有安装服务器，或者你进错了文件夹。请切换到服务器文件夹，或者安装一个服务器：`lip setup --loader levilamina`（不带加载器则运行 `lip setup --game <version>`）。见 [`lip setup`](../reference/commands/setup.md)。
 
 **`A server of the workspace '…' is already running`**
 

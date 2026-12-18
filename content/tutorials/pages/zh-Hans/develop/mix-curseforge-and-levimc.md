@@ -67,7 +67,7 @@ platform = "win-x64"
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/minecraft" = "1.26.*"
 "github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
 "curseforge.com/1564118" = "*"
@@ -76,8 +76,8 @@ platform = "win-x64"
 
 根据你的整合包调整 `[variants."".deps]` 中的条目：
 
-- `"@modpack" = "*"` 用于将该包标记为整合包。它的值必须为 `"*"`，且 `deps` 中必须包含 `github.com/LiteLDev/bds`（如果是 Linux 服务端构建，则为 `github.com/LiteLDev/bds#linux`）。
-- `"github.com/LiteLDev/bds"` 和 `"github.com/LiteLDev/LeviLamina"` 用于指定游戏版本和加载器版本。`lip` 会将每个 CurseForge 文件列出的游戏版本及其热修复版本一并匹配——例如，`26.60` 和 `26.62` 都会匹配 `1.26.60` 到 `1.26.69`，而 `1.21.130` 会匹配 `1.21.130` 到 `1.21.139`。
+- `"@modpack" = "*"` 用于将该包标记为整合包。它的值必须为 `"*"`，且 `deps` 中必须包含 `github.com/LiteLDev/minecraft`（或其旧别名 `github.com/LiteLDev/bds`；如果是 Linux 服务端构建，则加 `#linux`）。
+- `"github.com/LiteLDev/minecraft"` 和 `"github.com/LiteLDev/LeviLamina"` 用于指定游戏版本和加载器版本。`lip` 会将每个 CurseForge 文件列出的游戏版本及其热修复版本一并匹配——例如，`26.60` 和 `26.62` 都会匹配 `1.26.60` 到 `1.26.69`，而 `1.21.130` 会匹配 `1.21.130` 到 `1.21.139`。
 - 将 `github.com/LiteLDev/LeviOptimize`、`curseforge.com/1564118` 和 `curseforge.com/<another project id>` 替换为你选好的包。例如，要固定安装 `curseforge.com/1564118` 中文件 ID 为 `9757437` 的文件，请写作 `"curseforge.com/1564118" = "=9757437.0.0"`。
 - 如果还想支持 Windows 版 LeviLauncher，请再添加一个 `side = "client"`、`platform = "win-x64"` 的 `[[variants.""]]` 条目，在其中只列出资源页面支持客户端的模组，以及你的 `curseforge.com/<project id>` 包（或**光影（Arke）**光影包）。
 

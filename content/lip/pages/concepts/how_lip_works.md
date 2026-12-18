@@ -13,7 +13,7 @@ A workspace holds two kinds of things:
 
 | In `.lip/` | Is |
 | --- | --- |
-| `state.json` | The list of installed packages: for each one, its version, where it came from, whether you asked for it, and the files it installed. See [State file](state_file.md). |
+| `state.json` | The workspace's game and installed packages: for each package, its version, where it came from, whether you asked for it, its confirmed hooks, and the files it installed. See [State file](state_file.md). |
 | `config.toml` | The settings for this workspace. See [Configuration](../guides/configuration.md). |
 | `lock` | The file that lip holds while it changes the workspace. |
 | `server.lock` | The file that lip holds while it runs the server. |
@@ -21,6 +21,7 @@ A workspace holds two kinds of things:
 | `logs/` | Failure reports. |
 | `wine/` | On Linux and macOS, the server's Wine prefix. |
 | `overrides/` | Copies of the files that installed packages override, so that lip can put them back. |
+| `local/` | Copies of local content archives (`.mcmod`, `.mcpack`, `.mcaddon`, `.mcworld`) installed as content packages. |
 
 Everything lip knows about a server is in its folder. Move or copy the folder, and the server goes with it. Nothing links a workspace to a registry or a central list, except the list of folders that the interface shows for convenience.
 
@@ -28,23 +29,23 @@ Every file is described in [Files and directories](../reference/files.md).
 
 ## Game, loader, mods and dependencies
 
-Everything lip installs is a **package**: a set of files with a description, [`lip.toml`](lip_toml.md), that says which files go where and what else the package needs. Packages play five roles in a workspace:
+The **game**—the Minecraft Bedrock Dedicated Server—is provided by lip itself and is not a package. Everything else lip installs is a **package**: a set of files with a description, [`lip.toml`](lip_toml.md), that says which files go where and what else the package needs. These play five roles in a workspace:
 
 | Role | What it is | How many |
 | --- | --- | --- |
-| **Game** | The Minecraft Bedrock Dedicated Server, in one version, for Windows or Linux. lip downloads it from Minecraft's own site. | At most one |
+| **Game** | The Minecraft Bedrock Dedicated Server, in one version, for Windows or Linux. lip downloads it from Minecraft's own site and records it in `state.json`; `lip uninstall` never removes it. | At most one |
 | **Loader** | LeviLamina, which changes the game so that it loads mods. Only for the Windows server. | At most one |
 | **Mod** | A package that LeviLamina loads. It is installed to `mods/<name>/`. | Any number |
-| **Bedrock content** | An add-on, pack or world of Minecraft Bedrock, such as one from CurseForge. Packs are installed to `behavior_packs/` and `resource_packs/` and turned on in the world; a world is installed to `worlds/`. See [Bedrock content](lip_toml.md#bedrock-content). | Any number |
+| **Bedrock content** | An add-on, pack or world of Minecraft Bedrock, from CurseForge or a local `.mcpack`, `.mcaddon`, or `.mcworld` file. Packs are installed to `behavior_packs/` and `resource_packs/` and turned on in the world; a world is installed to `worlds/`. See [Bedrock content](lip_toml.md#bedrock-content). | Any number |
 | **Dependency** | A package that another package needs. | As many as needed |
 
 Two rules follow from this.
 
-**The game and the loader are the ground the mods stand on.** Each loader version names the game versions it works with, and each mod names what it needs. Because of this, `lip install` and `lip update` leave the game and the loader alone and find mod versions that fit them. Only a setup changes the ground, and then moves every mod to a version that fits the new one. A setup is `lip setup`, a `lip install` that names LeviLamina or the game itself or installs a [modpack](lip_toml.md#modpacks), or a `lip update` of a modpack whose new version needs another game or loader.
+**The game and the loader are the ground the mods stand on.** Each loader version names the game versions it works with, and each mod names what it needs. Because of this, `lip install` and `lip update` leave the game and the loader alone and find mod versions that fit them. Only a setup changes the ground, and then moves every mod to a version that fits the new one. A setup is `lip setup`, a `lip install` of a [modpack](lip_toml.md#modpacks), or a `lip update` of a modpack whose new version needs another game or loader.
 
 **lip remembers what you asked for.** A package you named is yours: it stays until you uninstall it. A dependency is there only because something needs it, and lip removes it when nothing does.
 
-Each package owns the files it installed. No two packages may own the same file, except that a package may [override](lip_toml.md#overriding-the-files-of-a-dependency) a file of a package it depends on: lip keeps the old file in `.lip/overrides/` and puts it back when the overriding package goes. lip never deletes a file that no package owns, with one exception: a package may name leftovers of its own to clear away when it is removed. The game does this for some of its folders. See [What survives a game change](../reference/files.md#what-survives-a-game-change).
+Each package owns the files it installed. No two packages may own the same file, except that a package may [override](lip_toml.md#overriding-the-files-of-a-dependency) a file of a package it depends on: lip keeps the old file in `.lip/overrides/` and puts it back when the overriding package goes. lip never deletes a file that no package owns, with one exception: a package may name leftovers of its own to clear away when it is removed, and replacing the game cleans up the server's own folders. See [What survives a game change](../reference/files.md#what-survives-a-game-change).
 
 ## Operations
 
@@ -54,11 +55,12 @@ It goes through these steps:
 
 1. **Lock.** lip takes hold of `.lip/lock`. If another lip has it, the operation fails at once, so two changes never mix.
 2. **Recover.** If an earlier operation was interrupted, lip puts that right first.
-3. **Decide.** lip reads what is installed, asks the network which versions exist, chooses a set of packages that fit together, downloads them, and checks that every file can be placed. Nothing in the workspace has changed yet. Most failures happen here and leave the workspace untouched.
+3. **Decide.** lip reads what is installed, asks the network which versions exist, chooses a set of packages that fit together, downloads them, checks that every file can be placed, and asks for any needed confirmation (the Minecraft EULA when installing a game, or hook commands that have not been confirmed yet). Nothing in the workspace has changed yet. Most failures happen here and leave the workspace untouched.
 4. **Prepare the system.** If Windows programs will run, lip makes sure the system can run them.
-5. **Change.** lip removes and writes files, runs the programs that packages ask for, and turns on in the world the Bedrock packs it installed. Before each change, it records it in `.lip/journal`. Any file being replaced or deleted is first set aside under a hidden name beside it.
-6. **Commit.** lip writes the new `state.json`, marks the journal as done, and then deletes the files it set aside and the journal.
-7. **Unlock.**
+5. **Install the game (if changing).** When a setup installs or changes the game, lip installs the new server and records it in `state.json` before touching any packages.
+6. **Change.** lip removes and writes files, runs the hook commands you allowed, and turns on in the world the Bedrock packs it installed. Before each change, it records it in `.lip/journal`. Any file being replaced or deleted is first set aside under a hidden name beside it.
+7. **Commit.** lip writes the new `state.json`, marks the journal as done, and then deletes the files it set aside and the journal.
+8. **Unlock.**
 
 ![The Mods page with a dialog titled "Uninstall github.com/LiteLDev/LegacyScriptEngine#lua". It lists what would happen: uninstall iListenAttentively, LegacyRemoteCall and LegacyScriptEngine#lua, each with its version. Note 1 marks the plan, note 2 the Apply and Cancel buttons.](/screenshots/en/plan-01-changes.svg)
 
@@ -72,7 +74,7 @@ Because lip records every change before making it and keeps every old file until
 - **You cancel** with Ctrl+C or Cancel in the interface: lip does the same.
 - **lip is killed, or the power fails**: the journal remains on disk. The next operation in the folder, or the next `lip run`, reads it. If the operation had reached its commit, lip finishes the clean-up; otherwise, it undoes the operation.
 
-One thing cannot be undone: what a package's program did while it ran. Authors are asked to write such programs so that running them again does no harm.
+Two things are not undone: what a package's hook commands already did while they ran (authors are asked to write hooks so that running them again does no harm), and a new game installed in step 5 (if package installation later fails, the new game stays and `state.json` records it, so retrying the setup keeps it and only installs the packages).
 
 Failures are explained in the terminal or in a dialog, and logged in full. See [Troubleshooting](../guides/troubleshooting.md).
 

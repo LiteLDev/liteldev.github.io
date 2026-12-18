@@ -81,9 +81,10 @@ The script:
 1. selects the `lip` build for your system: `linux-x64` on x64 Linux, and stops on any other system;
 2. downloads that build from the latest GitHub release;
 3. places `lip` in `~/.local/bin`, replacing any existing `lip` there;
-4. offers to add that folder to your shell profile if it is not already on your `PATH`.
+4. offers to add that folder to your shell profile if it is not already on your `PATH`;
+5. registers `lip` to open `levimc://` [install links](reference/links.md) via a desktop entry in `$XDG_DATA_HOME/applications` (or `~/.local/share/applications`).
 
-It requires no root or administrator password and modifies nothing outside that folder and your shell profile.
+It requires no root or administrator password and modifies nothing outside that folder, your shell profile, and that desktop entry.
 
 You can customize the script with these variables. Pass them to `sh` after the `|`:
 
@@ -96,7 +97,7 @@ curl -fsSL https://levimc.org/lip/install.sh | LIP_VERSION=0.42.0 sh
 | `LIP_VERSION` | Installs this version (such as `0.42.0`) instead of the latest. |
 | `LIP_INSTALL_DIR` | Installs `lip` in this folder (an absolute path) instead of `~/.local/bin`. |
 | `LIP_GITHUB_PROXY` | Downloads from GitHub through this proxy, just like `lip`'s [`github_proxy`](guides/configuration.md#github-proxy) setting: the proxy URL, followed by `/`, followed by the GitHub URL. |
-| `LIP_NO_MODIFY_PATH` | When set to `1`, leaves your shell profile untouched and prints the line to add instead. |
+| `LIP_NO_MODIFY_PATH` | When set to `1`, leaves your shell profile untouched (printing the line to add instead) and does not register `levimc://` links. |
 
 ::: details Without the script: the archive
 Download the archive for your system from the [latest release](https://github.com/LiteLDev/lip/releases/latest): `lip-<version>-linux-x64.tar.xz`. Extract it into a folder on your `PATH`:

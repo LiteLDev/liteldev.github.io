@@ -5,7 +5,7 @@ Uninstall packages from the workspace.
 ## Synopsis
 
 ```
-lip uninstall <PACKAGES>... [--accept-rosetta-license] [-n | --dry-run] [-h | --help]
+lip uninstall <PACKAGES>... [--accept-rosetta-license] [--no-hooks] [-y | --yes] [-n | --dry-run] [-h | --help]
 ```
 
 ## Description
@@ -14,7 +14,7 @@ lip uninstall <PACKAGES>... [--accept-rosetta-license] [-n | --dry-run] [-h | --
 
 Each `<PACKAGES>` operand matches installed packages by the first of these rules that matches at least one installed package:
 
-1. **By identity.** The operand equals the identity shown by [`lip list`](list.md) without the version, such as `github.com/LiteLDev/LegacyScriptEngine#lua`.
+1. **By identity.** The operand equals the identity shown by [`lip list`](list.md) without the version, such as `github.com/LiteLDev/LegacyScriptEngine#lua` (for an internal content package, with or without the leading `levimc.internal/`, such as `mcpack/<uuid>`).
 2. **By source.** Parsed as a [package argument](../cli.md#package-arguments), the operand equals the source the package was installed from, such as `github.com/user/repo@branch:main` or `./package.zip`. Repository names are compared case-insensitively. An operand without a variant matches every variant, and an operand without a ref matches every ref.
 
 As with `lip install`, a name without `/` (such as `LeviLamina`) refers to a LiteLDev repository.
@@ -31,13 +31,15 @@ What it rejects before making any changes:
 - An operand that matches no installed package.
 - A named package that is not explicitly installed. Uninstall the package that depends on it instead.
 
-The game and the loader are uninstalled like any other package. Uninstalling the game leaves the workspace without a game; set it up again with [`lip setup`](setup.md) before installing mods or running the server. Uninstalling the game preserves `server.properties`, `allowlist.json`, and `permissions.json`; see [The server files](../files.md#the-server-files).
+The loader (`github.com/LiteLDev/LeviLamina`) is uninstalled like any other package. The **game** is not a package, and `lip uninstall` never uninstalls it: the game, its files, and its record in `state.json` stay in place even when every package is uninstalled. Passing `github.com/LiteLDev/minecraft` or `github.com/LiteLDev/bds` matches no installed package and fails the command.
 
 ## Options
 
 | Option | Description |
 | --- | --- |
 | `--accept-rosetta-license` | Accept the Rosetta 2 license so that lip installs it without prompting when missing on a Mac with Apple silicon. See [macOS on Apple silicon](../../guides/linux_macos.md#macos-on-apple-silicon). |
+| `--no-hooks` | Run no package hook commands during this operation. |
+| `-y`, `--yes` | Run unconfirmed package hook commands without asking. Answers no other prompt. |
 | `-n`, `--dry-run` | Perform a [dry run](../cli.md#dry-run). The messages list the packages that would be uninstalled or unmarked as explicitly installed. Nothing is changed. |
 | `-h`, `--help` | Print help and exit. |
 

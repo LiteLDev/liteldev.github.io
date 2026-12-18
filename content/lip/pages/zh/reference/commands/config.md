@@ -17,7 +17,7 @@ lip config delete <KEY> [--workspace] [-h | --help]
 
 | 作用域 | 文件 | 键 |
 | --- | --- | --- |
-| 用户（默认） | 配置目录中的 `config.toml` | `github_proxy`、`language` |
+| 用户（默认） | 配置目录中的 `config.toml` | `github_proxy`、`language`、`run_hooks` |
 | 工作区（带 `--workspace`） | 当前目录中的 `.lip/config.toml` | `restart` |
 
 各键的说明与可选值见[配置](../configuration.md)。
@@ -31,7 +31,7 @@ lip config delete <KEY> [--workspace] [-h | --help]
 | `lip config list` | 输出该作用域的所有键及其值。不做任何更改。 |
 | `lip config delete <KEY>` | 从文件中移除 `<KEY>`，使其恢复默认值；如果没有默认值，该键就不再有值。 |
 
-`<VALUE>` 可以为空，在 shell 中写作 `""`，例如 `lip config set github_proxy ""`。这里的空值作为操作数传入；选项的值则永远不能为空。
+`<VALUE>` 可以为空，在 shell 中写作 `""`，例如 `lip config set github_proxy ""`。这里的空值作为操作数传入；选项的值则永远不能为空。布尔型键（如 `run_hooks`）在命令行和结果中写作 `true` 或 `false`（带 `--json` 时为 JSON 字符串 `"true"` 或 `"false"`）。
 
 `set` 和 `delete` 会重写该作用域的整个文件，只保留 `format = 4` 以及值不同于默认值的键。带 `--workspace` 时，如果 `.lip` 不存在，则会自动创建。这两个命令不获取工作区锁，因此在服务器运行时也可以使用。
 
@@ -55,6 +55,7 @@ lip config delete <KEY> [--workspace] [-h | --help]
 ├──────────────┼───────────┤
 │ github_proxy │ (not set) │
 │ language     │ zh-Hans   │
+│ run_hooks    │ true      │
 └──────────────┴───────────┘
 ```
 
@@ -80,7 +81,8 @@ lip config list --json
 ```json
 {
   "github_proxy": null,
-  "language": "zh-Hans"
+  "language": "zh-Hans",
+  "run_hooks": "true"
 }
 ```
 
@@ -93,11 +95,17 @@ lip config list --json
 
 ## 示例
 
-通过代理发送 GitHub 请求，之后再恢复为每次询问：
+通过代理发送 GitHub 请求，之后再恢复按地区决定：
 
 ```shell
 lip config set github_proxy https://proxy.example.com/
 lip config delete github_proxy
+```
+
+全局禁用包的钩子命令：
+
+```shell
+lip config set run_hooks false
 ```
 
 直接连接 GitHub，且不再通过界面询问：

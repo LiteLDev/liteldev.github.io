@@ -65,11 +65,11 @@ This row has one of three values:
 
 | Value | Means |
 | --- | --- |
-| **Not set** | lip connects to GitHub directly. Each time the interface starts, lip checks in the background whether GitHub responds, and asks you what to do if it does not; see [When GitHub cannot be reached](workspace.md#when-github-cannot-be-reached). |
-| **Direct** | lip connects to GitHub directly without checking or asking. |
+| **Automatic** | Without a value, lip uses `gh-proxy.org` automatically in mainland China and connects directly elsewhere. Outside mainland China, lip checks in the background at startup whether GitHub responds, and asks you what to do if it does not; see [When GitHub cannot be reached](workspace.md#when-github-cannot-be-reached). |
+| **Direct** | lip always connects to GitHub directly regardless of region, without checking or asking. |
 | A URL | lip sends its GitHub requests through this proxy. If a request fails through the proxy, lip retries it directly with GitHub. |
 
-Neither lip nor this documentation recommends a specific proxy. Only use a proxy you trust, as everything lip downloads from GitHub passes through it.
+Neither lip nor this documentation recommends a third-party proxy (beyond lip's built-in automatic region default). Only use a proxy you trust, as everything lip downloads from GitHub passes through it.
 
 Pressing `Enter` on this row opens its actions:
 
@@ -77,7 +77,7 @@ Pressing `Enter` on this row opens its actions:
 
 1. **Set proxy…** prompts for a proxy URL and tests it.
 2. **Connect directly** sets the value to **Direct**. This option is dimmed if that is already the value.
-3. **Reset** clears the setting, returning it to **Not set**. This option is dimmed when nothing is set.
+3. **Use automatic** clears the setting, returning it to **Automatic**. This option is dimmed when nothing is set.
 
 ### Set a proxy
 
@@ -109,13 +109,13 @@ If GitHub does not respond through the proxy, lip explains why and does not save
 
 The failure reason is shown in English. An HTTP status like 502 or 404 means the proxy responded, but not as GitHub would; a timeout means nothing responded within 10 seconds. For more details, see [Troubleshooting](../guides/troubleshooting.md).
 
-### Connect directly, or reset
+### Connect directly, or use automatic
 
-Use **Connect directly** if your network can reach GitHub reliably. lip will stop testing the connection and asking for a proxy.
+Use **Connect directly** if your network can reach GitHub reliably. lip will always connect directly (even in mainland China) and stop testing the connection or asking for a proxy.
 
 ![The row "GitHub proxy" shows "Direct", and the bottom line ends with "Saved."](/screenshots/en/settings-12-direct.svg)
 
-**Reset** restores the setting to **Not set**: lip connects directly for now, and checks the connection again the next time the interface starts.
+**Use automatic** restores the setting to **Automatic**: lip uses `gh-proxy.org` in mainland China and connects directly elsewhere (checking the connection again the next time the interface starts outside mainland China).
 
 ::: details The same with a command
 This setting is stored under the `github_proxy` key in your configuration; see [Configuration](../reference/configuration.md).
@@ -126,7 +126,7 @@ lip config set github_proxy ""
 lip config delete github_proxy
 ```
 
-The second command corresponds to **Connect directly**, and the third to **Reset**. These commands do not test the proxy.
+The second command corresponds to **Connect directly**, and the third to **Use automatic**. These commands do not test the proxy.
 :::
 
 ## Auto restart

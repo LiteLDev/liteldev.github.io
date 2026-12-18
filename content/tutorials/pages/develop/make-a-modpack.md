@@ -13,7 +13,7 @@ By the end of this tutorial, you will write a modpack's `lip.toml` by hand, opti
 Modpacks with embedded `src` assets require lip 0.47.0 or later. Check your version with `lip -v`, and update from [lip releases on GitHub](https://github.com/LiteLDev/lip/releases/latest) if needed.
 :::
 
-A **modpack** in `lip` is a normal package whose dependencies include `"@modpack" = "*"` and the game package `github.com/LiteLDev/bds`. When someone installs it with `lip install`, `lip` sets up the matching game version and LeviLamina automatically, installs every mod in the list, and extracts any bundled content.
+A **modpack** in `lip` is a normal package whose dependencies include `"@modpack" = "*"` and the game dependency `github.com/LiteLDev/minecraft` (or its legacy alias `github.com/LiteLDev/bds`). When someone installs it with `lip install`, `lip` sets up the matching game version and LeviLamina automatically, installs every mod in the list, and extracts any bundled content.
 
 ## 1. Pick your game, loader, and mods
 
@@ -58,7 +58,7 @@ platform = "win-x64"
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/minecraft" = "1.26.*"
 "github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
 "github.com/LiteLDev/LegacyScriptEngine#lua" = "*"
@@ -70,10 +70,10 @@ Here is what each part does:
 - `id` is the package ID, a valid [Go module path](https://go.dev/ref/mod#module-path). If you plan to publish on GitHub, it must match your repository path (`github.com/<you>/<repo>`).
 - `version` is a [SemVer 2.0.0](https://semver.org/) version without a leading `v`.
 - `[info]` sets the display `name`, `description`, `tags`, and optional `logo` (an `https://` URL to an image) shown on Resources and in LeviLauncher. `lip` itself ignores `[info]`.
-- `[[variants.""]]` defines an entry in the default variant (`""`). Server modpacks use `side = "server"` and `platform = "win-x64"`. `lip` uses `win-x64` even on Linux and macOS; to target the Linux server instead of the Windows server, replace `"github.com/LiteLDev/bds"` with `"github.com/LiteLDev/bds#linux"` while keeping `platform = "win-x64"`.
+- `[[variants.""]]` defines an entry in the default variant (`""`). Server modpacks use `side = "server"` and `platform = "win-x64"`. `lip` uses `win-x64` even on Linux and macOS; to target the Linux server instead of the Windows server, replace `"github.com/LiteLDev/minecraft"` with `"github.com/LiteLDev/minecraft#linux"` while keeping `platform = "win-x64"`.
 - `[variants."".deps]` lists the dependencies. Quote any key that contains `/`, `.`, `#`, or `@`:
   - `"@modpack" = "*"` marks the package as a modpack. Any value other than `"*"` makes `lip.toml` invalid.
-  - `"github.com/LiteLDev/bds"` is required for every modpack. Without it, `lip install` fails.
+  - `"github.com/LiteLDev/minecraft"` (or legacy `"github.com/LiteLDev/bds"`) is required for every modpack. Without it, `lip install` fails.
   - `"github.com/LiteLDev/LeviLamina"` sets the loader range. Leave it out only if your modpack uses no LeviLamina mods.
   - Each remaining line adds a mod (and optionally a `#<variant>`).
 
@@ -82,7 +82,7 @@ Here is what each part does:
 A client modpack for LeviLauncher uses the same `lip.toml` structure with `side = "client"` (either on its own or as a second `[[variants.""]]` entry alongside `side = "server"`). Because `lip` manages only server workspaces, it does not install `side = "client"` entries; LeviLauncher handles them. If you already have your mods set up in LeviLauncher, its **Share as modpack** feature creates a client modpack for you—see [Export a modpack from LeviLauncher](./export-modpack-from-levilauncher.md).
 
 ::: tip Already have a working server?
-If you already configured a server with `lip`, you can run `lip pkg export` inside that server folder to generate a modpack ZIP archive—including its `lip.toml`, pinned versions, packs, worlds, and mod configs—automatically.
+If you already configured a server with `lip`, you can run `lip pkg export` inside that server folder to generate a `.mcmodpack` archive—including its `lip.toml`, pinned versions, packs, worlds, and mod configs—automatically.
 :::
 
 ## 3. Embed packs, worlds, or mod configs (optional)
@@ -105,7 +105,7 @@ preserve = ["mods/LeviOptimize/config/config.json"]
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/minecraft" = "1.26.*"
 "github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
 "github.com/LiteLDev/LegacyScriptEngine#lua" = "*"
@@ -168,14 +168,14 @@ cd test-server
 lip install ../my-modpack --dry-run
 ```
 
-   You should see lines starting with `Dry run:` listing `github.com/LiteLDev/bds`, `github.com/LiteLDev/LeviLamina`, every mod in `deps` (plus their dependencies), and your modpack.
+   You should see lines starting with `Dry run:` listing the game setup, `github.com/LiteLDev/LeviLamina`, every mod in `deps` (plus their dependencies), and your modpack.
 
    ![A terminal after "lip install ../my-modpack --dry-run": lip lists bds 1.26.60, LeviLamina 26.60.13, LeviOptimize 0.18.0, LegacyScriptEngine#lua 0.23.2 with its dependencies, and the modpack github.com/steve-example/my-modpack 0.1.0, ending with "Dry run: nothing was changed."](./images/en/make-a-modpack-01-dry-run.svg)
 
    If `lip` reports that no game and LeviLamina versions match your ranges, or that a mod cannot be satisfied, adjust the version ranges in `my-modpack/lip.toml` and run `--dry-run` again.
 
    ::: info Local path forms
-   Passing the folder path (`../my-modpack`) works whether or not your modpack embeds files. You can also pass a ZIP archive (`./my-modpack.zip`), or a standalone `.toml` file (`../my-modpack/lip.toml`) if the modpack has no `self` or embedded `src` assets.
+   Passing the folder path (`../my-modpack`) works whether or not your modpack embeds files. You can also pass a `.mcmodpack` or `.zip` archive (`./my-modpack.mcmodpack`), or a standalone `.toml` file (`../my-modpack/lip.toml`) if the modpack has no `self` or embedded `src` assets.
    :::
 
 2. Install the modpack:
@@ -193,7 +193,7 @@ lip list
 lip run
 ```
 
-   `lip list` should list your modpack (`github.com/<you>/my-modpack@0.1.0`) along with the game, LeviLamina, and mods. In the server output, look for `[LeviLamina]` `Loading` and `loaded` lines for each mod. If you embedded packs, worlds, or configs, check `behavior_packs/`, `resource_packs/`, `worlds/`, and `mods/` to confirm they are in place. Stop the server with `Ctrl+C`.
+   `lip list` should list your modpack (`github.com/<you>/my-modpack@0.1.0`) along with LeviLamina and your mods. In the server output, look for `[LeviLamina]` `Loading` and `loaded` lines for each mod. If you embedded packs, worlds, or configs, check `behavior_packs/`, `resource_packs/`, `worlds/`, and `mods/` to confirm they are in place. Stop the server with `Ctrl+C`.
 
    If a mod fails to load, the output explains why; see [LeviLamina troubleshooting](https://levimc.org/faq/server/levilamina/errors/).
 

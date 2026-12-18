@@ -1,6 +1,6 @@
 # Internals
 
-This page explains how lip finds package versions, talks to git repositories without `git`, caches data, resolves versions, and prepares the system for the server. It is intended for curious users and package authors. For a high-level overview, see [How lip works](how_lip_works.md); for the exact specification, see the [lip protocol](https://github.com/LiteLDev/lip/blob/main/protocol/README.md).
+This page explains how lip finds package versions, talks to git repositories without `git`, caches data, resolves versions, and prepares the system for the server. It is intended for curious users and package authors. For a high-level overview, see [How lip works](how_lip_works.md); for the exact specification, see the [lip protocol](https://github.com/LiteLDev/lip/blob/main/prot/lip-protocol.7.scd).
 
 ## The steps of an operation
 
@@ -45,8 +45,8 @@ lip has no central registry or module proxy. A package ID such as `github.com/us
 - **Lazy candidates.** Repository candidates are generated on demand, from newest to oldest. lip inspects only the versions that the solver actually evaluates.
 - **What makes a candidate.** A version is a valid candidate only if its `lip.toml` is valid, its `id` matches the repository path, its `version` matches the tag version, and the requested variant has an entry for the target environment. Otherwise, lip moves on to the next version and records the reason in case no candidate matches.
 - **Without a tag version.** For a branch, a commit, or a non-version tag, the package version is taken from the `version` field in its `lip.toml`.
-- **The game** is the one exception. `github.com/LiteLDev/bds` is not a repository; lip generates its packages from the list of server builds at `https://levimc.org/api/v4/mc/versions/` and downloads the server from minecraft.net. Likewise, `curseforge.com/<project ID>` is not a repository; lip generates its packages from the files of the project that the CurseForge API lists, and downloads them from CurseForge.
-- **Other sources.** A URL points to a single ZIP archive downloaded over HTTPS. A local path points to a single ZIP file, folder, or local package file: a file whose name ends in `.toml` is read as the `lip.toml` of an archive that holds only that file, so it works only for packages without a `self` asset. Each produces one candidate.
+- **The game** is not a package and has no repository. `github.com/LiteLDev/minecraft` (and its legacy alias `github.com/LiteLDev/bds`) is a virtual dependency satisfied by the workspace's game; lip fetches the list of server builds from `https://levimc.org/api/v5/mc/bds/versions/index.json` and downloads the server from minecraft.net. Likewise, `curseforge.com/<project ID>` is not a repository; lip generates its packages from the files of the project that the CurseForge API lists, and downloads them from CurseForge.
+- **Other sources.** A URL points to a single ZIP archive downloaded over HTTPS. A local path points to a single ZIP file, `.mcmodpack` archive (modpacks only), `.mcmod`/`.mcpack`/`.mcaddon`/`.mcworld` content file (wrapped as an internal content package `levimc.internal/<type>/<key>` and copied to `.lip/local/`), folder, or local package file: a file whose name ends in `.toml` is read as the `lip.toml` of an archive that holds only that file, so it works only for packages without a `self` or embedded asset. Each produces one candidate.
 
 A version can be installed only while its tag exists in the repository. Only public repositories reachable over HTTPS are supported. Package IDs are compared case-insensitively for ASCII letters.
 
@@ -58,7 +58,7 @@ lip communicates with git repositories using its own client for version 2 of git
 - **Reading a `lip.toml`.** lip fetches only the trees of the target commit—a shallow, partial fetch (`deepen 1`, `filter blob:none`) that transfers no file contents. It then fetches that single file, or `tooth.json` if there is no `lip.toml`. Inspecting a version therefore takes only a few kilobytes, no matter how large the repository is.
 - **Installing.** lip fetches file contents only when installing a package, and only for the files that the package places from its own archive.
 - **Integrity.** Every git object is verified against its object ID.
-- **Proxy.** When `github_proxy` is set to a URL, requests for `github.com` repositories go through the proxy first—formed by the proxy URL, `/`, and the full request address—and fall back to `github.com` directly if the proxy fails. File downloads from GitHub addresses (`github.com`, `*.github.com`, `*.githubusercontent.com`) follow the same rule. See [When GitHub is slow or blocked](../guides/configuration.md#when-github-is-slow-or-blocked).
+- **Proxy.** When `github_proxy` is set to a URL—or when it is unset and the system's time zone or locale is in mainland China, in which case lip uses `https://gh-proxy.org/https://github.com` automatically—requests for `github.com` repositories go through the proxy first (formed by the proxy URL, `/`, and the full request address) and fall back to `github.com` directly if the proxy fails. Setting `github_proxy` to `""` forces direct connections. File downloads from GitHub addresses (`github.com`, `*.github.com`, `*.githubusercontent.com`) follow the same rule. See [When GitHub is slow or blocked](../guides/configuration.md#when-github-is-slow-or-blocked).
 
 The server must support these features, as GitHub does. A proxy that only forwards file downloads cannot serve repositories.
 
@@ -81,7 +81,7 @@ Solving selects which candidate to install for each requested package and depend
 - **Pinning.** Installed packages are initially locked to their current versions, reconstructed from the state file without network access. If the request cannot be satisfied, lip solves again while holding only the explicitly requested packages in place, allowing dependencies to change versions. It tries the installed versions of those dependencies first, so only the ones that must change do.
 - **Updating.** `lip update` uses this second pass from the start, ensuring that an installed dependency never holds back the newest version of a package being updated.
 - **Preference.** Earlier candidates take precedence, favoring the newest version in a repository.
-- **The game and the loader are fixed.** `lip install` and `lip update` solve around the installed game and loader, except when they run as a setup: a `lip install` that names the game or LeviLamina or installs a [modpack](lip_toml.md#modpacks), and a `lip update` of a modpack whose new version needs another game, build or LeviLamina. If no solution fits, the error reports their versions and points to `lip setup`. Running setup solves against the new game and loader, dropping a mod only if no version of it is compatible with them.
+- **The game and the loader are fixed.** `lip install` and `lip update` solve around the installed game and loader, except when they run as a setup: a `lip install` of a [modpack](lip_toml.md#modpacks), and a `lip update` of a modpack whose new version needs another game, build or LeviLamina. If no solution fits, the error reports their versions and points to `lip setup`. Running setup solves against the new game and loader, dropping a mod only if no version of it is compatible with them.
 - **Order.** Dependencies are installed before the packages that depend on them. Packages in a dependency cycle are ordered by identity.
 - **Clean-up.** Dependencies no longer needed by any explicitly requested package are uninstalled.
 - **Same package.** An installed package is replaced only if the resolved candidate differs in identity, version, or commit. Packages from a URL or local path have no commit.
@@ -89,10 +89,10 @@ Solving selects which candidate to install for each requested package and depend
 
 ## Package file validation
 
-[`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/lip.schema.toml) describes `lip.toml`, [`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/config.schema.toml) describes the user settings, [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/workspace-config.schema.toml) describes the workspace settings, and [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/protocol/state.schema.json) describes the state file.
+[`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/lip.schema.toml) describes `lip.toml`, [`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/config.schema.toml) describes the user settings, [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/workspace-config.schema.toml) describes the workspace settings, and [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/prot/state.schema.json) describes the state file.
 
-- **Beyond the schema**, lip checks the requirements in [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/protocol/lip.toml.md): a valid package ID and version, valid dependency keys and ranges, valid sides and platforms, no two entries of a variant for the same side and platform, at most one `mcmod` asset per entry (and any number of `mcpack`, `mcaddon` and `mcworld` assets), and valid globs. An archive with an invalid `lip.toml` is not a package. It produces no candidate, and lip reports why.
-- **Files of lip v0.x.** If an archive has no `lip.toml`, lip reads its `tooth.json` (format 1, 2, or 3) and converts it completely into a package file during resolution. The same installer therefore handles every package. A `tooth.json` at a version tag is installed with the tag's version, regardless of what its own `version` field says. The first time lip works with `tooth_lock.json` or `liprc.json`, it automatically converts them to `.lip/state.json` and `config.toml`. See [lip-compatibility(7)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-compatibility.md).
+- **Beyond the schema**, lip checks the requirements in [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/prot/lip.toml.5.scd): a valid package ID and version, valid dependency keys and ranges (`@modpack` and `@library` must be `"*"`, other `@` keys are ignored), valid sides and platforms, no two entries of a variant for the same side and platform, at most one `mcmod` asset per non-modpack entry (and any number of `mcmod` assets in a modpack, and any number of `mcpack`, `mcaddon` and `mcworld` assets), and valid globs. An archive with an invalid `lip.toml` is not a package. It produces no candidate, and lip reports why.
+- **Files of lip v0.x.** If an archive has no `lip.toml`, lip reads its `tooth.json` (format 1, 2, or 3) and converts it completely into a package file during resolution. The same installer therefore handles every package. A `tooth.json` at a version tag is installed with the tag's version, regardless of what its own `version` field says. The first time lip works with `tooth_lock.json` or `liprc.json`, it automatically converts them to `.lip/state.json` and `config.toml`. See [lip-compatibility(7)](https://github.com/LiteLDev/lip/blob/main/prot/lip-compatibility.7.scd).
 
 For the file format, see [lip.toml](lip_toml.md).
 
@@ -112,7 +112,7 @@ When an operation fails or is cancelled, lip walks the journal backward, deletin
 
 If lip is killed, the journal remains on disk. The next operation or `lip run` reads the journal after acquiring the workspace lock. A journal with a commit mark is completed; one without a commit mark is undone. If a step cannot be undone yet, lip rewrites the journal with the remaining steps, and the command fails until the rollback can finish.
 
-[journal(5)](https://github.com/LiteLDev/lip/blob/main/protocol/journal.md) and [lip-workspace(7)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-workspace.md) specify these formats so that other programs can interoperate with them.
+[journal(5)](https://github.com/LiteLDev/lip/blob/main/prot/journal.5.scd) and [lip-workspace(7)](https://github.com/LiteLDev/lip/blob/main/prot/lip-workspace.7.scd) specify these formats so that other programs can interoperate with them.
 
 ## System dependencies
 
@@ -146,10 +146,10 @@ The interface works the same way. The daemon draws it, while the client writes t
 
 Programs run by the daemon, including the server, do not run in your terminal session. Their output reaches lip through pipes rather than a terminal.
 
-The daemon exits after 10 minutes with no connections and no managed server, after `lip self-update` replaces lip, or when you run `lip daemon stop`. For the exact rules, see [lip-daemon(1)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-daemon.md).
+The daemon exits after 10 minutes with no connections and no managed server, after `lip self-update` replaces lip, or when you run `lip daemon stop`. For the exact rules, see [lip-daemon(1)](https://github.com/LiteLDev/lip/blob/main/prot/lip-daemon.1.scd).
 
 ## Notes on the specification
 
-lip manages server workspaces only: the side is always `server`. Client workspaces are handled by launchers that implement the same protocol, such as LeviLauncher.
+lip manages server workspaces only: the side is always `server`. Client workspaces are handled by launchers such as LeviLauncher and LeviLauncher for Android, which embed the Go and Java SDKs from the same lip repository ([lip-sdk(3)](https://github.com/LiteLDev/lip/blob/main/prot/lip-sdk.3.scd)); lip itself embeds the C# SDK.
 
-lip implements the [lip protocol](https://github.com/LiteLDev/lip/blob/main/protocol/README.md). If this page and the protocol disagree, the protocol takes precedence.
+lip implements the [lip protocol](https://github.com/LiteLDev/lip/blob/main/prot/lip-protocol.7.scd) (`prot/` in LiteLDev/lip). If this page and the protocol disagree, the protocol takes precedence.

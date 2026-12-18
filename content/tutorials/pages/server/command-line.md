@@ -48,17 +48,17 @@ cd ~/servers/survival
 1. Choose a game version that LeviLamina supports (the `lip` interface lists them under **Set up server…** on the **Server** page, marked **LeviLamina ✓**). Preview what `lip` will do, with `<game version>` replaced by it:
 
    ```shell
-   lip setup --game <game version> --dry-run
+   lip setup --game <game version> --loader levilamina --dry-run
    ```
 
-   You should see lines starting with `Dry run:` that list the game (`github.com/LiteLDev/bds`) and LeviLamina, ending with `Dry run: nothing was changed.` If `lip` says that no version of LeviLamina matches that game version, pick another one.
+   You should see lines starting with `Dry run:` that list the game and LeviLamina, ending with `Dry run: nothing was changed.` If `lip` says that no version of LeviLamina matches that game version, pick another one.
 
    ![Terminal in ~/servers/survival after running lip setup --game 1.26.60 --dry-run: lip previews the EULA prompt, bds 1.26.60, LeviLamina 26.60.13 with its dependencies, and the mods/ directory, ending with "Dry run: nothing was changed."](./images/en/command-line-01-dry-run.svg)
 
 2. Run the same command without `--dry-run`:
 
    ```shell
-   lip setup --game <game version>
+   lip setup --game <game version> --loader levilamina
    ```
 
    This installs the game (the Bedrock Dedicated Server), the latest version of LeviLamina that supports it, and LeviLamina's dependencies.
@@ -74,20 +74,20 @@ cd ~/servers/survival
    ```
 
 ::: tip Let LeviLamina choose the game version
-If you do not mind which version you get, `lip install LeviLamina` installs the latest LeviLamina along with the newest game version it supports. It prompts you to accept the EULA in the same way.
+If you do not mind which version you get, `lip setup --loader levilamina` installs the latest LeviLamina along with the newest game version it supports. It prompts you to accept the EULA in the same way.
 :::
 
 ::: details In a script or a container
 In non-interactive environments, `lip` cannot prompt for input, so the setup fails. If you accept the EULA, pass the flag on the command line:
 
 ```shell
-lip setup --game <game version> --accept-eula
+lip setup --game <game version> --loader levilamina --accept-eula
 ```
 
 On a Mac with Apple silicon where Rosetta 2 is not installed yet, `lip` also needs to install Rosetta 2, which accepts its license. If you accept that license too, add `--accept-rosetta-license`; otherwise the command fails:
 
 ```shell
-lip setup --game <game version> --accept-eula --accept-rosetta-license
+lip setup --game <game version> --loader levilamina --accept-eula --accept-rosetta-license
 ```
 :::
 

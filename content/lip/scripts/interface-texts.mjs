@@ -4,7 +4,7 @@
 //
 //   node content/lip/scripts/interface-texts.mjs [<lip checkout>]
 //
-// The texts are read from the L.T(en, zhHans, zhHant) calls of src/Lip.Cli/Tui/ in a checkout of LiteLDev/lip: the
+// The texts are read from the L.T(en, zhHans, zhHant) calls of cli/Lip.Cli/Tui/ in a checkout of LiteLDev/lip: the
 // one given, else $LIP_DIR, else a `lip` checkout next to this repository's (as lip's screenshot generator writes
 // into a liteldev.github.io checkout next to lip's). The docs are built here, without lip's sources, so the texts
 // are committed: run this again when the interface changes its texts, as the screenshots are made again.
@@ -52,7 +52,7 @@ export function interfaceTexts(tui) {
 
 function main() {
   const lip = resolve(process.argv[2] ?? process.env.LIP_DIR ?? join(docs, '..', '..', '..', 'lip'));
-  const tui = join(lip, 'src', 'Lip.Cli', 'Tui');
+  const tui = join(lip, 'cli', 'Lip.Cli', 'Tui');
   if (!existsSync(tui)) {
     console.error(`interface-texts: ${tui} does not exist; pass a checkout of LiteLDev/lip (or set LIP_DIR)`);
     process.exit(1);

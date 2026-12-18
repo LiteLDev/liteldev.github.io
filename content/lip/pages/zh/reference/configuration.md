@@ -38,7 +38,7 @@ restart = "on-failure"
 - 只有当你修改某个值时，lip 才会写入文件。写入时仅包含 `format` 和你设置过的键，省略处于默认值的键和没有值的键。
 - 写入 `.lip/config.toml` 时，若 `.lip` 目录不存在则会自动创建。此操作无需加锁，因此在服务器运行时也可修改配置。
 
-这两个文件的结构由 TOML 编写的 JSON Schema 描述：[`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/config.schema.toml) 和 [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/workspace-config.schema.toml)。
+这两个文件的结构由 TOML 编写的 JSON Schema 描述：[`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/config.schema.toml) 和 [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/workspace-config.schema.toml)。
 
 ## 用户配置
 
@@ -46,6 +46,7 @@ restart = "on-failure"
 | --- | --- | --- |
 | `github_proxy` | 一个 URI，或空字符串。 | 无 |
 | `language` | `en`、`zh-Hans` 或 `zh-Hant`。 | 无 |
+| `run_hooks` | `true` 或 `false`。 | `true` |
 
 ### github_proxy
 
@@ -54,10 +55,10 @@ restart = "on-failure"
 | 值 | 作用 |
 | --- | --- |
 | 一个 URI，例如 `https://proxy.example.com` | 对地址 U 的请求会发往该 URI 拼接 `/`（若 URI 已以 `/` 结尾则不加）和 U 后的地址，即 `https://proxy.example.com/https://github.com/…`。若经由代理请求失败，则会直接发往 U。若 URI 以 `/github.com` 或 `/https://github.com` 结尾（其后可带一个 `/`），读取时会去掉该后缀。 |
-| 空字符串（`lip config set github_proxy ""`） | lip 直接向 GitHub 发送请求。 |
-| 没有值（`lip config delete github_proxy`） | lip 直接向 GitHub 发送请求，且 `github_proxy` 处于**未配置**状态。 |
+| 空字符串（`lip config set github_proxy ""`） | 无论所在地区如何，lip 始终直接向 GitHub 发送请求。 |
+| 没有值（`lip config delete github_proxy`） | `github_proxy` 处于**未配置**状态。当系统位于中国大陆时（按时区判断，即 `Asia/Shanghai`、`Asia/Chongqing`、`Asia/Chungking`、`Asia/Harbin`、`Asia/Urumqi`、`PRC` 或 Windows 的 `China Standard Time`；或按用户区域判断，含有 `CN` 子标签或仅为 `zh`），lip 会自动使用 `https://gh-proxy.org/https://github.com`（失败时回退到直连）。在其他地区则直接连接。 |
 
-后两种情况仅在界面中有区别：当 `github_proxy` 未配置时，界面会在启动时检查能否连上 GitHub，连不上便会询问连接方式；只要该键有值（包括空字符串），界面就不再询问。
+在界面中，当 `github_proxy` 未配置且系统不在中国大陆时，界面会在启动时检查能否连上 GitHub，连不上便会询问连接方式；只要该键有值（包括空字符串），或在中国大陆使用自动代理，界面都不会检查或询问。
 
 [`lip self-update`](commands/self_update.md) 获取发布列表和下载更新时也会使用此设置。
 
@@ -68,6 +69,15 @@ restart = "on-failure"
 没有值时，界面语言跟随系统：在 Windows 上取系统显示语言；在其他系统上，依次取 `LC_ALL`、`LC_MESSAGES` 和 `LANG` 中第一个指明了语言的变量。若系统语言既不是英文也不是中文，则界面使用英文。
 
 `language` 仅影响界面，命令输出的消息和结果始终为英文。
+
+### run_hooks
+
+控制工作区操作（`setup`、`install`、`uninstall` 和 `update`）是否运行包的[钩子命令](../concepts/lip_toml.md#钩子)：
+
+| 值 | 作用 |
+| --- | --- |
+| `true`（默认） | 经你确认后运行钩子命令（或在传入 `-y`/`--yes`、或标准流非交互式时直接运行）。 |
+| `false` | 不运行任何钩子命令，等同于对每次操作传入 `--no-hooks`。 |
 
 ## 工作区配置
 
@@ -104,7 +114,7 @@ lip config set restart on-failure --workspace
 | 设置页中的项 | 键 | 等同于 |
 | --- | --- | --- |
 | 语言 | `language` | `lip config set language <value>`；**跟随系统**即 `lip config delete language`。 |
-| GitHub 代理 | `github_proxy` | `lip config set github_proxy <URI>`；**直连**即设为空字符串；**重置**即 `lip config delete github_proxy`。 |
+| GitHub 代理 | `github_proxy` | `lip config set github_proxy <URI>`；**直连**即设为空字符串；**按地区决定**即 `lip config delete github_proxy`。 |
 | 自动重启 | 当前工作区的 `restart` | 打开时为 `lip config set restart on-failure --workspace`，关闭时为 `never`。 |
 
 当界面询问如何连接 GitHub 时，你的选择也会写入 `github_proxy`：填写代理会将其设为所填的 URI，选择**直接连接**会设为空字符串，选择**以后再说**则不做任何更改。

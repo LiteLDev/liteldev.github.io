@@ -48,17 +48,17 @@ cd ~/servers/survival
 1. 选一个 LeviLamina 支持的游戏版本（`lip` 界面中**服务器**页面的**安装服务器…**会列出它们，并标有 **LeviLamina ✓**）。把下面的 `<游戏版本>` 换成它，先看看 `lip` 会做什么：
 
    ```shell
-   lip setup --game <游戏版本> --dry-run
+   lip setup --game <游戏版本> --loader levilamina --dry-run
    ```
 
-   你应该会看到几行以 `Dry run:` 开头的输出，列出游戏（`github.com/LiteLDev/bds`）和 LeviLamina，最后一行是 `Dry run: nothing was changed.`。如果 `lip` 提示没有与该版本匹配的 LeviLamina，就换一个版本。
+   你应该会看到几行以 `Dry run:` 开头的输出，列出游戏和 LeviLamina，最后一行是 `Dry run: nothing was changed.`。如果 `lip` 提示没有与该版本匹配的 LeviLamina，就换一个版本。
 
    ![在 ~/servers/survival 中运行 lip setup --game 1.26.60 --dry-run 后的终端：lip 预览了 EULA 提示、bds 1.26.60、LeviLamina 26.60.13 及其所需组件和 mods/ 目录，最后显示“Dry run: nothing was changed.”。](../../server/images/zh-Hans/command-line-01-dry-run.svg)
 
 2. 去掉 `--dry-run`，运行同一条命令：
 
    ```shell
-   lip setup --game <游戏版本>
+   lip setup --game <游戏版本> --loader levilamina
    ```
 
    这会安装游戏（基岩版专用服务器）、支持该版本的最新 LeviLamina，以及 LeviLamina 所需的依赖项。
@@ -74,20 +74,20 @@ cd ~/servers/survival
    ```
 
 ::: tip 让 LeviLamina 决定游戏版本
-如果不在意具体版本，运行 `lip install LeviLamina` 会安装最新的 LeviLamina 及其支持的最新游戏版本。它同样会询问是否接受 EULA。
+如果不在意具体版本，运行 `lip setup --loader levilamina` 会安装最新的 LeviLamina 及其支持的最新游戏版本。它同样会询问是否接受 EULA。
 :::
 
 ::: details 在脚本或容器里
 在这些环境中 `lip` 无法交互提问，安装会直接失败。如果你接受 EULA，请在命令行中显式声明：
 
 ```shell
-lip setup --game <游戏版本> --accept-eula
+lip setup --game <游戏版本> --loader levilamina --accept-eula
 ```
 
 在尚未安装 Rosetta 2 的 Apple 芯片 Mac 上，`lip` 还需要安装 Rosetta 2，这意味着接受它的许可协议。如果你也接受该协议，请再加上 `--accept-rosetta-license`，否则命令会失败：
 
 ```shell
-lip setup --game <游戏版本> --accept-eula --accept-rosetta-license
+lip setup --game <游戏版本> --loader levilamina --accept-eula --accept-rosetta-license
 ```
 :::
 

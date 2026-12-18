@@ -19,7 +19,7 @@ Each row shows a mod and its version. The name is the address of the mod's repos
 | Your mods | A mod that you asked for. | Check it, update it, or uninstall it. |
 | Dependencies | A mod installed because another mod needs it. | Update it. You cannot uninstall it directly; it is removed automatically when no other mod needs it. |
 
-The game (`github.com/LiteLDev/bds`), its loader (`github.com/LiteLDev/LeviLamina`), and their exclusive dependencies are not listed because lip manages them alongside the server. To change their versions, use **Change versions…** on the [Server](./server.md) page.
+The game, its loader (`github.com/LiteLDev/LeviLamina`), and their exclusive dependencies are not listed because lip manages them alongside the server. To change their versions, use **Change versions…** on the [Server](./server.md) page.
 
 The list header, `Installed (5)`, counts every row, including both your mods and their dependencies.
 
@@ -104,12 +104,12 @@ If Resources cannot be read, lip says "Cannot read Resources." Try again once yo
 
 ### Browse…
 
-Choose **Browse…** for a `.zip` file, `.toml` file or folder on your disk. lip opens the [file browser](./tour.md#the-folder-and-file-browser), which lists folders, `.zip` files and `.toml` files.
+Choose **Browse…** for a local package, `.mcpack`, `.mcaddon`, or `.mcworld` file, or a folder on your disk. lip opens the [file browser](./tour.md#the-folder-and-file-browser), which lists folders and supported files (`.zip`, `.mcmodpack`, `.mcmod`, `.mcpack`, `.mcaddon`, `.mcworld`, and `.toml`).
 
 ![The file browser in D:\downloads. A .zip file is highlighted.](/screenshots/en/mods-15-browse.svg)
 
-1. For a `.zip` file, or a `.toml` file that holds just the `lip.toml` of a package, highlight it and press `Enter`. A package installed from a `.toml` file cannot have a `self` asset ([lip.toml](../concepts/lip_toml.md)).
-2. For a package in a folder, open that folder and choose **Select this folder**.
+1. For a `.zip`, `.mcmodpack`, `.mcmod`, `.mcpack`, `.mcaddon`, `.mcworld`, or `.toml` file, highlight it and press `Enter`. A package installed from a `.toml` file cannot have a `self` or embedded asset ([lip.toml](../concepts/lip_toml.md)).
+2. For a package or content in a folder, open that folder and choose **Select this folder**.
 
 lip then shows the plan:
 

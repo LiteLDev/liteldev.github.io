@@ -2,9 +2,9 @@
 
 This page describes every field of `lip.toml`, so that you can read any package's package file and write your own. For a walk-through, see [Publish your mod with lip](https://levimc.org/tutorials/develop/publish-a-package/).
 
-A lip package is an archive with a **package file**, `lip.toml`, at its root. `lip.toml` names the package, gives its version, and describes what lip installs for each variant, side, and platform: the dependencies, the files to place, the mod to install, and the commands to run. For the normative definition, see [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/protocol/lip.toml.md) in the protocol.
+A lip package is an archive with a **package file**, `lip.toml`, at its root. `lip.toml` names the package, gives its version, and describes what lip installs for each variant, side, and platform: the dependencies, the files to place, the mod to install, and the commands to run. For the normative definition, see [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/prot/lip.toml.5.scd) in the protocol.
 
-`lip.toml` is a [TOML 1.0](https://toml.io/en/v1.0.0) file of format 4, described by the JSON Schema [`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/lip.schema.toml) (written in TOML). lip also reads the `tooth.json` file of lip v0.x packages (formats 1 to 3); see [Earlier Formats](#earlier-formats).
+`lip.toml` is a [TOML 1.0](https://toml.io/en/v1.0.0) file of format 4, described by the JSON Schema [`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/lip.schema.toml) (written in TOML). lip also reads the `tooth.json` file of lip v0.x packages (formats 1 to 3); see [Earlier Formats](#earlier-formats).
 
 ## Archives
 
@@ -14,7 +14,7 @@ A package lives in an **archive**, a tree of files and directories with `lip.tom
 - a **ZIP archive**: a ZIP file, either downloaded over HTTPS or on your disk. Whether a file is a ZIP archive depends only on its content, not its name. Its entries must be regular files or directories with `/`-separated paths that do not start with `/` or contain a `..` segment or `\`;
 - a **directory archive**: a directory on your disk whose contents form the archive. The names of its files and directories must not contain `\`.
 
-One package has no archive and no `lip.toml`: the game, `github.com/LiteLDev/bds`. lip defines its package file itself from the list of server builds; see [`lip setup`](../reference/commands/setup.md#game-versions-and-builds) and [The server files](../reference/files.md#the-server-files). The packages of CurseForge have none either; see [Packages of CurseForge](#packages-of-curseforge).
+The game (`github.com/LiteLDev/minecraft`, legacy alias `github.com/LiteLDev/bds`) is not a package and has no archive or `lip.toml`: lip installs the server itself from the list of server builds; see [`lip setup`](../reference/commands/setup.md#game-versions-and-builds) and [The server files](../reference/files.md#the-server-files). Packages of CurseForge have no archive either (see [Packages of CurseForge](#packages-of-curseforge)), and local `.mcmod`, `.mcpack`, `.mcaddon`, and `.mcworld` files are wrapped as internal content packages (`levimc.internal/<type>/<key>`).
 
 ## Example
 
@@ -139,7 +139,13 @@ Each entry applies to a single **side** and **platform**. When lip resolves a pa
 
 ### Dependencies
 
-`deps` maps `<package id>` or `<package id>#<variant>` to a version range:
+Each key in `deps` is classified into one of five **dependency kinds** (see [lip-package(7)](https://github.com/LiteLDev/lip/blob/main/prot/lip-package.7.scd)):
+
+- **Fake dependencies**: `"@modpack" = "*"` (marks the entry as a modpack; see [Modpacks](#modpacks)) and `"@library" = "*"` (marks the package as a library—a package other packages depend on, such as a loader or runtime—for display in catalogues and launchers; it does not change installation behavior). Both are case-sensitive, and any value other than `"*"` makes `lip.toml` invalid. (By a transitional rule, `github.com/LiteLDev/LeviLamina`, `CrashLogger`, `bedrock-runtime-data`, `PeEditor`, and `PreLoader` are treated as having `"@library" = "*"` until their package files include it.)
+- **Ignored keys**: any other key starting with `@` (for example `@foo`, `@Modpack`, or `@Library`) is ignored regardless of its value, reserving `@` keys for future extensions.
+- **Short keys**: a key whose location contains no `/` expands to `github.com/LiteLDev/<key>` (keeping any `#<variant>`). For example, `LeviLamina` is `github.com/LiteLDev/LeviLamina`, and `minecraft#linux` is `github.com/LiteLDev/minecraft#linux`.
+- **Virtual dependency (the game)**: `github.com/LiteLDev/minecraft` (canonical) and its legacy alias `github.com/LiteLDev/bds`. It depends on the workspace's game rather than a package and is never fetched from a git repository. On the `server` side it accepts no variant (`""`), `#windows`, or `#linux` (the build hint); on the `client` side it accepts no variant only. New package files should write `github.com/LiteLDev/minecraft`.
+- **Normal dependencies**: `<package id>` or `<package id>#<variant>` mapped to a version range:
 
 ```toml
 [variants."".deps]
@@ -147,24 +153,24 @@ Each entry applies to a single **side** and **platform**. When lip resolves a pa
 "github.com/LiteLDev/LegacyScriptEngine#lua" = "^0.9.0"
 ```
 
-For each dependency, lip looks at the repository's version tags and installs a version (and variant) that falls within the range and has an entry for the current environment. A package installed from a Git ref, such as `@branch:main`, also satisfies a dependency on the same package ID and variant if its version is within the range and the repository has an installable version for that dependency.
+For each normal dependency, lip looks at the repository's version tags and installs a version (and variant) that falls within the range and has an entry for the current environment. A package installed from a Git ref, such as `@branch:main`, also satisfies a dependency on the same package ID and variant if its version is within the range and the repository has an installable version for that dependency. A non-`@` key ending in `#` (an empty variant) is invalid.
 
 Version ranges follow the syntax and semantics of `SemVersionRange.Parse` from [Semver for .NET 3.0.0](https://github.com/WalkerCodeRanger/semver/tree/v3.0.0) with its default options, such as `^1.2.0`, `~1.2.0`, `>=1.0.0 <2.0.0`, `1.2.*`, or `>=1.0.0 || 0.9.0`. A bare version such as `1.2.3` matches only that exact version.
 
 #### Modpacks
 
-A key that starts with `@` is a **virtual dependency**: it names no package and installs nothing. The only one is `@modpack`, whose value must be `"*"`; it makes the package a **modpack**:
+The fake dependency `"@modpack" = "*"` marks an entry as a **modpack** (and lets that entry include any number of `mcmod` assets):
 
 ```toml
 [[variants.""]]
 side = "server"
 platform = "win-x64"
-deps = { "@modpack" = "*", "github.com/LiteLDev/bds" = "1.21.*", "github.com/LiteLDev/LeviLamina" = "^1.0.0" }
+deps = { "@modpack" = "*", "github.com/LiteLDev/minecraft" = "1.21.*", "github.com/LiteLDev/LeviLamina" = "^1.0.0" }
 ```
 
-Installing a modpack with [`lip install`](../reference/commands/install.md#packs) sets up the game it depends on, and the LeviLamina it depends on, if any. A modpack must depend on `github.com/LiteLDev/bds`. Any other key that starts with `@`, or `@modpack` with a value other than `"*"`, makes `lip.toml` invalid.
+Installing a modpack with [`lip install`](../reference/commands/install.md#packs) sets up the game it depends on, and the LeviLamina it depends on, if any. A modpack must depend on `github.com/LiteLDev/minecraft` (or its legacy alias `github.com/LiteLDev/bds`).
 
-[`lip pkg export`](../reference/commands/pkg_export.md) writes a workspace as a modpack.
+[`lip pkg export`](../reference/commands/pkg_export.md) writes a workspace as a `.mcmodpack` archive.
 
 #### Packages of CurseForge
 
@@ -175,7 +181,7 @@ A dependency can also name a Bedrock add-on, pack or world of [CurseForge](https
 "curseforge.com/1564118" = "*"
 ```
 
-`curseforge.com/<project ID>` is not a repository: lip makes one package of each `.mcaddon`, `.mcpack` and `.mcworld` file of the project that CurseForge lets other programs download. The version of the file with the ID 9757437 is `9757437.0.0`, so a newer file has a higher version; a beta file is `9757437.0.0-beta` and an alpha file `9757437.0.0-alpha`, which a range selects only when it names prereleases. `"*"` installs the newest release file, and `"=9757437.0.0"` that one file. The package installs the file as an asset of the type of its extension (see [Bedrock content](#bedrock-content)), together with the other files of its **release**: many projects upload the behavior pack and the resource pack of one release as two `.mcpack` files, such as `Frontline_BP_v1.2.mcpack` and `Frontline_RP_v1.2.mcpack`. Two `.mcpack` files belong to one release when they have the same release type and the same game versions, were uploaded at most 30 minutes apart, and have the same name once the words `b`, `r`, `bp`, `rp`, `beh`, `res`, `behavior`, `behaviour`, `behaviors`, `resource`, `resources`, `pack` and version numbers such as `v1` are left out; a release is every file linked to the file through such pairs. So installing either of the two installs both packs. The package has one asset for each file of the release, ordered by file ID, and depends on the required dependencies that the files of the release list on CurseForge. It also depends on the game for the game versions the file lists on CurseForge, each with its hotfixes: `26.60` and `26.62` both allow `1.26.60` to `1.26.69`, and `1.21.130` allows `1.21.130` to `1.21.139`. So `"*"` installs the newest file for the game of the workspace, like a mod; a project with no file for that game cannot be installed until you set up a game it supports. Installing a package of CurseForge never changes the game, even with `lip install`. `lip install curseforge.com/1564118` and `lip install curseforge.com/1564118@9757437.0.0` work the same way. A project whose files CurseForge does not let other programs download has no package. lip cannot install a `.mcpack`, `.mcaddon` or `.mcworld` file on its own, so to install such a file, put it where it can be downloaded over HTTPS and install a package whose entry has an asset of its type.
+`curseforge.com/<project ID>` is not a repository: lip makes one package of each `.mcaddon`, `.mcpack` and `.mcworld` file of the project that CurseForge lets other programs download. The version of the file with the ID 9757437 is `9757437.0.0`, so a newer file has a higher version; a beta file is `9757437.0.0-beta` and an alpha file `9757437.0.0-alpha`, which a range selects only when it names prereleases. `"*"` installs the newest release file, and `"=9757437.0.0"` that one file. The package installs the file as an asset of the type of its extension (see [Bedrock content](#bedrock-content)), together with the other files of its **release**: many projects upload the behavior pack and the resource pack of one release as two `.mcpack` files, such as `Frontline_BP_v1.2.mcpack` and `Frontline_RP_v1.2.mcpack`. Two `.mcpack` files belong to one release when they have the same release type and the same game versions, were uploaded at most 30 minutes apart, and have the same name once the words `b`, `r`, `bp`, `rp`, `beh`, `res`, `behavior`, `behaviour`, `behaviors`, `resource`, `resources`, `pack` and version numbers such as `v1` are left out; a release is every file linked to the file through such pairs. So installing either of the two installs both packs. The package has one asset for each file of the release, ordered by file ID, and depends on the required dependencies that the files of the release list on CurseForge. It also depends on the game for the game versions the file lists on CurseForge, each with its hotfixes: `26.60` and `26.62` both allow `1.26.60` to `1.26.69`, and `1.21.130` allows `1.21.130` to `1.21.139`. So `"*"` installs the newest file for the game of the workspace, like a mod; a project with no file for that game cannot be installed until you set up a game it supports. Installing a package of CurseForge never changes the game, even with `lip install`. `lip install curseforge.com/1564118` and `lip install curseforge.com/1564118@9757437.0.0` work the same way. A project whose files CurseForge does not let other programs download has no package. Local `.mcmod`, `.mcpack`, `.mcaddon`, and `.mcworld` files can also be installed directly by passing their path to `lip install` (or via `lip --open <file>`): lip wraps them as internal content packages (`levimc.internal/mcmod/<name>`, `levimc.internal/mcpack/<uuid>`, `levimc.internal/mcaddon/<name>`, `levimc.internal/mcworld/<name>`), stored in `.lip/local/`.
 
 ### Assets
 
@@ -190,7 +196,7 @@ A dependency can also name a Bedrock add-on, pack or world of [CurseForge](https
 | `mcaddon` | `urls` or `src` | A ZIP archive holding Bedrock packs, as `.mcpack` files or as directories, each written as an `mcpack` asset is. |
 | `mcworld` | `urls` or `src` | A ZIP archive holding a Bedrock world, written into `worlds/` unless a world of its name is there. |
 
-`urls` is a non-empty array of HTTPS URLs pointing to the same file, tried in order. An entry may have at most one `mcmod` asset, and any number of `mcpack`, `mcaddon` and `mcworld` assets. Assets are extracted in order; if two assets or placements write to the same path, the later one overwrites the earlier one.
+`urls` is a non-empty array of HTTPS URLs pointing to the same file, tried in order. A normal entry may have at most one `mcmod` asset, while a modpack entry (`"@modpack" = "*"`) may have any number of them; any entry may have any number of `mcpack`, `mcaddon` and `mcworld` assets. Assets are extracted in order; if two assets or placements write to the same path, the later one overwrites the earlier one.
 
 An `mcmod`, `mcpack`, `mcaddon` or `mcworld` asset takes no `place`, and exactly one of `urls` and `src`. With `urls`, its ZIP archive is downloaded; with `src`, it is an **embedded asset**: its ZIP archive is the file `src` in the archive of the package itself, so a package can carry its packs and worlds without hosting them elsewhere:
 
@@ -270,6 +276,8 @@ only for the user, lip puts its directory first in `PATH` for the commands (see
 [System dependencies](internals.md#system-dependencies)). A command that exits with a non-zero code fails the operation. If an operation fails, lip undoes its file
 changes, but not what hook commands have already done, so hook commands should be safe to run again.
 
+Hook commands run only when allowed by the user: the first time a package with hooks is installed (or whenever its hooks change), lip displays the commands and asks for confirmation on the terminal (unless `-y`/`--yes` is passed or standard streams are non-interactive), and records the confirmed hash in `state.json`. Passing `--no-hooks` or setting [`run_hooks`](../reference/configuration.md#run-hooks) to `false` skips all hook commands.
+
 ## Templates
 
 Every string in `lip.toml`, other than a key, is a template in the
@@ -308,7 +316,7 @@ An entry can include other assets alongside its `mcmod` asset, such as a `zip` a
 
 ## Bedrock content
 
-The asset types `mcpack`, `mcaddon` and `mcworld` install the add-ons, packs and worlds of Minecraft Bedrock, such as those that [packages of CurseForge](#packages-of-curseforge) install. They take `urls` and no `place`.
+The asset types `mcpack`, `mcaddon` and `mcworld` install the add-ons, packs and worlds of Minecraft Bedrock, such as those that [packages of CurseForge](#packages-of-curseforge) or local content files install. They take `urls` or `src` (for an embedded asset) and no `place`.
 
 - A **pack** is a directory with a `manifest.json` whose `header.uuid` is a UUID, its **pack ID** (in lowercase), and that has a `header.version`. lip writes the pack to `behavior_packs/<pack ID>/` when its `modules` have a module of type `data`, `script` or `javascript`, and to `resource_packs/<pack ID>/` when they have one of type `resources`. The package owns these files.
 - `mcpack`: the pack is the directory with a `manifest.json` nearest the root of the archive.
@@ -330,7 +338,7 @@ The identity comes from the package's `id`, not from its installation source: a 
 A workspace's environment is a `(side, platform)` pair:
 
 - **side**: `server` or `client`, indicating which side of the game the workspace is for. lip manages only server workspaces, so it always uses `server`. Client workspaces are managed by launchers such as LeviLauncher; lip rejects any workspace whose [state file](state_file.md) records `client`.
-- **platform**: a [.NET RID](https://learn.microsoft.com/dotnet/core/rid-catalog), which is always `win-x64` regardless of the system lip runs on. On non-Windows systems, lip runs workspace programs through Wine (see [Linux and macOS](../guides/linux_macos.md)). The Linux server is not a separate platform, but rather the `linux` variant of `github.com/LiteLDev/bds`, whose entry targets `win-x64`. A state file from an earlier version of lip that records `linux-x64` is treated as `win-x64` (see [State file](state_file.md#workspaces-of-linux-x64)). Any platform starting with `win` is a **Windows platform**.
+- **platform**: a [.NET RID](https://learn.microsoft.com/dotnet/core/rid-catalog), which is always `win-x64` regardless of the system lip runs on. On non-Windows systems, lip runs workspace programs through Wine (see [Linux and macOS](../guides/linux_macos.md)). The Linux server is not a separate platform: it is the `linux` build hint of the game (`github.com/LiteLDev/minecraft#linux`), while package entries still target `win-x64`. A state file from an earlier version of lip that records `linux-x64` is treated as `win-x64` (see [State file](state_file.md#workspaces-of-linux-x64)). Any platform starting with `win` is a **Windows platform**.
 
 ## Earlier Formats
 

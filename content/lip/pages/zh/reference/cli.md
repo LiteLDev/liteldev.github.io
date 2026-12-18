@@ -9,6 +9,7 @@ lip
 lip (-h | --help)
 lip (-v | --version)
 lip --uri <link>
+lip --open <file>
 lip (cache | config | daemon | pkg) (-h | --help)
 lip <command> [<argument>...]
 ```
@@ -21,11 +22,12 @@ lip <command> [<argument>...]
 | `lip -h`、`lip --help` | 将 `lip` 的帮助写到标准输出，无论后面跟什么参数。 |
 | `lip -v`、`lip --version` | 将自身的版本号（[SemVer](https://semver.org/spec/v2.0.0.html) 格式）加一个换行写到标准输出，无论后面跟什么参数。 |
 | `lip --uri <link>` | 打开一个 `levimc://` [安装链接](links.md)，在界面中询问是否安装其中的包（客户端的链接会转交给 LeviLauncher）。仅当总共恰好有两个参数且它位于第一位时，才视为选项。 |
+| `lip --open <file>` | 在界面中打开本地文件（`.mcmodpack`、`.mcmod`、`.mcpack`、`.mcaddon` 或 `.mcworld`）以导入或安装；见[打开文件](links.md#打开文件)。仅当总共恰好有两个参数且它位于第一位时，才视为选项。 |
 | `lip cache -h`、`lip config -h`、`lip daemon -h`、`lip pkg -h` | 将该命令组的帮助写到标准输出。`--help` 相同。 |
 | `lip --daemon` | 作为[守护进程](commands/daemon.md)运行直至退出，不输出任何内容。此命令由 lip 自行启动，无需手动运行。 |
 | `lip <command> ...` | 执行该命令。 |
 
-输出帮助或版本时，退出码为 0。`lip --uri` 的退出方式与[界面](interface.md#退出状态)相同；若链接无效或没有终端，则以非零退出码退出。如果第一个参数以 `-` 开头但不属于上述情况，则为[用法错误](#用法错误)。
+输出帮助或版本时，退出码为 0。`lip --uri` 和 `lip --open` 的退出方式与[界面](interface.md#退出状态)相同；若链接或文件无效或没有终端，则以非零退出码退出。如果第一个参数以 `-` 开头但不属于上述情况，则为[用法错误](#用法错误)。
 
 ## 命令
 
@@ -119,7 +121,7 @@ lip <command> [<argument>...]
 - **消息**是除此之外的所有输出，包括进度、信息、警告、错误和最终的成功提示。消息写到标准错误，其措辞可能随版本变化，请勿解析。
 - 帮助信息写到标准输出。
 
-因此，`lip list > packages.txt` 只会保存包列表，而 `2> /dev/null` 只会隐藏消息。消息始终为英文。
+因此，`lip list > packages.txt` 只会保存包列表，而 `2> /dev/null` 只会隐藏消息。消息始终为英文。在消息、非 JSON 结果和界面中，内部内容包 ID 开头的 `levimc.internal/` 会被省略（例如显示为 `mcpack/<uuid>`）；`--json` 输出和 `state.json` 则保留完整 ID。
 
 ### JSON
 
@@ -169,7 +171,7 @@ URL 和本地路径末尾可附加 `#<variant>`。远程仓库的引用形式如
 | `@tag:<name>` | 该标签指向的提交。 |
 | `@rev:<commit>` | 该 ID 对应的提交（完整的 40 位十六进制数）。 |
 
-有两种远程仓库并不是 git 仓库。`github.com/LiteLDev/bds` 指游戏；见 [`lip setup`](commands/setup.md#游戏版本与构建)。`curseforge.com/<项目 ID>`（例如 `curseforge.com/1564118`）指 CurseForge 上某个基岩版附加包、基岩版包或世界的文件：不带引用时，是它的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，最新的在前；带 `@<version>`（例如 `@9757437.0.0`）时，是该 ID 的文件；其他引用不指向任何文件。见 [CurseForge 的包](../concepts/lip_toml.md#curseforge-的包)。
+有两类包 ID 并不是 git 仓库。`curseforge.com/<项目 ID>`（例如 `curseforge.com/1564118`）指 CurseForge 上某个基岩版附加包、基岩版包或世界的文件：不带引用时，是它的 `.mcaddon`、`.mcpack` 和 `.mcworld` 文件，最新的在前；带 `@<version>`（例如 `@9757437.0.0`）时，是该 ID 的文件；其他引用不指向任何文件（见 [CurseForge 的包](../concepts/lip_toml.md#curseforge-的包)）。`levimc.internal/<类型>/<键>` 指从本地 `.mcmod`、`.mcpack`、`.mcaddon` 或 `.mcworld` 文件创建的内部内容包，从不通过网络获取。而游戏名 `github.com/LiteLDev/minecraft` 和 `github.com/LiteLDev/bds` 根本不是包——将它们传给 `lip install` 或 `lip update` 会失败，并提示使用 [`lip setup`](commands/setup.md)。
 
 若包参数无效，命令会在做出任何更改前直接失败。每种形式的示例见 [`lip install`](commands/install.md)。
 

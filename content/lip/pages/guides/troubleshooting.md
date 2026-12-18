@@ -106,7 +106,7 @@ lip downloads most packages from GitHub. The hint tells you what went wrong:
 
 If you have set a GitHub proxy and the message says that the proxy does not support git repositories, the proxy cannot do what lip needs. Remove it with `lip config delete github_proxy`, or set another proxy.
 
-The interface checks whether it can reach GitHub when it starts. If it cannot and you have not made a choice yet, it asks whether to set a proxy, connect directly, or decide later.
+The interface checks whether it can reach GitHub when it starts (when `github_proxy` is unset and the system is outside mainland China). If it cannot and you have not made a choice yet, it asks whether to set a proxy, connect directly, or decide later.
 
 ## The server does not start
 
@@ -114,7 +114,7 @@ The interface checks whether it can reach GitHub when it starts. If it cannot an
 
 **`There is no server to run: this workspace has no game.`**
 
-The folder has not been set up, or you are in the wrong folder. Go to the server folder, or set one up with `lip setup --game <version>`. See [`lip setup`](../reference/commands/setup.md).
+The folder has not been set up, or you are in the wrong folder. Go to the server folder, or set one up with `lip setup --loader levilamina` (or `lip setup --game <version>` for a vanilla server). See [`lip setup`](../reference/commands/setup.md).
 
 **`A server of the workspace '…' is already running`**
 

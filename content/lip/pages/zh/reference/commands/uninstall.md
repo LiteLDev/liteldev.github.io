@@ -5,7 +5,7 @@
 ## 概要
 
 ```
-lip uninstall <PACKAGES>... [--accept-rosetta-license] [-n | --dry-run] [-h | --help]
+lip uninstall <PACKAGES>... [--accept-rosetta-license] [--no-hooks] [-y | --yes] [-n | --dry-run] [-h | --help]
 ```
 
 ## 说明
@@ -14,7 +14,7 @@ lip uninstall <PACKAGES>... [--accept-rosetta-license] [-n | --dry-run] [-h | --
 
 `<PACKAGES>` 中的每一项按以下规则匹配已安装的包，采用第一条匹配成功的规则：
 
-1. **按身份。** 操作数与 [`lip list`](list.md) 显示的身份（不含版本）相同，例如 `github.com/LiteLDev/LegacyScriptEngine#lua`。
+1. **按身份。** 操作数与 [`lip list`](list.md) 显示的身份（不含版本）相同，例如 `github.com/LiteLDev/LegacyScriptEngine#lua`（对于内部内容包，带或不带开头的 `levimc.internal/` 均可，如 `mcpack/<uuid>`）。
 2. **按来源。** 将操作数作为[包参数](../cli.md#包参数)解析后，与该包安装时的来源相同，例如 `github.com/user/repo@branch:main` 或 `./package.zip`。仓库名不区分大小写。不带变体的操作数匹配所有变体，不带引用的操作数匹配所有引用。
 
 和 `lip install` 一样，不含 `/` 的名称（如 `LeviLamina`）表示 LiteLDev 的仓库。
@@ -31,13 +31,15 @@ lip uninstall <PACKAGES>... [--accept-rosetta-license] [-n | --dry-run] [-h | --
 - 操作数未匹配到任何已安装的包。
 - 指定的包不是显式安装的。此时请改为卸载依赖它的那个包。
 
-游戏和加载器的卸载方式与其他包相同。卸载游戏后，工作区中将不再有游戏：在安装模组或运行服务器前，请用 [`lip setup`](setup.md) 重新设置。卸载游戏会保留 `server.properties`、`allowlist.json` 和 `permissions.json`；详见[服务器文件](../files.md#服务器文件)。
+加载器（`github.com/LiteLDev/LeviLamina`）的卸载方式与其他包相同。**游戏**不是包，`lip uninstall` 绝不会卸载它：即使卸载了所有包，游戏及其文件和 `state.json` 中的记录也会保留。传入 `github.com/LiteLDev/minecraft` 或 `github.com/LiteLDev/bds` 不会匹配任何已安装的包，命令会失败。
 
 ## 选项
 
 | 选项 | 说明 |
 | --- | --- |
 | `--accept-rosetta-license` | 接受 Rosetta 2 许可协议：搭载 Apple 芯片的 Mac 缺少 Rosetta 2 时，lip 会直接安装而不再询问。详见 [Apple 芯片的 macOS](../../guides/linux_macos.md#apple-芯片的-macos)。 |
+| `--no-hooks` | 本次操作不运行任何包的钩子命令。 |
+| `-y`、`--yes` | 不再询问即运行尚未确认的钩子命令。不回答其他任何提问。 |
 | `-n`、`--dry-run` | [试运行](../cli.md#试运行)。消息会列出将要卸载或取消显式安装标记的包，但不做任何更改。 |
 | `-h`、`--help` | 输出帮助信息并退出。 |
 

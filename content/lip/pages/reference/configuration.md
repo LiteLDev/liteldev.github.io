@@ -38,7 +38,7 @@ restart = "on-failure"
 - lip writes a file only when you change a value. It writes `format` and the keys you have set, omitting keys at their default or without a value.
 - Writing `.lip/config.toml` creates `.lip` if it does not exist. Because it takes no lock, it works while the server is running.
 
-The files are described by the JSON Schemas [`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/config.schema.toml) and [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/workspace-config.schema.toml), written as TOML.
+The files are described by the JSON Schemas [`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/config.schema.toml) and [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/workspace-config.schema.toml), written as TOML.
 
 ## User configuration
 
@@ -46,6 +46,7 @@ The files are described by the JSON Schemas [`config.schema.toml`](https://githu
 | --- | --- | --- |
 | `github_proxy` | A URI, or the empty string. | none |
 | `language` | `en`, `zh-Hans` or `zh-Hant`. | none |
+| `run_hooks` | `true` or `false`. | `true` |
 
 ### github_proxy
 
@@ -54,10 +55,10 @@ Controls how lip sends its **GitHub requests**: HTTPS requests to `github.com`, 
 | Value | Effect |
 | --- | --- |
 | A URI, such as `https://proxy.example.com` | To request an address U, lip sends the request to the URI, followed by `/` (unless the URI already ends with one), followed by U: `https://proxy.example.com/https://github.com/…`. If a request through the proxy fails, lip sends it to U directly. If the URI ends with `/github.com` or `/https://github.com` (optionally followed by `/`), that ending is stripped. |
-| The empty string (`lip config set github_proxy ""`) | lip sends requests directly to GitHub. |
-| No value (`lip config delete github_proxy`) | lip sends requests directly to GitHub, and `github_proxy` is **not configured**. |
+| The empty string (`lip config set github_proxy ""`) | lip always sends requests directly to GitHub, regardless of region. |
+| No value (`lip config delete github_proxy`) | `github_proxy` is **not configured**. When the system is in mainland China (by time zone—`Asia/Shanghai`, `Asia/Chongqing`, `Asia/Chungking`, `Asia/Harbin`, `Asia/Urumqi`, `PRC`, or Windows `China Standard Time`—or by user locale with a `CN` subtag or bare `zh`), lip automatically uses `https://gh-proxy.org/https://github.com` (falling back to direct if it fails). Elsewhere, lip connects directly. |
 
-The last two options differ only in the interface: when `github_proxy` is not configured, the interface checks at startup whether it can reach GitHub, and asks you how to reach it if it cannot. When set to any value, including the empty string, it does not ask.
+In the interface, when `github_proxy` is not configured and the system is outside mainland China, lip checks at startup whether it can reach GitHub, and asks you how to reach it if it cannot. When set to any value (including the empty string), or when using the automatic proxy in mainland China, it does not check or ask.
 
 [`lip self-update`](commands/self_update.md) also reads the list of releases and downloads the update through this proxy.
 
@@ -68,6 +69,15 @@ Sets the [interface](interface.md) language: English (`en`), Simplified Chinese 
 With no value, the interface follows your system language: the display language on Windows, and the first of `LC_ALL`, `LC_MESSAGES`, and `LANG` that specifies a language elsewhere. If that language is neither English nor Chinese, the interface falls back to English.
 
 `language` affects only the interface. Command messages and results are always in English.
+
+### run_hooks
+
+Controls whether workspace operations (`setup`, `install`, `uninstall`, and `update`) run package [hook commands](../concepts/lip_toml.md#hooks):
+
+| Value | Effect |
+| --- | --- |
+| `true` (default) | Hook commands run once you confirm them (or when `-y`/`--yes` is passed, or when standard streams are non-interactive). |
+| `false` | No hook command runs, equivalent to passing `--no-hooks` to every operation. |
 
 ## Workspace configuration
 
@@ -104,7 +114,7 @@ In the interface, the [Settings](../interface/settings.md) page edits the same f
 | In Settings | Key | Equivalent command |
 | --- | --- | --- |
 | Language | `language` | `lip config set language <value>`; **Follow system** is `lip config delete language`. |
-| GitHub proxy | `github_proxy` | `lip config set github_proxy <URI>`; **Direct** sets an empty string; **Reset** is `lip config delete github_proxy`. |
+| GitHub proxy | `github_proxy` | `lip config set github_proxy <URI>`; **Direct** sets an empty string; **Use automatic** is `lip config delete github_proxy`. |
 | Auto restart | `restart` of the selected workspace | `lip config set restart on-failure --workspace` when on, or `never` when off. |
 
 The interface also writes `github_proxy` when it asks how to reach GitHub: choosing a proxy sets the URI, **Connect directly** sets an empty string, and **Later** changes nothing.

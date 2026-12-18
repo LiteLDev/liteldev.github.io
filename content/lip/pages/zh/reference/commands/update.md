@@ -5,7 +5,7 @@
 ## 概要
 
 ```
-lip update [<PACKAGES>...] [--accept-rosetta-license] [-n | --dry-run] [-h | --help]
+lip update [<PACKAGES>...] [--accept-rosetta-license] [--no-hooks] [-y | --yes] [-n | --dry-run] [-h | --help]
 ```
 
 ## 说明
@@ -42,7 +42,7 @@ lip update [<PACKAGES>...] [--accept-rosetta-license] [-n | --dry-run] [-h | --h
 遇到以下情况时，命令会在做出任何更改前拒绝执行：
 
 - 操作数指定的包尚未安装。此时请改用 [`lip install`](install.md)。
-- 操作数指定了 `github.com/LiteLDev/bds` 或 `github.com/LiteLDev/LeviLamina`。提示消息会引导你使用 `lip setup`。
+- 操作数指定了 `github.com/LiteLDev/minecraft`、`github.com/LiteLDev/bds` 或 `github.com/LiteLDev/LeviLamina`。提示消息会引导你使用 `lip setup`。
 - 在保持游戏和加载器不变的前提下，无法完成此次更新（整合包除外，见[更新整合包](#更新整合包)）。
 
 除了更新整合包的情况，`lip update` 会保持游戏和加载器不变，不带操作数时也不会重新请求它们。如需更换游戏或 LeviLamina 的版本，请运行 [`lip setup`](setup.md)。
@@ -61,6 +61,8 @@ lip update [<PACKAGES>...] [--accept-rosetta-license] [-n | --dry-run] [-h | --h
 | 选项 | 说明 |
 | --- | --- |
 | `--accept-rosetta-license` | 接受 Rosetta 2 许可协议：当搭载 Apple 芯片的 Mac 缺少 Rosetta 2 时，lip 会直接安装而不再询问。详见 [Apple 芯片的 macOS](../../guides/linux_macos.md#apple-芯片的-macos)。 |
+| `--no-hooks` | 本次操作不运行任何包的钩子命令。 |
+| `-y`、`--yes` | 不再询问即运行尚未确认的钩子命令。不回答其他任何提问（如被排除的包）。 |
 | `-n`、`--dry-run` | [试运行](../cli.md#试运行)。在消息中列出将要安装、卸载或标记为显式安装的包；[更新整合包](#更新整合包)需要重新设置游戏时，还会列出被排除的包。不做任何实际更改。 |
 | `-h`、`--help` | 输出帮助信息并退出。 |
 

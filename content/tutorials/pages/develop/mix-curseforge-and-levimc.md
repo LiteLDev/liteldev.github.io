@@ -67,7 +67,7 @@ platform = "win-x64"
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/minecraft" = "1.26.*"
 "github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
 "curseforge.com/1564118" = "*"
@@ -76,8 +76,8 @@ platform = "win-x64"
 
 Adjust the entries in `[variants."".deps]` for your pack:
 
-- `"@modpack" = "*"` marks the package as a modpack. Its value must be `"*"`, and `deps` must include `github.com/LiteLDev/bds` (or `github.com/LiteLDev/bds#linux` for a Linux server build).
-- `"github.com/LiteLDev/bds"` and `"github.com/LiteLDev/LeviLamina"` set the game and loader versions. `lip` matches each CurseForge file's listed game versions along with their hotfixes—for example, `26.60` and `26.62` both match `1.26.60` through `1.26.69`, and `1.21.130` matches `1.21.130` through `1.21.139`.
+- `"@modpack" = "*"` marks the package as a modpack. Its value must be `"*"`, and `deps` must include `github.com/LiteLDev/minecraft` (or its legacy alias `github.com/LiteLDev/bds`; use `#linux` for a Linux server build).
+- `"github.com/LiteLDev/minecraft"` and `"github.com/LiteLDev/LeviLamina"` set the game and loader versions. `lip` matches each CurseForge file's listed game versions along with their hotfixes—for example, `26.60` and `26.62` both match `1.26.60` through `1.26.69`, and `1.21.130` matches `1.21.130` through `1.21.139`.
 - Replace `github.com/LiteLDev/LeviOptimize`, `curseforge.com/1564118`, and `curseforge.com/<another project id>` with your chosen packages. For example, to pin file ID `9757437` of `curseforge.com/1564118`, write `"curseforge.com/1564118" = "=9757437.0.0"`.
 - To support LeviLauncher on Windows as well, add a second `[[variants.""]]` entry with `side = "client"` and `platform = "win-x64"`, listing only mods whose Resources page includes the client side alongside your `curseforge.com/<project id>` packs (or **Shaders (Arke)** shader packs).
 

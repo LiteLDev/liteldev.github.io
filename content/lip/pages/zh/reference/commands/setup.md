@@ -5,64 +5,69 @@
 ## 概要
 
 ```
-lip setup --game <VERSION> [--build <BUILD>] [--loader <LOADER> | --no-loader] [--accept-eula] [--accept-rosetta-license] [-n | --dry-run] [-h | --help]
+lip setup [--game <VERSION>] [--build <BUILD>] [--loader <LOADER> | --no-loader] [--accept-eula] [--accept-rosetta-license] [--no-hooks] [-y | --yes] [-n | --dry-run] [-h | --help]
 ```
 
 ## 说明
 
-`lip setup` 把工作区的服务器设为版本 `<VERSION>`、构建 `<BUILD>` 的游戏，带加载器 `<LOADER>` 或不带加载器，同时保留工作区中能与之配合的其他包。在空目录中运行它可以新建服务器；以后要更换游戏版本或加载器，再运行一次即可。
+`lip setup` 把工作区的服务器设为版本 `<VERSION>`（省略 `--game` 时自动选择）、构建 `<BUILD>` 的游戏，带加载器 `<LOADER>` 或不带加载器，同时保留工作区中能与之配合的其他包。在空目录中运行它可以新建服务器；以后要更换游戏版本或加载器，再运行一次即可。
 
 ### 术语
 
-- **游戏**是已安装的 `github.com/LiteLDev/bds` 包，即 Minecraft Bedrock Dedicated Server。一个工作区最多有一个。未安装此包的工作区**没有游戏**。
+- **游戏**是 lip 自身安装到工作区中的 Minecraft Bedrock Dedicated Server（它不是包）。指向它的虚拟依赖名（**游戏来源**）为 `github.com/LiteLDev/minecraft` 及其旧别名 `github.com/LiteLDev/bds`。一个工作区最多有一个游戏；未安装游戏的工作区**没有游戏**。
 - 游戏的**构建**是 `windows` 或 `linux`，分别代表 Windows 版服务器和 Linux 版服务器。
 - **加载器**是已安装的 `github.com/LiteLDev/LeviLamina` 包。未安装此包的工作区**没有加载器**。
-- 如果某个 LeviLamina 版本对 `github.com/LiteLDev/bds` 的依赖接受某个游戏版本，就说它**适配**这个游戏版本。
+- 如果某个 LeviLamina 版本对游戏（`github.com/LiteLDev/minecraft` 或 `github.com/LiteLDev/bds`）的依赖接受某个游戏版本，就说它**适配**这个游戏版本。
 
 ### 执行过程
 
 按顺序执行以下步骤：
 
-1. 根据选项确定游戏、构建和加载器。参见[加载器](#加载器)。
+1. 根据选项确定游戏、构建和加载器。参见[加载器](#加载器)和[游戏版本与构建](#游戏版本与构建)。
 2. 遇到下列任一情况时，命令不做任何更改，直接失败：
    - 构建为 `linux` 却要求加载器：LeviLamina 只能加载到 Windows 版服务器中；
    - 该游戏版本没有这种构建（参见[游戏版本与构建](#游戏版本与构建)）；
    - 加载器版本不存在，或者不适配该游戏版本。
-3. 规划要安装的包。游戏从 `github.com/LiteLDev/bds@<VERSION>` 请求，构建为 `linux` 时从 `github.com/LiteLDev/bds#linux@<VERSION>` 请求；加载器从 `github.com/LiteLDev/LeviLamina@<version>` 请求。其他显式安装的包按各自安装时的来源重新请求。
+3. 规划要安装的包。游戏请求为 `github.com/LiteLDev/minecraft@<VERSION>`（构建为 `linux` 时为 `github.com/LiteLDev/minecraft#linux@<VERSION>`）；请求了加载器时，加载器从 `github.com/LiteLDev/LeviLamina@<version>` 请求。其他显式安装的包按各自安装时的来源重新请求。
    - 包的当前版本仍然可用时保持不变；否则可能换成其他版本。
-   - 工作区原有的游戏和加载器若与所要求的不符，会被卸载。
+   - 工作区原有的加载器若与所要求的不符，会被卸载。
    - 不再被任何显式安装的包依赖的包会被卸载。
 4. 如果有[被排除的包](#被排除的包)，询问如何处理。
-5. 如果要安装游戏，提示你接受[许可协议](#许可协议)。
+5. 如果要安装或更换游戏，提示你接受[许可协议](#许可协议)；如果有尚未确认的钩子命令，询问是否运行（除非指定 `--no-hooks`、`-y`/`--yes`，或 `run_hooks` 为 `false`）。
 6. 构建为 `windows` 时，安装 Windows 版服务器所需但系统缺少的组件：Linux 和 macOS 上的 Wine（在 Linux 上会先检查系统是否有 [Wine 需要的库](../../guides/linux_macos.md#linux-上需要的库)），以及 Microsoft Visual C++ 运行库（Windows 上由 lip 安装，无需管理员权限）。参见[系统依赖](../../concepts/internals.md#系统依赖)和 [Linux 和 macOS](../../guides/linux_macos.md)。
-7. 作为一次[工作区操作](../cli.md#工作区操作)安装这些包。
+7. 如果需要更换游戏，先安装新服务器并写入 `state.json`，然后作为一次[工作区操作](../cli.md#工作区操作)安装和卸载计划中的包。
 
-如果工作区已有要求的游戏和加载器，且构建与版本完全相同，`lip setup` 不会对它们进行任何安装或卸载。
+如果工作区已有要求的游戏和加载器，且构建与版本完全相同，`lip setup` 既不会替换游戏，也不会安装或卸载加载器。
 
-游戏和加载器均为显式安装，并固定在各自的版本上。此后，只有当 [`lip install`](install.md) 作为设置执行时（即某个参数指定了游戏或 LeviLamina，或是一个整合包，见[用 install 进行设置](install.md#用-install-进行设置)），或 [`lip update`](update.md) 更新的整合包的新版本需要其他游戏、构建或 LeviLamina 时（见[更新整合包](update.md#更新整合包)），才会改变它们。其他情况下，如需更换，请再次运行 `lip setup`。[`lip uninstall`](uninstall.md) 可以像卸载其他包一样卸载它们。
+加载器为显式安装并固定在所选版本；游戏记录在 `state.json` 中，本身不是包。此后，只有当 [`lip install`](install.md) 安装[整合包](install.md#整合包)时，或 [`lip update`](update.md) 更新的整合包的新版本需要其他游戏、构建或 LeviLamina 时（见[更新整合包](update.md#更新整合包)），才会改变它们。其他情况下，如需更换，请再次运行 `lip setup`。[`lip uninstall`](uninstall.md) 可以卸载加载器，但绝不会移除游戏。
 
 ### 加载器
 
 | 选项 | 加载器 |
 | --- | --- |
-| 既未指定 `--loader` 也未指定 `--no-loader`，且构建为 `windows` | 等同于 `--loader levilamina`。 |
-| 既未指定 `--loader` 也未指定 `--no-loader`，且构建为 `linux` | 不带加载器。 |
-| `--loader levilamina` | 适配该游戏版本的最新 LeviLamina。若无适配版本，命令不做任何更改，直接失败。 |
+| 既未指定 `--loader` 也未指定 `--no-loader` | 不带加载器（无论构建是 `windows` 还是 `linux`）。 |
+| `--loader levilamina` | 适配该游戏版本的最新 LeviLamina（从目录中的 LeviLamina 文件查找，优先非预发布版）。若无适配版本，命令不做任何更改，直接失败。 |
 | `--loader levilamina@<version>` | 指定的 LeviLamina 版本。该版本必须适配该游戏版本。 |
-| `--no-loader` | 不带加载器。 |
+| `--no-loader` | 不带加载器（显式声明）。 |
 
 `levilamina` 不区分大小写。
 
 ### 游戏版本与构建
 
-lip 从 `https://levimc.org/api/v4/mc/versions/` 获取服务器构建列表。构建号由四段数字组成，例如 `1.21.80.03`，对应两个游戏版本：
+lip 从 `https://levimc.org/api/v5/mc/bds/versions/index.json` 获取服务器构建列表。构建号由三段或四段数字组成，例如 `1.21.80.03`，最多对应两个游戏版本：
 
 | 构建 | 游戏版本 | 含义 |
 | --- | --- | --- |
 | `1.21.80.03` | `1.21.80` | 该系统列表中第一个 `1.21.80.*` 构建。 |
 | `1.21.80.03` | `1.21.80-patch.3` | 特指构建 `1.21.80.03`。 |
 
-因此通常只需写 `--game 1.21.80`；需要特定构建时再写 `--game 1.21.80-patch.3`。Windows 构建和 Linux 构建是两个独立的列表，某个版本可能只存在于其中一个列表中。
+当第三段数字大于等于 1000 时，按除以 100 的商和余数拆分（例如 `1.21.13001.0` 对应正式版 `1.21.130` 和补丁版 `1.21.130-patch.1`）。因此通常只需写 `--game 1.21.80`；需要特定构建时再写 `--game 1.21.80-patch.3`。Windows 构建和 Linux 构建是两个独立的列表，某个版本可能只存在于其中一个列表中。
+
+省略 `--game` 时，lip 自动选择游戏版本：
+
+- **不带加载器**：`<BUILD>` 下最新的非预发布游戏版本。
+- **带 `--loader levilamina@<version>`**：`<BUILD>` 下该 LeviLamina 版本适配的最新游戏版本。
+- **带 `--loader levilamina`**：目录中最新 LeviLamina 版本（优先非预发布版）在 `<BUILD>` 下支持的最新游戏版本。
 
 服务器本体从 `www.minecraft.net` 下载。
 
@@ -99,12 +104,14 @@ lip 先询问如何处理被排除的包，再询问是否接受许可协议。�
 
 | 选项 | 说明 |
 | --- | --- |
-| `--game <VERSION>` | 游戏版本，例如 `1.21.0`，为不带前导 `v` 的 SemVer 版本。必选。其他值均视为用法错误。 |
+| `--game <VERSION>` | 游戏版本，例如 `1.21.0`，为不带前导 `v` 的 SemVer 版本。可选；省略时自动选择。其他值均视为用法错误。 |
 | `--build <BUILD>` | `windows` 或 `linux`。省略时默认为 `windows`。其他值均视为用法错误。 |
-| `--loader <LOADER>` | `levilamina` 或 `levilamina@<version>`。其他值均视为用法错误。 |
-| `--no-loader` | 设置不带加载器的游戏。同时指定 `--loader` 和 `--no-loader` 属于用法错误。 |
+| `--loader <LOADER>` | `levilamina` 或 `levilamina@<version>`。省略时不安装加载器。其他值均视为用法错误。 |
+| `--no-loader` | 设置不带加载器的游戏（默认行为）。同时指定 `--loader` 和 `--no-loader` 属于用法错误。 |
 | `--accept-eula` | 接受许可协议，不再询问。 |
 | `--accept-rosetta-license` | 接受 Rosetta 2 的许可协议：在 Apple 芯片的 Mac 上若缺少 Rosetta 2，lip 会直接安装而不再询问。参见 [Apple 芯片的 macOS](../../guides/linux_macos.md#apple-芯片的-macos)。 |
+| `--no-hooks` | 本次操作不运行任何包的钩子命令。 |
+| `-y`、`--yes` | 不再询问即运行尚未确认的钩子命令。不回答其他任何提问（如许可协议或被排除的包）。 |
 | `-n`、`--dry-run` | [试运行](../cli.md#试运行)。不进行提问。输出的消息会列出将要安装、卸载或标记为显式安装的包、被排除的包，以及是否需要你接受许可协议。 |
 | `-h`、`--help` | 输出帮助信息并退出。 |
 
@@ -117,14 +124,20 @@ lip 先询问如何处理被排除的包，再询问是否接受许可协议。�
 | 退出码 | 含义 |
 | --- | --- |
 | `0` | 设置已完成，或试运行已结束。 |
-| 非 `0` | 用法错误，或设置失败。失败的设置会自动撤销。 |
+| 非 `0` | 用法错误，或设置失败。失败的设置会自动撤销包更改；若已安装新游戏，该游戏会保留。 |
 
 ## 示例
+
+创建带有最新 LeviLamina 及其支持的最新游戏版本的服务器：
+
+```shell
+lip setup --loader levilamina
+```
 
 创建游戏版本为 1.21.0 的服务器，并安装适配该版本的最新 LeviLamina：
 
 ```shell
-lip setup --game 1.21.0
+lip setup --game 1.21.0 --loader levilamina
 ```
 
 设置指定版本的 LeviLamina，并在脚本中自动接受许可协议：
@@ -133,10 +146,10 @@ lip setup --game 1.21.0
 lip setup --game 1.21.0 --loader levilamina@1.0.0 --accept-eula
 ```
 
-设置不带加载器的 Windows 版服务器：
+设置不带加载器的 Windows 版服务器（省略 `--loader` 时的默认行为）：
 
 ```shell
-lip setup --game 1.21.0 --no-loader
+lip setup --game 1.21.0
 ```
 
 设置 Linux 版服务器（无加载器）：
@@ -148,7 +161,7 @@ lip setup --game 1.21.0 --build linux
 预览切换到另一个游戏版本会对已安装的包产生什么影响：
 
 ```shell
-lip setup --game 1.21.50 --dry-run
+lip setup --game 1.21.50 --loader levilamina --dry-run
 ```
 
 ## 另请参阅
@@ -156,5 +169,5 @@ lip setup --game 1.21.50 --dry-run
 - [用命令行开服](https://levimc.org/zh-Hans/tutorials/server/command-line/)
 - [服务器](../../interface/server.md)：在界面中[安装服务器](../../interface/server.md#安装服务器)和[更改游戏或加载器的版本](../../interface/server.md#更改游戏或加载器的版本)。
 - [更换游戏后保留什么](../files.md#更换游戏后保留什么)
-- [`lip install`](install.md#用-install-进行设置)：安装 LeviLamina 或服务器本身时，该命令会完成服务器设置。
+- [`lip install`](install.md#用-install-进行设置)：安装整合包时，该命令会完成服务器设置。
 - [`lip run`](run.md)

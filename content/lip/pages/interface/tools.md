@@ -21,7 +21,7 @@ To open the page, select **Develop Tools** in the sidebar and press `Enter`.
 | --- | --- | --- |
 | **Create lip.toml** | Opens a form that writes the package file for a new package. When the folder already has a `lip.toml`, the action becomes **Edit lip.toml**, and the form edits that file. | [`lip pkg init`](../reference/commands/pkg_init.md) creates one without the form |
 | **Migrate tooth.json** | Converts a lip 0.x package file to a `lip.toml`. | [`lip pkg migrate`](../reference/commands/pkg_migrate.md) |
-| **Export modpack…** | Saves the server, its mods and worlds as a modpack `.zip` that lip installs. | [`lip pkg export`](../reference/commands/pkg_export.md) |
+| **Export modpack…** | Saves the server, its mods and worlds as a `.mcmodpack` modpack that lip installs. | [`lip pkg export`](../reference/commands/pkg_export.md) |
 
 ## Dimmed actions
 
@@ -115,7 +115,7 @@ Below the list, lip shows how many known versions the selected range allows and 
 
 Pressing `Enter` on a dependency in the list offers **Choose version…**, **Version range…**, **Change package id…**, and **Remove**. Each dependency is checked online: `✓` with **Found; newest in range:** and a version; `✗` when the package, its variant, or a version in its range cannot be found; and `?` when lip could not complete the check. The result of the online check never prevents you from saving.
 
-To make the package a modpack, add the virtual dependency `@modpack` with **Type a package id…**. It has no versions, so press `Enter` on **Without a version: type a range** and choose **Any version**, the range `*`. In the list it is not checked online: it is marked `✓` right away, and the **Expected installation** of the Save dialog leaves it out. If you type another key that starts with `@`, the prompt says **The only key starting with @ is @modpack.**, and `@modpack` with any range other than `*` is marked `✗` with **The value of @modpack must be *.** See [Modpacks](../concepts/lip_toml.md#modpacks).
+To make the package a modpack (or mark it as a library), add the fake dependency `@modpack` (or `@library`) with **Type a package id…**. It has no versions, so press `Enter` on **Without a version: type a range** and choose **Any version**, the range `*`. In the list it is not checked online: it is marked `✓` right away, and the **Expected installation** of the Save dialog leaves it out. `@modpack` or `@library` with any range other than `*` is marked `✗` with **The value of @modpack and of @library must be *.**; any other key starting with `@` is noted with **A key starting with @ other than @modpack and @library is ignored.** See [Dependencies](../concepts/lip_toml.md#dependencies) and [Modpacks](../concepts/lip_toml.md#modpacks).
 
 ## Migrate tooth.json
 
@@ -148,17 +148,17 @@ lip 0.x packages are described in a `tooth.json` file. This action writes an equ
 
 ## Export modpack
 
-**Export modpack…** saves the selected workspace as a modpack: a `.zip` that installs the same game, loader and mods, with the worlds, packs and configuration files, in another workspace. It is [`lip pkg export`](../reference/commands/pkg_export.md), which says exactly what the archive holds. The server can keep running while you export.
+**Export modpack…** saves the selected workspace as a modpack: a `.mcmodpack` archive that installs the same game, loader and mods, with the worlds, packs, add-ons and configuration files, in another workspace. It is [`lip pkg export`](../reference/commands/pkg_export.md), which says exactly what the archive holds. The server can keep running while you export.
 
 1. Select **Export modpack…** and press `Enter`. lip works out what the modpack would share, then shows it in the dialog **Export modpack**.
 
    ![The dialog "Export modpack" of the workspace survival: Name "survival", Version "1.0.0", Leave out worlds off; under "Shared", six packages by version, from github.com/LiteLDev/bds 1.26.60 to LegacyMoney, and two configuration files; the buttons Save as… and Cancel.](/screenshots/en/tools-24-export.svg)
 
    1. **Name** is the name of the modpack, the folder's name at first; **Version** is `1.0.0` at first. Turn on **Leave out worlds** to share no world.
-   2. **Shared** lists what the modpack holds: **Packages by version**, the mods and the server that it installs by their exact versions; **Packs**; **Worlds**; **Mod folders** and **Other files** that no package of a remote repository installed; and **Configuration files** of the mods.
+   2. **Shared** lists what the modpack holds: **Packages by version**, the mods and the server that it installs by their exact versions; **Packs**; **Add-ons**; **Worlds**; **Mod folders** and **Other files** that no package of a remote repository installed; and **Configuration files** of the mods.
 
 2. Choose **Save as…** (or press `Enter` in the fields). If the version is not written as `1.0.0` is, the dialog says **Write the version as 1.0.0 is written.** and stays open.
-3. The file browser **Save modpack** opens in the workspace, with a file name such as `survival-1.0.0.zip` below the list. Go to the folder, change the name if you like, and choose **Save**.
+3. The file browser **Save modpack** opens in the workspace, with a file name such as `survival-1.0.0.mcmodpack` below the list. Go to the folder, change the name if you like, and choose **Save**.
 
    ![The browser "Save modpack" shows D:\servers\survival. Below the list, "File name" holds survival-1.0.0.zip, and the buttons are Save, New folder… and Cancel.](/screenshots/en/tools-25-export-save.svg)
 

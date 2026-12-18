@@ -8,7 +8,7 @@ lip has only a few settings. They come in two sets, called scopes:
 
 | Scope | Applies to | Keys | Command |
 | --- | --- | --- | --- |
-| **User** | You, in every workspace | `github_proxy`, `language` | `lip config …` |
+| **User** | You, in every workspace | `github_proxy`, `language`, `run_hooks` | `lip config …` |
 | **Workspace** | One server folder | `restart` | `lip config … --workspace` |
 
 With `--workspace`, a command applies to your current folder. Without it, the command applies to your user settings, regardless of where you run it.
@@ -29,6 +29,7 @@ lip config list
 ├──────────────┼───────────┤
 │ github_proxy │ (not set) │
 │ language     │ (not set) │
+│ run_hooks    │ true      │
 └──────────────┴───────────┘
 ```
 
@@ -88,8 +89,8 @@ Controls how lip reaches GitHub, where most packages are downloaded from.
 
 | Value | lip |
 | --- | --- |
-| not set | connects to GitHub directly. The interface may prompt you to choose a proxy if it cannot reach GitHub. |
-| empty | connects to GitHub directly, and the interface never prompts you. |
+| not set | in mainland China (by system time zone or user locale), uses the automatic proxy (`https://gh-proxy.org/https://github.com`), falling back to direct if it fails; elsewhere, connects directly and the interface may prompt you to choose a proxy if it cannot reach GitHub. |
+| empty | always connects to GitHub directly regardless of region, and the interface never prompts you. |
 | a URL | sends GitHub requests through that URL first, falling back to a direct connection if the proxy fails. |
 
 See [When GitHub is slow or blocked](#when-github-is-slow-or-blocked).
@@ -105,6 +106,16 @@ lip config set language zh-Hant
 ```
 
 This setting affects only the interface. Terminal output from commands is always in English.
+
+### run_hooks
+
+Scope: user. Value: `true` or `false`. Default: `true`.
+
+Controls whether workspace operations run package hook commands. With `true`, lip asks you to confirm unconfirmed hooks on the terminal (unless `-y`/`--yes` is passed or the session is non-interactive). With `false`, no hook command runs—equivalent to passing `--no-hooks` to every operation.
+
+```sh
+lip config set run_hooks false
+```
 
 ### restart
 
@@ -180,13 +191,13 @@ Because lip falls back to connecting to GitHub directly, a successful command do
 
 ### Remove a proxy
 
-To stop using the proxy and have the interface ask again when GitHub cannot be reached:
+To remove your custom proxy and return to the region-based default (automatic proxy in mainland China, direct with startup reachability check elsewhere):
 
 ```sh
 lip config delete github_proxy
 ```
 
-To stop using the proxy and tell lip that you connect directly, so that the interface does not ask, set it to an empty value:
+To force direct connections everywhere (including in mainland China) and stop the interface from checking, set it to an empty value:
 
 ::: code-group
 
@@ -200,7 +211,7 @@ lip config set github_proxy ""
 
 :::
 
-PowerShell requires `--%`; without it, Windows PowerShell drops the empty value. In the interface, select "Connect directly" for the GitHub proxy on the Settings page.
+PowerShell requires `--%`; without it, Windows PowerShell drops the empty value. In the interface, select **Direct** or **Use automatic** for the GitHub proxy on the Settings page.
 
 ### Your system's proxy
 

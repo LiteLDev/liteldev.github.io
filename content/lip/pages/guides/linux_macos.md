@@ -30,7 +30,7 @@ Set up and run the server the same way you would on Windows:
 ```sh
 mkdir -p ~/servers/survival
 cd ~/servers/survival
-lip setup --game 1.26.50
+lip setup --game 1.26.50 --loader levilamina
 lip run
 ```
 
@@ -85,7 +85,7 @@ To use a different prefix, set `WINEPREFIX` yourself for every lip command you r
 
 ```sh
 export WINEPREFIX="$HOME/.wine-bedrock"
-lip setup --game 1.26.50
+lip setup --game 1.26.50 --loader levilamina
 lip run
 ```
 
@@ -97,7 +97,7 @@ lip's bundled Wine is an x64 program, which a Mac with Apple silicon runs throug
 - With `--accept-rosetta-license`, lip does not ask: passing the option accepts the license. `lip setup`, `lip install`, `lip update`, `lip uninstall`, and `lip run` accept this option for scripts and non-interactive terminals:
 
   ```sh
-  lip setup --game 1.26.50 --accept-eula --accept-rosetta-license
+  lip setup --game 1.26.50 --loader levilamina --accept-eula --accept-rosetta-license
   ```
 
 - If lip cannot ask (because its input or error output is not a terminal) and you do not pass the option, the command fails. A [managed server](../reference/commands/run.md#managed-servers) started by `lip run --managed` without the option also fails, since it never prompts; a server started in the interface prompts there instead.
@@ -135,7 +135,8 @@ lip reads these variables from the terminal you run it in.
 | `XDG_STATE_HOME` | Where the interface's workspace list is stored: `$XDG_STATE_HOME/lip`. Default: `~/.local/state`. |
 | `XDG_RUNTIME_DIR` | Where the daemon socket is located: `$XDG_RUNTIME_DIR/lip/daemon.sock`. When unset, the socket is placed in the state directory. |
 | `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, `NO_PROXY` | Your network proxy. See [Your system's proxy](configuration.md#your-system-s-proxy). |
-| `LC_ALL`, `LC_MESSAGES`, `LANG` | The interface language, unless the `language` setting specifies one. |
+| `LC_ALL`, `LC_MESSAGES`, `LANG` | The interface language, unless the `language` setting specifies one; also used for mainland China region detection when `github_proxy` is unset. |
+| `TZ` | Used for mainland China region detection when `github_proxy` is unset. |
 
 Any `XDG_` variable that is unset, empty, or not an absolute path falls back to its default. macOS uses the same directories as Linux.
 

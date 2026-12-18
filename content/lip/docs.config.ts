@@ -15,7 +15,7 @@ interface Labels {
   guide: string;
   usingInterface: string;
   tour: string;
-  // The pages of the interface, named as the interface names them (src/Lip.Cli/Tui/Pages/*/*Text.cs, Title).
+  // The pages of the interface, named as the interface names them (cli/Lip.Cli/Tui/Pages/*/*Text.cs, Title).
   workspace: string;
   server: string;
   mods: string;
@@ -219,7 +219,7 @@ const nav = (p: string, t: Labels): NavEntry[] => [
 export default defineDocsConfig({
   base: '/lip/',
   title: 'lip',
-  // The NAME line of lip(1) (protocol/lip.md).
+  // The NAME line of lip(1) (prot/lip.1.scd).
   description: 'Run a LeviLamina server and manage its packages',
   // the same mark as lip's tile in the LeviMC Projects menu (levimc.org/logos/lip.webp)
   logo: { src: '/logo.webp', alt: 'lip' },
@@ -227,7 +227,7 @@ export default defineDocsConfig({
   project: 'lip',
   // the pages; CONTRIBUTING.md, next to it, is for writers
   contentDir: 'pages',
-  // public/ next to content/: lip's screenshot generator (tests/Lip.Cli.Tests/Tui/Screenshots in LiteLDev/lip) writes
+  // public/ next to content/: lip's screenshot generator (cli/tests/Lip.Cli.Tests/Tui/Screenshots in LiteLDev/lip) writes
   // the pictures into content/lip/public/screenshots/ of a checkout of this repository named liteldev.github.io next to
   // lip's (or into LIP_SCREENSHOTS_DIR).
   publicDir: 'public',

@@ -9,6 +9,7 @@ lip
 lip (-h | --help)
 lip (-v | --version)
 lip --uri <link>
+lip --open <file>
 lip (cache | config | daemon | pkg) (-h | --help)
 lip <command> [<argument>...]
 ```
@@ -21,11 +22,12 @@ In a synopsis, `word` is written literally, `<name>` is replaced by a value, `[x
 | `lip -h`, `lip --help` | Writes the help for `lip` to standard output, regardless of what follows. |
 | `lip -v`, `lip --version` | Writes its version (a [SemVer](https://semver.org/spec/v2.0.0.html) version) and a line break to standard output, regardless of what follows. |
 | `lip --uri <link>` | Opens a `levimc://` [install link](links.md): the interface asks whether to install its package (a link for the client is handed to LeviLauncher). Valid only as the first of exactly two arguments. |
+| `lip --open <file>` | Opens a local file (`.mcmodpack`, `.mcmod`, `.mcpack`, `.mcaddon`, or `.mcworld`) in the interface to import or install it; see [Opening a file](links.md#opening-a-file). Valid only as the first of exactly two arguments. |
 | `lip cache -h`, `lip config -h`, `lip daemon -h`, `lip pkg -h` | Writes the help for the command group to standard output. `--help` does the same. |
 | `lip --daemon` | Runs as the [daemon](commands/daemon.md) until it exits, and writes nothing. lip starts the daemon this way itself; you never need to. |
 | `lip <command> ...` | Runs the command. |
 
-Writing the help or version exits with code 0. `lip --uri` exits with the same status as the [interface](interface.md#exit-status), or with a non-zero code when the link is invalid or there is no terminal. Any other first argument that starts with `-` is a [usage error](#usage-errors).
+Writing the help or version exits with code 0. `lip --uri` and `lip --open` exit with the same status as the [interface](interface.md#exit-status), or with a non-zero code when the link or file is invalid or there is no terminal. Any other first argument that starts with `-` is a [usage error](#usage-errors).
 
 ## Commands
 
@@ -119,7 +121,7 @@ The **workspace** for every command is the current working directory. Relative p
 - A **message** is everything else—progress, information, warnings, errors, and the final success line—written to standard error. Message wording may change between versions, so do not parse it.
 - Help is written to standard output.
 
-As a result, `lip list > packages.txt` saves only the list, and `2> /dev/null` hides only the messages. Messages are always in English.
+As a result, `lip list > packages.txt` saves only the list, and `2> /dev/null` hides only the messages. Messages are always in English. In messages, non-JSON results, and the interface, a leading `levimc.internal/` is omitted from internal content package IDs (for example `mcpack/<uuid>`); `--json` output and `state.json` keep the full ID.
 
 ### JSON
 
@@ -169,7 +171,7 @@ Both URLs and local paths may end with `#<variant>`. The ref of a remote reposit
 | `@tag:<name>` | The commit the tag points to. |
 | `@rev:<commit>` | The commit with that full 40-digit hexadecimal ID. |
 
-Two remote repositories are not Git repositories. `github.com/LiteLDev/bds` names the game; see [`lip setup`](commands/setup.md#game-versions-and-builds). `curseforge.com/<project ID>` names the files of a Bedrock add-on, pack or world on CurseForge, such as `curseforge.com/1564118`: with no ref, its `.mcaddon`, `.mcpack` and `.mcworld` files, newest first; with `@<version>`, such as `@9757437.0.0`, the file with that ID; any other ref names nothing. See [Packages of CurseForge](../concepts/lip_toml.md#packages-of-curseforge).
+Two kinds of package IDs are not Git repositories. `curseforge.com/<project ID>` names the files of a Bedrock add-on, pack or world on CurseForge, such as `curseforge.com/1564118`: with no ref, its `.mcaddon`, `.mcpack` and `.mcworld` files, newest first; with `@<version>`, such as `@9757437.0.0`, the file with that ID; any other ref names nothing (see [Packages of CurseForge](../concepts/lip_toml.md#packages-of-curseforge)). `levimc.internal/<type>/<key>` names an internal content package created from a local `.mcmod`, `.mcpack`, `.mcaddon`, or `.mcworld` file (never fetched from the network). The game names `github.com/LiteLDev/minecraft` and `github.com/LiteLDev/bds` are not packages at all—passing them to `lip install` or `lip update` fails and directs you to [`lip setup`](commands/setup.md).
 
 If any package argument is invalid, the command fails before making any changes. See [`lip install`](commands/install.md) for examples of each form.
 

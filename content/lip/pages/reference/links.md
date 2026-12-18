@@ -2,13 +2,14 @@
 
 This page explains `levimc://` links: what they contain, what `lip` does when you open one, and how your system knows that `lip` handles them. You can use them by clicking an **Install with lip** button on [Resources on levimc.org](https://levimc.org/mods/), or by placing a link on your own page.
 
-For the normative specification, see the [lip-uri(7)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-uri.md) protocol page.
+For the normative specification, see the [lip-uri(7)](https://github.com/LiteLDev/lip/blob/main/prot/lip-uri.7.scd) protocol page.
 
 ## The link
 
 ```
 levimc://install/<module path>[?version=<version>][&variant=<variant>][&side=<side>]
 lip --uri <link>
+lip --open <file>
 ```
 
 For example, this link installs version 0.26.1 of the `headless` variant of PLand:
@@ -48,6 +49,17 @@ If the link names the side `client`, `lip --uri` does none of the above: it hand
 
 `--uri` is recognized as an option only when it is the first of two arguments. `lip --uri` exits with the same status as the interface, or with a non-zero code in the cases described in step 1.
 
+## Opening a file
+
+`lip --open <file>` opens a local file in the interface (such as when you open a `.mcmodpack`, `.mcmod`, `.mcpack`, `.mcaddon`, or `.mcworld` file from your file manager):
+
+1. If `<file>` does not name a regular file, or if standard input or standard output is not a terminal, `lip` writes a message to standard error and exits with a non-zero code (waiting for a key press on Windows when running in its own console).
+2. As with `lip --uri`, the starting folder is not added to the workspace list; the last workspace in the list is selected (or none if empty).
+3. If the file name ends with `.mcmodpack` (case-insensitive), the interface starts adding a new workspace from that modpack—you only choose the target folder.
+4. Otherwise (for `.mcmod`, `.mcpack`, `.mcaddon`, `.mcworld`, or other package files), the **Install from a file** dialog shows the file path and the selected workspace (which you can change) and asks whether to install it. Confirming runs `lip install <path>` in that workspace (or offers to set up the server first if the workspace has no game).
+
+`--open` is recognized as an option only when it is the first of two arguments, and exits with the same status as `lip --uri`.
+
 ## Registration
 
 The `lip` Windows Installer package (the `.msi`; see [Install lip](../install.md)) registers the `levimc` scheme during installation—either for the current user or for all users, matching the installation scope of `lip` itself. It writes these keys under `Software\Classes\levimc` in `HKEY_CURRENT_USER` or `HKEY_LOCAL_MACHINE`, and removes the `Software\Classes\lip` key that earlier versions wrote:
@@ -59,11 +71,13 @@ The `lip` Windows Installer package (the `.msi`; see [Install lip](../install.md
 | `Software\Classes\levimc\DefaultIcon` | (default) | `"<directory>lip.exe",0` |
 | `Software\Classes\levimc\shell\open\command` | (default) | `"<directory>lip.exe" --uri "%1"` |
 
-`<directory>` is the installation directory, including a trailing path separator. When you open a link, Windows starts `lip` in its own console. Uninstalling `lip` removes these keys.
+It also registers `lip` as a program that opens `.mcmodpack`, `.mcmod`, `.mcpack`, `.mcaddon`, and `.mcworld` files under `Software\Classes\.<ext>\OpenWithProgids` (`lip.<ext>`) and `Software\Classes\lip.<ext>\shell\open\command` (`"<directory>lip.exe" --open "%1"`), matching the extensions LeviLauncher opens.
+
+`<directory>` is the installation directory, including a trailing path separator. When you open a link or file, Windows starts `lip` in its own console. Uninstalling `lip` removes its registry keys (leaving `Software\Classes\.<ext>` keys in place for other programs).
 
 LeviLauncher registers the same scheme. Whichever of the two was installed last opens every link, and hands those of the other side to the other program.
 
-On Linux, `install.sh` registers the `levimc` scheme with a desktop entry. On macOS it registers none: run `lip --uri '<link>'` in a terminal, or run `lip install` with the package argument.
+On Linux, `install.sh` registers the `levimc` scheme with a desktop entry (it registers no file types). On macOS it registers none: run `lip --uri '<link>'` or `lip --open '<file>'` in a terminal, or run `lip install` with the package argument.
 
 ## When nothing happens
 

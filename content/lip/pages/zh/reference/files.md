@@ -18,7 +18,7 @@ lip 只向三个地方写入：它操作的工作区、它的用户级目录，�
 | 世界中的 `world_behavior_packs.json`、`world_resource_packs.json` | 在该世界中启用的基岩版包。lip 会在 `server.properties` 的 `level-name` 所指的世界以及它所安装的世界中，添加所安装的包的基岩版包，并移除所卸载的包的基岩版包。它们不归任何包所有。 | lip 和你 |
 | 其余所有文件 | 游戏和文件包的文件，以及服务器运行时生成的内容。 | lip 和服务器 |
 | `lip.toml`、`tooth.json` | 在你开发的包目录中：包的[包文件](../concepts/lip_toml.md)，以及 lip v0.x 的包文件。 | [`lip pkg init`](commands/pkg_init.md)、[`lip pkg migrate`](commands/pkg_migrate.md)（会删除 `tooth.json`），以及[开发工具](../interface/tools.md)页 |
-| `<name>-<version>.zip` | 默认情况下，工作区的整合包归档。 | [`lip pkg export`](commands/pkg_export.md) |
+| `<name>-<version>.mcmodpack` | 默认情况下，工作区的整合包归档。 | [`lip pkg export`](commands/pkg_export.md) |
 | `tooth_lock.json` | lip v0.x 工作区的状态。参见[状态文件](../concepts/state_file.md#lip-v0-x-的工作区)。 | lip v0.x |
 
 在修改工作区之前，lip 会先创建 `mods/`。`mods` 必须是真正的目录；如果它是链接，操作会失败。
@@ -31,7 +31,7 @@ lip 只向三个地方写入：它操作的工作区、它的用户级目录，�
 
 | 条目 | 是什么 | 删除的后果 |
 | --- | --- | --- |
-| `state.json` | [状态文件](../concepts/state_file.md)：记录已安装的包，以及每个包拥有的文件。 | lip 不再知道安装了什么。文件仍在，但 lip 无法卸载或更新它们。请勿删除。 |
+| `state.json` | [状态文件](../concepts/state_file.md)：记录工作区的游戏、已安装的包，以及每个包拥有的文件。 | lip 不再知道安装了什么。文件仍在，但 lip 无法卸载或更新它们。请勿删除。 |
 | `state.json.tmp` | 正在写入的状态文件。 | 命令运行期间请勿触碰。 |
 | `journal` | 进行中的操作记录，lip 靠它完成或回滚中断的操作。仅在操作进行期间或中断后存在。 | lip 无法再回滚中断的操作。请勿删除；运行 `install`、`uninstall`、`update`、`setup` 或 `run` 即可恢复。 |
 | `lock` | **工作区锁**文件。进程在执行操作期间持有该锁，防止两个操作同时修改工作区。文件内容没有意义。 | 没有命令运行时删除无妨。有命令运行时，切勿删除、重命名或替换它。 |
@@ -40,6 +40,7 @@ lip 只向三个地方写入：它操作的工作区、它的用户级目录，�
 | `logs/` | [失败报告](#失败报告)。 | 丢失这些报告。随时可以删除。 |
 | `wine/` | 在 Linux 和 macOS 上：运行 Windows 版服务器和钩子命令所用的 Wine 前缀。 | Wine 会重新创建它。删除前请先停止服务器。 |
 | `overrides/` | 已安装的包所[覆盖](../concepts/lip_toml.md#覆盖依赖的文件)的文件的保存副本，各以其内容的 SHA-256 命名。状态文件不再提到的副本会在操作完成时删除。 | 卸载覆盖了这些文件的包时，lip 将无法恢复被覆盖的文件。请勿删除。 |
+| `local/` | 本地内容包（`.mcmod`、`.mcpack`、`.mcaddon`、`.mcworld`）保存的归档，各以其内容的 SHA-256 命名。状态文件不再引用的归档会在操作完成时删除。 | 需要重新安装或重建这些内容包时 lip 将无法读取。请勿删除。 |
 
 lip 可能在 `.lip` 中保存其他条目，请勿依赖它们。
 
@@ -49,7 +50,7 @@ lip 可能在 `.lip` 中保存其他条目，请勿依赖它们。
 
 ### 服务器文件
 
-游戏本身就是 `github.com/LiteLDev/bds` 包。安装该包时，lip 会将从 `www.minecraft.net` 下载的 Bedrock Dedicated Server 归档原样解压到工作区根目录。
+游戏是 Minecraft Bedrock Dedicated Server，由 lip 自身安装（它不是包）并记录在 `state.json` 中。安装游戏时，lip 会将从 `www.minecraft.net` 下载的 Bedrock Dedicated Server 归档原样解压到工作区根目录。
 
 | 工作区状态 | 服务器文件 |
 | --- | --- |
@@ -59,16 +60,16 @@ lip 可能在 `.lip` 中保存其他条目，请勿依赖它们。
 
 在 Linux 和 macOS 上，lip 写入 `bedrock_server` 时会将其权限设为 `0755`。
 
-安装、替换或卸载游戏时，以下两个列表决定了游戏文件的处理方式：
+安装或替换游戏时（`lip uninstall` 绝不会移除游戏），以下两个列表决定了游戏文件的处理方式：
 
 | 列表 | 路径 | 作用 |
 | --- | --- | --- |
-| 保留 | `server.properties`、`allowlist.json`、`permissions.json` | 安装游戏时保留已有的文件，卸载游戏时也不删除。 |
-| 清除 | `bedrock_server.exe.bak`（仅限 `windows` 构建）、`packet-statistics.txt`、`valid_known_packs.json`、`behavior_packs/`、`config/`、`definitions/`、`development_behavior_packs/`、`development_resource_packs/`、`development_skin_packs/`、`resource_packs/`、`world_templates/` | 卸载游戏时连同目录内的全部内容一并删除，即使其中有并非由游戏安装的文件。其他已安装包所拥有的路径则会保留。 |
+| 保留 | `server.properties`、`allowlist.json`、`permissions.json` | 安装或替换游戏时保留已有的文件。 |
+| 清除 | `bedrock_server.exe.bak`（仅限 `windows` 构建）、`packet-statistics.txt`、`valid_known_packs.json`、`behavior_packs/`、`config/`、`definitions/`、`development_behavior_packs/`、`development_resource_packs/`、`development_skin_packs/`、`resource_packs/`、`world_templates/` | 替换游戏时连同目录内的全部内容一并删除，即使其中有并非由游戏安装的文件。其他已安装包所拥有的路径则会保留。 |
 
 ### 更换游戏后保留什么
 
-用 [`lip setup`](commands/setup.md) 更换游戏版本时，lip 会先卸载旧版本再安装新版本：
+用 [`lip setup`](commands/setup.md) 更换游戏版本时，lip 会先移除旧服务器再安装新版本：
 
 | 保留 | 被替换或删除 |
 | --- | --- |
@@ -105,7 +106,7 @@ lip 可能在 `.lip` 中保存其他条目，请勿依赖它们。
 | `config.toml` | [用户配置](configuration.md#用户配置)。 |
 | `liprc.json` | lip v0.x 的配置文件。lip 会将其[转换](configuration.md#liprc-json)为 `config.toml` 后删除。 |
 
-删除配置目录会重置 `github_proxy` 和 `language`。
+删除配置目录会重置 `github_proxy`、`language` 和 `run_hooks`。
 
 ### 缓存目录
 
@@ -114,6 +115,7 @@ lip 可能在 `.lip` 中保存其他条目，请勿依赖它们。
 | 条目 | 是什么 |
 | --- | --- |
 | `http-<H>` | 单个文件，保存对某个 URL 成功执行 HTTPS GET 后的响应体。`<H>` 是该 URL 的小写十六进制 SHA-256 值；URL 直接取自包中的原始定义（去掉片段部分），与是否使用代理无关。 |
+| `http-<H>.meta` | `http-<H>` 条目（例如目录文件）的重新验证元数据（JSON）：`fetched`、`sha256`，以及可选的 `etag` 和 `last_modified`。 |
 | `<name>.tmp` | 正在写入的文件。 |
 | `self-update/` | [`lip self-update`](commands/self_update.md) 下载并解压的内容，仅在该命令运行期间存在。 |
 

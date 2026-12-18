@@ -14,7 +14,7 @@ If the keys or the parts of the screen are new to you, read [A tour of the inter
 
 Pressing `↑` on the first resource moves up to Filters, Sort, and Search. Pressing `↓` from there, or `Enter` in the search box, returns to the list. `Tab` cycles through these parts too.
 
-Because lip manages servers, the list contains only resources that can run on a server. lip reads the list from levimc.org the first time it is needed and keeps it in memory for ten minutes, shared by every page that shows it; after that, it reads the list again. It saves none of it to disk.
+Because lip manages servers, the list contains only resources that can run on a server. lip reads the list from levimc.org the first time it is needed and caches it in the cache directory for ten minutes, shared by every page that shows it; after that, it revalidates the cached copy with levimc.org (falling back to the cached copy if offline).
 
 ### CurseForge
 
@@ -145,7 +145,7 @@ Filters choose the source of the list and narrow it to resources that have—or 
 | Section | Filters by | Include | Exclude |
 | --- | --- | --- | --- |
 | Source | Where the resources come from: LeviMC or CurseForge. Shown when lip can read CurseForge. | One of the two | No |
-| Category | Mods or modpacks. A resource is a modpack when its latest version depends on `@modpack` (see [Modpacks](../concepts/lip_toml.md#modpacks)). With none chosen, both are listed. LeviMC only. | Yes | No |
+| Category | What the resource installs from the catalogue's `kinds`: **Mods**, **Libraries** (`@library`), **Modpacks** (`@modpack`), as well as add-ons and worlds when listed. With none chosen, all are listed. LeviMC only. | Yes | No |
 | Game version | The game versions that a resource supports. | Yes | No |
 | Tags | The kind of resource. Common tags come first, in your language. | Yes | Yes |
 | License | The kind of license: permissive, weak copyleft, copyleft, other, or none. LeviMC only. | Yes | No |

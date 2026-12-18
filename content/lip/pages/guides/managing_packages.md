@@ -4,7 +4,7 @@ This page shows how to install, list, update, and uninstall packages with `lip` 
 
 ## What a package is
 
-A **package** is anything lip installs into a workspace: a mod, the loader, the game, or a set of files that another package needs. Run every command on this page in the server folder (the workspace).
+A **package** is anything lip installs into a workspace: a mod, the loader, Bedrock content, or a set of files that another package needs (the game itself is provided by lip and is not a package). Run every command on this page in the server folder (the workspace).
 
 lip divides installed packages into two groups:
 
@@ -22,7 +22,7 @@ You name a package by where it comes from—its **source**. There are six kinds:
 | A git repository | `github.com/LiteLDev/LegacyScriptEngine` |
 | A project of CurseForge | `curseforge.com/1564118` |
 | A ZIP file on the web | `https://example.com/downloads/my-mod.zip` |
-| A ZIP file on your disk | `./my-mod.zip` |
+| A local file on your disk | `./my-mod.zip`, `./pack.mcmodpack`, `./MyPack.mcpack` |
 | A folder on your disk | `../MyMod` |
 | A `lip.toml` on your disk | `./my-mod.toml` |
 
@@ -82,7 +82,9 @@ lip install ../MyMod
 
 :::
 
-A package whose files are all downloaded from `urls`, with no `self` asset, needs nothing but its `lip.toml`. You can install it from that file alone: give the path to a file whose name ends with `.toml`, such as `./my-mod.toml`. The file can have any name; lip reads it as the `lip.toml` of the package. A package with a `self` asset cannot be installed this way, because its files are not there; install it from a ZIP file or folder instead.
+A package whose files are all downloaded from `urls`, with no `self` or embedded asset, needs nothing but its `lip.toml`. You can install it from that file alone: give the path to a file whose name ends with `.toml`, such as `./my-mod.toml`. The file can have any name; lip reads it as the `lip.toml` of the package. A package with a `self` or embedded asset cannot be installed this way, because its files are not there; install it from a ZIP file or folder instead.
+
+You can also pass local `.mcmodpack` (modpacks), `.mcmod`, `.mcpack`, `.mcaddon`, and `.mcworld` files directly. lip wraps content files as internal content packages (`levimc.internal/<type>/<key>`) and keeps a copy in `.lip/local/`.
 
 To make sure lip reads a name as a path rather than a repository, start it with `./` or `../` (`.\` or `..\` on Windows), or use an absolute path. A variant can also follow a URL or path, as in `./my-mod.zip#lua`.
 
@@ -115,10 +117,10 @@ lip finds a set of versions that work together and with your game and loader, do
 
 Things to know:
 
-- **Mods need a game.** In a workspace without a game, installing a mod fails and points you to `lip setup`.
-- **Installing what you already asked for fails.** lip tells you to use `lip update` instead, which is the command for changing versions.
+- **A workspace without a game accepts only a modpack.** In a workspace without a game, installing anything other than a [modpack](../concepts/lip_toml.md#modpacks) fails and points you to `lip setup`.
+- **Installing what you already asked for fails.** lip tells you to use `lip update` instead, which is the command for changing versions. (Exception: re-installing a local content package replaces it if its version differs.)
 - **A dependency can become a package you asked for.** Install it by name. lip then records that you want it, so it stays even when nothing else needs it.
-- **The game and the loader stay as they are.** If a package needs a different game or loader than the workspace has, the command fails and points you to `lip setup`. Exception: `lip install LeviLamina`, an install that names the game `github.com/LiteLDev/bds`, or an install of a [modpack](../concepts/lip_toml.md#modpacks), acts as a setup. See [`lip setup`](../reference/commands/setup.md).
+- **The game and the loader stay as they are.** If a package needs a different game or loader than the workspace has, the command fails and points you to `lip setup`. Passing `github.com/LiteLDev/minecraft` or `github.com/LiteLDev/bds` to `lip install` also fails and points you to `lip setup`. The only exception is installing a [modpack](../concepts/lip_toml.md#modpacks), which acts as a setup. See [`lip setup`](../reference/commands/setup.md).
 
 ## List
 
@@ -130,7 +132,6 @@ lip list
 
 ```text
 User-Requested
-├── github.com/LiteLDev/bds@<version>
 ├── github.com/LiteLDev/LeviLamina@<version>
 ├── github.com/LiteLDev/LegacyMoney@<version>
 └── github.com/LiteLDev/LegacyScriptEngine#lua@<version>
@@ -139,7 +140,7 @@ Dependencies
 └── …
 ```
 
-Each line shows the package name, with its variant after `#` and its version after `@`. The game is `github.com/LiteLDev/bds`.
+Each line shows the package name, with its variant after `#` and its version after `@`. The game is not a package and is not listed here.
 
 For scripts, request JSON output:
 
@@ -204,10 +205,10 @@ Things to know:
 
 - **Only packages you asked for can be uninstalled.** A dependency is removed when the packages that need it are uninstalled.
 - **A package that others still need stays** as a dependency. lip tells you when this happens: `<name> is still required by other packages; keeping it as a dependency.`
-- **Files you may have edited are kept** when the package specifies this. For example, uninstalling the game keeps `server.properties`. See [What survives a game change](../reference/files.md#what-survives-a-game-change).
+- **Files you may have edited are kept** when the package specifies this. For example, replacing the game keeps `server.properties`. See [What survives a game change](../reference/files.md#what-survives-a-game-change).
 - **Files that the package overrode come back.** When a package replaced a file of a package it depends on, such as a modpack with its own configuration for a mod, lip puts the saved copy back instead of deleting the file. See [Overriding the files of a dependency](../concepts/lip_toml.md#overriding-the-files-of-a-dependency).
 - **Worlds stay.** A world that a package installed into `worlds/` is never deleted. The packs of the package are no longer active in the world named by `level-name` in `server.properties`.
-- **The game and the loader can be uninstalled** like any package. A workspace without a game has no server to run.
+- **The loader can be uninstalled, but never the game.** `lip uninstall LeviLamina` removes the loader; the game is not a package and `lip uninstall` never removes it.
 
 ## Dry run
 

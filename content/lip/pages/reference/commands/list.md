@@ -12,12 +12,12 @@ lip list [--json] [-h | --help]
 
 `lip list` reads the workspace's [state file](../../concepts/state_file.md) and writes the installed packages, each as `<identity>@<version>`, in two groups:
 
-1. **explicitly installed** packages: those you asked for, including the game and the loader;
+1. **explicitly installed** packages: those you asked for, including the loader (the game is not a package and is not listed here);
 2. **dependency packages**: those installed because another package needs them.
 
 Explicitly installed packages come first. Within each group, packages appear in installation order: each package comes after the packages it depends on.
 
-The **identity** of a package is its package ID, followed by `#<variant>` for non-default variants (such as `github.com/LiteLDev/LegacyScriptEngine#lua`). This is the value that [`lip uninstall`](uninstall.md) takes.
+The **identity** of a package is its package ID, followed by `#<variant>` for non-default variants (such as `github.com/LiteLDev/LegacyScriptEngine#lua`). This is the value that [`lip uninstall`](uninstall.md) takes. Without `--json`, a leading `levimc.internal/` is omitted from internal content packages; `--json` keeps it in full.
 
 `lip list` changes nothing and takes no lock, so it can run alongside another command or the server. In a workspace without a state file, both groups are empty. In a lip v0.x workspace, which has a `tooth_lock.json` file instead, the command reads from that file without changing it.
 
@@ -34,7 +34,6 @@ The command writes the result to standard output. Without `--json`, it prints tw
 
 ```
 User-Requested
-├── github.com/LiteLDev/bds@1.21.0
 ├── github.com/LiteLDev/LeviLamina@1.0.0
 └── github.com/LiteLDev/LegacyScriptEngine#lua@0.9.0
 Dependencies
@@ -48,7 +47,6 @@ With `--json`, the result is a JSON object with exactly these members:
 ```json
 {
   "ExplicitInstalled": [
-    "github.com/LiteLDev/bds@1.21.0",
     "github.com/LiteLDev/LeviLamina@1.0.0",
     "github.com/LiteLDev/LegacyScriptEngine#lua@0.9.0"
   ],

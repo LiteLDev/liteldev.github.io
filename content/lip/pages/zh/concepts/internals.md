@@ -1,6 +1,6 @@
 # 内部机制
 
-读完本页，你就知道 lip 如何查找包的版本、如何不借助 `git` 与 git 仓库通信、缓存了什么、如何在版本之间做选择，以及如何为服务器准备系统。本页写给好奇的人和包的作者。[lip 的工作原理](how_lip_works.md)给出了总览，确切的定义则在 [lip 协议](https://github.com/LiteLDev/lip/blob/main/protocol/README.md)里。
+读完本页，你就知道 lip 如何查找包的版本、如何不借助 `git` 与 git 仓库通信、缓存了什么、如何在版本之间做选择，以及如何为服务器准备系统。本页写给好奇的人和包的作者。[lip 的工作原理](how_lip_works.md)给出了总览，确切的定义则在 [lip 协议](https://github.com/LiteLDev/lip/blob/main/prot/lip-protocol.7.scd)里。
 
 ## 一次操作的步骤
 
@@ -45,8 +45,8 @@ lip 没有中央仓库，也没有模块代理。像 `github.com/user/repo` 这�
 - **惰性候选。** 仓库的候选按从新到旧的顺序、只在需要时才产生。lip 只会打开求解过程真正用到的版本。
 - **怎样才算候选。** 一个版本要成为候选，它的 `lip.toml` 必须有效，其中的 `id` 必须是仓库的路径，`version` 必须等于标签的版本，并且所请求的变体在该环境下有条目。否则 lip 会继续看下一个版本，并记下原因，以便在没有任何版本合适时告知你。
 - **没有标签版本时。** 在分支、提交，或者不是版本号的标签上，包的版本取自其 `lip.toml` 里的 `version`。
-- **游戏**是例外。`github.com/LiteLDev/bds` 不是仓库。lip 根据 `https://levimc.org/api/v4/mc/versions/` 上的服务器构建列表自己生成它的包，并从 minecraft.net 下载服务器。同样，`curseforge.com/<项目 ID>` 也不是仓库：lip 根据 CurseForge API 列出的项目文件自己生成它的包，并从 CurseForge 下载它们。
-- **其他来源。** URL 指向通过 HTTPS 下载的 ZIP 压缩包，本地路径指向 ZIP 文件、文件夹或本地包文件：名称以 `.toml` 结尾的文件会被当作只含这一个文件的归档中的 `lip.toml` 读取，因此只适用于没有 `self` 资源的包。它们各有一个候选。
+- **游戏**不是包，也没有仓库。`github.com/LiteLDev/minecraft`（及其旧别名 `github.com/LiteLDev/bds`）是虚拟依赖，由工作区的游戏满足；lip 从 `https://levimc.org/api/v5/mc/bds/versions/index.json` 读取服务器构建列表，并从 minecraft.net 下载服务器。同样，`curseforge.com/<项目 ID>` 也不是仓库：lip 根据 CurseForge API 列出的项目文件自己生成它的包，并从 CurseForge 下载它们。
+- **其他来源。** URL 指向通过 HTTPS 下载的 ZIP 压缩包，本地路径指向 ZIP 文件、`.mcmodpack` 归档（仅限整合包）、`.mcmod`/`.mcpack`/`.mcaddon`/`.mcworld` 内容文件（包装为内部内容包 `levimc.internal/<类型>/<键>` 并复制到 `.lip/local/`）、文件夹或本地包文件：名称以 `.toml` 结尾的文件会被当作只含这一个文件的归档中的 `lip.toml` 读取，因此只适用于没有 `self` 或内嵌资源的包。它们各有一个候选。
 
 一个版本只有在它的标签仍存在于仓库里时才能安装。只支持能通过 HTTPS 访问的公开仓库。比较包 ID 时不区分 ASCII 字母的大小写。
 
@@ -58,7 +58,7 @@ lip 用内置的客户端与 git 仓库通信，使用的是 git 智能 HTTP 协
 - **读取 `lip.toml`。** lip 只获取那一个提交的树：做一次浅的、部分的获取（`deepen 1`、`filter blob:none`），不传输任何文件内容。然后只获取那一个文件；没有 `lip.toml` 时则获取 `tooth.json`。因此，无论仓库多大，查看一个版本只需要几千字节。
 - **安装。** 文件内容只在安装包时才获取，而且只获取这个包要从归档里放置的那些文件。
 - **完整性。** 每个 git 对象都会对照它的对象 ID 进行校验。
-- **代理。** `github_proxy` 设为 URL 后，对 `github.com` 仓库的请求会先走代理（发往这个 URL 加上 `/` 和请求的完整地址），失败后再直接发往 `github.com`。从 GitHub 地址（`github.com`、`*.github.com`、`*.githubusercontent.com`）下载的文件遵循同样的规则。见 [GitHub 很慢或被屏蔽时](../guides/configuration.md#github-很慢或被屏蔽时)。
+- **代理。** `github_proxy` 设为 URL 后——或者未设置且系统时区或区域位于中国大陆时（此时 lip 会自动使用 `https://gh-proxy.org/https://github.com`）——对 `github.com` 仓库的请求会先走代理（发往这个 URL 加上 `/` 和请求的完整地址），失败后再直接发往 `github.com`。将 `github_proxy` 设为 `""` 会强制直连。从 GitHub 地址（`github.com`、`*.github.com`、`*.githubusercontent.com`）下载的文件遵循同样的规则。见 [GitHub 很慢或被屏蔽时](../guides/configuration.md#github-很慢或被屏蔽时)。
 
 服务器必须像 GitHub 那样支持这些特性。只转发文件下载的代理无法提供仓库访问。
 
@@ -81,7 +81,7 @@ lip 用内置的客户端与 git 仓库通信，使用的是 git 智能 HTTP 协
 - **固定。** 已安装的包按原样参与求解，不联网，直接从状态文件重建。如果这样无法满足请求，lip 会重新求解：这次只固定由你显式安装的包，依赖的版本则可以变动。依赖已安装的版本会被优先尝试，所以只有必须变动的才会变动。
 - **更新。** `lip update` 从一开始就按第二种方式求解，这样已安装的依赖绝不会拖住你要更新的包，阻碍它升级到最新版本。
 - **偏好。** 靠前的候选优先，也就是优先选择仓库的最新版本。
-- **游戏和加载器不动。** `lip install` 和 `lip update` 会围绕现有的游戏和加载器求解，除非它们作为设置执行：点名指定游戏或 LeviLamina、或安装[整合包](lip_toml.md#整合包)的 `lip install`，以及所更新的整合包的新版本需要其他游戏、构建或 LeviLamina 的 `lip update`。找不到合适的组合时，错误信息会给出它们的版本，并提示运行 `lip setup`。安装服务器时则按新的游戏和加载器求解，只有当某个模组没有任何版本与之相配时，才把它排除在外。
+- **游戏和加载器不动。** `lip install` 和 `lip update` 会围绕现有的游戏和加载器求解，除非它们作为设置执行：安装[整合包](lip_toml.md#整合包)的 `lip install`，以及所更新的整合包的新版本需要其他游戏、构建或 LeviLamina 的 `lip update`。找不到合适的组合时，错误信息会给出它们的版本，并提示运行 `lip setup`。安装服务器时则按新的游戏和加载器求解，只有当某个模组没有任何版本与之相配时，才把它排除在外。
 - **顺序。** 包按依赖在前的顺序安装。循环依赖里的包按标识排序。
 - **清理。** 不再被任何由你安装的包所需要的依赖会被卸载。
 - **同一个包。** 只有当 lip 解析出的包在标识、版本或提交上与已安装的不同时，才会替换它。来自 URL 或本地路径的包没有提交。
@@ -89,10 +89,10 @@ lip 用内置的客户端与 git 仓库通信，使用的是 git 智能 HTTP 协
 
 ## 包文件的校验
 
-`lip.toml` 由 [`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/lip.schema.toml) 描述，用户设置由 [`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/config.schema.toml) 描述，工作区设置由 [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/protocol/workspace-config.schema.toml) 描述，状态文件由 [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/protocol/state.schema.json) 描述。
+`lip.toml` 由 [`lip.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/lip.schema.toml) 描述，用户设置由 [`config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/config.schema.toml) 描述，工作区设置由 [`workspace-config.schema.toml`](https://github.com/LiteLDev/lip/blob/main/prot/workspace-config.schema.toml) 描述，状态文件由 [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/prot/state.schema.json) 描述。
 
-- **在 schema 之外**，lip 还会检查 [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/protocol/lip.toml.md) 的要求：有效的包 ID 和版本、有效的依赖键和范围、运行端和平台、同一变体里没有两个条目针对相同的运行端和平台、每个条目最多一个 `mcmod` 资源（`mcpack`、`mcaddon` 和 `mcworld` 资源不限数量），以及有效的 glob。`lip.toml` 无效的归档不视为包，不会产生候选，lip 也会报告原因。
-- **lip v0.x 的文件。** 没有 `lip.toml` 的归档会读取其格式 1、2 或 3 的 `tooth.json`，并在解析时直接完整转换成包文件。因此所有包都由同一个安装器处理。位于版本标签上的 `tooth.json` 按标签的版本安装，无论它自己的 `version` 写的是什么。`tooth_lock.json` 会变成 `.lip/state.json`，`liprc.json` 会变成 `config.toml`，都在 lip 第一次处理它们时自动完成。见 [lip-compatibility(7)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-compatibility.md)。
+- **在 schema 之外**，lip 还会检查 [lip.toml(5)](https://github.com/LiteLDev/lip/blob/main/prot/lip.toml.5.scd) 的要求：有效的包 ID 和版本、有效的依赖键和范围（`@modpack` 和 `@library` 必须为 `"*"`，其他以 `@` 开头的键会被忽略）、运行端和平台、同一变体里没有两个条目针对相同的运行端和平台、非整合包条目最多一个 `mcmod` 资源（整合包可包含任意多个 `mcmod` 资源，`mcpack`、`mcaddon` 和 `mcworld` 资源均不限数量），以及有效的 glob。`lip.toml` 无效的归档不视为包，不会产生候选，lip 也会报告原因。
+- **lip v0.x 的文件。** 没有 `lip.toml` 的归档会读取其格式 1、2 或 3 的 `tooth.json`，并在解析时直接完整转换成包文件。因此所有包都由同一个安装器处理。位于版本标签上的 `tooth.json` 按标签的版本安装，无论它自己的 `version` 写的是什么。`tooth_lock.json` 会变成 `.lip/state.json`，`liprc.json` 会变成 `config.toml`，都在 lip 第一次处理它们时自动完成。见 [lip-compatibility(7)](https://github.com/LiteLDev/lip/blob/main/prot/lip-compatibility.7.scd)。
 
 包的作者可以在 [lip.toml](lip_toml.md) 一页找到格式说明。
 
@@ -112,7 +112,7 @@ lip 用内置的客户端与 git 仓库通信，使用的是 git 智能 HTTP 协
 
 若 lip 被强行终止，日志会保留下来。下一次操作或下一次 `lip run` 会在获取工作区锁之后读取日志：带提交标记的日志会继续完成，不带的则会撤销。如果部分内容暂时无法撤销，日志会改写为仅保留剩余部分，且后续命令会一直失败，直到撤销完成为止。
 
-这些格式已在 [journal(5)](https://github.com/LiteLDev/lip/blob/main/protocol/journal.md) 和 [lip-workspace(7)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-workspace.md) 中固定下来，以便其他程序也能协同工作。
+这些格式已在 [journal(5)](https://github.com/LiteLDev/lip/blob/main/prot/journal.5.scd) 和 [lip-workspace(7)](https://github.com/LiteLDev/lip/blob/main/prot/lip-workspace.7.scd) 中固定下来，以便其他程序也能协同工作。
 
 ## 系统依赖
 
@@ -146,10 +146,10 @@ Linux 服务器不需要这两项依赖。当所有依赖均已就绪时，准�
 
 守护进程运行的程序（包括服务器）均不在你的终端会话中，它们的输出通过管道而非终端传给 lip。
 
-当持续 10 分钟既无连接也无托管服务器时，`lip self-update` 替换了 lip 后，或执行 `lip daemon stop` 时，守护进程便会退出。具体规则见 [lip-daemon(1)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-daemon.md)。
+当持续 10 分钟既无连接也无托管服务器时，`lip self-update` 替换了 lip 后，或执行 `lip daemon stop` 时，守护进程便会退出。具体规则见 [lip-daemon(1)](https://github.com/LiteLDev/lip/blob/main/prot/lip-daemon.1.scd)。
 
 ## 关于规范的说明
 
-lip 仅管理服务器工作区：运行端始终为 `server`。客户端工作区则交由实现了同一协议的启动器（如 LeviLauncher）管理。
+lip 仅管理服务器工作区：运行端始终为 `server`。客户端工作区则交由 LeviLauncher 和 LeviLauncher for Android 等启动器管理，它们内嵌了同一 lip 仓库中的 Go 和 Java SDK（[lip-sdk(3)](https://github.com/LiteLDev/lip/blob/main/prot/lip-sdk.3.scd)）；lip 自身内嵌 C# SDK。
 
-lip 实现了 [lip 协议](https://github.com/LiteLDev/lip/blob/main/protocol/README.md)。若本页内容与协议不一致，以协议为准。
+lip 实现了 [lip 协议](https://github.com/LiteLDev/lip/blob/main/prot/lip-protocol.7.scd)（LiteLDev/lip 中的 `prot/`）。若本页内容与协议不一致，以协议为准。

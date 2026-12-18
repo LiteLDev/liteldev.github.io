@@ -28,13 +28,14 @@ lip 总是整体替换状态文件：先写入 `.lip/state.json.tmp`，再将其
 
 ## 结构
 
-状态文件是一个 JSON 文件，由 JSON Schema [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/protocol/state.schema.json) 描述：
+状态文件是一个 JSON 文件，由 JSON Schema [`state.schema.json`](https://github.com/LiteLDev/lip/blob/main/prot/state.schema.json) 描述：
 
 ```json
 {
   "format": 4,
   "side": "server",
   "platform": "win-x64",
+  "game": { "build": "1.26.60.05", "build_hint": "windows" },
   "packages": [...]
 }
 ```
@@ -44,22 +45,24 @@ lip 总是整体替换状态文件：先写入 `.lip/state.json.tmp`，再将其
 *   **`format`**：状态文件的格式，`4`。
 *   **`side`**：工作区的运行端，`"server"` 或 `"client"`。lip 写入 `"server"`。
 *   **`platform`**：工作区的平台，一个 [.NET RID](https://learn.microsoft.com/dotnet/core/rid-catalog)。
-*   **`packages`**：已安装的包，按安装顺序排列：每个包都排在满足其依赖的包之后。
+*   **`game`**：可选。工作区的游戏，由宿主的游戏提供者安装：包含必填的 `build`（字符串，例如 `"1.26.60.05"`）和可选的 `build_hint`（`""`、`"windows"` 或 `"linux"`；在服务端工作区中 `""` 按 `"windows"` 读取，在客户端实例中为 `""`）。游戏不是包，且 `lip uninstall` 绝不会移除它。没有 `game` 时，表示工作区尚未通过操作安装游戏。
+*   **`packages`**：已安装的包，按安装顺序排列：每个包都排在满足其依赖的包之后。`packages` 中不会有 `github.com/LiteLDev/minecraft` 或 `github.com/LiteLDev/bds`。
 
 `side` 和 `platform` 始终存在且永不为 `null`；缺少这两个字段的状态文件无效。没有状态文件的工作区会在第一次执行 `setup`、`install`、`uninstall` 或 `update` 时获得环境（参见 [`lip install`](../reference/commands/install.md)）。
 
 ### 包条目
 
-每个包包含以下字段，其中 `overrides` 只在有内容时出现：
+每个包包含以下字段（`commit`、`hooks_confirmed` 和 `overrides` 仅在存在时出现）：
 
 *   **`manifest`**：安装该包时所用的完整包文件。对于[早期格式](lip_toml.md#早期格式)的 `tooth.json`，它是 lip 针对工作区环境从中派生的包文件。其 `id` 是包 ID，`version` 是已安装的版本。
 *   **`variant`**：安装来源的变体，默认变体为 `""`。它与 `manifest` 的 `id` 一起构成包的[身份](lip_toml.md#身份)。
 *   **`explicit`**：
     *   `true`：该包由用户显式安装（例如 `lip install <package>`）。
     *   `false`：该包作为另一个包的依赖安装。
-*   **`ref`**：包的安装来源：传给 `lip install` 或 `lip update` 的参数（例如 `github.com/user/repo`、`github.com/user/repo#lua@branch:main` 或 `https://` URL；本地路径记录为其绝对路径的 `file:` URI），[`lip setup`](../reference/commands/setup.md) 安装游戏或加载器所用的来源（例如 `github.com/LiteLDev/bds@1.21.0`），对于依赖则是该依赖的键。[`lip update`](../reference/commands/update.md) 会再次请求该来源。
-*   **`commit`**：仅用于来自 git 仓库的包：其归档所在的提交，以小写十六进制表示。来自 URL 或本地路径的包没有 `commit`；游戏 `github.com/LiteLDev/bds` 和 CurseForge 的包 `curseforge.com/<项目 ID>` 不来自任何仓库，也没有该字段。
+*   **`ref`**：包的安装来源：传给 `lip install` 或 `lip update` 的参数（例如 `github.com/user/repo`、`github.com/user/repo#lua@branch:main` 或 `https://` URL；本地路径记录为其绝对路径的 `file:` URI，内容包记录为其在 `.lip/local/<sha256>` 中保存副本的 `file:` URI），[`lip setup`](../reference/commands/setup.md) 安装加载器所用的来源（例如 `github.com/LiteLDev/LeviLamina@26.60.14`），对于依赖则是该依赖的键。[`lip update`](../reference/commands/update.md) 会再次请求该来源。
+*   **`commit`**：仅用于来自 git 仓库的包：其归档所在的提交，以小写十六进制表示。来自 URL、本地路径或 CurseForge（`curseforge.com/<项目 ID>`）的包不来自 git 仓库，没有该字段。
 *   **`files`**：包拥有的文件，相对于工作区根目录，以 `/` 分隔。
+*   **`hooks_confirmed`**：可选。64 位小写十六进制数字：用户允许运行的该包钩子命令的 SHA-256 哈希。只要包的钩子哈希与 `hooks_confirmed` 一致，lip 就不会再次询问确认其钩子。
 *   **`overrides`**：可选。该包所[覆盖](lip_toml.md#覆盖依赖的文件)的其他已安装包的文件，每项是一个对象，包含 `path`（相对于工作区根目录）、`owner`（被覆盖的包的身份）、`backup`（64 位小写十六进制数字，即旧文件保存副本的 SHA-256，副本位于 `.lip/overrides/<backup>`），以及可选的 `executable`（在 Windows 以外的系统上，保存的副本可执行时为 `true`；默认 `false`）。卸载该包时，lip 会放回每个副本，并把文件交还给其 `owner`。
 
 已安装的条目是 `manifest.variants[variant]` 中 `side` 和 `platform` 与工作区一致的那个条目。
@@ -75,6 +78,10 @@ lip 仅按身份、版本和提交比较已安装的包与解析出的包：如�
   "format": 4,
   "side": "server",
   "platform": "win-x64",
+  "game": {
+    "build": "1.26.60.05",
+    "build_hint": "windows"
+  },
   "packages": [
     {
       "manifest": {
@@ -113,7 +120,7 @@ lip v0.39.x 的状态文件同样是格式 4，但在根对象以及所记录的
 
 ## linux-x64 的工作区
 
-早期版本的 lip 曾通过 `--platform` 为 `win-x64` 以外的平台安装包。lip 会把平台记录为 `linux-x64` 的状态文件当作 `win-x64` 的状态文件来读取，将其中的 `github.com/LiteLDev/bds` 视为变体 `github.com/LiteLDev/bds#linux`（即 Linux 版服务器），并在下一次执行 `setup`、`install`、`uninstall` 或 `update` 时按此写入状态文件。如果 `linux-x64` 状态文件中还记录了其他任何包，所有读取该文件的命令都会失败，并在报错消息中指明该包；请在新工作区中重新安装这些包。如果状态文件记录的是其他平台，则会使 `setup`、`install`、`uninstall`、`update` 和 `run` 失败。
+早期版本的 lip 曾在 `packages` 中将服务器记作 `github.com/LiteLDev/bds` 包，更早版本还曾通过 `--platform` 为 `win-x64` 以外的平台安装包。lip 会把 `packages` 中的 `github.com/LiteLDev/bds` 条目读取为顶层的 `game` 记录（其变体为 `"linux"` 时 `build_hint` 为 `"linux"`，否则为 `"windows"`），并把平台记录为 `linux-x64` 的状态文件按 `win-x64` 且 `game.build_hint` 为 `"linux"` 来读取，在下一次执行 `setup`、`install`、`uninstall` 或 `update` 时按新格式写入状态文件。如果 `linux-x64` 状态文件中还记录了除 `bds` 之外的其他任何包，所有读取该文件的命令都会失败，并在报错消息中指明该包；请在新工作区中重新安装这些包。如果状态文件记录的是其他平台，则会使 `setup`、`install`、`uninstall`、`update` 和 `run` 失败。
 
 ## lip v0.x 的工作区
 

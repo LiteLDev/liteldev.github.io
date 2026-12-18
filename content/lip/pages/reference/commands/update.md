@@ -5,7 +5,7 @@ Update installed packages.
 ## Synopsis
 
 ```
-lip update [<PACKAGES>...] [--accept-rosetta-license] [-n | --dry-run] [-h | --help]
+lip update [<PACKAGES>...] [--accept-rosetta-license] [--no-hooks] [-y | --yes] [-n | --dry-run] [-h | --help]
 ```
 
 ## Description
@@ -42,7 +42,7 @@ In both cases:
 The command refuses the following before making any changes:
 
 - An operand for a package that is not installed. Use [`lip install`](install.md) instead.
-- An operand that names `github.com/LiteLDev/bds` or `github.com/LiteLDev/LeviLamina`. The error message directs you to `lip setup`.
+- An operand that names `github.com/LiteLDev/minecraft`, `github.com/LiteLDev/bds`, or `github.com/LiteLDev/LeviLamina`. The error message directs you to `lip setup`.
 - An update that is incompatible with the currently installed game and loader, except for a pack (see [Updating a pack](#updating-a-pack)).
 
 Except to update a pack, `lip update` leaves the game and the loader untouched: when run without operands, it does not re-request them. To change the game version or the LeviLamina version, run [`lip setup`](setup.md).
@@ -61,6 +61,8 @@ When a package being updated is a [pack](install.md#packs) and its new version n
 | Option | Description |
 | --- | --- |
 | `--accept-rosetta-license` | Accept the Rosetta 2 license so that lip installs it without prompting on a Mac with Apple silicon where it is missing. See [macOS on Apple silicon](../../guides/linux_macos.md#macos-on-apple-silicon). |
+| `--no-hooks` | Run no package hook commands during this operation. |
+| `-y`, `--yes` | Run unconfirmed package hook commands without asking. Answers no other prompt (such as left-out packages). |
 | `-n`, `--dry-run` | Perform a [dry run](../cli.md#dry-run). Prints the packages that would be installed, uninstalled, or marked as explicitly installed, and, when [updating a pack](#updating-a-pack) sets up the game, the left-out packages, without changing anything. |
 | `-h`, `--help` | Print help and exit. |
 

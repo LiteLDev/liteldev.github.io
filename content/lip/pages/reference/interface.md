@@ -2,7 +2,7 @@
 
 This page is a compact reference for lip's interactive interface: its keys, its pages, the commands behind them, and the rules that apply on every page. To learn the interface step by step, start with [A tour of the interface](../interface/tour.md).
 
-The normative definition is the [lip-tui(1)](https://github.com/LiteLDev/lip/blob/main/protocol/lip-tui.md) page of the protocol.
+The normative definition is the [lip-tui(1)](https://github.com/LiteLDev/lip/blob/main/prot/lip-tui.1.scd) page of the protocol.
 
 ## Starting
 
@@ -12,7 +12,7 @@ lip
 
 Running `lip` without arguments opens the interface when both standard input and standard output are terminals; otherwise, it prints its help message (see [Command line](cli.md)).
 
-- The interface works on one workspace at a time—the **selected workspace**, which initially defaults to the folder where `lip` was started. When opened from an [install link](links.md) (`lip --uri`), it does not add a folder; instead, it selects the last workspace in the list and asks whether to install the link's package. The top line shows the selected workspace; the [Workspace](../interface/workspace.md) page selects, adds, and removes workspaces.
+- The interface works on one workspace at a time—the **selected workspace**, which initially defaults to the folder where `lip` was started. When opened from an [install link](links.md) (`lip --uri`) or a local file (`lip --open`), it does not add a folder; instead, it selects the last workspace in the list and prompts to install the package or file (or to add a workspace for a `.mcmodpack`). The top line shows the selected workspace; the [Workspace](../interface/workspace.md) page selects, adds, and removes workspaces.
 - The lip [daemon](../concepts/how_lip_works.md) runs the interface. Several interfaces can be open at once.
 - The terminal must have at least 60 columns and 16 rows. If it is smaller, lip asks you to enlarge it, and the only key that works is `Ctrl+C`, which quits without asking.
 - In a terminal narrower than 80 columns, the sidebar shows one symbol per page while a page has focus.
@@ -116,7 +116,7 @@ You can choose the language on the [Settings](../interface/settings.md#language)
 
 ## GitHub check
 
-When the interface starts and `github_proxy` is not set, lip checks once in the background whether it can reach GitHub, waiting up to 10 seconds. If it cannot, the interface asks how to connect:
+When the interface starts, `github_proxy` is not set, and the system is outside mainland China (in mainland China, lip uses the automatic proxy without checking), lip checks once in the background whether it can reach GitHub, waiting up to 10 seconds. If it cannot, the interface asks how to connect:
 
 | Answer | Does |
 | --- | --- |
@@ -141,9 +141,9 @@ See [Settings](../interface/settings.md#github-proxy).
 | Mod configuration files under `mods/` | Reads them; writes them on **Save**. |
 | `lip.toml` in a workspace | Reads it on the Develop Tools page; writes it when you save the form and confirm. |
 | `.lip/logs/` in a workspace | Writes a failure report when a command fails. |
-| `http-<hash>` in the cache directory | Keeps the schemas of mod configuration files that are `https://` addresses ([Schemas](../interface/config.md#schemas)). |
+| `http-<hash>` and `http-<hash>.meta` in the cache directory | Keeps the schemas of mod configuration files that are `https://` addresses ([Schemas](../interface/config.md#schemas)), and cached catalogue files from `levimc.org`. |
 | `https://` schemas of mod configuration files | Downloaded each time the file is opened; `github_proxy` is not used for them. |
-| `https://levimc.org/api/v5/mods/` | Reads the catalogue of Resources for the Resources page and for the dependencies in the `lip.toml` form. None of it is written to disk, and `github_proxy` is not used for it. |
+| `https://levimc.org/api/v5/mods/` | Reads the catalogue of Resources for the Resources page and for the dependencies in the `lip.toml` form. Cached in `http-<hash>` and `http-<hash>.meta` (reused for 10 minutes, then revalidated with `If-None-Match` / `If-Modified-Since`); `github_proxy` is not used for it. |
 | `https://api.curseforge.com/v1/` | Reads the categories, the search results and the descriptions of the projects of CurseForge, and the files of a project, for the CurseForge source of the Resources page and for the CurseForge dependencies in the `lip.toml` form, with an `x-api-key` header, only while the interface runs. None of it is written to disk. A build of lip without an API key sends none of these requests. |
 
 The commands that the interface runs read and write the files described on their respective pages. [Files](files.md) lists all files and directories used by lip.

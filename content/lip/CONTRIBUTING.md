@@ -2,7 +2,7 @@
 
 This page is for whoever writes the documentation of lip. It is not a page of the site (the pages are in
 `pages/`). The pictures of the interface are made by lip's tests:
-[tests/Lip.Cli.Tests/Tui/Screenshots/README.md](https://github.com/LiteLDev/lip/blob/main/tests/Lip.Cli.Tests/Tui/Screenshots/README.md)
+[cli/tests/Lip.Cli.Tests/Tui/Screenshots/README.md](https://github.com/LiteLDev/lip/blob/main/cli/tests/Lip.Cli.Tests/Tui/Screenshots/README.md)
 in LiteLDev/lip says how. They write into `content/lip/public/screenshots/` of a checkout of this repository named
 `liteldev.github.io` next to the lip checkout (or into `LIP_SCREENSHOTS_DIR`).
 
@@ -58,7 +58,7 @@ page, outside its code, its link targets and its URLs, the script does three thi
 1. **Texts of the interface.** A text in bold or in quotes (`**新建服务器…**`, `「配置」`, `“应用”`) that is a text
    of the interface in Simplified Chinese becomes the text that the interface shows in Traditional Chinese
    (`**建立伺服器…**`, `「組態」`, `「套用」`: the quotation marks “ ” become 「 」 everywhere). The pairs are those of
-   `scripts/interface-texts.json`, read from the `L.T(en, zhHans, zhHant)` calls of lip's `src/Lip.Cli/Tui/` by
+   `scripts/interface-texts.json`, read from the `L.T(en, zhHans, zhHant)` calls of lip's `cli/Lip.Cli/Tui/` by
    `node content/lip/scripts/interface-texts.mjs [<lip checkout>]` (by default `LIP_DIR`, else a `lip` checkout next
    to this repository's). Run it again, and commit the file, when the interface changes its texts.
 2. **Terms.** The words of `scripts/zh-hant-terms.mjs` become their words of Taiwan, the longest match first.
@@ -85,8 +85,8 @@ So, in a Simplified Chinese page:
 
 - The name of the program is `lip`, in lower case, also at the start of a sentence.
 - A page starts with one or two sentences that say what the reader can do after it.
-- lip's protocol (`protocol/` in LiteLDev/lip) is right where a page and the protocol disagree. The texts of the
-  interface are taken from the `…Text.cs` files of lip's `src/Lip.Cli/Tui/`, in the language of the page.
+- lip's protocol (`prot/` in LiteLDev/lip) is right where a page and the protocol disagree. The texts of the
+  interface are taken from the `…Text.cs` files of lip's `cli/Lip.Cli/Tui/`, in the language of the page.
 - Link to another page by its relative path with `.md` (`../interface/server.md`); refer to a picture by its
   path below `public/`, with a leading slash (`/screenshots/en/workspace-01-empty.svg`).
 - No page recommends a GitHub proxy by name.

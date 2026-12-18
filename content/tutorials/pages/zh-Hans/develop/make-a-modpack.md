@@ -13,7 +13,7 @@
 包含内嵌 `src` 资源的整合包需要 lip 0.47.0 或更高版本。请用 `lip -v` 检查版本，如有需要，请从 [GitHub 上的 lip 发行版](https://github.com/LiteLDev/lip/releases/latest)更新。
 :::
 
-在 `lip` 中，**整合包**就是一个普通的包，只不过它的依赖中包含 `"@modpack" = "*"` 和游戏包 `github.com/LiteLDev/bds`。当其他人用 `lip install` 安装它时，`lip` 会自动配置匹配的游戏版本和 LeviLamina、安装列表中的所有模组，并解压其中打包的内容。
+在 `lip` 中，**整合包**就是一个普通的包，只不过它的依赖中包含 `"@modpack" = "*"` 和游戏依赖 `github.com/LiteLDev/minecraft`（或其旧别名 `github.com/LiteLDev/bds`）。当其他人用 `lip install` 安装它时，`lip` 会自动配置匹配的游戏版本和 LeviLamina、安装列表中的所有模组，并解压其中打包的内容。
 
 ## 1. 选择游戏版本、加载器和模组
 
@@ -58,7 +58,7 @@ platform = "win-x64"
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/minecraft" = "1.26.*"
 "github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
 "github.com/LiteLDev/LegacyScriptEngine#lua" = "*"
@@ -70,10 +70,10 @@ platform = "win-x64"
 - `id` 是包 ID，需为有效的 [Go 模块路径](https://go.dev/ref/mod#module-path)。如果打算发布到 GitHub，它必须与你的仓库路径一致（`github.com/<you>/<repo>`）。
 - `version` 是不带前缀 `v` 的 [SemVer 2.0.0](https://semver.org/) 版本号。
 - `[info]` 设置在资源和 LeviLauncher 中显示的 `name`、`description`、`tags` 以及可选的 `logo`（指向图片的 `https://` 网址）。`lip` 本身会忽略 `[info]`。
-- `[[variants.""]]` 定义默认变体（`""`）下的一个条目。服务端整合包使用 `side = "server"` 和 `platform = "win-x64"`。即便在 Linux 和 macOS 上，`lip` 也使用 `win-x64`；如果目标平台是 Linux 服务端而非 Windows 服务端，只需把 `"github.com/LiteLDev/bds"` 替换为 `"github.com/LiteLDev/bds#linux"`，同时保持 `platform = "win-x64"`。
+- `[[variants.""]]` 定义默认变体（`""`）下的一个条目。服务端整合包使用 `side = "server"` 和 `platform = "win-x64"`。即便在 Linux 和 macOS 上，`lip` 也使用 `win-x64`；如果目标平台是 Linux 服务端而非 Windows 服务端，只需把 `"github.com/LiteLDev/minecraft"` 替换为 `"github.com/LiteLDev/minecraft#linux"`，同时保持 `platform = "win-x64"`。
 - `[variants."".deps]` 列出依赖项。凡是包含 `/`、`.`、`#` 或 `@` 的键名都必须加上引号：
   - `"@modpack" = "*"` 将该包标记为整合包。设为 `"*"` 以外的任何值都会导致 `lip.toml` 无效。
-  - `"github.com/LiteLDev/bds"` 是每个整合包的必填项。缺少它时，`lip install` 会失败。
+  - `"github.com/LiteLDev/minecraft"`（或旧别名 `"github.com/LiteLDev/bds"`）是每个整合包的必填项。缺少它时，`lip install` 会失败。
   - `"github.com/LiteLDev/LeviLamina"` 设置加载器版本范围。仅当整合包不使用任何 LeviLamina 模组时才可省略。
   - 其余每一行添加一个模组（以及可选的 `#<variant>`）。
 
@@ -82,7 +82,7 @@ platform = "win-x64"
 面向 LeviLauncher 的客户端整合包使用相同的 `lip.toml` 结构，只需设为 `side = "client"`（既可以单独存在，也可以作为第二个 `[[variants.""]]` 条目与 `side = "server"` 并列）。由于 `lip` 只管理服务端工作区，它不会安装 `side = "client"` 条目，这部分由 LeviLauncher 处理。如果你已经在 LeviLauncher 里配好了模组，它的**分享为整合包**功能可以直接为你生成客户端整合包，参见[从 LeviLauncher 导出整合包](./export-modpack-from-levilauncher.md)。
 
 ::: tip 已经有配置好的服务器了？
-如果你已经用 `lip` 配置好了一个服务器，可以在该服务器文件夹内运行 `lip pkg export`，自动生成一个整合包 ZIP 压缩包——其中包含它的 `lip.toml`、锁定的版本号、资源包与行为包、世界以及模组配置。
+如果你已经用 `lip` 配置好了一个服务器，可以在该服务器文件夹内运行 `lip pkg export`，自动生成一个 `.mcmodpack` 整合包归档——其中包含它的 `lip.toml`、锁定的版本号、资源包与行为包、世界以及模组配置。
 :::
 
 ## 3. 内嵌资源包与行为包、世界或模组配置（可选）
@@ -105,7 +105,7 @@ preserve = ["mods/LeviOptimize/config/config.json"]
 
 [variants."".deps]
 "@modpack" = "*"
-"github.com/LiteLDev/bds" = "1.26.*"
+"github.com/LiteLDev/minecraft" = "1.26.*"
 "github.com/LiteLDev/LeviLamina" = "26.60.*"
 "github.com/LiteLDev/LeviOptimize" = "*"
 "github.com/LiteLDev/LegacyScriptEngine#lua" = "*"
@@ -168,14 +168,14 @@ cd test-server
 lip install ../my-modpack --dry-run
 ```
 
-   输出中应当会出现以 `Dry run:` 开头的几行，列出 `github.com/LiteLDev/bds`、`github.com/LiteLDev/LeviLamina`、`deps` 中的每个模组（及其依赖项）以及你的整合包。
+   输出中应当会出现以 `Dry run:` 开头的几行，列出游戏配置、`github.com/LiteLDev/LeviLamina`、`deps` 中的每个模组（及其依赖项）以及你的整合包。
 
    ![运行“lip install ../my-modpack --dry-run”后的终端：lip 列出了 bds 1.26.60、LeviLamina 26.60.13、LeviOptimize 0.18.0、LegacyScriptEngine#lua 0.23.2 及其依赖，以及整合包 github.com/steve-example/my-modpack 0.1.0，最后显示“Dry run: nothing was changed.”。](../../develop/images/zh-Hans/make-a-modpack-01-dry-run.svg)
 
    如果 `lip` 提示找不到匹配你版本范围的游戏和 LeviLamina 版本，或者某个模组无法满足依赖，请调整 `my-modpack/lip.toml` 中的版本范围，然后重新运行 `--dry-run`。
 
    ::: info 本地路径格式
-   无论整合包是否内嵌了文件，传入文件夹路径（`../my-modpack`）都可以正常使用。你也可以传入 ZIP 压缩包（`./my-modpack.zip`）；如果整合包没有 `self` 或内嵌的 `src` 资源，还可以直接传入单独的 `.toml` 文件（`../my-modpack/lip.toml`）。
+   无论整合包是否内嵌了文件，传入文件夹路径（`../my-modpack`）都可以正常使用。你也可以传入 `.mcmodpack` 或 `.zip` 压缩包（`./my-modpack.mcmodpack`）；如果整合包没有 `self` 或内嵌的 `src` 资源，还可以直接传入单独的 `.toml` 文件（`../my-modpack/lip.toml`）。
    :::
 
 2. 安装整合包：
@@ -193,7 +193,7 @@ lip list
 lip run
 ```
 
-   `lip list` 应当会列出你的整合包（`github.com/<you>/my-modpack@0.1.0`）以及游戏、LeviLamina 和各个模组。在服务器输出中，查看每个模组对应的 `[LeviLamina]` `Loading` 和 `loaded` 日志。如果你内嵌了资源包或行为包、世界或配置文件，请检查 `behavior_packs/`、`resource_packs/`、`worlds/` 和 `mods/`，确认它们都已就位。按 `Ctrl+C` 停止服务器。
+   `lip list` 应当会列出你的整合包（`github.com/<you>/my-modpack@0.1.0`）以及 LeviLamina 和各个模组。在服务器输出中，查看每个模组对应的 `[LeviLamina]` `Loading` 和 `loaded` 日志。如果你内嵌了资源包或行为包、世界或配置文件，请检查 `behavior_packs/`、`resource_packs/`、`worlds/` 和 `mods/`，确认它们都已就位。按 `Ctrl+C` 停止服务器。
 
    如果某个模组加载失败，输出日志会说明原因；参见 [LeviLamina 故障排查](https://levimc.org/zh-Hans/faq/server/levilamina/errors/)。
 
