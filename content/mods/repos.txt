@@ -180,6 +180,7 @@ RealBatu20/3DSkinLayers-LL-Android
 RealBatu20/DxrkEmotes-LL-Android
 RealBatu20/EnhancedFallingTrees-LL-Android
 RealBatu20/ForceSleepMonstersNearby-LL-Mod
+Rizkygamers/leviboost
 seetch/FastReconnect
 SeraKyrie/Better-First-Person
 sh-ayu/3DSkinLayers
