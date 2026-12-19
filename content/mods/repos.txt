@@ -95,6 +95,7 @@ LeafKnife/Stats
 LeafKnife/ToolStats
 lgc-LLDev/FormAPIEx
 lgc-LLDev/NBSPlayer
+liNoyn/Beous
 liNoyn/InventorySync
 liNoyn/ItemScroller
 liNoyn/MiniHUD
