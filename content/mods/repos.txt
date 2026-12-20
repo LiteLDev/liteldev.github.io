@@ -52,6 +52,7 @@ Eragon327/LazyBedrockBreaker2
 Eragon327/NeuroDragon
 Eragon327/OreUIGuard
 FeixiangTMC/Stipuleroo
+fruit-jazz/PatPat-Bedrock
 GamingPrince76/Levi-Freecam
 GeneralUniversal/EnchantX
 GlacieTeam/AntiXray
