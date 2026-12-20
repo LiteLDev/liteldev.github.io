@@ -184,6 +184,7 @@ RealBatu20/3DSkinLayers-LL-Android
 RealBatu20/DxrkEmotes-LL-Android
 RealBatu20/EnhancedFallingTrees-LL-Android
 RealBatu20/ForceSleepMonstersNearby-LL-Mod
+RealBatu20/HingePolish-L-Android
 Rizkygamers/leviboost
 seetch/FastReconnect
 SeraKyrie/Better-First-Person
