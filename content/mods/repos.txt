@@ -3,6 +3,7 @@ AFAlimru/Tessera
 amatouhake/LaminaPeek
 amatouhake/LaminaSort
 amatouhake/Lamium
+bamdaniyanaresh-png/No-cubes-bedrock-
 bamdaniyanaresh-png/Proximity-voice-chat-bedrock
 carefly/RLXMoney
 carefly/RLXTeleport
@@ -30,10 +31,11 @@ copper-lamp/Dear-OreUI
 CoralFans-Dev/CFSP
 CoralFans-Dev/CoralFans
 CoralFans-Dev/CoralMap
+dekster276-a11y/FreelookTel
 Deredaya03/JocsPrint-Distribution
+dip-playzzz/Ampere-Lite
 dip-playzzz/AppleSkin-bedrock
 dip-playzzz/LeviTunes
-dip-playzzz/Ampere-Lite
 dmbkstudio/HitokotoWelcome
 dmblock/levibox
 Dofes/ContentLogBlocker
@@ -95,8 +97,8 @@ LeafKnife/Stats
 LeafKnife/ToolStats
 lgc-LLDev/FormAPIEx
 lgc-LLDev/NBSPlayer
-liNoyn/Beous
 liNoyn/BeFM
+liNoyn/Beous
 liNoyn/InventorySync
 liNoyn/ItemScroller
 liNoyn/MiniHUD
@@ -203,6 +205,7 @@ sh-ayu/LootBeams
 sh-ayu/MotionBlur
 sh-ayu/Neat
 sh-ayu/PackPriorityOverride
+sh-ayu/ProjectileTrajectory
 sh-ayu/RadialCommandMod
 sh-ayu/SmoothBoot
 sh-ayu/SoundRadar
@@ -230,6 +233,7 @@ Thakurlavish0/Java-tick-command
 Thakurlavish0/UraniumClient
 theaddonn/Do-A-Barrel-Roll-Bedrock
 Timiya-re/LL3_Mine2
+Trenvyx/CubemapBin
 troveminecraft/ShanHai
 tutinoko2048/anti-bot
 tutinoko2048/q-log
@@ -266,6 +270,3 @@ Zxwmwmwm/LeviRec-LL-Android
 Zxwmwmwm/Screen-Stretch-LL-Android
 Zxwmwmwm/ZxAchievements-LL-Android
 Zxwmwmwm/ZxWorldoutline-LL-Android
-bamdaniyanaresh-png/No-cubes-bedrock-
-dekster276-a11y/FreelookTel
-Trenvyx/CubemapBin
