@@ -80,6 +80,7 @@ haojie06/LeviSafeZone
 heyhey123-git/plenty-healing
 honeymirror/RenderDragonShaderLoader
 HuHoBot/BDSAdapter
+indpriyanshuraj/mcbe-native-dynamic-brightness
 IceBlcokMC/DebugShape
 IceBlcokMC/PLand
 IceBlcokMC/PLand-LegacyRemoteCallApi
