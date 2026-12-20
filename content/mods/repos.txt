@@ -269,3 +269,4 @@ Zxwmwmwm/ZxAchievements-LL-Android
 Zxwmwmwm/ZxWorldoutline-LL-Android
 bamdaniyanaresh-png/No-cubes-bedrock-
 dekster276-a11y/FreelookTel
+Trenvyx/CubemapBin
