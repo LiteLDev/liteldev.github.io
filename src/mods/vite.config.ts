@@ -202,9 +202,9 @@ function devServerRender(): Plugin {
             res.end(entry.heroSvg(hero[1]));
             return;
           }
-          // Scaled icons are written by prerender.mjs; served from the build data here.
-          const icon = /^\/mods\/(icons\/[0-9a-f]+-\d+\.webp)$/.exec(url.split("?")[0] ?? "");
-          if (icon) {
+          // Generated SVGs and scaled originals are written by prerender.mjs.
+          const icon = /^\/mods\/(icons\/[0-9a-f]+(?:-\d+\.webp|\.svg))$/.exec(url.split("?")[0] ?? "");
+          if (icon?.[1]) {
             const entry = await server.ssrLoadModule("/entry-server.tsx");
             await entry.listRoutes();
             const body = entry.iconFiles().get(icon[1]);
@@ -212,7 +212,7 @@ function devServerRender(): Plugin {
               next();
               return;
             }
-            res.setHeader("Content-Type", "image/webp");
+            res.setHeader("Content-Type", icon[1].endsWith(".svg") ? "image/svg+xml" : "image/webp");
             res.end(body);
             return;
           }

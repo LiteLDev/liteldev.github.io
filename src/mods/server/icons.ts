@@ -2,7 +2,7 @@
 // those no longer load: template placeholders on example.com, deleted files,
 // GitHub pages instead of images. The build tries each one once; a mod
 // whose icon does not load as an image gets a generated one instead (see
-// `generateLogos` and `server/logo-art.ts`), so no visitor waits for a
+// `generateLogo` and `server/logo-art.ts`), so no visitor waits for a
 // request that is bound to fail.
 //
 // An icon that loads is also scaled down here, since the build has its bytes
@@ -12,15 +12,17 @@
 // Where it cannot be converted (sharp missing, an image it cannot read), the
 // page loads the original as before.
 import { createHash } from "node:crypto";
-import { ICON_WIDTHS, ownerAvatar } from "../lib/mods";
-import { catalogPlans, logoSvg, type LogoInput } from "./logo-art";
+import { BASE } from "../base-path.ts";
+import { ICON_WIDTHS } from "../lib/mods.ts";
+import { logoSvg, type LogoInput } from "./logo-art.ts";
 
 const TIMEOUT = 10_000;
 const MAX_BYTES = 1024 * 1024;
 const CONCURRENCY = 8;
 
-/** The scaled icons, by their path under the site (`icons/<hash>-<width>.webp`), for prerender.mjs. */
+/** Scaled originals and drawn SVGs by their path under the site, for prerender.mjs. */
 const files = new Map<string, Buffer>();
+const iconId = (body: Buffer) => createHash("sha256").update(body).digest("hex").slice(0, 16);
 
 export function iconFiles(): ReadonlyMap<string, Buffer> {
   return files;
@@ -63,7 +65,7 @@ function loadSharp(): Promise<Sharp | null> {
 async function scale(body: Buffer): Promise<string | undefined> {
   const sharp = await loadSharp();
   if (!sharp) return undefined;
-  const id = createHash("sha256").update(body).digest("hex").slice(0, 16);
+  const id = iconId(body);
   if (files.has(`icons/${id}-${ICON_WIDTHS[0]}.webp`)) return id;
   try {
     const scaled = await Promise.all(
@@ -82,56 +84,12 @@ async function scale(body: Buffer): Promise<string | undefined> {
   }
 }
 
-const AVATAR_SIZE = 152;
-
-/** The owner's GitHub avatar as a PNG `data:` URL, for the badge of a generated logo; undefined when it does not load. */
-async function avatarDataUrl(sharp: Sharp, owner: string): Promise<string | undefined> {
-  const body = await download(ownerAvatar(owner, AVATAR_SIZE));
-  if (!body) return undefined;
-  try {
-    const png = await sharp(body, { animated: false }).resize(AVATAR_SIZE, AVATAR_SIZE, { fit: "cover" }).png().toBuffer();
-    return `data:image/png;base64,${png.toString("base64")}`;
-  } catch {
-    return undefined;
-  }
-}
-
-/**
- * Logos for the mods that have none that loads (`server/logo-art.ts`),
- * scaled like any other icon: each mod's key → its scaled files' id. Empty
- * without sharp (the pages then show the pixel chest). The owner's avatar,
- * on the logo's badge, is downloaded here, once per owner.
- */
-export async function generateLogos(mods: ReadonlyMap<string, Omit<LogoInput, "avatar">>): Promise<Map<string, string>> {
-  const sharp = await loadSharp();
-  const ids = new Map<string, string>();
-  if (!sharp || mods.size === 0) return ids;
-  const avatars = new Map<string, Promise<string | undefined>>();
-  const avatar = (owner: string) => {
-    const key = owner.toLowerCase();
-    if (!avatars.has(key)) avatars.set(key, avatarDataUrl(sharp, owner));
-    return avatars.get(key)!;
-  };
-  // each mod's choices, unlike every other's where they can be
-  const plans = catalogPlans([...mods.values()]);
-  const queue = [...mods];
-  await Promise.all(
-    Array.from({ length: CONCURRENCY }, async () => {
-      for (let next = queue.shift(); next; next = queue.shift()) {
-        const [key, mod] = next;
-        try {
-          const svg = logoSvg({ ...mod, avatar: await avatar(mod.owner) }, plans.get(mod.id));
-          const png = await sharp(Buffer.from(svg)).png().toBuffer();
-          const id = await scale(png);
-          if (id) ids.set(key, id);
-        } catch (error) {
-          console.warn(`icons: no logo generated for ${key}: ${String(error)}`);
-        }
-      }
-    }),
-  );
-  console.log(`icons: ${ids.size} of ${mods.size} logos generated (${[...avatars.values()].length} avatars)`);
-  return ids;
+/** Draw once for every display density, without a network request or sharp. */
+export function generateLogo(mod: LogoInput): string {
+  const body = Buffer.from(logoSvg(mod));
+  const path = `icons/${iconId(body)}.svg`;
+  files.set(path, body);
+  return `${BASE}${path}`;
 }
 
 export interface IconCheck {

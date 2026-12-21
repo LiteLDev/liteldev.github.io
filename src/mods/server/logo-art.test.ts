@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { EMBLEMS, LAYOUT_KEYS, MATERIAL_KEYS, SKIES, catalogPlans, logoPlan, logoSvg, planKey, topicsOf } from "./logo-art.ts";
+import sharp from "sharp";
+import { logoPlan, logoSvg } from "./logo-art.ts";
+import { STYLES, styleFor } from "./logo-styles.ts";
+import { GENERAL, TOPICS, topicsOf } from "./logo-subjects.ts";
+import { generateLogo, iconFiles } from "./icons.ts";
 
-const mod = (id: string, name: string, description = "", tags: string[] = []) => ({ id, name, description, tags });
+const mod = (id: string, name: string, description = "", tags: string[] = []) => ({ id, name, description, tags, owner: id.split("/")[1]! });
 
 test("the topic comes from the name first, then the tags, then the description", () => {
   assert.equal(topicsOf(mod("github.com/a/LegacyMoney", "LegacyMoney", "LLMoney, adapted"))[0]?.key, "economy");
@@ -15,50 +19,73 @@ test("the topic comes from the name first, then the tags, then the description",
   assert.equal(topicsOf(mod("github.com/a/DearOreUI", "DearOreUI")).some((t) => t.key === "mining"), false);
 });
 
-test("a plan is the same every time, and a salt gives another", () => {
-  const m = mod("github.com/a/LegacyMoney", "LegacyMoney");
-  assert.deepEqual(logoPlan(m), logoPlan(m));
-  assert.equal(logoPlan(m).topic, "economy");
-  const salted = Array.from({ length: 6 }, (_, i) => JSON.stringify(logoPlan(m, i + 1)));
-  assert.ok(salted.some((p) => p !== JSON.stringify(logoPlan(m))));
-});
-
-test("a mod nothing is known about still gets a plan", () => {
-  const plan = logoPlan(mod("github.com/a/NeuroDragon", "NeuroDragon", "Description of NeuroDragon"));
-  assert.equal(plan.topic, "general");
-  assert.ok(plan.icon);
-});
-
-test("a catalogue's plans differ where they can", () => {
-  const mods = Array.from({ length: 12 }, (_, i) => mod(`github.com/o${i}/Money${i}`, `Money${i}`, "an economy plugin"));
-  const keys = [...catalogPlans(mods).values()].map(planKey);
-  assert.equal(new Set(keys).size, keys.length);
-});
-
-test("the logo is an SVG with the icon and the avatar badge, and no text", () => {
-  const input = { ...mod("github.com/a/LegacyMoney", "Legacy <Money>"), owner: "a", avatar: "data:image/png;base64,AAAA" };
-  const svg = logoSvg(input);
-  assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="288" height="288"/);
-  assert.match(svg, /<image [^>]*href="data:image\/png;base64,AAAA"/);
-  assert.match(svg, /<title>Legacy &lt;Money&gt;<\/title>/);
-  assert.doesNotMatch(svg, /<text/);
-  // without an avatar the badge shows a person
-  assert.doesNotMatch(logoSvg({ ...input, avatar: undefined }), /<image/);
-});
-
-test("every material, layout, emblem and sky draws", () => {
-  const seen = new Set<string>();
-  for (let i = 0; i < 400; i++) {
-    const input = { ...mod(`github.com/o/m${i}`, `m${i}`), owner: "o" };
-    const plan = logoPlan(input);
-    seen.add(plan.material).add(plan.layout).add(plan.emblem).add(plan.sky);
-    const svg = logoSvg(input, plan);
-    assert.doesNotMatch(svg, /NaN|undefined|Infinity/);
+test("synonyms and related projects keep the same subject regardless of owner", () => {
+  for (const [glyph, names] of Object.entries({
+    stack: ["RLXMoney", "LegacyMoney", "Coins", "Wallet", "商店", "經濟"],
+    portal: ["RLXTeleport", "TeleportSystem", "RLXWarp", "TPA", "快速传送", "回家"],
+    "archive-restore": ["BackupHelper", "EasyBackuper", "Back Up", "InventoryBackup", "回檔"],
+    fish: ["AutoFishing", "iAutomaticFishing", "钓鱼"],
+    pickaxe: ["FastMiner", "VeinMiner", "自动挖矿"],
+    gauge: ["LeviOptimize", "TPS", "性能优化"],
+  })) {
+    for (const [index, name] of names.entries()) {
+      const plan = logoPlan(mod(`github.com/Chat${index}/${name}`, name));
+      assert.equal(plan.subject.glyph, glyph, name);
+    }
   }
-  for (const key of [...MATERIAL_KEYS, ...LAYOUT_KEYS, ...EMBLEMS, ...SKIES]) assert.ok(seen.has(key), key);
+  const mixed = logoPlan(mod("github.com/a/InventoryBackup", "InventoryBackup", "a backpack", ["inventory"]));
+  assert.equal(mixed.subject.key, "inventory");
+  assert.equal(mixed.detail?.key, "backup");
+  assert.equal(logoPlan(mod("github.com/a/x", "TP", "a chat service", ["chat"])).subject.key, "teleport");
+  assert.equal(logoPlan(mod("github.com/a/x", "x", "performance", ["category:economy"])).subject.key, "economy");
 });
 
-test("a topic is built from its own materials", () => {
-  assert.ok(["gold", "quartz", "planks"].includes(logoPlan(mod("github.com/a/LegacyMoney", "LegacyMoney")).material));
-  for (let i = 0; i < 20; i++) assert.ok(["ore", "stone", "planks"].includes(logoPlan(mod(`github.com/o${i}/VeinMiner`, "VeinMiner")).material));
+test("only the normalized owner chooses the painter, never the subject", () => {
+  const a = logoPlan(mod("github.com/carefly/RLXMoney", "RLXMoney"));
+  const b = logoPlan({ ...mod("github.com/former/RLXTeleport", "RLXTeleport"), owner: " CareFly " });
+  assert.equal(a.style, b.style);
+  assert.notEqual(a.subject, b.subject);
+  assert.equal(logoPlan(mod("github.com/Money/NeuroDragon", "NeuroDragon")).subject, GENERAL);
+  assert.deepEqual(new Set(Array.from({ length: 2000 }, (_, i) => styleFor(`owner${i}`))), new Set(STYLES));
+});
+
+test("the build emits just one self-contained SVG, independent of catalogue membership and order", () => {
+  const input = mod("github.com/a/LegacyMoney", "Legacy <Money> & \u0000</title><image/>");
+  const path = generateLogo(input);
+  assert.match(path, /^\/mods\/icons\/[0-9a-f]{16}\.svg$/);
+  assert.equal(iconFiles().size, 1);
+  const body = iconFiles().get(path.slice("/mods/".length))!.toString();
+  assert.equal(body, logoSvg(input));
+  assert.match(body, /<title>Legacy &lt;Money&gt; &amp; &lt;\/title&gt;&lt;image\/&gt;<\/title>/);
+  generateLogo(mod("github.com/a/AnotherMoney", "AnotherMoney"));
+  assert.equal(generateLogo(input), path);
+  assert.equal(logoSvg(input), body);
+});
+
+test("every painter produces distinct geometry and a visible subject at 40 px", async () => {
+  assert.ok(STYLES.length >= 50);
+  assert.equal(new Set(STYLES.map((style) => style.id)).size, STYLES.length);
+  const input = mod("github.com/a/RLXMoney", "RLXMoney");
+  const shapes = new Set<string>();
+  const pixels = (svg: string) => sharp(Buffer.from(svg)).resize(40).removeAlpha().raw().toBuffer();
+  for (const style of STYLES) {
+    const svg = logoSvg(input, { ...logoPlan(input), style });
+    shapes.add(svg.replace(/#[\da-f]{6}/gi, "#000000"));
+    const withSubject = await pixels(svg);
+    const withoutSubject = await pixels(svg.replace(/<use [^>]*\/>/g, ""));
+    const changed = withSubject.filter((v, i) => Math.abs(v - withoutSubject[i]!) > 40);
+    assert.ok(changed.length > 160, `${style.id}: ${changed.length} changed channels`);
+  }
+  assert.equal(shapes.size, STYLES.length);
+});
+
+test("every subject works with every painter without text, embedded images or external references", () => {
+  const input = mod("github.com/a/x", "x");
+  for (const style of STYLES) {
+    for (const subject of [...TOPICS, GENERAL]) {
+      const svg = logoSvg(input, { subject, style, detail: TOPICS[0] });
+      assert.match(svg, /<g id="subject"><(?:path|circle|rect|ellipse|line|polyline|polygon) /);
+      assert.doesNotMatch(svg, /NaN|undefined|Infinity|<(?:text|image|script|foreignObject)|data:|href="(?!#)|url\((?!#)/i);
+    }
+  }
 });

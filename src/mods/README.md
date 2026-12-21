@@ -238,26 +238,20 @@ At build time (`src/mods/server/catalog.ts`) the registry is enriched with:
 
 ### Drawn logos
 
-A mod without a logo that loads gets one drawn at build time (`src/mods/server/logo-art.ts`), scaled like any other,
-in the manner of the logos mods ship: a small vector scene of textured isometric blocks under a sky, with an emblem
-for what the mod is about, and the owner's GitHub avatar as a round badge in the bottom-right corner. There is no
-text: the name is next to the logo wherever it is shown.
+A missing or unreachable logo gets a self-contained SVG drawn at build time (`src/mods/server/logo-art.ts`).
+The listing, detail and dependency views and the v4 and v5 APIs all use `/mods/icons/<content-hash>.svg`.
+The API's `logo` remains an absolute URL. No avatar, font, external image, raster copy or `sharp` is needed to
+draw these logos. Published logos still use the original URL in the API and scaled WebP variants on the site.
 
-- **Topic**: words in the name (and repository name) weigh most, then the tags, then the description; Latin words
-  match whole words (camelCase split, plurals and `-ing`/`-er`/`-ed` forms), Chinese anywhere. A topic gives the
-  emblem's icon (a [Lucide](https://lucide.dev) icon, `lucide-static`, a devDependency) and the materials that suit
-  it (an economy mod: gold, quartz or planks; a script engine: circuitry, obsidian or quartz); a mod that matches
-  none gets a general icon and any material.
-- **Everything else** is one choice per dimension, seeded by the id, so a mod keeps its logo from build to build:
-  the block that carries the emblem and what the others are made of (17 materials, each drawn with its own
-  texture: grass, stone, ore, planks, bricks, gold, crystal, obsidian, copper, ice, quartz, leaves, iron, circuitry,
-  magma, lamps, explosives); the layout (one block, two side by side, a tower, steps, a corner or a platform, on the
-  ground or floating over hanging rock); the emblem (on a plate on the block's face, in a coin floating above it, or
-  as a hologram over it); the sky (day, dusk, night, a studio light or pastel); and what is in the air (sparkles,
-  motes, small cubes, or nothing).
-- **No two alike**: in id order, a mod whose icon, material and emblem an earlier mod already has is planned
-  again (another seed, or its second topic) — up to a dozen times.
-- The API's `logo` for such a mod is the drawn logo's 288 px WebP (the owner's avatar only in a build without sharp).
+- **Subject** (`logo-subjects.ts`): the mod and repository names, tags and description vote in that order
+  (4, 2 and 1 points). English words are split at case boundaries; Chinese phrases, common aliases and
+  abbreviations are also recognised. Each topic has a fixed outline, drawn here or from [Lucide](https://lucide.dev).
+  `RLXMoney` and `LegacyMoney` both show stacked coins; `RLXTeleport` and `TeleportSystem` show a portal and arrow.
+  A second topic can add a small corner mark. Without a match the subject is a puzzle piece.
+- **Style** (`logo-styles.ts`): 50 historical art traditions have individual SVG painters. For each owner
+  (trimmed and lowercased), the style with the highest hash of `owner/style-id` wins. Keep IDs stable when
+  extending the collection. Reordering the styles or adding another mod cannot change an existing assignment.
+  For example, `carefly`'s money and teleport mods share their palette, composition and stroke treatment.
 
 ### Galleries
 

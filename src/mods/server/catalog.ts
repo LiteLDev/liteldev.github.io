@@ -10,10 +10,10 @@ import { LEVILAMINA_PATH, sidesIn, splitDependency, targetOf } from "../lib/mani
 import { popularity } from "../lib/popularity";
 import { interleave, rankScores, trendScores, type RankRow } from "../lib/ranking";
 import { updateUrl, type RepositoryRenames } from "../lib/markdown";
-import { getAllVersions, getDefaultSelection, ownerOf } from "../lib/mods";
+import { getAllVersions, getDefaultSelection, isGeneratedLogo, ownerOf } from "../lib/mods";
 import type { Catalog, CatalogEntry, LipDoc, LipEntry, ModIndex, RelatedMod, VersionTarget } from "../types";
 import { fetchRepoMeta, repositoryRenames, type RepoMeta } from "./github";
-import { checkIcons, generateLogos } from "./icons";
+import { checkIcons, generateLogo } from "./icons";
 import { loadRegistry, type ManifestOrigin } from "./registry";
 
 const DESCRIPTION_MAX = 200;
@@ -70,7 +70,7 @@ type UnrankedEntry = Omit<CatalogEntry, "rank" | "popularityRank" | "heat">;
 function rankRow(e: UnrankedEntry, repo: RepoMeta | undefined, withOwner: boolean): RankRow {
   const since = Date.parse(repo?.createdAt ?? e.updated);
   const covariates: Record<string, number> = {
-    icon: e.logo ? 1 : 0,
+    icon: isGeneratedLogo(e.logo) ? 0 : 1,
     license: e.license ? 1 : 0,
     featured: hasFeaturedTag(e.tags) ? 1 : 0,
   };
@@ -166,26 +166,6 @@ async function build(): Promise<BuildData> {
   }
   // the logos that load, each scaled down to the sizes the pages show (server/icons.ts)
   const loadable = await checkIcons(logoUrls.values());
-  const generated = await generateLogos(
-    new Map(
-      paged
-        .filter((id) => !loadable.has(logoUrls.get(id) ?? ""))
-        .map((id) => {
-          const { info } = index.packages[id]!;
-          const repo = meta.get(id);
-          return [
-            id,
-            {
-              id,
-              name: info.name || id.split("/").at(-1)!,
-              description: info.description ?? "",
-              tags: Array.isArray(info.tags) ? info.tags : [],
-              owner: repo ? (repo.url.split("/")[3] ?? ownerOf(id)) : ownerOf(id),
-            },
-          ];
-        }),
-    ),
-  );
   const gameVersions = resolveGameVersions(launcher);
   const games = resolveGames(docs);
 
@@ -196,16 +176,17 @@ async function build(): Promise<BuildData> {
     const repo = meta.get(id);
     const owner = repo ? (repo.url.split("/")[3] ?? ownerOf(id)) : ownerOf(id);
     const logo = logoUrls.get(id);
+    const name = mod.info.name || id.split("/").at(-1)!;
+    const description = mod.info.description ?? "";
+    const checked = logo && loadable.get(logo);
     return {
       id,
-      name: mod.info.name || id.split("/").at(-1)!,
-      description: truncate(mod.info.description ?? ""),
+      name,
+      description: truncate(description),
       owner,
-      ...(logo && loadable.has(logo)
-        ? { logo, ...(loadable.get(logo)!.id ? { logoId: loadable.get(logo)!.id } : {}) }
-        : generated.has(id)
-          ? { logoId: generated.get(id)!, logoGenerated: true as const }
-          : {}),
+      ...(logo && checked
+        ? { logo, ...(checked.id ? { logoId: checked.id } : {}) }
+        : { logo: generateLogo({ id, name, description, tags, owner }) }),
       tags,
       side: sidesIn(entries),
       platform: [...new Set(entries.map((e) => e.platform))].sort(),
@@ -310,7 +291,7 @@ export function related(data: BuildData, id: string): RelatedMod {
       id: entry.id,
       name: entry.name,
       owner: entry.owner,
-      ...(entry.logo ? { logo: entry.logo } : {}),
+      logo: entry.logo,
       ...(entry.logoId ? { logoId: entry.logoId } : {}),
       listed: true,
     };

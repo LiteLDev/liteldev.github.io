@@ -50,7 +50,7 @@ for (const [path, { body }] of ssr.showcaseFiles()) {
   writeFileSync(`dist/${path}`, body);
 }
 
-// The mods' icons, scaled down to the sizes the pages show them at (see src/mods/server/icons.ts).
+// Scaled original icons and generated SVGs (see src/mods/server/icons.ts).
 for (const [path, body] of ssr.iconFiles()) {
   mkdirSync(dirname(`dist/${path}`), { recursive: true });
   writeFileSync(`dist/${path}`, body);

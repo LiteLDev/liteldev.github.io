@@ -21,13 +21,11 @@ import {
   getAllVersions,
   getManifestUrl,
   getReleaseUrl,
-  ICON_WIDTHS,
-  iconPath,
   installCommand,
+  isGeneratedLogo,
   isPrerelease,
   modJsonPath,
   modPath,
-  ownerAvatar,
 } from "../lib/mods";
 import { SITE_ORIGIN } from "../page-data";
 import type { CatalogEntry, CatalogEntryJson, CatalogJson, ModJson, ModRefJson, RelatedMod, VersionJson } from "../types";
@@ -38,12 +36,8 @@ const url = (path: string) => `${SITE_ORIGIN}${encodeURI(path)}`;
 
 const ref = ({ id, name, owner, listed }: RelatedMod): ModRefJson => ({ id, name, owner, ...(listed ? { url: url(modPath(id)) } : {}) });
 
-/**
- * A mod's logo for launchers: its own, else the one the build drew (its largest
- * size), else (a build without sharp) its owner's avatar.
- */
-const logoUrl = (e: CatalogEntry) =>
-  e.logo ?? (e.logoGenerated && e.logoId ? url(iconPath(e.logoId, ICON_WIDTHS.at(-1)!)) : ownerAvatar(e.owner));
+/** Launchers get the published URL or the very same SVG as the page. */
+const logoUrl = (e: CatalogEntry) => isGeneratedLogo(e.logo) ? url(e.logo) : e.logo;
 
 /** A version of the JSON: 5 (legacy client variants folded) or 4 (frozen, as published). */
 export type ApiVersion = 4 | 5;

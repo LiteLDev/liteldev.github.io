@@ -93,15 +93,10 @@ export interface CatalogEntry {
   description: string;
   /** The repository owner, where the repository lives today (the author). */
   owner: string;
-  /** The mod's own logo, when the build could load it. */
-  logo?: string;
-  /**
-   * The logo scaled down at build time (`lib/mods.ts` iconPath): shown instead of `logo` (which stays the
-   * original); for a mod without a logo that loads, the one the build drew (`server/logo-art.ts`).
-   */
+  /** The published HTTPS URL or the local path of a generated SVG. */
+  logo: string;
+  /** Scaled WebP variants of a published logo only (`lib/mods.ts` iconPath). */
   logoId?: string;
-  /** `logoId` is a drawn logo, not the mod's own. */
-  logoGenerated?: true;
   /** Raw manifest tags. */
   tags: string[];
   /** Sides any entry of the latest version runs on (server first); empty when it has none. */

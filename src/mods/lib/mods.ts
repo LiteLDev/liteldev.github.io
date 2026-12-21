@@ -44,8 +44,11 @@ export function ownerUrl(owner: string): string {
 /** The widths a mod's icon is served at (scaled at build time, see server/icons.ts): 40, 72 and 96 px slots at 1x–3x. */
 export const ICON_WIDTHS = [96, 144, 288] as const;
 
-/** A scaled icon's file at `width` (`id`: `CatalogEntry.iconId`). */
+/** A scaled icon's file at `width` (`id`: `CatalogEntry.logoId`). */
 export const iconPath = (id: string, width: number) => `${BASE}icons/${id}-${width}.webp`;
+
+/** Manifest logos are always absolute HTTPS URLs; only drawn logos are local. */
+export const isGeneratedLogo = (logo: string) => logo.startsWith(`${BASE}icons/`);
 
 /** A GitHub user's or organisation's avatar (answers 200 directly, no redirect). */
 export function ownerAvatar(owner: string, size = 144): string {

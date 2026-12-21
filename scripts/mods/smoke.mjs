@@ -651,7 +651,33 @@ await check("JSON: version 5 folds tooth.json versions' legacy client variants, 
   assert(listing.mods.every((m) => m.json.includes("/api/v5/mods/")), "the v5 listing links to other JSON");
   const old = await get("/api/v4/mods/index.json");
   assert(old.mods.every((m) => m.json.includes("/api/v4/mods/")), "the v4 listing links to other JSON");
+  for (const api of [listing, old]) {
+    const logos = new Map(api.mods.map((m) => [m.id, m.logo]));
+    for (const entry of catalog) {
+      const expected = entry.logo.startsWith("/") ? `https://levimc.org${entry.logo}` : entry.logo;
+      assert(logos.get(entry.id) === expected, `${entry.id}: API logo differs from the catalogue`);
+    }
+  }
   return `${tooth(v5.versions).length} tooth.json versions folded; ${withClientBuilds.length} versions with builds.client`;
+});
+
+await check("generated logos: pages and both API versions share one SVG", async () => {
+  const drawn = catalog.filter((e) => e.logo.startsWith("/"));
+  for (const entry of drawn) {
+    assert(!entry.logoId && /^\/mods\/icons\/[0-9a-f]+\.svg$/.test(entry.logo), `${entry.id}: not a single SVG`);
+  }
+  const sample = drawn[0];
+  if (!sample) return "all mods have published logos";
+  for (const v of [4, 5]) {
+    const data = await (await fetch(new URL(`/api/v${v}/mods/${sample.id}/index.json`, root))).json();
+    assert(data.logo === `https://levimc.org${sample.logo}`, `v${v}: wrong detail logo`);
+  }
+  const { page } = await open(`${sample.id}/`);
+  const image = page.locator(`img.mods-icon[src="${sample.logo}"]`).first();
+  await image.evaluate((img) => /** @type {HTMLImageElement} */ (img).decode());
+  assert(!(await image.getAttribute("srcset")), "generated SVG should not have a srcset");
+  await page.close();
+  return `${drawn.length} generated logos`;
 });
 
 await check("JSON: Minecraft v5 version APIs (bds, gdk, android) and v4 compatibility copy", async () => {

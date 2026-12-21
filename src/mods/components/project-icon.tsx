@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ICON_WIDTHS, iconPath } from "../lib/mods";
 
 interface ProjectIconProps {
-  /** The mod's own icon (checked at build time), if any. */
+  /** A published URL or a generated SVG path. Unlisted dependencies may have neither. */
   icon?: string;
-  /** The icon scaled down at build time (server/icons.ts), or the one drawn there: served instead of `icon`. */
+  /** Only published images with scaled WebP variants have a srcset. */
   iconId?: string;
   /** Intrinsic size in CSS px; the stylesheet sizes the box per context. */
   size: number;

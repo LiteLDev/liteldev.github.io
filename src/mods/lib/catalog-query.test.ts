@@ -20,6 +20,7 @@ const entry = (id: string, over: Partial<CatalogEntry> = {}): CatalogEntry => ({
   name: id.split("/").at(-1)!,
   description: "",
   owner: id.split("/")[1]!,
+  logo: "/mods/icons/abcd.svg",
   tags: [],
   side: ["server"],
   platform: ["win-x64"],
