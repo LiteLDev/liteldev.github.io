@@ -32,6 +32,24 @@ tags = ["utility"]
 logo = "https://avatars.githubusercontent.com/u/<your user id>"
 ```
 
+### 添加模组图标（可选）
+
+`[info]` 下的 `logo` 字段用于设置在资源和 LeviLauncher 中显示的模组图标。若要使用自定义图标，可以将图片文件提交到仓库中（例如放在仓库根目录的 `logo.png`），然后将 `logo` 指向它的 GitHub 原始文件地址：
+
+```toml
+logo = "https://raw.githubusercontent.com/<you>/my-mod/main/logo.png"
+```
+
+你也可以使用自己的 GitHub 头像（`https://avatars.githubusercontent.com/<you>`），或者直接删掉 `logo` 这一行——未设置 `logo` 时，资源页会自动为你的模组生成一个默认图标。
+
+填写 `logo` 时需要注意：
+
+- 网址必须以 `https://` 开头，否则 `lip` 会判定 `lip.toml` 无效。
+- 网址必须（直接或经重定向后）返回图片本身，而不能是网页。请使用 `raw.githubusercontent.com/...`，不要使用包含 `/blob/` 的 GitHub 网页链接。
+- 建议使用 1 MB 以内的正方形图片（PNG、WebP 或 JPEG）；资源页在构建时会自动缩放，非正方形图片会被裁剪为正方形。
+
+### 配置变体
+
 接着，修改两个 `[[variants.""]]` 条目（一个为 `side = "server"`，另一个为 `side = "client"`）：
 
 - 在 `deps` 中设置模组适用的 LeviLamina 版本范围。服务端条目使用类似 `"26.60.*"` 的范围，与你在 `xmake.lua` 中固定的版本保持一致。客户端范围请保留原有的注释和写法。

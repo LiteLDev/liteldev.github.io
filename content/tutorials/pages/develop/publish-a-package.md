@@ -32,6 +32,24 @@ tags = ["utility"]
 logo = "https://avatars.githubusercontent.com/u/<your user id>"
 ```
 
+### Add a logo (optional)
+
+`logo` under `[info]` sets the icon shown on Resources and in LeviLauncher. To use a custom logo, commit an image file to your repository (for example `logo.png` at the root) and point `logo` to its raw GitHub URL:
+
+```toml
+logo = "https://raw.githubusercontent.com/<you>/my-mod/main/logo.png"
+```
+
+You can also use your GitHub avatar (`https://avatars.githubusercontent.com/<you>`) or delete the `logo` line altogether—if `logo` is omitted, Resources generates an icon for your mod automatically.
+
+When setting `logo`:
+
+- The URL must start with `https://`, or `lip` will reject `lip.toml`.
+- The URL must return an image file (directly or after redirects), not a web page. Use `raw.githubusercontent.com/...` rather than a `github.com/.../blob/...` link.
+- Use a square image (PNG, WebP, or JPEG) under 1 MB. Resources scales it down and crops non-square images to a square.
+
+### Configure the variants
+
 Then, in both `[[variants.""]]` entries (one with `side = "server"` and one with `side = "client"`):
 
 - In `deps`, set the range of LeviLamina versions the mod works with. The server entry takes a range such as `"26.60.*"`, matching the version you pinned in `xmake.lua`. Keep the comment and the format of the client range.
