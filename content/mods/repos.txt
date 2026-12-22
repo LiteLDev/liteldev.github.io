@@ -51,6 +51,7 @@ engsr6982/TeleportSystem
 Eragon327/LazyBedrockBreaker2
 Eragon327/NeuroDragon
 Eragon327/OreUIGuard
+fABsonSwitch/AccessibleStep
 FeixiangTMC/Stipuleroo
 fruit-jazz/PatPat-Bedrock
 GamingPrince76/Levi-Freecam
