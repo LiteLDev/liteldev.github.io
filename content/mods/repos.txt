@@ -3,6 +3,7 @@ AFAlimru/Tessera
 amatouhake/LaminaPeek
 amatouhake/LaminaSort
 amatouhake/Lamium
+assercre/ContainerPeek
 bamdaniyanaresh-png/No-cubes-bedrock-
 bamdaniyanaresh-png/Proximity-voice-chat-bedrock
 carefly/RLXMoney
