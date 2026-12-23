@@ -125,6 +125,7 @@ Long-Zixuan/EMC-LeviLamina-Release
 Long-Zixuan/Enchanted-Golden-Apple-Crafting-LeviLamina
 Long-Zixuan/SophisticatedBackpacks-LeviLamina-Release
 Long-Zixuan/Twilightforest-LeviLamina
+Long-Zixuan/UncraftingTable-LeviLamina
 LordBombardir/LLPlaceholderApi
 LordBombardir/LLPowerRanks
 LordBombardir/LLRconServer
