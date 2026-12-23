@@ -32,6 +32,7 @@ copper-lamp/Dear-OreUI
 CoralFans-Dev/CFSP
 CoralFans-Dev/CoralFans
 CoralFans-Dev/CoralMap
+damnminecraftxyzxyzxyz-ship-it/BediEditor
 dekster276-a11y/FreelookTel
 Deredaya03/JocsPrint-Distribution
 dip-playzzz/Ampere-Lite
