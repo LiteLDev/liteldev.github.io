@@ -6,10 +6,6 @@ By the end of this tutorial, you will be playing Minecraft Bedrock Edition on Wi
 Browsing and installing Arke shader packs from CurseForge requires LeviLauncher 1.2.0 or later.
 :::
 
-::: info Windows only
-Arke is built for Windows (x64, Direct3D 12), so this tutorial is for Windows and does not cover macOS. Arke has no Android build yet (Android support is on Arke's plan list). If you play on macOS or with LeviLauncher for Android, see [Play with mods](./install-mods.md) and [Add behavior packs and resource packs](./add-ons.md).
-:::
-
 ## What you need
 
 - Windows 10 or Windows 11, 64-bit (Arke is a Windows x64 client mod).
