@@ -53,6 +53,7 @@ Eragon327/LazyBedrockBreaker2
 Eragon327/NeuroDragon
 Eragon327/OreUIGuard
 fABsonSwitch/AccessibleStep
+fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
 FeixiangTMC/Stipuleroo
 fruit-jazz/PatPat-Bedrock
