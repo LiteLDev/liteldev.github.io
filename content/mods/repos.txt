@@ -105,6 +105,7 @@ lgc-LLDev/FormAPIEx
 lgc-LLDev/NBSPlayer
 liNoyn/BeFM
 liNoyn/Beous
+liNoyn/Harness
 liNoyn/InventorySync
 liNoyn/ItemScroller
 liNoyn/MiniHUD
