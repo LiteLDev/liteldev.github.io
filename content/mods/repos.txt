@@ -180,6 +180,7 @@ odorajbotoj/lualoader
 odorajbotoj/lualoader-plugin-demo
 OEOTYAN/BedrockServerClientInterface
 owoser/BedrockOps
+owoser/BedrockThrow
 owoser/ServerListEnhancer
 pingguo114514/AddonsManager
 pingguo114514/DisconnectScreen
