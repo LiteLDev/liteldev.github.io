@@ -112,6 +112,7 @@ liNoyn/Harness
 liNoyn/InventorySync
 liNoyn/ItemScroller
 liNoyn/MiniHUD
+liNoyn/ModMenu
 liNoyn/WorldAtlas
 LiteLDev/Arke
 LiteLDev/iListenAttentively
