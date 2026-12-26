@@ -55,6 +55,7 @@ engsr6982/TeleportSystem
 Eragon327/LazyBedrockBreaker2
 Eragon327/NeuroDragon
 Eragon327/OreUIGuard
+EventCoreMc/Events_armor_hud
 fABsonSwitch/AccessibleStep
 fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
