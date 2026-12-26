@@ -59,6 +59,7 @@ EventCoreMc/Events_armor_hud
 fABsonSwitch/AccessibleStep
 fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
+fABsonSwitch/EpicFight-SkillTree
 FeixiangTMC/Stipuleroo
 fruit-jazz/PatPat-Bedrock
 GamingPrince76/Levi-Freecam
