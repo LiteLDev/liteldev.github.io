@@ -247,6 +247,7 @@ Thakurlavish0/Java-tick-command
 Thakurlavish0/UraniumClient
 theaddonn/Do-A-Barrel-Roll-Bedrock
 Timiya-re/LL3_Mine2
+Trenvyx/ChristmasChests
 Trenvyx/CubemapBin
 troveminecraft/ShanHai
 tutinoko2048/anti-bot
