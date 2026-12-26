@@ -57,6 +57,7 @@ Eragon327/NeuroDragon
 Eragon327/OreUIGuard
 EventCoreMc/Events_armor_hud
 fABsonSwitch/AccessibleStep
+fABsonSwitch/EpicFight
 fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
 FeixiangTMC/Stipuleroo
