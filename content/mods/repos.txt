@@ -6,6 +6,7 @@ amatouhake/Lamium
 assercre/ContainerPeek
 bamdaniyanaresh-png/No-cubes-bedrock-
 bamdaniyanaresh-png/Proximity-voice-chat-bedrock
+BeeLeap/LuckyClover-Moderation
 carefly/RLXMoney
 carefly/RLXTeleport
 Cascatelle/LLLayerRidge
@@ -26,6 +27,7 @@ cngege/DispenserGetLavaFromCauldron
 cngege/DropItemx100
 cngege/TreeSliceOreDig
 CodeOfCraft/WorldDL
+CometwoGaming-dev/HitboxViz
 CoozillaX/PlayerBridge
 copper-lamp/BSChat
 copper-lamp/Dear-OreUI
@@ -33,6 +35,7 @@ CoralFans-Dev/CFSP
 CoralFans-Dev/CoralFans
 CoralFans-Dev/CoralMap
 dekster276-a11y/FreelookTel
+dekster276-a11y/RiftView
 Deredaya03/JocsPrint-Distribution
 dip-playzzz/Ampere-Lite
 dip-playzzz/AppleSkin-bedrock
@@ -85,11 +88,11 @@ haojie06/LeviSafeZone
 heyhey123-git/plenty-healing
 honeymirror/RenderDragonShaderLoader
 HuHoBot/BDSAdapter
-indpriyanshuraj/mcbe-native-dynamic-brightness
 IceBlcokMC/DebugShape
 IceBlcokMC/PLand
 IceBlcokMC/PLand-LegacyRemoteCallApi
 Ieckseyr/HologramLib
+indpriyanshuraj/mcbe-native-dynamic-brightness
 jasmijasmi/VV-toggle
 killcerr/better-ban
 killcerr/MinecartSpeedPlus
@@ -283,5 +286,3 @@ Zxwmwmwm/Screen-Stretch-LL-Android
 Zxwmwmwm/ZxAchievements-LL-Android
 Zxwmwmwm/ZxGFX-LL-Android
 Zxwmwmwm/ZxWorldoutline-LL-Android
-dekster276-a11y/RiftView
-CometwoGaming-dev/HitboxViz
