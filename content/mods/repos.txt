@@ -1,3 +1,4 @@
+AFAlimru/BetterCommandsBE
 AFAlimru/ModMenuBE
 AFAlimru/Tessera
 amatouhake/LaminaPeek
