@@ -1,3 +1,4 @@
+188zhuyaqi/MoreInfo
 AFAlimru/BetterCommandsBE
 AFAlimru/ModMenuBE
 AFAlimru/Tessera
@@ -59,9 +60,9 @@ Eragon327/OreUIGuard
 EventCoreMc/Events_armor_hud
 fABsonSwitch/AccessibleStep
 fABsonSwitch/EpicFight
+fABsonSwitch/EpicFight-SkillTree
 fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
-fABsonSwitch/EpicFight-SkillTree
 fABsonSwitch/fABsPhysicsPro
 FeixiangTMC/Stipuleroo
 fruit-jazz/PatPat-Bedrock
@@ -139,6 +140,7 @@ Long-Zixuan/Enchanted-Golden-Apple-Crafting-LeviLamina
 Long-Zixuan/SophisticatedBackpacks-LeviLamina-Release
 Long-Zixuan/Twilightforest-LeviLamina
 Long-Zixuan/UncraftingTable-LeviLamina
+Long-Zixuan/MCBE-Statistics-Server-Release
 LordBombardir/LLPlaceholderApi
 LordBombardir/LLPowerRanks
 LordBombardir/LLRconServer
@@ -195,6 +197,7 @@ PuceLi/NameTagPlus
 PuceLi/NoteBot
 PuceLi/PlayerIPregion
 qing85566/ChiyanMap
+qing85566/MinecartChunkLoader
 quizhizhe/Tooth-LLCheckBag
 QYCottage/BedrockTools
 RadiantByte/ColoredLights
