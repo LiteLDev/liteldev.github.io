@@ -62,6 +62,7 @@ fABsonSwitch/EpicFight
 fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
 fABsonSwitch/EpicFight-SkillTree
+fABsonSwitch/fABsPhysicsPro
 FeixiangTMC/Stipuleroo
 fruit-jazz/PatPat-Bedrock
 GamingPrince76/Levi-Freecam
