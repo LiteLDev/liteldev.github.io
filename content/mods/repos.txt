@@ -141,6 +141,7 @@ Long-Zixuan/SophisticatedBackpacks-LeviLamina-Release
 Long-Zixuan/Twilightforest-LeviLamina
 Long-Zixuan/UncraftingTable-LeviLamina
 Long-Zixuan/MCBE-Statistics-Server-Release
+Long-Zixuan/Jades
 LordBombardir/LLPlaceholderApi
 LordBombardir/LLPowerRanks
 LordBombardir/LLRconServer
