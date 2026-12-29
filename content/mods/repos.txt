@@ -61,9 +61,9 @@ EventCoreMc/Events_armor_hud
 fABsonSwitch/AccessibleStep
 fABsonSwitch/EpicFight
 fABsonSwitch/EpicFight-SkillTree
+fABsonSwitch/fABsPhysicsPro
 fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
-fABsonSwitch/fABsPhysicsPro
 FeixiangTMC/Stipuleroo
 fruit-jazz/PatPat-Bedrock
 GamingPrince76/Levi-Freecam
@@ -101,6 +101,7 @@ IceBlcokMC/PLand-LegacyRemoteCallApi
 Ieckseyr/HologramLib
 indpriyanshuraj/mcbe-native-dynamic-brightness
 jasmijasmi/VV-toggle
+Kashifro/ShulkerPrev
 killcerr/better-ban
 killcerr/MinecartSpeedPlus
 killcerr/rocksdb-storage
@@ -137,11 +138,11 @@ LL-LSE-Lab/MelonRind
 loitietu/LOICollectionA
 Long-Zixuan/EMC-LeviLamina-Release
 Long-Zixuan/Enchanted-Golden-Apple-Crafting-LeviLamina
+Long-Zixuan/Jades
+Long-Zixuan/MCBE-Statistics-Server-Release
 Long-Zixuan/SophisticatedBackpacks-LeviLamina-Release
 Long-Zixuan/Twilightforest-LeviLamina
 Long-Zixuan/UncraftingTable-LeviLamina
-Long-Zixuan/MCBE-Statistics-Server-Release
-Long-Zixuan/Jades
 LordBombardir/LLPlaceholderApi
 LordBombardir/LLPowerRanks
 LordBombardir/LLRconServer
