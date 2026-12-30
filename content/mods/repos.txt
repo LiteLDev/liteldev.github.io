@@ -64,6 +64,7 @@ fABsonSwitch/AccessibleStep
 fABsonSwitch/EpicFight
 fABsonSwitch/EpicFight-SkillTree
 fABsonSwitch/fABsPhysicsPro
+fABsonSwitch/fABsPunchy
 fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
 FeixiangTMC/Stipuleroo
