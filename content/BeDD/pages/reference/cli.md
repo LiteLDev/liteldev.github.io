@@ -71,12 +71,15 @@ that announced a BeDD endpoint. An [Android](/guide/android) endpoint first rece
 | Flag | |
 |---|---|
 | `--pid <pid>` | stops this game |
-| `--all` | stops every game of BeDD's instances |
-| `-y`, `--yes` | does not ask before stopping every game |
+| `--all` | selects games in this BeDD home. To stop them, specify either `--label <name>` (exact, case-sensitive match) or `--force` (all labels, including unlabelled games) |
+| `--include-devices` | includes physical Android devices in `--all`; otherwise they are skipped |
+| `--dry-run` | lists targets without stopping them; `--all` can omit both `--label` and `--force` here |
+| `-y`, `--yes` | skips confirmation only |
 
 ```powershell
 BeDD.exe stop --pid 12345
-BeDD.exe stop --all --yes
+BeDD.exe stop --all --dry-run
+BeDD.exe stop --all --label smoke --yes
 ```
 
 ## Instances
@@ -137,14 +140,16 @@ Dedicated servers for [client + server mode](/guide/modes#client-server), stored
 
 | Command | |
 |---|---|
-| `manager open` | open the manager window, or bring it to the front. `--preview-fps <float>` (default `BEDD_PREVIEW_FPS`) and `--preview-width <int>` (default `BEDD_PREVIEW_WIDTH`): frame-streamed previews ([Android](/guide/android)), applied when it starts a new manager; `--foreground`: run it in this process; `--timeout <seconds>` (`15`) |
-| `manager status` | whether the manager window is running, and its process ID; exits with code `0` either way |
+| `manager open` | open the manager window, or bring it to the front. `--preview-fps <float>` (default `BEDD_PREVIEW_FPS`) and `--preview-width <int>` (default `BEDD_PREVIEW_WIDTH`) set the frame rate and maximum dimension in pixels for [Android](/guide/android) scrcpy previews when starting a new manager; `--foreground`: run it in this process; `--timeout <seconds>` (`15`) |
+| `manager status` | whether the manager window is running, and its process ID; `--json` also reports `state` and, when available, `previews[]`. Exits with code `0` either way |
 | `manager stop` | close the manager window and every game it shows (each receives `{op:"close"}` and is killed after 10 s), then wait for it to exit. `-y`, `--yes`: do not prompt; `--timeout <seconds>` (`60`) |
 
 ## Android
 
 Emulators (VMs) and physical devices over ADB. Guide: [Android](/guide/android). Commands that pick a target take
 `-s`, `--serial <id>` (default: the only online one) and `--mode auto|vm|device` (`auto`).
+
+For `android launch`, `android attach`, and `android proxy`, `--auto-discover` defaults to `true`. Use `--remote-port` and optionally `--remote-token` to connect to a specific native mod endpoint, or `--auto-discover=false` to disable discovery.
 
 | Command | |
 |---|---|
@@ -157,13 +162,13 @@ Emulators (VMs) and physical devices over ADB. Guide: [Android](/guide/android).
 | `android vm list` (`ls`) | lists the AVDs and which run |
 | `android vm create <name>` | creates an AVD. `--api`, `--playstore` / `--no-playstore`, `--width` (`1280`), `--height` (`720`), `--ram` (`3072` MB), `--disk` (`8192` MB), `--cores` (`3`), `--auto-setup` |
 | `android vm config <name>` | changes a stopped AVD: `--ram`, `--cores`, `--width`, `--height`, `--gpu` |
-| `android vm start <name>` | starts an AVD and waits for it to boot (off-screen window by default). `--headless`, `--window`, `--port`, `--gpu` (`host`), `--memory`, `--cores`, `--wipe-data`, `--timeout` (`120` s), `--proxy <url\|auto\|none>` |
+| `android vm start <name>` | starts an AVD with `-no-window`, waits for boot, and checks Google sign-in. Never opens the manager window; `--headless` is accepted for compatibility. `--port`, `--gpu` (`host`), `--memory`, `--cores`, `--wipe-data`, `--timeout` (`120` s), `--proxy <url\|auto\|none>` |
 | `android vm stop <serial-or-avd>` | shuts an emulator down |
 | `android vm remove <name>` (`rm`) | deletes a stopped AVD |
-| `android vm auth [<name>]` | checks the Google sign-in and shows the window to sign in if needed. `--check-only`, `--auto-window`, `--timeout` (`300` s) |
+| `android vm auth [<name>]` | checks Google sign-in. `--auto-window` temporarily restarts a windowless VM with a window for sign-in and restores `-no-window` on success. `--check-only` skips interactive sign-in; `--timeout` (`300` s) |
 | `android mod install` | puts the Android mod into LeviLauncher's mods (`--from` a folder or `.levipack`, else `BEDD_ANDROID_MOD_DIR`, else `mod\android` next to `BeDD.exe`, else a build of the checkout). `--download`: from the latest release of `--repo` (`LiteLDev/BeDD`) when no build is found; `--version <ver>`: only this Minecraft version; `--force`; `--levipack`: push the `.levipack` to `/sdcard/Download` instead (`--dest <path>`; `--open-installer`: open it in LeviLauncher) |
-| `android launch` | starts or reuses the target, launches the app `--app` names (with LeviLauncher, after updating the mod), and prints its endpoint like `launch`. `--avd <name>`, `--headless`, `--window`, and `vm start`'s `--port`, `--gpu`, `--memory`, `--cores`, `--proxy`; `--app auto\|levilauncher\|minecraft\|none` (`none`), `--version <ver>` (a LeviLauncher version folder; implies `--app levilauncher` and `--auto-discover`), `--no-mod-sync`, `--mc-version <ver>` (only this version's mod), `--auto-auth` (`--auth-timeout`, `300` s), `--auto-setup`, `--auto-discover` (`--discover-timeout`), `--remote-port`/`--remote-token`, `--render-distance <chunks>`, `--stop-vm-on-close`, `--stop-app-on-close`, `--no-manager`, `--label` |
-| `android attach` | starts a proxy for a target that already runs and prints its endpoint. `--auto-discover` or `--remote-port`/`--remote-token`: forward to the mod in the game |
+| `android launch` | starts or reuses the target (emulators use `-no-window`), launches the selected app, and prints its endpoint. `--no-manager` skips manager startup; `--headless` also hides the session from a running manager. `--avd <name>`, `--port`, `--gpu`, `--memory`, `--cores`, `--proxy`; `--app auto\|levilauncher\|minecraft\|none` (`none`), `--version <ver>` (a LeviLauncher version folder; implies `--app levilauncher`), `--no-mod-sync`, `--mc-version <ver>` (only this version's mod), `--auto-setup`, `--discover-timeout`, `--render-distance <chunks>`, `--stop-vm-on-close`, `--stop-app-on-close`, `--label`. `--auto-auth` and `--auth-timeout` are accepted for compatibility; launch only checks sign-in |
+| `android attach` | starts a proxy for a running target and prints its endpoint |
 | `android proxy` | runs the proxy in the foreground (`--serial` required) |
 
 ## Other commands

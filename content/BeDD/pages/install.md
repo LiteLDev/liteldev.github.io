@@ -34,7 +34,7 @@ BeDD.exe version
 You should see the Be.D.D. version, the game and LeviLamina versions of its default mod, and the game versions it supports. For example:
 
 ```text
-Be.D.D. 0.5.0
+Be.D.D. 0.6.0
 game 1.26.60, LeviLamina 26.60.7, protocol 2
 home C:\Users\you\AppData\Local\BeDD
 supported 1.26.60, 1.26.51, 1.26.40, 1.26.32, 1.26.20, 1.26.10
