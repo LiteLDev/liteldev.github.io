@@ -9,6 +9,7 @@ amatouhake/Lamium
 assercre/ContainerPeek
 bamdaniyanaresh-png/No-cubes-bedrock-
 bamdaniyanaresh-png/Proximity-voice-chat-bedrock
+BeeLeap/ChatTranslate
 BeeLeap/LuckyClover-Moderation
 carefly/RLXMoney
 carefly/RLXTeleport
