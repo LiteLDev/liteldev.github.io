@@ -155,6 +155,12 @@ LordBombardir/MyCompanion
 Love1sAllYouNeed/BediEditor
 lwenk/PlandProjectileFix
 M-yer/BE-Matica
+M-yer/bedrock-mcp-mod
+M-yer/block-blend-mod
+M-yer/bulldoze-mod
+M-yer/HudKit
+M-yer/magnet-mod
+M-yer/wyvern-mod
 MagicStarMC/MagicStar
 MarmieQi/LHolo
 Maskviva/CrossBind
