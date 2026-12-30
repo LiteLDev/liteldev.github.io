@@ -67,6 +67,7 @@ fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
 FeixiangTMC/Stipuleroo
 fruit-jazz/PatPat-Bedrock
+GamingPrince76/AeroMap-LL-Android
 GamingPrince76/Levi-Freecam
 GeneralUniversal/EnchantX
 GlacieTeam/AntiXray
