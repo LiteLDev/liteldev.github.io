@@ -44,6 +44,7 @@ Deredaya03/JocsPrint-Distribution
 dip-playzzz/Ampere-Lite
 dip-playzzz/AppleSkin-bedrock
 dip-playzzz/LeviTunes
+dip-playzzz/WorldWhisper
 dmbkstudio/HitokotoWelcome
 dmblock/levibox
 Dofes/ContentLogBlocker
