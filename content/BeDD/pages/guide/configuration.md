@@ -53,7 +53,7 @@ Windows shows a firewall prompt once per exe path (per clone) on a non-loopback 
 | `BEDD_LABEL` | `BeDD.exe`, mod | manager window name (`launch --label`) |
 | `BEDD_RETURN_FOCUS` | mod | restores the foreground if the game takes it at start (set by `launch`) |
 | `BEDD_DIR` | your harness | an unpacked Be.D.D. ([Installation](/guide/installs#let-the-harness-fetch-it)) |
-| `BEDD_PREVIEW_FPS`, `BEDD_PREVIEW_WIDTH` | `BeDD.exe` | frame rate and maximum width of frame-streamed previews in the manager window (`manager open --preview-fps`, `--preview-width`) |
+| `BEDD_PREVIEW_FPS`, `BEDD_PREVIEW_WIDTH` | `BeDD.exe` | frame rate and maximum dimension in pixels for Android scrcpy previews in the manager window (`manager open --preview-fps`, `--preview-width`) |
 
 For [Android](/guide/android), `BeDD.exe` also reads:
 

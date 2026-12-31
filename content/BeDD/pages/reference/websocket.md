@@ -8,7 +8,7 @@ The discovery file `%LOCALAPPDATA%\BeDD\run\<pid>.json` (root `BEDD_HOME`) is pr
 
 ```json
 {"protocol": 2, "kind": "client", "pid": 23116, "url": "ws://127.0.0.1:53021/v1", "token": "9c1f…(64 hex)",
- "instance": "1.26.60.05-2", "instanceDir": "…\\instances\\1.26.60.05-2", "label": "smoke test", "modVersion": "0.5.0", "startedAt": "2026-11-13T09:41:07Z"}
+ "instance": "1.26.60.05-2", "instanceDir": "…\\instances\\1.26.60.05-2", "label": "smoke test", "modVersion": "0.6.0", "startedAt": "2026-12-30T09:41:07Z"}
 ```
 
 | Item | |
@@ -174,8 +174,9 @@ No config key. Replies after the game thread dispatches the input (`timeoutMs` 5
 | `server_led` | a BeDD server controls the speed |
 | `stale_ref`, `occluded`, `not_ready`, `unsupported` | [UI tree errors](/reference/ui#errors) |
 | `upstream_unavailable` | Android: the proxy is not connected to the mod in the game |
+| `unknown_op` | the Android proxy on Windows received an unknown or retired op. Direct Android native RPC returns `unsupported` for these ops |
 
-No `code`: unknown op, not a JSON object, input not dispatched in time, or invalid names (key, button) and `vk` values.
+The Windows game mod omits `code` for an unknown op, a message that is not a JSON object, input not dispatched in time, or invalid names (key, button) and `vk` values.
 
 ## Several clients
 
@@ -203,28 +204,17 @@ Disable `allowSend`, `allowStack`, and `tap` when not needed; never share a toke
 
 ## Android
 
-An [Android](/guide/android) target answers through a proxy `BeDD.exe` runs on the PC. The rest of this page applies, with these additions (Windows games answer as before):
+An [Android](/guide/android) target answers through a proxy `BeDD.exe` runs on the PC. The proxy publishes `modVersion: "android-bridge-0.2.0"` in its discovery file. The native mod is version `0.2.0`.
 
 | | |
 |---|---|
-| `ping`, `state` | also `platform` windows\|android, `androidMode` vm\|device, `previewMode` thumbnail\|frame, `bridgeMode` adb (ADB only) \| hybrid (the mod runs in the game), `upstreamConnected`, `serial`, `avd`; `defaultMode` `input`; `client` may carry `width`/`height` for `w`/`h` |
-| `manager` | `audio` also accepts `muted` (the inverse of `on`) |
+| `ping`, `state` | `platform: "android"`, `androidMode` vm\|device, `previewMode: "frame"`, `bridgeMode` adb (ADB only) \| hybrid (the mod runs in the game), `upstreamConnected`, `serial`, `avd`; `defaultMode` `input`; `client` may carry `width`/`height` for `w`/`h` |
+| `manager` | `audio` also accepts `muted` (the inverse of `on`). `input` accepts up to 512 events per batch. On `invalid_arg`, correct the batch; on `input_busy`, retry the entire batch after a short delay; on `batch_too_large`, split it into smaller batches in order |
 | `close` | `proxyOnly:true`: stops the proxy only, not the game or the emulator |
 | `screenshot` | ADB `screencap` by default; `preferNative:true` or `source:"egl"` (auto\|egl\|adb): the game's own frame (hybrid) |
-| `stream` | hybrid preview frames: `action` start\|stop\|status (status; aliases subscribe/unsubscribe); with `start`: `fps` 1..60 (30), `maxWidth` 160..1920 (640), `quality` 20..95 (75); frames are JPEG. Replies `streaming`, `fps`, `maxWidth`, `quality`, `format`, `subscribers` (status: `framesSent`, `pboActive`) |
 | `symbols` | hybrid diagnostics: the game's native libraries, `libminecraftpe.so`'s dynamic symbols, and the hook anchors |
 
-After `stream` `start`, the connection receives one binary message per frame: a 16-byte little-endian header, then the image.
-
-| Bytes | |
-|---|---|
-| 0..3 | `BDFR` |
-| 4 | version (`1`) |
-| 5 | format: `1` JPEG (`2` PNG is reserved; only JPEG is sent) |
-| 6..9 | width, height (`u16` each) |
-| 10..13 | width and height of the original frame (`u16` each) |
-| 14..15 | flags (`0`) |
-| 16.. | the JPEG or PNG |
+Since 0.6.0 the manager window receives H.264 video from `scrcpy-server` over a separate connection. The proxy rejects the retired `op:"stream"` with `code: "unknown_op"` even if an older mod still supports it. Use `screenshot` for a single image and `tap` for game packets.
 
 ## Server target
 

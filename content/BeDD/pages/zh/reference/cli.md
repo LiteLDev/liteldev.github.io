@@ -64,12 +64,15 @@ BeDD.exe launch --dir D:\games\mc-test --label smoke --detach -q
 | 选项 | |
 |---|---|
 | `--pid <pid>` | 结束指定 PID 的游戏 |
-| `--all` | 结束所有 BeDD 实例的游戏 |
-| `-y`、`--yes` | 结束全部游戏前不请求确认 |
+| `--all` | 选中当前 BeDD 主目录下的游戏。停止时须二选一：`--label <name>`（精确匹配，区分大小写）或 `--force`（所有标签，包括无标签的游戏） |
+| `--include-devices` | 让 `--all` 包含实体 Android 设备，默认跳过 |
+| `--dry-run` | 仅列出目标，不停止游戏；此时 `--all` 可省略 `--label` 和 `--force` |
+| `-y`、`--yes` | 仅跳过确认 |
 
 ```powershell
 BeDD.exe stop --pid 12345
-BeDD.exe stop --all --yes
+BeDD.exe stop --all --dry-run
+BeDD.exe stop --all --label smoke --yes
 ```
 
 ## 实例
@@ -129,13 +132,15 @@ BeDD.exe stop --all --yes
 
 | 命令 | |
 |---|---|
-| `manager open` | 打开管理窗口，或将其调到最前。`--preview-fps <float>`（默认 `BEDD_PREVIEW_FPS`）和 `--preview-width <int>`（默认 `BEDD_PREVIEW_WIDTH`）：帧流预览（见 [Android](/zh/guide/android)），在启动新的管理窗口时生效；`--foreground`：在当前进程中运行；`--timeout <秒>`（`15`） |
-| `manager status` | 查看管理窗口是否在运行及其进程 ID；无论是否在运行，退出码均为 `0` |
+| `manager open` | 打开管理窗口，或将其调到最前。`--preview-fps <float>`（默认 `BEDD_PREVIEW_FPS`）和 `--preview-width <int>`（默认 `BEDD_PREVIEW_WIDTH`）设置 [Android](/zh/guide/android) scrcpy 预览的帧率和最长边的像素数，在启动新的管理窗口时生效；`--foreground`：在当前进程中运行；`--timeout <秒>`（`15`） |
+| `manager status` | 查看管理窗口是否在运行及其进程 ID；`--json` 还会输出 `state`，有预览信息时也会输出 `previews[]`。无论是否在运行，退出码均为 `0` |
 | `manager stop` | 关闭管理窗口及其中的所有游戏（每个游戏都会收到 `{op:"close"}`，并在 10 秒后强制结束），然后等待管理窗口退出。`-y`、`--yes`：不询问；`--timeout <秒>`（`60`） |
 
 ## Android
 
 通过 ADB 驱动模拟器（VM）和实体设备。指南见 [Android](/zh/guide/android)。需要选取目标的命令接受 `-s`、`--serial <id>`（默认：唯一在线的那个）和 `--mode auto|vm|device`（`auto`）。
+
+`android launch`、`android attach` 和 `android proxy` 的 `--auto-discover` 默认为 `true`。可用 `--remote-port` 和可选的 `--remote-token` 连接指定的原生模组端点，或用 `--auto-discover=false` 关闭自动发现。
 
 | 命令 | |
 |---|---|
@@ -148,13 +153,13 @@ BeDD.exe stop --all --yes
 | `android vm list`（`ls`） | 列出 AVD 及其运行状态 |
 | `android vm create <name>` | 创建 AVD。`--api`、`--playstore` / `--no-playstore`、`--width`（`1280`）、`--height`（`720`）、`--ram`（`3072` MB）、`--disk`（`8192` MB）、`--cores`（`3`）、`--auto-setup` |
 | `android vm config <name>` | 修改已停止的 AVD：`--ram`、`--cores`、`--width`、`--height`、`--gpu` |
-| `android vm start <name>` | 启动 AVD 并等待其开机（默认窗口在屏幕外）。`--headless`、`--window`、`--port`、`--gpu`（`host`）、`--memory`、`--cores`、`--wipe-data`、`--timeout`（`120` 秒）、`--proxy <url\|auto\|none>` |
+| `android vm start <name>` | 以 `-no-window` 启动 AVD，等待开机并检查 Google 登录。不会打开管理窗口；保留 `--headless` 以兼容旧版。`--port`、`--gpu`（`host`）、`--memory`、`--cores`、`--wipe-data`、`--timeout`（`120` 秒）、`--proxy <url\|auto\|none>` |
 | `android vm stop <serial-or-avd>` | 关闭模拟器 |
 | `android vm remove <name>`（`rm`） | 删除已停止的 AVD |
-| `android vm auth [<name>]` | 检查 Google 登录，必要时显示窗口以便登录。`--check-only`、`--auto-window`、`--timeout`（`300` 秒） |
+| `android vm auth [<name>]` | 检查 Google 登录。`--auto-window` 会将无窗口的模拟器临时重启为窗口模式以便登录，成功后切回 `-no-window`。`--check-only` 仅检查登录状态；`--timeout`（`300` 秒） |
 | `android mod install` | 把 Android 模组装进 LeviLauncher 的模组目录（`--from` 指定目录或 `.levipack`，否则依次为 `BEDD_ANDROID_MOD_DIR`、`BeDD.exe` 旁的 `mod\android`、检出中的构建）。`--download`：找不到构建时从 `--repo`（`LiteLDev/BeDD`）的最新发行版下载；`--version <ver>`：只装到该 Minecraft 版本；`--force`；`--levipack`：改为把 `.levipack` 推送到 `/sdcard/Download`（`--dest <path>`；`--open-installer`：用 LeviLauncher 打开它） |
-| `android launch` | 启动或复用目标，启动 `--app` 指定的应用（若为 LeviLauncher，会先更新模组），并像 `launch` 一样输出端点。`--avd <name>`、`--headless`、`--window`，以及与 `vm start` 相同的 `--port`、`--gpu`、`--memory`、`--cores`、`--proxy`；`--app auto\|levilauncher\|minecraft\|none`（`none`）、`--version <ver>`（LeviLauncher 的版本目录；隐含 `--app levilauncher` 和 `--auto-discover`）、`--no-mod-sync`、`--mc-version <ver>`（只同步该版本的模组）、`--auto-auth`（`--auth-timeout`，`300` 秒）、`--auto-setup`、`--auto-discover`（`--discover-timeout`）、`--remote-port`/`--remote-token`、`--render-distance <chunks>`、`--stop-vm-on-close`、`--stop-app-on-close`、`--no-manager`、`--label` |
-| `android attach` | 为已在运行的目标启动代理并输出端点。`--auto-discover` 或 `--remote-port`/`--remote-token`：转发到游戏内的模组 |
+| `android launch` | 启动或复用目标（模拟器使用 `-no-window`），启动指定应用并输出端点。`--no-manager` 跳过管理窗口的启动；`--headless` 还会对已打开的管理窗口隐藏该会话。`--avd <name>`、`--port`、`--gpu`、`--memory`、`--cores`、`--proxy`；`--app auto\|levilauncher\|minecraft\|none`（`none`）、`--version <ver>`（LeviLauncher 的版本目录；隐含 `--app levilauncher`）、`--no-mod-sync`、`--mc-version <ver>`（只同步该版本的模组）、`--auto-setup`、`--discover-timeout`、`--render-distance <chunks>`、`--stop-vm-on-close`、`--stop-app-on-close`、`--label`。`--auto-auth` 和 `--auth-timeout` 仅为兼容旧版而保留，启动时只检查登录状态 |
+| `android attach` | 为已在运行的目标启动代理并输出端点 |
 | `android proxy` | 在前台运行代理（必须指定 `--serial`） |
 
 ## 其他命令

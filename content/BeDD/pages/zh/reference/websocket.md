@@ -8,7 +8,7 @@
 
 ```json
 {"protocol": 2, "kind": "client", "pid": 23116, "url": "ws://127.0.0.1:53021/v1", "token": "9c1f…(64 hex)",
- "instance": "1.26.60.05-2", "instanceDir": "…\\instances\\1.26.60.05-2", "label": "smoke test", "modVersion": "0.5.0", "startedAt": "2026-11-13T09:41:07Z"}
+ "instance": "1.26.60.05-2", "instanceDir": "…\\instances\\1.26.60.05-2", "label": "smoke test", "modVersion": "0.6.0", "startedAt": "2026-12-30T09:41:07Z"}
 ```
 
 | 项 | |
@@ -174,8 +174,9 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
 | `server_led` | 游戏速度由 BeDD 服务端主导 |
 | `stale_ref`、`occluded`、`not_ready`、`unsupported` | 见 [UI 树错误](/zh/reference/ui#错误) |
 | `upstream_unavailable` | Android：代理未连接到游戏内的模组 |
+| `unknown_op` | Windows 上的 Android 代理收到了未知或已移除的操作。直接调用 Android 原生 RPC 时，这些操作返回 `unsupported` |
 
-无 `code` 的情况：未知操作、消息不是 JSON 对象、输入未能及时派发、名称（key、button）或 `vk` 值无效。
+Windows 游戏模组在以下情况下省略 `code`：未知操作、消息不是 JSON 对象、输入未能及时派发、名称（key、button）或 `vk` 值无效。
 
 ## 多个客户端
 
@@ -203,28 +204,17 @@ ws.onmessage = (e) => { console.log(JSON.parse(e.data)); ws.close(); };
 
 ## Android
 
-[Android](/zh/guide/android) 目标通过 `BeDD.exe` 在电脑上运行的代理应答。本页其余内容同样适用，另有以下补充（Windows 游戏的应答不变）：
+[Android](/zh/guide/android) 目标通过 `BeDD.exe` 在电脑上运行的代理应答。代理在发现文件中写入 `modVersion: "android-bridge-0.2.0"`，原生模组版本为 `0.2.0`。
 
 | | |
 |---|---|
-| `ping`、`state` | 另有 `platform` windows\|android、`androidMode` vm\|device、`previewMode` thumbnail\|frame、`bridgeMode` adb（仅 ADB）\| hybrid（游戏内运行着模组）、`upstreamConnected`、`serial`、`avd`；`defaultMode` 为 `input`；`client` 可能用 `width`/`height` 代替 `w`/`h` |
-| `manager` | `audio` 还接受 `muted`（与 `on` 相反） |
+| `ping`、`state` | `platform: "android"`、`androidMode` vm\|device、`previewMode: "frame"`、`bridgeMode` adb（仅 ADB）\| hybrid（游戏内运行着模组）、`upstreamConnected`、`serial`、`avd`；`defaultMode` 为 `input`；`client` 可能用 `width`/`height` 代替 `w`/`h` |
+| `manager` | `audio` 还接受 `muted`（与 `on` 相反）。`input` 每批最多接受 512 个事件。遇到 `invalid_arg` 时修正该批输入；遇到 `input_busy` 时稍后重试整批；遇到 `batch_too_large` 时拆成小批按顺序发送 |
 | `close` | `proxyOnly:true`：只停止代理，不关闭游戏或模拟器 |
 | `screenshot` | 默认使用 ADB `screencap`；`preferNative:true` 或 `source:"egl"`（auto\|egl\|adb）：使用游戏自身的画面（hybrid） |
-| `stream` | hybrid 预览帧：`action` start\|stop\|status（status；别名 subscribe/unsubscribe）；`start` 时可带 `fps` 1..60（30）、`maxWidth` 160..1920（640）、`quality` 20..95（75）；帧均为 JPEG。回复 `streaming`、`fps`、`maxWidth`、`quality`、`format`、`subscribers`（status 另有 `framesSent`、`pboActive`） |
 | `symbols` | hybrid 诊断：游戏的原生库、`libminecraftpe.so` 的动态符号和钩子锚点 |
 
-`stream` `start` 之后，连接每帧收到一条二进制消息：16 字节小端序头部，后接图像。
-
-| 字节 | |
-|---|---|
-| 0..3 | `BDFR` |
-| 4 | 版本（`1`） |
-| 5 | 格式：`1` JPEG（`2` PNG 为保留值；目前只发送 JPEG） |
-| 6..9 | 宽、高（各为 `u16`） |
-| 10..13 | 原始帧的宽、高（各为 `u16`） |
-| 14..15 | 标志（`0`） |
-| 16.. | JPEG 或 PNG 数据 |
+从 0.6.0 起，管理窗口通过独立连接接收 `scrcpy-server` 发送的 H.264 视频。即使旧版模组仍支持已移除的 `op:"stream"`，代理也会返回 `code: "unknown_op"`。单次截图用 `screenshot`，接收游戏数据包用 `tap`。
 
 ## 服务端目标
 

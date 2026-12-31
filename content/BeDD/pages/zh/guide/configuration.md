@@ -53,7 +53,7 @@ BeDD.exe mod config 1.26.60.05-2 --set clientWidth=1600 --unset timeScale # --un
 | `BEDD_LABEL` | `BeDD.exe`、模组 | 管理窗口中显示的名称（同 `launch --label`） |
 | `BEDD_RETURN_FOCUS` | 模组 | 若游戏启动时抢占了前台焦点，则将焦点归还（由 `launch` 设置） |
 | `BEDD_DIR` | 你的测试框架 | 已解压的 Be.D.D. 目录（见[安装](/zh/guide/installs#让测试框架自己下载)） |
-| `BEDD_PREVIEW_FPS`、`BEDD_PREVIEW_WIDTH` | `BeDD.exe` | 管理窗口中帧流预览的帧率和最大宽度（同 `manager open --preview-fps`、`--preview-width`） |
+| `BEDD_PREVIEW_FPS`、`BEDD_PREVIEW_WIDTH` | `BeDD.exe` | 管理窗口中 Android scrcpy 预览的帧率和最长边的像素数（同 `manager open --preview-fps`、`--preview-width`） |
 
 用于 [Android](/zh/guide/android) 时，`BeDD.exe` 还会读取：
 

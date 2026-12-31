@@ -34,7 +34,7 @@ BeDD.exe version
 终端应输出 Be.D.D. 的版本、默认模组对应的游戏版本和 LeviLamina 版本，以及支持的游戏版本，例如：
 
 ```text
-Be.D.D. 0.5.0
+Be.D.D. 0.6.0
 game 1.26.60, LeviLamina 26.60.7, protocol 2
 home C:\Users\you\AppData\Local\BeDD
 supported 1.26.60, 1.26.51, 1.26.40, 1.26.32, 1.26.20, 1.26.10
