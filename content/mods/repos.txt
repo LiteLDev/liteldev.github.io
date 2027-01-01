@@ -66,6 +66,7 @@ fABsonSwitch/EpicFight
 fABsonSwitch/EpicFight-SkillTree
 fABsonSwitch/fABsPhysicsPro
 fABsonSwitch/fABsPunchy
+fABsonSwitch/fABsPunchyMoves
 fABsonSwitch/LostCities
 fABsonSwitch/UndeadApocalypse
 FeixiangTMC/Stipuleroo
