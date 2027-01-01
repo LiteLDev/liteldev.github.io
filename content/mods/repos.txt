@@ -207,6 +207,7 @@ owoser/BedrockThrow
 owoser/ServerListEnhancer
 pingguo114514/AddonsManager
 pingguo114514/DisconnectScreen
+prototies/MCBE-LEAudio-Fix
 PuceLi/NameTagPlus
 PuceLi/NoteBot
 PuceLi/PlayerIPregion
