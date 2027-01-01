@@ -105,6 +105,7 @@ IceBlcokMC/DebugShape
 IceBlcokMC/PLand
 IceBlcokMC/PLand-LegacyRemoteCallApi
 Ieckseyr/HologramLib
+immersive-music/immersive-music
 indpriyanshuraj/mcbe-native-dynamic-brightness
 jasmijasmi/VV-toggle
 Kashifro/ShulkerPrev
