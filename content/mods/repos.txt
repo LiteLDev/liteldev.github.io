@@ -113,6 +113,7 @@ killcerr/better-ban
 killcerr/MinecartSpeedPlus
 killcerr/rocksdb-storage
 kuangby/FuckPlayerActionsAuthority
+lampuhazard/LeviDarkUI-Android
 LeafKnife/FixBundleBug
 LeafKnife/ForbidExplosionBreak
 LeafKnife/ForbidPlayerSummonWither
