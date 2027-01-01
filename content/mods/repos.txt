@@ -264,6 +264,7 @@ Shulker-Studio/STweaks
 SkyEye-FAST/offer-flowers-faster-bedrock
 SnakyWarrior/Bedrock-Splitscreen
 SnakyWarrior/SplitScreenMod
+Spike26-ht1/Osmium
 Sunshine-Client/Sunshine-Client-Android-Mod
 sunxiaochuan2231/EnchantForge
 superx101/CALL
