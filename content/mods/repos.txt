@@ -6,6 +6,7 @@ AFAlimru/Tessera
 amatouhake/LaminaPeek
 amatouhake/LaminaSort
 amatouhake/Lamium
+ashtonckj/Better-Bedrock-Block-Entities
 assercre/ContainerPeek
 bamdaniyanaresh-png/No-cubes-bedrock-
 bamdaniyanaresh-png/Proximity-voice-chat-bedrock
