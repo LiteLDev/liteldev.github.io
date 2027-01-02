@@ -45,6 +45,7 @@ dip-playzzz/Ampere-Lite
 dip-playzzz/AppleSkin-bedrock
 dip-playzzz/LeviTunes
 dip-playzzz/WorldWhisper
+dip-playzzz/HUDium
 dmbkstudio/HitokotoWelcome
 dmblock/levibox
 Dofes/ContentLogBlocker
