@@ -108,6 +108,7 @@ IceBlcokMC/PLand
 IceBlcokMC/PLand-LegacyRemoteCallApi
 Ieckseyr/HologramLib
 immersive-music/immersive-music
+imt9619-wq/Seed-Cracker
 indpriyanshuraj/mcbe-native-dynamic-brightness
 jasmijasmi/VV-toggle
 Kashifro/ShulkerPrev
