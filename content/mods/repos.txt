@@ -322,4 +322,5 @@ Zxwmwmwm/Screen-Stretch-LL-Android
 Zxwmwmwm/ZxAchievements-LL-Android
 Zxwmwmwm/ZxGFX-LL-Android
 Zxwmwmwm/ZxModSwitch-LL-Android
+Zxwmwmwm/ZxOffhandSwap-LL-Android
 Zxwmwmwm/ZxWorldoutline-LL-Android
