@@ -44,9 +44,9 @@ dekster276-a11y/RiftView
 Deredaya03/JocsPrint-Distribution
 dip-playzzz/Ampere-Lite
 dip-playzzz/AppleSkin-bedrock
+dip-playzzz/HUDium
 dip-playzzz/LeviTunes
 dip-playzzz/WorldWhisper
-dip-playzzz/HUDium
 dmbkstudio/HitokotoWelcome
 dmblock/levibox
 Dofes/ContentLogBlocker
@@ -278,6 +278,7 @@ Sunshine-Client/Sunshine-Client-Android-Mod
 sunxiaochuan2231/EnchantForge
 superx101/CALL
 SurvivalApparatusCommunication/BedrockBugFixes
+TANGY009/AnvilUncapped
 TelluriumDev/BanExplosion
 TerserahGw/Aurelis-Lyra
 Thakurlavish0/Java-tick-command
